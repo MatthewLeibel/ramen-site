@@ -24,6 +24,15 @@ var LIFETIME_CHECKOUT = "https://buy.polar.sh/polar_cl_Tr6ojzoANKCKNl3t1Z7qBbv7w
   });
 })();
 
+// SHELF_ADDON: the add-on in the Chrome Web Store has RAMen Shelf in it (version 1.6.0 or newer). Until then what needs
+// it stays hidden ([data-shelf-addon-live]) and its stand-in shows ([data-shelf-addon-soon]).
+var SHELF_ADDON = false;
+(function () {
+  if (!SHELF_ADDON) return;
+  document.querySelectorAll('[data-shelf-addon-live]').forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll('[data-shelf-addon-soon]').forEach(function (el) { el.hidden = true; });
+})();
+
 (function () {
   if (!ADD_TO_CHROME) return;
   document.querySelectorAll('a[data-add-to-chrome]').forEach(function (a) {

@@ -38,6 +38,7 @@
       <span>RAM<b>en</b></span>
     </a>
     <nav aria-label="Main">
+      <a href="shelf/">Shelf</a>
       <a href="index.html#memory">Memory</a>
       <a href="index.html#endless">Endless</a>
       <a href="bowl.html">Bowl</a>
@@ -105,7 +106,7 @@
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
     var tries = 0;
     (function ask() {
-      fetch('https://api.polar.sh/v1/customer-portal/license-keys/?limit=20', { headers: { Authorization: 'Bearer ' + token } })
+      fetch('https://api.polar.sh/v1/customer-portal/license-keys/?limit=20', { headers: { Authorization: 'Bearer ' + token, 'Polar-Version': '2026-10' } })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) {
           // the newest key first (Polar lists them oldest first; a new customer has one)
