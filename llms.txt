@@ -35,6 +35,7 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 - [ChatGPT to Anki](https://getramenai.com/chatgpt-to-anki/)
 - [ChatGPT HTML preview](https://getramenai.com/chatgpt-html-preview/)
 - [ChatGPT text cleaner](https://getramenai.com/chatgpt-text-cleaner/): takes out the stars, hashes, hidden characters and leftovers, for email, documents or WhatsApp
+- [ChatGPT export viewer](https://getramenai.com/chatgpt-export-viewer/): opens the ZIP from ChatGPT, Claude or Gemini in the browser, searches every chat and saves one or all as PDF, Word or Markdown
 - [ChatGPT says the chat is too long](https://getramenai.com/chatgpt-chat-too-long/)
 - [Move your ChatGPT memory to Claude or Gemini](https://getramenai.com/transfer-chatgpt-memory/)
 - [Your year with ChatGPT](https://getramenai.com/chatgpt-wrapped/): made from your own export, in your browser

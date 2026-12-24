@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT export viewer: search, read, save chats as PDF</title>
+<meta name="description" content="Open the ZIP from ChatGPT, Claude or Gemini in your browser. Search every chat by word or month, and save one or all of them as PDF, Word or Markdown. Free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT export viewer">
+<meta property="og:description" content="Open the ZIP from ChatGPT, Claude or Gemini in your browser. Search every chat by word or month, and save one or all of them as PDF, Word or Markdown. Free.">
+<meta property="og:url" content="https://getramenai.com/chatgpt-export-viewer/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-export-viewer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A window with every chat of a year in one list, and one of them open beside it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT export viewer">
+<meta name="twitter:description" content="Open the ZIP from ChatGPT, Claude or Gemini in your browser. Search every chat by word or month, and save one or all of them as PDF, Word or Markdown. Free.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-export-viewer.jpg">
+<link rel="canonical" href="https://getramenai.com/chatgpt-export-viewer/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT export viewer","item":"https://getramenai.com/chatgpt-export-viewer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT export viewer","url":"https://getramenai.com/chatgpt-export-viewer/","description":"Open the ZIP from ChatGPT, Claude or Gemini in your browser. Search every chat by word or month, and save one or all of them as PDF, Word or Markdown. Free.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I save all my ChatGPT chats as PDF?","acceptedAnswer":{"@type":"Answer","text":"Open your export here and press PDF below the list. You get a ZIP with one PDF for each chat, named by day and title. Pick a month or search for a word first, and you get only those."}},{"@type":"Question","name":"Are my chats uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page reads the file in your browser. Nothing is sent to us or to anyone else, and when you close the page it’s gone."}},{"@type":"Question","name":"What is in the ZIP from ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Your chats in one or more files called conversations, your files and pictures, and some details of your account. Newer ones also hold a viewer of their own, index.html, older ones a page called chat.html. OpenAI explains it here."}},{"@type":"Question","name":"Do I have to unzip it?","acceptedAnswer":{"@type":"Answer","text":"No. Drop the ZIP in as it is. A folder you have already unzipped works, too, and so does the conversations.json on its own."}},{"@type":"Question","name":"How big can it be?","acceptedAnswer":{"@type":"Answer","text":"Very big. The page reads the file piece by piece and passes over the pictures. With many thousands of chats, use a computer instead of a phone."}},{"@type":"Question","name":"Can I open my Claude export?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drop in the ZIP from Claude’s email, on its own or together with the one from ChatGPT. How Claude gives it out."}},{"@type":"Question","name":"I use ChatGPT at work. Where is my export?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT Business and Enterprise have none to press yourself. Ask the person who runs your workspace."}},{"@type":"Question","name":"Can it bring back a chat I deleted?","acceptedAnswer":{"@type":"Answer","text":"Only if the export is older than the day you deleted it."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-in, no limit, and no watermark."}}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v6/drawers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="../assets/v6/drawers-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../assets/stage/demos.css">
+<link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/viewer.css">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
+      <a href="../index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool viewer" id="tool" style="--sky:#2a4d46;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/drawers" data-dive="0.1" data-eye=".5,.45" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v6/drawers-m.jpg"><img src="../assets/v6/drawers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="vw" data-viewer data-first="4 days in Lisbon">
+      <div class="vw-say">
+        <h1><span>ChatGPT</span> <span class="shine">export viewer</span></h1>
+        <p>Drop in the ZIP that ChatGPT, Claude or Gemini sent you. Find any chat again, read it, and save it as PDF or Word.</p>
+        <div class="btns"><label class="btn primary">Open your export<input type="file" multiple accept=".zip,.json,.jsonl,application/zip,application/json"></label><a class="btn line" href="#get">How do I get one?</a></div>
+      </div>
+      <p class="vw-told" role="status">This is an example. Your own file stays on this device.</p>
+      <div class="vw-win">
+        <i class="vw-go" aria-hidden="true"></i>
+        <div class="vw-top">
+          <label class="vw-find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM15.800 15.800 21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><input type="search" placeholder="Search in every chat" aria-label="Search in every chat" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+          <div class="vw-time"><div class="vw-when" role="slider" tabindex="0" aria-label="Month" hidden><div class="vw-bars"></div></div><p><b class="vw-m"></b><button type="button" class="vw-link vw-all" hidden>All months</button></p></div>
+        </div>
+        <div class="vw-side"><div class="vw-apps" role="group" aria-label="Which AI" hidden></div><div class="vw-list" role="group" aria-label="Your chats"></div></div>
+        <div class="vw-read" hidden>
+          <div class="vw-head"><button type="button" class="vw-back" aria-label="Back to all chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="vw-name"><h2 class="vw-t"></h2><p class="vw-w"></p></div>
+            <div class="vw-hits" hidden><button type="button" data-go="-1" aria-label="The hit before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span><button type="button" data-go="1" aria-label="The next hit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="vw-as" role="group" aria-label="Save this chat"><button type="button" data-one="pdf">PDF</button><button type="button" data-one="word">Word</button><button type="button" data-one="md">Markdown</button><button type="button" data-copy>Copy</button></div></div>
+          <div class="vw-talk" tabindex="0" role="region" aria-label="The chat"></div>
+        </div>
+        <div class="vw-foot" hidden><p class="vw-n"></p><div class="vw-save" role="group" aria-label="Save all the chats in the list"><span></span><button type="button" data-save="pdf">PDF</button><button type="button" data-save="word">Word</button><button type="button" data-save="md">Markdown</button></div></div>
+        <div class="vw-drop" aria-hidden="true"><b>Let go to open it</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=get>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Ask for your file. <span class="shine">It’s yours.</span></h2>
+    <div class="pins vw-pins">
+      <div class="pin"><small>Can take up to 7 days</small><h3>ChatGPT</h3><ol><li>Open Settings, then Data controls.</li><li>Next to “Export data”, press Export and confirm.</li><li>Open the link in the email or text message within 24 hours, signed in to the same account.</li></ol><p class="vw-get"><a href="https://chatgpt.com/#settings/DataControls" rel="noopener">Open the settings</a></p></div>
+      <div class="pin"><small>Usually there in minutes</small><h3>Claude</h3><ol><li>On a computer, open Settings, then Privacy.</li><li>Press “Export data”.</li><li>Load the file from the link in the email within 24 hours. The link may work only once.</li></ol><p class="vw-get"><a href="https://claude.ai/settings/data-privacy-controls" rel="noopener">Open the settings</a></p></div>
+      <div class="pin"><small>Minutes to hours</small><h3>Gemini</h3><ol><li>Open Google Takeout and tick only My Activity.</li><li>Under “All activity data included”, leave only Gemini Apps.</li><li>Choose JSON as the format, then create the export.</li></ol><p class="vw-get"><a href="https://takeout.google.com/" rel="noopener">Open Google Takeout</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#141640">
+  <div class="edge" style="--cf:#141640;--cb:#4a3a6b;--cl:#5a5c79" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Which way <span class="shine">is best?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>This page</h3><p><b>To find, read and save chats.</b></p><p>Takes the ZIP as it is, also on a phone. ChatGPT, Claude and Gemini stand in one list.</p></div>
+      <div class="way-r"><h3>ChatGPT’s own viewer</h3><p><b>To see everything in the ZIP.</b></p><p>Unzip it on a computer and open index.html. It also shows your files and explains them. <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" rel="noopener">OpenAI’s guide</a>.</p></div>
+      <div class="way-r"><h3>The search in ChatGPT</h3><p><b>To go on with an old chat.</b></p><p>It opens the live chat, not a copy. You can’t save from there.</p></div>
+      <div class="way-r"><h3>One answer as a file</h3><p><b>If you only need the last answer.</b></p><p>No export needed: <a href="../chatgpt-to-pdf/" rel="noopener">as PDF</a>, <a href="../chatgpt-to-word/" rel="noopener">as Word</a> or <a href="../chatgpt-to-google-docs/" rel="noopener">in Google Docs</a>.</p></div>
+      <div class="way-r"><h3>RAMen Memory</h3><p><b>If you want your AI to remember.</b></p><p>It keeps what counts from your chats, and every AI you use can look it up.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="../chatgpt-to-word/"><b>ChatGPT to Word</b><span>A real Word file, with its tables and equations.</span></a>
+      <a href="../chatgpt-to-pdf/"><b>ChatGPT to PDF</b><span>A clean PDF with real text, links and page numbers.</span></a>
+      <a href="../chatgpt-to-excel/"><b>ChatGPT to Excel</b><span>Every table in it, with numbers that add up.</span></a>
+      <a href="../chatgpt-to-powerpoint/"><b>ChatGPT to PowerPoint</b><span>Real slides in six looks, with charts and notes.</span></a>
+      <a href="../chatgpt-to-google-docs/"><b>ChatGPT to Google Docs</b><span>Copied with its looks, pasted in one go.</span></a>
+      <a href="../chatgpt-to-calendar/"><b>ChatGPT to calendar</b><span>A trip or a plan, on the right days.</span></a>
+      <a href="../chatgpt-to-anki/"><b>ChatGPT to Anki</b><span>Questions and answers as flash cards.</span></a>
+      <a href="../chatgpt-html-preview/"><b>Run ChatGPT's code</b><span>Pages and games it wrote, running right here.</span></a>
+      <a href="../chatgpt-text-cleaner/"><b>ChatGPT text cleaner</b><span>No stars, no hashes, nothing hidden. Just the words.</span></a>
+      <a href="../chatgpt-chat-too-long/"><b>Chat too long?</b><span>One page with all that counts, for a new chat.</span></a>
+      <a href="../transfer-chatgpt-memory/"><b>Move your memory</b><span>What ChatGPT knows about you, for Claude or Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg has-try " id=memory style="--sky:#32203e;--long:86">
+  <div class="edge" style="--cf:#32203e;--cb:#5f416a;--cl:#706378" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v6/orbit" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v6/orbit-m.jpg"><img src="../assets/v6/orbit.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>Don’t search. <span class="shine">Just ask.</span></h2>
+      <p>RAMen keeps what counts from your chats in one memory. Ask ChatGPT, Claude or Gemini, and it knows.</p>
+      <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="../how-it-works.html#memory">How it works</a></div>
+    </div>
+    <div class="try" style=--wide:1080px><div class="paper" data-demo="memory"></div></div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good questions.</h2>
+    <div class="faq">
+      <details><summary>How do I save all my ChatGPT chats as PDF?</summary><p>Open your export here and press PDF below the list. You get a ZIP with one PDF for each chat, named by day and title. Pick a month or search for a word first, and you get only those.</p></details>
+      <details><summary>Are my chats uploaded?</summary><p>No. The page reads the file in your browser. Nothing is sent to us or to anyone else, and when you close the page it’s gone.</p></details>
+      <details><summary>What is in the ZIP from ChatGPT?</summary><p>Your chats in one or more files called conversations, your files and pictures, and some details of your account. Newer ones also hold a viewer of their own, index.html, older ones a page called chat.html. <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" rel="noopener">OpenAI explains it here</a>.</p></details>
+      <details><summary>Do I have to unzip it?</summary><p>No. Drop the ZIP in as it is. A folder you have already unzipped works, too, and so does the conversations.json on its own.</p></details>
+      <details><summary>How big can it be?</summary><p>Very big. The page reads the file piece by piece and passes over the pictures. With many thousands of chats, use a computer instead of a phone.</p></details>
+      <details><summary>Can I open my Claude export?</summary><p>Yes. Drop in the ZIP from Claude’s email, on its own or together with the one from ChatGPT. <a href="https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data" rel="noopener">How Claude gives it out</a>.</p></details>
+      <details><summary>I use ChatGPT at work. Where is my export?</summary><p>ChatGPT Business and Enterprise have none to press yourself. Ask the person who runs your workspace.</p></details>
+      <details><summary>Can it bring back a chat I deleted?</summary><p>Only if the export is older than the day you deleted it.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. No sign-in, no limit, and no watermark.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../normal/">Are you normal?</a><a href="../what-people-type-into-chatgpt/">What people type</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="../assets/links.js"></script><script type="module" src="../tools/viewer.js"></script>
+
+<script type="module" src="../assets/stage/stage.js"></script>
+<script src="../assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -144,16 +144,16 @@ function msgList(c) {
   return list || null;
 }
 
-/** One chat in the shape the server takes, or null when it has no message from the person. */
-function normalize(app, raw, fileTime) {
+/** One chat in the shape the server takes, or null when it has no message from the person. whole: every letter of it. */
+function normalize(app, raw, fileTime, whole = false) {
   const messages = [];
-  let room = CHAT_MAX, you = null, lo = null, hi = null;
+  let room = whole ? Infinity : CHAT_MAX, you = null, lo = null, hi = null;
   for (const m of Array.isArray(raw.messages) ? raw.messages : []) {
     if (room <= 0) break;
     if (!m || !m.who || typeof m.text !== "string") continue;
     let text = clean(m.who === "ai" ? m.text.replace(THINK, "") : m.text);
     if (!text) continue;
-    text = cut(text, Math.min(MSG_MAX, room));
+    text = cut(text, Math.min(whole ? Infinity : MSG_MAX, room));
     room -= text.length;
     const t = secs(m.t);
     if (t != null) { lo = lo == null ? t : Math.min(lo, t); hi = hi == null ? t : Math.max(hi, t); }
@@ -766,8 +766,10 @@ async function readUnit(u, ctx, signal, count) {
  * then also has photos (how many were given) and photosSkipped (how many were left out).
  *
  * made (optional, for the Shelf): { html: (html) -> marked text }. The answers then also hold what the apps keep apart
- * from an answer's text: ChatGPT's canvas documents, Claude's artifacts, and Gemini's tables, headings and lists. */
-export async function readExports(files, { onChat, onPhoto, makeThumb, onProgress, signal, made = null } = {}) {
+ * from an answer's text: ChatGPT's canvas documents, Claude's artifacts, and Gemini's tables, headings and lists.
+ *
+ * whole (optional, for the export viewer): no message and no chat is cut short. */
+export async function readExports(files, { onChat, onPhoto, makeThumb, onProgress, signal, made = null, whole = false } = {}) {
   check(signal);
   const list = Array.from(files || []).filter((f) => f && typeof f.slice === "function");
   const res = { found: {}, chats: 0, skipped: 0, problems: [] }, used = list.map(() => 0), keys = new Set(), units = [];
@@ -795,7 +797,7 @@ export async function readExports(files, { onChat, onPhoto, makeThumb, onProgres
     else if (!was.name && was.chat === chat) was.name = p.name;
   };
   ctx.take = async (u, raw) => {
-    const chat = raw ? normalize(u.app, raw, u.time) : null, key = chat && `${chat.app}\n${chat.id}`;
+    const chat = raw ? normalize(u.app, raw, u.time, whole) : null, key = chat && `${chat.app}\n${chat.id}`;
     res.skipped += !chat || keys.has(key) ? 1 : 0;
     if (!chat) return "skipped";          // (its pictures too: there is no chat to tie them to)
     if (pics && Array.isArray(raw.pics)) for (const p of raw.pics) pin(chat.app, chat.id, p);
