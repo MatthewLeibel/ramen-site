@@ -1,12 +1,14 @@
 // Questions and answers, words and their meanings, or a table of two columns as flash cards: to turn over here, for Anki (a text
 // file its Import reads; ../shelf/tools.js writes it), for Quizlet and as CSV.
 
+import { behind } from "../shelf/older.js";
 import { ankiOf, csvOf, realDate } from "../shelf/tools.js";
 import { quizOf } from "../shelf/things.js";
+const MARKS = behind(String.raw`\*\*|__|(?<![\p{L}\d\\])[*_](?=\S)|(?<=\S)[*_](?![\p{L}\d])`, "gu", (m, b, a) => m[0].length > 1 || (/^\S/.test(a) && !/[\p{L}\d\\]$/u.test(b)) || (/\S$/.test(b) && !/^[\p{L}\d]/u.test(a)));
 
-const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(/\*\*|__|(?<![\p{L}\d\\])[*_](?=\S)|(?<=\S)[*_](?![\p{L}\d])/gu, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/<br\s*\/?>/gi, " "));
+const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(MARKS, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/<br\s*\/?>/gi, " "));
 const Q = /^(?:(?:flash\s*)?card\s*\d+\s*[:.)–-]*\s*)?(?:q(?:uestion)?|front|p(?:regunta)?|f(?:rage)?|d(?:omanda)?|question|term|prompt|вопрос|frente|vorderseite|recto)\s*\d*\s*[:：.)]\s*(.+)$/i, A = /^(?:a(?:nswer|ntwort)?|back|r(?:espuesta|éponse|isposta|esposta)?|definition|meaning|ответ|reverso|rückseite|verso)\s*\d*\s*[:：.)]\s*(.*)$/i, WHY = /^(?:why|explanation|because|note|hint|tip|example|extra)\s*[:：]\s*(.+)$/i;
-const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => bare(c).replace(/\\\|/g, "|")), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
+const cells = (l) => l.trim().replace(/^\||\|$/g, "").replace(/\\\|/g, "\\\u0001").split("|").map((c) => bare(c.replace(/\u0001/g, "|")).replace(/\\\|/g, "|")), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
 const NAME = /^(?:q(?:uestion)?s?|a(?:nswer)?s?|term|definition|word|meaning|front|back|translation|answer|english|spanish|french|german|italian|japanese|concept|explanation|#|no\.?|\d+)$/i;
 
 /** Every way a list of cards is written, tried in this order; the one that finds the most cards wins (an earlier one when equal) */

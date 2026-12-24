@@ -1,13 +1,14 @@
 // The letters a PDF (and the page you see before you save it) is set in: open fonts beside this file (paper/), read here so
 // the width of every line is known. Carlito has the widths of Calibri, so a Word file breaks its lines at the same places;
 // Gelasio (serif) has those of Georgia.
+import { gunzip } from "./older.js";
 
 const FILES = { r: "text", b: "bold", i: "italic", bi: "bolditalic", c: "mono", m: "math", s: "serif" }, BASE = new URL("paper/", import.meta.url).href, had = {};
 async function bytes(name) {
   const res = await fetch(`${BASE}${name}.ttf.gz`); if (!res.ok) throw new Error(`${name}: ${res.status}`);
   const raw = new Uint8Array(await res.arrayBuffer());
   if (raw[0] !== 0x1f || raw[1] !== 0x8b) return raw;                      // a server that has unpacked it already
-  return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  return gunzip(raw);
 }
 /** The fonts asked for, read and (in a browser) ready to draw with as "paper-r", "paper-b", ... */
 export async function letters(names = ["r", "b", "i", "bi", "c"]) {

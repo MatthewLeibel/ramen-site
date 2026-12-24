@@ -54,3 +54,4 @@
 }
 @media (max-width: 359px) { .pk-want button { font-size: 14.5px; } .cmp td { grid-template-columns: 98px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .lan, .app .lan, .out .lan, .out .lan .li { animation: none; } .pk-want button, .pk-want button::after { transition: none; } }
+@supports not (color: color-mix(in srgb, red, blue)) { .app .lan { filter: drop-shadow(0 0 9px var(--c)); } }

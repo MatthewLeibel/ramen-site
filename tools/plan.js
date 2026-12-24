@@ -1,10 +1,13 @@
 // A plan, a trip, a timetable or a list of dates as a calendar: every day on its date, every line with an hour at that hour.
 // The file is the kind every calendar opens (.ics; ../shelf/tools.js writes it).
 
+import { behind } from "../shelf/older.js";
 import { datesOf, realDate, addDays, hoursOf, icsFile } from "../shelf/tools.js";
 import { fromPaste } from "../shelf/paste.js";
+const MARKS = behind(String.raw`\*\*|__|(?<![\p{L}\d])[*_](?=\S)|(?<=\S)[*_](?![\p{L}\d])|\x60`, "gu", (m, b, a) => m[0].length > 1 || m[0] === "\x60" || (/^\S/.test(a) && !/[\p{L}\d]$/u.test(b)) || (/\S$/.test(b) && !/^[\p{L}\d]/u.test(a)));
+const OCLOCK = behind(String.raw`(?<![:\d])(\d{1,2})\s*(?:uhr|h)\b`, "gi"), TILL = behind(String.raw`until|bis|à|(?<=\d\s)a(?=\s\d)`, "gi", (m, b) => !/^a$/i.test(m[0]) || /\d\s$/.test(b));
 
-const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(/\*\*|__|(?<![\p{L}\d])[*_](?=\S)|(?<=\S)[*_](?![\p{L}\d])|`/gu, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/^<br\s*\/?>|<br\s*\/?>$/gi, ""));
+const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(MARKS, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/^<br\s*\/?>|<br\s*\/?>$/gi, ""));
 const WEEKDAY = "(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?s?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|segunda|terça|quarta|quinta|sexta|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica";
 const DAY = new RegExp(`^(?:(?:days?|weeks?|week-?ends?|días?|dias?|semanas?|tage?|wochen?|jours?|semaines?|giorn[oi]|settiman[ae])\\s*(?:\\d+|one|two|three|four|five|six|seven)(?:\\s*(?:-|–|to|&|and)\\s*\\d+)?|(?:${WEEKDAY})(?![\\p{L}]))`, "iu");
 const isDay = (t) => DAY.test(t) || !!realDate(t);
@@ -14,7 +17,7 @@ function halves(t) {
   const d = DAY.exec(t); return m && isDay(m[1]) ? [m[1], m[2]] : d && !realDate(t) && t.length > d[0].length + 1 && /^[\s,(]/.test(t.slice(d[0].length)) ? [d[0], t.slice(d[0].length).replace(/^[\s,]+/, "")] : [t.replace(/[:：]$/, ""), ""];
 }
 const HOUR = "\\d{1,2}(?::\\d{2}|\\.\\d{2}(?=\\s*(?:uhr|-|–)))?\\s*(?:[ap]\\.?m\\.?|uhr|h(?=\\s|$))?", SPAN = `${HOUR}(?:\\s*(?:-|–|—|to|until|bis|à|a)\\s*${HOUR})?`;
-const clock = (s) => { const h = hoursOf(s.replace(/(\d)\.(\d{2})/g, "$1:$2").replace(/(?<![:\d])(\d{1,2})\s*(?:uhr|h)\b/gi, "$1:00").replace(/\s*uhr\b/gi, "").replace(/until|bis|à|(?<=\d\s)a(?=\s\d)/gi, "-")); return h && h.from[0] < 24 && h.from[1] < 60 ? h : null; };
+const clock = (s) => { const h = hoursOf(s.replace(/(\d)\.(\d{2})/g, "$1:$2").replace(OCLOCK, "$1:00").replace(/\s*uhr\b/gi, "").replace(TILL, "-")); return h && h.from[0] < 24 && h.from[1] < 60 ? h : null; };
 /** A line of a day: its hour, if it names one at its start, in brackets or after "at", and its words */
 export function lineOf(t) {
   t = bare(t); let m = new RegExp(`^(?:at\\s+|from\\s+)?(${SPAN})\\s*(?:[:–—|,-]\\s*)?(?=\\S)(.+)$`, "i").exec(t), h = m && clock(m[1].trim()); if (h) return { ...h, time: m[1].trim(), text: m[2].replace(/^[:–—|-]\s*/, "") };
@@ -22,7 +25,7 @@ export function lineOf(t) {
   m = new RegExp(`^(.*\\S)\\s*[,:–—-]?\\s+(${SPAN})$`, "i").exec(t); h = m && !/\b(?:by|until|till|before|bis)$/i.test(m[1]) && clock(m[2].trim()); if (h) return { ...h, time: m[2].trim(), text: m[1].replace(/\s*[:,–—-]$/, "") };
   return { text: t };
 }
-const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(bare), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
+const cells = (l) => l.trim().replace(/^\||\|$/g, "").replace(/\\\|/g, "\\\u0001").split("|").map((c) => bare(c.replace(/\u0001/g, "|"))), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
 /** A table: a column with the days, or a timetable with a column for each day */
 function fromTable(head, rows) {
   const named = head.map((h, k) => k && (isDay(h) || false)), days = [];

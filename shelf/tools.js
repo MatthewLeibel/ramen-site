@@ -3,6 +3,7 @@
 // plan as calendar events, a table as numbers, Excel and CSV files, any text as a Word file, the blanks of a letter,
 // web page code put back together, and HTML (a pasted answer, Gemini's export) turned back into marked text.
 
+import { behind } from "./older.js";
 import { blocks, flat } from "./things.js";
 
 const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -293,7 +294,7 @@ export function xlsxOf(title, head, rows, more = []) {
 }
 /** Bold, italic and code inside one line, as [{ t, b, i, c, href }] */
 export function runs(s) {
-  const out = [], re = /\*\*(.+?)\*\*|__(.+?)__|`([^`]+)`|\[([^\]]+)\]\((https?:[^)\s]+)[^)]*\)|(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])|(?<![\w_])_([^_\s][^_]*?)_(?![\w_])/g;
+  const out = [], re = behind(String.raw`\*\*(.+?)\*\*|__(.+?)__|\x60([^\x60]+)\x60|\[([^\]]+)\]\((https?:[^)\s]+)[^)]*\)|(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])|(?<![\w_])_([^_\s][^_]*?)_(?![\w_])`, "g", (m, b) => (m[6] != null ? !/[\w*]$/.test(b) : m[7] == null || !/\w$/.test(b)));
   let at = 0;
   for (let m; (m = re.exec(s));) {
     if (m.index > at) out.push({ t: s.slice(at, m.index) });

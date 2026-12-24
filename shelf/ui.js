@@ -1,5 +1,6 @@
 // RAMen Shelf: small helpers for the page (elements, icons, notes at the foot, copying, files, printing, timers).
 
+import "./older.js";
 export const $ = (s, el = document) => el.querySelector(s);
 /** An element: h("button.btn", { onclick, icon: "copy" }, "Copy"). Text is always set as text, never as HTML. */
 export function h(sel, props, ...kids) {

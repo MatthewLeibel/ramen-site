@@ -5,6 +5,8 @@
 //   block: { k: "h", n, r } { k: "p", r } { k: "li", d, n, tick, list, r } { k: "table", al, head, rows } { k: "code", lang, t }
 //          { k: "math", t } { k: "hr" } { k: "who", t, me }       each may carry in (how deep inside a list) and q (quote depth)
 //   run:   { t } with b, i, c (code), s (struck), u, up, dn, href;  { m: tex } an equation;  { br: 1 } a new line
+import { behind } from "./older.js";
+const MONEY_OR_MATH = behind(String.raw`(\x60+)(?:[^\x60\n]|(?!\1)\x60)*?\1|(?<![\\$\w])\$(?!\$)((?:[^$\n\\]|\\.)+?)\$(?!\$)([\s\S]?)`, "g", (m, b) => !!m[1] || !/[\\$\w]$/.test(b)), SENTENCE = behind(String.raw`\n|(?<=[.!?:])\s`, "", (m, b) => m[0] === "\n" || /[.!?:]$/.test(b));
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", deg: "°", times: "×", divide: "÷", plusmn: "±", frac12: "½", frac14: "¼", frac34: "¾", bull: "•", middot: "·", copy: "©", reg: "®", trade: "™", euro: "€", pound: "£", cent: "¢", larr: "←", rarr: "→", uarr: "↑", darr: "↓", le: "≤", ge: "≥", ne: "≠", infin: "∞", asymp: "≈", emsp: " ", ensp: " ", thinsp: " ", check: "✓", eacute: "é", egrave: "è", agrave: "à", uuml: "ü", ouml: "ö", auml: "ä", szlig: "ß", ntilde: "ñ", ccedil: "ç", pi: "π", alpha: "α", beta: "β", delta: "δ", Delta: "Δ", mu: "μ", sigma: "σ", theta: "θ", lambda: "λ", omega: "ω", Omega: "Ω" };
 const plain = (s) => s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]+\d*);/gi, (m, e) => { if (e[0] !== "#") return ENT[e] ?? m; const n = /x/i.test(e[1]) ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 31 && n <= 0x10ffff ? String.fromCodePoint(n) : m; });
@@ -30,7 +32,7 @@ function hold(text, kept) {
     // copied without their backslashes: "[ \frac{a}{b} ]" on lines of its own
     .replace(/(^[ \t>]*)\[[ \t]*\n([\s\S]{2,1200}?)\n[ \t>]*\][ \t]*$/gm, (m, pad, t) => (/\\[a-z]|[\^_=]/i.test(t) && !/\n\s*\n/.test(t) ? block(m, pad, t) : m))
     .replace(/(^[ \t>]*)\[ (.*\\[a-zA-Z]+.*) \][ \t]*$/gm, (m, pad, t) => block(m, pad, t))
-    .replace(/(`+)(?:[^`\n]|(?!\1)`)*?\1|(?<![\\$\w])\$(?!\$)((?:[^$\n\\]|\\.)+?)\$(?!\$)([\s\S]?)/g, (m, tick, t, after, at, all) => (tick || t == null || !dollars(t, after) || (/(?<!\\)\|/.test(t) && /^[ \t>]*\|/.test(all.slice(all.lastIndexOf("\n", at) + 1))) ? m : `${put(t, false)}${after}`));
+    .replace(MONEY_OR_MATH, (m, tick, t, after, at, all) => (tick || t == null || !dollars(t, after) || (/(?:^|[^\\])\|/.test(t) && /^[ \t>]*\|/.test(all.slice(all.lastIndexOf("\n", at) + 1))) ? m : `${put(t, false)}${after}`));
 }
 
 // ------------------------------------------------------------ inside a line
@@ -119,7 +121,7 @@ const SEP = /^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/, R
 const wide = (s) => { let n = 0; for (const c of s) n += c === "\t" ? 4 - (n % 4) : 1; return n; };
 /** A row of a table: a bar inside code or behind a backslash is no border */
 function cells(l) {
-  const s = l.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, ""), out = [""]; let code = false;
+  const s = l.trim().replace(/^\|/, "").replace(/(^|[^\\])\|$/, "$1"), out = [""]; let code = false;
   for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === "\\" && s[i + 1] === "|") { out[out.length - 1] += "|"; i++; } else if (c === "`") { code = !code && s.indexOf("`", i + 1) > 0; out[out.length - 1] += c; } else if (c === "|" && !code) out.push(""); else out[out.length - 1] += c; }
   return out.map((x) => x.trim());
 }
@@ -203,7 +205,7 @@ function finish(blocks) {
   // "1. 1. 1." counts on, as every reader of marked text shows it
   const seen = {}; for (const b of blocks) if (b.k === "li" && b.n != null) (seen[b.list] = seen[b.list] || []).push(b);
   for (const l of Object.values(seen)) if (l.length > 1 && l.every((b) => b.n === l[0].n)) l.forEach((b, k) => { b.n += k; });
-  const h = blocks.find((b) => b.k === "h"), at = blocks.indexOf(h), said = first && first.r ? textOf(first.r).split(/\n|(?<=[.!?:])\s/)[0] : "";
+  const h = blocks.find((b) => b.k === "h"), at = blocks.indexOf(h), said = first && first.r ? textOf(first.r).split(SENTENCE)[0] : "";
   const name = h && (at < 4 || h.n === 1) ? textOf(h.r) : said;
   return { title: name.replace(/\s+/g, " ").replace(/^(?:\d+[.)]|[^\p{L}\p{N}"'“‘(]+)\s*/u, "").replace(/[:.]$/, "").trim().slice(0, 90), blocks };
 }

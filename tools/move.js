@@ -1,5 +1,7 @@
 // What an AI remembers about a person, ready for another one: the answer is cut into single facts, sorted, doubles and small talk go,
 // and what looks private gets a lock. The person crosses out what stays home. All in this browser, without an AI.
+import { behind } from "../shelf/older.js";
+const SENTENCES = behind(String.raw`(?<=[.!?])\s+(?=[\p{Lu}"“])`, "u");
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), one = (s) => String(s || "").replace(/\s+/g, " ").trim(), bare = (s) => one(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 /** What to ask the AI you come from */
@@ -42,7 +44,7 @@ export function factsIn(text) {
     const li = /^\s*(?:[-*•–]|\d{1,3}[.)])\s+(.*)$/.exec(l); let t = li ? li[1] : l, date = ""; const d = DATE.exec(t); if (d) { date = d[1]; t = t.slice(d[0].length); }
     if (li || d) { if (!/[?]\s*$/.test(t) && !(TALK.test(t) && /:\s*$/.test(t))) add(t, date); continue; }
     // plain sentences: one fact each, without the AI's own talk
-    for (const s of l.split(/(?<=[.!?])\s+(?=[\p{Lu}"“])/u)) if (!TALK.test(s.trim()) && !/[?:]\s*$/.test(s) && isOf(s.trim())) add(s, "");
+    for (const s of l.split(SENTENCES)) if (!TALK.test(s.trim()) && !/[?:]\s*$/.test(s) && isOf(s.trim())) add(s, "");
   }
   const own = out.some((x) => x.group); for (const x of out) { x.group = own ? x.group || "About you" : sortOf(x.text); delete x.b; }
   const order = own ? [...new Set(out.map((x) => x.group))] : [...SORTS.map((x) => x[0]).slice(0, 1), "About you", ...SORTS.map((x) => x[0]).slice(1)];

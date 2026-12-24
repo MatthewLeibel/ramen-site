@@ -26,7 +26,7 @@ const FILE = /(?:^|[\s`"'(*:/=])([\w][\w.-]{0,60}\.(?:jsx?|tsx?|mjs|py|html?|s?c
 const ITEM = /^(\s*)(?:([-*•·▪◦–])|(\d{1,3})[.)、])\s+(.*)$/;
 const CHECK = /^\s*(?:(?:[-*•]|\d+[.)])\s*)?(?:\*\*)?(?:\[( |x|X)?\]|[☐☑□▢])\s*(.+)$/u;
 const SEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
-const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => one(c.replace(/\\\|/g, "|").replace(/<br\s*\/?>/gi, " / ")));
+const cells = (l) => l.trim().replace(/^\||\|$/g, "").replace(/\\\|/g, "\u0001").split("|").map((c) => one(c.replace(/\u0001/g, "|").replace(/<br\s*\/?>/gi, " / ")));
 
 /** A formula for Excel or Google Sheets: one line is all there is to it */
 const FORMULA = /^\s*=\s*[-+(]*\p{Lu}[\p{Lu}\d.]{0,24}\s*\(/u;

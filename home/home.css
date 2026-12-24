@@ -6,7 +6,7 @@
    normal section with a still picture of its place. */
 
 html { background: #13204a; }
-body.home { background: transparent; overflow-x: clip; }
+body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 #world { position: fixed; inset: 0; z-index: -1; display: block; width: 100vw; height: 100lvh; opacity: 0; transition: opacity .9s ease; background: linear-gradient(#0a1130, #13204a 55%, #2a3470); }
 .flying #world { opacity: 1; }
 .dusk { position: fixed; inset: 0; z-index: -2; background: linear-gradient(#0a1130, #13204a 55%, #2a3470); }
@@ -29,7 +29,7 @@ body.home { background: transparent; overflow-x: clip; }
 
 /* legs and stages */
 .leg { position: relative; height: calc(100svh + var(--long, 100) * 1svh); }
-.stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; }
 .stage > * { position: absolute; }
 [data-show] { will-change: transform, opacity; } [data-show]:not(.first), .turn { visibility: hidden; }
 .jump { position: absolute; top: var(--at, 0); width: 1px; height: 1px; scroll-margin-top: 0; }

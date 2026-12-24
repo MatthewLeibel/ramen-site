@@ -9,7 +9,7 @@
 // stream; a JSON list is cut into its items while the text streams in, and each item is parsed on its own. A ZIP inside
 // the ZIP is opened the same way, one level deep: as a slice of the outer one when it is stored, or unpacked into
 // memory when it is packed (its table of contents is at its end), at most 1 GB of those in one reading. No
-// dependencies, no network; Chrome, Safari 16.4+, Firefox, and Node 22 for test/bowl/importer.test.mjs. Streams are
+// dependencies, no network; Chrome, Safari 15+ (older.js unpacks where the browser cannot), Firefox, Node 22 for the test. Streams are
 // read with getReader() (not for await, which Safari 16.4 lacks).
 //
 // With onPhoto, the photos and videos of those chats come too, as small thumbnails made here, each tied to the chat it
@@ -26,6 +26,7 @@
 //   the original files you uploaded").
 // - Gemini (Takeout, My Activity): an activity entry names its files (imageFile, attachedFiles: Google's My Activity
 //   format), and they sit next to MyActivity.json.
+import { unpacker } from "./older.js";
 
 const MB = 1 << 20;
 const WHOLE = 20 * MB;            // a JSON object up to this size is parsed in one go (a list always streams)
@@ -530,7 +531,7 @@ async function entryText(file, en, count) {
   const from = await dataAt(file, en);
   let s = file.slice(from, from + en.csize).stream();
   if (count) s = s.pipeThrough(counter(count));
-  if (en.method === 8) s = s.pipeThrough(new DecompressionStream("deflate-raw"));
+  if (en.method === 8) s = s.pipeThrough(unpacker());
   return s.pipeThrough(new TextDecoderStream());
 }
 
@@ -544,7 +545,7 @@ async function entryBlob(file, en, count, max) {
     count(en.csize);
     return packed;
   }
-  const r = packed.stream().pipeThrough(counter(count)).pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const r = packed.stream().pipeThrough(counter(count)).pipeThrough(unpacker()).getReader();
   let parts = [];
   try {
     for (let c, n = 0, loose = 0; !(c = await r.read()).done;) {

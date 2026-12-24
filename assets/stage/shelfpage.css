@@ -1,7 +1,7 @@
 /* RAMen Shelf's page on the stage: what is around the shelf (shelfpage.js). The shelf itself is dressed by shelf/shelf.css. */
 
 /* ------------------------------------------------ Sam's cards come out of the shelves and past the camera */
-.fly-in .swarm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; }
+.fly-in .swarm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; overflow: clip; }
 .swarm > div { position: absolute; left: var(--ox, 50%); top: var(--oy, 72%); width: 0; height: 0; }
 .swarm .sw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform, opacity; }
 .swarm .sw > .thing { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; } .swarm .by { display: none; }

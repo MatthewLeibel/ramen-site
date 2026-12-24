@@ -1,10 +1,12 @@
 // A chat that got too long, as one short page for a new one: what it is about, every detail that still counts (the newest wording of
 // each), what is still open, and the last answer. The details are found by details.js, in this browser, without an AI.
 
+import { behind } from "../shelf/older.js";
 import { clauses, ownWords } from "../assets/stage/real/heuristics.js";
 import { detailsOf, covered, split, one } from "./details.js";
 import { parse } from "../shelf/doc.js";
 import { htmlOf } from "../shelf/rich.js";
+const GOAL_END = behind(String.raw`([.!?]|(?<=\w{4}):)\s.*$`, "", (m, b) => m[1] !== ":" || /\w{4}$/.test(b));
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const words = (s) => (String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*|[\u3040-\u30ff\u4e00-\u9fff]/gu) || []).length, cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, "")}…` : s);
@@ -51,7 +53,7 @@ export function handOver(turns, title = "") {
   const goal = one(own(start ? start.text : "")) || one(start ? start.text : ""), next = last && last.me && last !== start ? cut(one(last.text), 1500) : "", draft = (ai.slice(0, 4).find((t) => words(t.text) > 40) || ai[0] || {}).text || "", work = isWork(draft) ? "" : (ai.slice(0, 14).find((t) => t.text !== draft && isWork(t.text)) || {}).text || "";
   // the person's own words, in order: they are few beside the AI's, and nothing is lost with them
   const said = []; let room = 9000; for (const t of [...mine].reverse()) { if (t === start || (next && t === last)) continue; const x = cut(clauses(split(own(t.text))).filter((c) => !covered(plain(c), found) && !SMALL.test(one(c))).map(one).join(" "), 420); if (words(x) < 2) continue; if ((room -= x.length) < 0) break; said.unshift(x); }
-  return { title: title || cut(goal.replace(/([.!?]|(?<=\w{4}):)\s.*$/, "").replace(/[.!:]$/, ""), 70), goal: cut(goal, 600), items, open: found.open, said, work, draft, next, before: turns.reduce((k, t) => k + words(t.text), 0), messages: turns.length };
+  return { title: title || cut(goal.replace(GOAL_END, "").replace(/[.!:]$/, ""), 70), goal: cut(goal, 600), items, open: found.open, said, work, draft, next, before: turns.reduce((k, t) => k + words(t.text), 0), messages: turns.length };
 }
 /** The page as the text for the new chat; off: what the person crossed out */
 export function textFor(h, { off = new Set(), draft = true, said = true } = {}) {

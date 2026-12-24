@@ -3,6 +3,7 @@
 // The plain facts (who, when, how much, how many), and a change of one value inside a longer sentence, are found here.
 // Checked with research/seo/carry_cases.mjs (chats written for it) and research/seo/chats.py (public ones). No AI.
 
+import { behind } from "../shelf/older.js";
 import { emptyLedger, addMessage, active, remove } from "../assets/stage/real/ledger.js";
 import { todosOf, clauses, tidy, keywords } from "../assets/stage/real/heuristics.js";
 
@@ -16,9 +17,9 @@ const PER = "(?:\\s?(?:(?:a|an|per|each|every)\\s|/\\s?)(?:day|week|month|year|h
 const NOT_A_THING = "(?:to|in|on|at|of|and|or|more|less|by|from|the|an?|for|is|are|was|were|per|times?|x|but|with|if|so|as|that|which|who|we|i|he|she|it|you|they|not|no|do|does|did|until|till|before|after|o|am|pm|th|st|nd|rd|than|then|only|years? old|year old|let|felt|feels?|would|should|could|might|will|can|seems?|sounds?|looks?|works?)\\b";
 const KINDS = [
   ["date", new RegExp(`\\b(?:${DAY},? (?:the )?)?(?:${MONTH}\\.? \\d{1,2}(?:st|nd|rd|th)?(?!\\d|:)(?:,? \\d{4})?|\\d{1,2}(?:st|nd|rd|th)? (?:of )?${MONTH}(?: \\d{4})?)\\b|\\b\\d{1,2}[/.]\\d{1,2}[/.]\\d{2,4}\\b`, "gi")],
-  ["money", new RegExp(`[$€£¥]\\s?\\d[\\d.,]*(?<=\\d)(?:\\s?(?:k|thousand|million)\\b)?${PER}|\\b\\d[\\d.,]*\\s?(?:k |thousand |million )?(?:euros?|dollars?|pounds?|bucks|usd|eur|gbp|chf|francs?|yen|rupees?|pesos?)\\b${PER}|\\b\\d[\\d.,]*k\\b${PER}`, "gi")],
+  ["money", new RegExp(`[$€£¥]\\s?\\d(?:[\\d.,]*\\d)?(?:\\s?(?:k|thousand|million)\\b)?${PER}|\\b\\d[\\d.,]*\\s?(?:k |thousand |million )?(?:euros?|dollars?|pounds?|bucks|usd|eur|gbp|chf|francs?|yen|rupees?|pesos?)\\b${PER}|\\b\\d[\\d.,]*k\\b${PER}`, "gi")],
   ["time", /\b\d{1,2}(?::\d\d)? ?[ap]\.?m\b|\b\d{1,2}:\d\d\b/gi],
-  ["count", new RegExp(`\\b${NUM}(?:\\+)?[ -](?!${NOT_A_THING})(\\p{L}+)${PER}|\\b\\d[\\d.,]*(?<=\\d)\\s?(%|percent\\b)`, "giu")],
+  ["count", new RegExp(`\\b${NUM}(?:\\+)?[ -](?!${NOT_A_THING})(\\p{L}+)${PER}|\\b\\d(?:[\\d.,]*\\d)?\\s?(%|percent\\b)`, "giu")],
   ["weekday", new RegExp(`\\b${DAY}\\b`, "gi")],
   ["month", new RegExp(`\\b${LONG}\\b`, "g")],
 ];
@@ -29,11 +30,12 @@ export function valuesOf(text) {
   for (const [kind, re] of KINDS) rest = rest.replace(re, (m, ...a) => { const i = a.find((x) => typeof x === "number"), w = kind === "count" ? String(a[0] || a[1]).toLowerCase() : "", s = w.replace(/ies$/, "y").replace(/s$/, ""), per = (/(?:\b(?:an?|per|each|every)\s|\/\s?)(day|week|month|year|hour|night|person|piece|session)$/i.exec(m.trim()) || [])[1] || ""; out.push({ kind, unit: UNIT[w] || UNIT[s] || s, per: per.toLowerCase(), text: m.trim(), i }); return "\u0001".repeat(m.length); });
   return out.sort((x, y) => x.i - y.i);
 }
-const isWhen = (t) => valuesOf(t).some((v) => /date|time|weekday/.test(v.kind)), DATED = new RegExp(`^(?:${MONTH}|${DAY})$`, "i"), namesIn = (t) => [...` ${t}`.matchAll(/(?<=[\p{L}\p{N}],? )\p{Lu}\p{Ll}{2,}/gu)].map((m) => m[0]).filter((n) => !DATED.test(n));
+const PROPER = behind(String.raw`(?<=[\p{L}\p{N}],? )\p{Lu}\p{Ll}{2,}`, "gu");
+const isWhen = (t) => valuesOf(t).some((v) => /date|time|weekday/.test(v.kind)), DATED = new RegExp(`^(?:${MONTH}|${DAY})$`, "i"), namesIn = (t) => [...` ${t}`.matchAll(PROPER)].map((m) => m[0]).filter((n) => !DATED.test(n));
 
 // ------------------------------------------------ sentences with two things in them
 const WHO = "(?:the|my|our|your|his|her|their|we|i|it|he|she|they|that|this|there)", IS = "(?:'s|’s|'re|’re|'m|’m| (?:is|are|was|were|am|has|have|had|costs?|got|goes|needs?|can|will|should|must|wants?|starts?|lives?|works?|takes?))\\b", up = (w) => `. ${w[0].toUpperCase()}${w.slice(1)}`;
-const PRON = /,\s+(?:and |but )?((?:I|we|he|she|they|it)(?:['’]\p{L}+)? [\p{L}\p{N}$€£])/gu, LOW = /(?<!\b(?:e\.g|i\.e|etc|vs|approx|incl|ca|bzw|z\.b|st|dr|mr|mrs|no|nr|vol|min|max))([.!?])\s+(\p{Ll})/giu, SPLICE = new RegExp(`,\\s+(?:and |but )?((?:${WHO}|${WHO} [\\p{L}-]+|\\p{Lu}[\\p{L}]+|[\\p{L}-]{4,})${IS})`, "giu"), JOIN = new RegExp(`\\s+(?:and|but)\\s+((?:i|we|he|she|they|it|the [\\p{L}-]+|my [\\p{L}-]+|our [\\p{L}-]+)${IS})`, "giu"), VERB = /\b(?:is|are|was|were|am|has|have|had|can|will|want|need|live|work|run|go|going|earn|pay|costs?|met|started?|play|plan|planning)\b|'(?:s|re|m|ve|ll)\b|^\s*(?:make|keep|use|write|put|take|move|let|change|skip|add|show|start|stop|try|give)\b/i;
+const PRON = /,\s+(?:and |but )?((?:I|we|he|she|they|it)(?:['’]\p{L}+)? [\p{L}\p{N}$€£])/gu, LOW = behind(String.raw`(?<!\b(?:e\.g|i\.e|etc|vs|approx|incl|ca|bzw|z\.b|st|dr|mr|mrs|no|nr|vol|min|max))([.!?])\s+(\p{Ll})`, "giu"), SPLICE = new RegExp(`,\\s+(?:and |but )?((?:${WHO}|${WHO} [\\p{L}-]+|\\p{Lu}[\\p{L}]+|[\\p{L}-]{4,})${IS})`, "giu"), JOIN = new RegExp(`\\s+(?:and|but)\\s+((?:i|we|he|she|they|it|the [\\p{L}-]+|my [\\p{L}-]+|our [\\p{L}-]+)${IS})`, "giu"), VERB = /\b(?:is|are|was|were|am|has|have|had|can|will|want|need|live|work|run|go|going|earn|pay|costs?|met|started?|play|plan|planning)\b|'(?:s|re|m|ve|ll)\b|^\s*(?:make|keep|use|write|put|take|move|let|change|skip|add|show|start|stop|try|give)\b/i;
 /** One thing in each sentence: "Her birthday is May 9 and I can spend $300." → "Her birthday is May 9. I can spend $300." */
 export const split = (t) => String(t).replace(LOW, (_, a, b) => `${a} ${b.toUpperCase()}`).replace(/(?:[^.!?\n]|[.](?=\S))+[.!?]*/g, (s) => {
   if (/^\s*(?:when|if|since|because|as|while|after|before|although|though|once|unless|until|whenever|what|how|why|where|who|which|do|does|is|are|can|could|would|should)\b/i.test(s)) return s;

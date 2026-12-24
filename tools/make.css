@@ -156,3 +156,13 @@ a.way-r { text-decoration: none; transition: transform .25s cubic-bezier(.2, 1.5
 @media (min-width: 1000px) { .sisters:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1180px; } }
 @media (min-width: 901px) and (max-height: 700px) { .mk textarea { height: 96px; } }
 .no-stage .leg.tool > .hold { padding-bottom: clamp(260px, 34vw, 480px); }
+/* Safari before 16.2 cannot mix colours: the same veils there, cut with a mask */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .mk::before { background: var(--sky); -webkit-mask-image: radial-gradient(70% 62% at 42% 44%, rgba(0, 0, 0, .74), transparent); }
+  [data-make=all].mk::before { background: var(--sky); -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, .78), transparent); }
+  .lamp::before { background: var(--c); -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .16) 58%, transparent); }
+}
+@supports not (color: color-mix(in srgb, red, blue)) { @media (max-width: 900px) {
+  .mk::before { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, var(--veil, 30%)) 70%, transparent); }
+  [data-make=all].mk::before { background: linear-gradient(rgba(24, 16, 60, .4) 34%, rgba(24, 16, 60, .62) 70%, transparent) !important; -webkit-mask-image: none; }
+} }

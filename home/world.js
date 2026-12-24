@@ -3,6 +3,7 @@
 // t counts the scenes: 0 hill, 1 door, 2 shelf, 3 window, 4 street, 5 train, 6 bowl, 7 home. Units: see flight.js.
 
 import { clamp, lerp, smooth } from "./flight.js";
+const pen = CanvasRenderingContext2D.prototype; if (!pen.roundRect) pen.roundRect = function (x, y, w, h, r) { const k = Math.min(r, w / 2, h / 2); this.moveTo(x + k, y); this.arcTo(x + w, y, x + w, y + h, k); this.arcTo(x + w, y + h, x, y + h, k); this.arcTo(x, y + h, x, y, k); this.arcTo(x, y, x + w, y, k); this.closePath(); };      // Safari before 16
 
 const INK = "#0b0714", TAU = Math.PI * 2;
 const rnd = (seed) => { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); };

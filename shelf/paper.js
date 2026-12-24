@@ -6,7 +6,9 @@
 //         every mark may have `a`, how solid it is (0 to 1), and an area or a shape a `g` in place of c: a run of colours,
 //         { x, y, x2, y2, at: [[0, colour], [1, colour]] } from one point to another or { x, y, r, at } outwards from one
 
+import { behind } from "./older.js";
 import { read } from "./tex.js";
+const AFTER_SIGN = behind(String.raw`(?<=[/\\?&=_.,;:)\]-])(?=[^\s/\\?&=_.,;:)\]-])`), AFTER_DASH = behind(String.raw`(?<=[\p{L}\d][-–—/])(?=\p{L})`, "u");
 
 export const LOOK = {
   z: 11, lead: 1.32, after: 8, margin: 72, ink: "#1d1d1f", soft: "#5f6368", line: "#c9ccd1", shade: "#f1f3f4", code: "#f6f7f8", link: "#0b57d0",
@@ -168,7 +170,7 @@ function atoms(runs, z, F, on = {}) {
       if (part === "\n") { out.push({ br: 1 }); continue; }
       if (/^ +$/.test(part)) { const w = F[k].width(" ") * size * part.length; out.push({ gap: 1, w, a: 0, d: 0, o: [], href: r.href, under: r.u || r.href, bg: r.c, s: r.s, c, z: size }); continue; }
       // a long address or path may be broken after its marks
-      for (const word of part.length > 28 ? part.split(/(?<=[/\\?&=_.,;:)\]-])(?=[^\s/\\?&=_.,;:)\]-])/) : part.split(/(?<=[\p{L}\d][-–—/])(?=\p{L})/u)) {
+      for (const word of part.length > 28 ? part.split(AFTER_SIGN) : part.split(AFTER_DASH)) {
         const o = []; let w = 0, s = "", now = k;
         const flush = () => { if (s) { o.push({ f: now, z: size, x: w - F[now].width(s) * size, y: dy, s, c }); s = ""; } };
         if (SIMPLE.test(word) && [...word].every((x) => F[k].gid(x))) { s = word; w = F[k].width(word) * size; }

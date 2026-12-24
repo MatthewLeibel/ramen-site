@@ -4,6 +4,8 @@
 //   { k: "row", a: [] }  { k: "sign", t, cls, v }  { k: "frac", a, b, bar, big }  { k: "root", a, n }  { k: "script", a, dn, up, lim }
 //   { k: "over", a, c, under }  { k: "fence", l, r, a }  { k: "grid", rows, al, l, r, tight }  { k: "text", t, v }  { k: "gap", w }  { k: "box", a }
 //   cls: ord, op, big, bin, rel, open, close, punct
+import { behind } from "./older.js";
+const COMMENT = behind(String.raw`(?<!\\)%[^\n]*\n`, "g"), LOOSE = behind(String.raw` (?=[^\p{L}])|(?<=[^\p{L}]) `, "gu", (m, b, a) => /^[^\p{L}]/u.test(a) || /[^\p{L}]$/u.test(b));
 
 const pairs = (s) => { const a = s.trim().split(/\s+/), o = {}; for (let i = 0; i < a.length; i += 2) o[a[i]] = a[i + 1]; return o; };
 const ORD = pairs(`alpha α beta β gamma γ delta δ epsilon ϵ varepsilon ε zeta ζ eta η theta θ vartheta ϑ iota ι kappa κ varkappa ϰ lambda λ mu μ nu ν xi ξ omicron ο pi π varpi ϖ rho ρ varrho ϱ
@@ -58,7 +60,7 @@ function chem(s) {
 
 /** LaTeX -> the tree. show: it stands on a line of its own. odd (optional array) collects commands it does not know */
 export function read(tex, show = false, odd = null) {
-  let s = String(tex || "").replace(/(?<!\\)%[^\n]*\n/g, "\n").replace(/\\(?:label|tag\*?|ref|eqref|cite)\{([^{}]*)\}/g, (m, t) => (m.startsWith("\\tag") ? `\\qquad\\text{(${t})}` : "")).trim(), i = 0;
+  let s = String(tex || "").replace(COMMENT, "\n").replace(/\\(?:label|tag\*?|ref|eqref|cite)\{([^{}]*)\}/g, (m, t) => (m.startsWith("\\tag") ? `\\qquad\\text{(${t})}` : "")).trim(), i = 0;
   const ws = () => { while (i < s.length && /\s/.test(s[i])) i++; };
   const raw = () => { ws(); if (s[i] !== "{") { const m = /^(?:\\[a-zA-Z]+|\\.|[\s\S])/.exec(s.slice(i)); if (!m) return ""; i += m[0].length; return m[0]; } let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; else if (s[j] === "}" && !--d) break; } const t = s.slice(i + 1, j); i = j + 1; return t; };
   const opt = () => { ws(); if (s[i] !== "[") return null; let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; else if (s[j] === "}") d--; else if (s[j] === "]" && !d) break; } if (j >= s.length) return null; const t = s.slice(i + 1, j); i = j + 1; return t; };
@@ -207,7 +209,7 @@ export function say(n) {
     case "frac": return n.bar ? `${one(say(n.a))}/${one(say(n.b))}` : `${say(n.a)} over ${say(n.b)}`;
     case "root": { const d = n.n ? say(n.n) : ""; return `${{ 3: "∛", 4: "∜" }[d] || (d ? `${small(d, UP, "")}√` : "√")}${/^[\p{L}\p{N}]$|^\d+$/u.test(say(n.a)) ? say(n.a) : `(${say(n.a)})`}`; }
     case "script": {
-      const a = say(n.a), tight = (x) => say(x).replace(/ (?=[^\p{L}])|(?<=[^\p{L}]) /gu, "");
+      const a = say(n.a), tight = (x) => say(x).replace(LOOSE, "");
       if (n.arrow) return ` ${{ "⟶": "→", "⟵": "←" }[n.a.t] || n.a.t}[${[n.up, n.dn].filter(Boolean).map(say).join(", ")}] `;
       if (n.a.k === "over" && /[⏞⏟⎴⎵]/.test(n.a.c)) return `${a} (${say(n.up || n.dn)})`;
       return `${a}${n.dn ? small(tight(n.dn), DN, "_") : ""}${n.up ? small(tight(n.up), UP, "^") : ""}${n.a.cls === "big" ? " " : ""}`;

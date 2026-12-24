@@ -26,7 +26,7 @@ const SNAKE = `<!DOCTYPE html>
   c.onpointerup = (e) => { const x = e.clientX - from[0], y = e.clientY - from[1]; Math.abs(x) > Math.abs(y) ? turn(Math.sign(x), 0) : turn(0, Math.sign(y) || 1); };
   const draw = () => {
     g.clearRect(0, 0, 400, 400); g.font = S * 0.95 + "px sans-serif"; g.textBaseline = "top"; g.fillText("⭐", star[0] * S, star[1] * S + 2);
-    snake.forEach(([x, y], i) => { g.fillStyle = i ? "#ffb46a" : "#ffe08a"; g.beginPath(); g.roundRect(x * S + 1.5, y * S + 1.5, S - 3, S - 3, 8); g.fill(); });
+    snake.forEach(([x, y], i) => { g.fillStyle = i ? "#ffb46a" : "#ffe08a"; g.beginPath(); (g.roundRect || g.rect).call(g, x * S + 1.5, y * S + 1.5, S - 3, S - 3, 8); g.fill(); });
     if (dead) { g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, 0, 400, 400); g.fillStyle = "#fff"; g.font = "bold 28px system-ui"; g.textAlign = "center"; g.fillText("Press a key to play again", 200, 185); g.textAlign = "left"; }
   };
   setInterval(() => {

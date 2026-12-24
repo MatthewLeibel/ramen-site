@@ -15,7 +15,7 @@
 .staged > header nav a:not(.btn) { color: #fff; font-weight: 720; text-shadow: 0 1px 0 var(--ink), 0 0 12px rgba(7, 10, 23, .8), 0 0 3px rgba(7, 10, 23, .7); }
 .staged > header nav a:not(.btn):hover { color: #ffd9a8; }
 .staged > header nav a[aria-current="page"] { color: #ffd9a8; text-decoration: none; }
-.staged.by-day > header::before { background: linear-gradient(var(--head, #fff6e6) 58%, color-mix(in srgb, var(--head, #fff6e6) 0%, transparent)); }
+.staged.by-day > header::before { background: linear-gradient(var(--head, #fff6e6) 58%, transparent); }
 .staged.by-day > header .brand { color: var(--ink); text-shadow: none; } .staged.by-day > header .brand b { color: #e07f1f; }
 .staged.by-day > header nav a:not(.btn) { color: #3b3850; text-shadow: none; } .staged.by-day > header nav a[aria-current="page"] { color: #b4520b; }
 .staged > header { transition: transform .35s cubic-bezier(.3, .9, .3, 1); } .staged.at-foot > header:not(:focus-within) { transform: translateY(-120%); } .staged.at-foot > header:not(:focus-within)::before { opacity: 0; }
@@ -140,3 +140,11 @@
 .no-stage .leg { height: auto; min-height: 0; } .no-stage .leg > .hold { position: relative; height: auto; min-height: min(100svh, 860px); padding-bottom: clamp(260px, 34vw, 480px); }
 .no-stage .words, .no-stage .leg.beside .words { position: relative; left: auto; right: auto; top: auto; width: auto; margin: 0 auto; padding: 118px 20px 0; translate: none; text-align: center; } .no-stage .leg.beside .words p { margin: 14px auto 0; } .no-stage .leg.beside .words .btns { justify-content: center; }
 .no-stage .fly { display: none; } .no-stage .leg.has-try > .hold { padding-bottom: clamp(130px, 14vw, 220px); } .no-stage .try, .no-stage .leg.beside .try { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: min(var(--wide, 1040px), 100% - 32px); margin: 40px auto 0; translate: none; }
+/* Safari before 16.2 cannot mix colours and before 16 does not know overflow: clip. The same veils there, cut with a mask */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .words::before { background: var(--sky, #13204a); -webkit-mask-image: radial-gradient(58% 54% at 50% 50%, rgba(0, 0, 0, .78), rgba(0, 0, 0, .46) 55%, transparent); }
+  .leg.light .words p { text-shadow: 0 0 16px var(--sky), 0 0 5px var(--sky); }
+  .leg.beside .words::before { background: var(--sky, #13204a); -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .88) 40%, rgba(0, 0, 0, .6) 68%, transparent); }
+}
+@supports not (color: color-mix(in srgb, red, blue)) { @media (max-width: 900px) { .leg.beside .words::before { -webkit-mask-image: linear-gradient(rgba(0, 0, 0, .86) 72%, transparent); } } }
+@supports not (overflow: clip) { .leg > .hold { overflow: hidden; } .leg.tall > .hold { overflow: visible; } }
