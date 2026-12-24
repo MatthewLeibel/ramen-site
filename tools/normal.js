@@ -92,12 +92,12 @@ function own(g, p, i, f, say = "You") {
   const s = Math.max(11, cw * .5); g.font = `850 ${s}px ${f}`; const tw = g.measureText(say).width + s * .9, th = s * 1.5, ty = w.y - th - s * .42; g.fillStyle = "#fff"; g.strokeStyle = "#070a17"; g.lineWidth = Math.max(1.5, s * .14); g.lineJoin = "round";
   g.beginPath(); g.moveTo(x - tw / 2, ty); g.lineTo(x + tw / 2, ty); g.lineTo(x + tw / 2, ty + th); g.lineTo(x + s * .3, ty + th); g.lineTo(x, ty + th + s * .42); g.lineTo(x - s * .3, ty + th); g.lineTo(x - tw / 2, ty + th); g.closePath(); g.stroke(); g.fill(); g.fillStyle = "#b3264f"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(say, x, ty + th * .54);
 }
-const sign = (n, asked) => (n >= N || !asked ? `${many(Math.round(n))} people` : n < .5 ? "just you" : `${many(Math.round(n))} like you`);
+const sign = (n, asked, me) => (n >= N || !asked ? `${many(Math.round(n))} people` : n < .5 ? (me ? "just me" : "just you") : `${many(Math.round(n))} like ${me ? "me" : "you"}`);
 function scene(g, p, list, i, n, layers, f) {
   const h = p.house, k = Math.min(1, windowsFor(p, n, list) / HOUSE), x = h.mid, y = h.tiers[1].y, R = h.cw * 13;
   if (k > .02) glow(g, x, y, R, (.2 * k).toFixed(3), "255, 176, 92");
   if (n < 46) for (let j = 0; j < windowsFor(p, n, list); j++) { const w = p.windows[list[j]]; glow(g, w.x + w.w / 2, w.y + w.h / 2, h.cw * 1.9, .4); }
-  layers(); board(g, p, 0, true, f, sign(n, home || g !== c)); if (home || g !== c) own(g, p, i, f);
+  const me = g !== c; layers(); board(g, p, 0, true, f, sign(n, home || me, me)); if (home || me) own(g, p, i, f, me && n < N ? "Me" : "You");
 }
 function draw() {
   c.clearRect(0, 0, P.W, P.H); c.drawImage(base.el, 0, 0, P.W, P.H);
