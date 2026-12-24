@@ -1,7 +1,7 @@
 // The free tools on RAMen's site: a box to paste an answer in, beside it what becomes of it, and the file. This is the part all of
 // them share. What a tool reads, shows and saves stands in its own file beside this one: paper.js (Word, PDF, Google Docs), grid.js
 // (Excel), slides.js (PowerPoint), plan.js (calendar), cards.js (Anki), run.js (pages and games), carry.js (a chat that got too long),
-// move.js (what an AI remembers about you). Everything happens in this browser; nothing that is pasted
+// move.js (what an AI remembers about you), clean.js (the words without the marks). Everything happens in this browser; nothing that is pasted
 // is sent anywhere.
 
 const root = document.querySelector("[data-make]"), $ = (s, el = root) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -132,7 +132,7 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do], [data-turn], [data-set]"); if (!b) return;
   if (b.dataset.turn) return turn(+b.dataset.turn);
   if (b.dataset.do === "paste") { if (b.dataset.now !== "clear") return fromClipboard(); box.value = ""; own(true); box.focus(); say(""); b.textContent = "Paste"; b.dataset.now = "paste"; return make(false); }
-  if (box.value.trim() || FREE.includes(b.dataset.do)) reserve(COPIES[b.dataset.do]);
+  if (box.value.trim() || FREE.includes(b.dataset.do)) reserve((b.dataset.do === "copy" && root.dataset.copy) || COPIES[b.dataset.do]);
   const t = await tool(); if ("set" in b.dataset) return t.press(b); if (t.DO[b.dataset.do]) go(b, b.dataset.do);
 });
 
