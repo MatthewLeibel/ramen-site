@@ -15,11 +15,13 @@ const LAYERS = [
 const WARM = ["#ffd98f", "#ffc872", "#ffb557", "#ffe7b8", "#ffd07d", "#ffbd62"], COOL = ["#a9e6d8", "#ffa9b4"];
 export const HOUSE = 100, MOST = 10000;
 
-/** Where everything stands on a canvas this large (in CSS pixels). low: how much of its foot the clouds of the next part cover. */
-export function plan(W, H, low = 60) {
-  const r = random(23), phone = W < 760, u = phone ? 1 : clamp(W / 1440, .8, 1.5), ground = H;
+/** Where everything stands on a canvas this large (in CSS pixels). low: how much of its foot the clouds of the next part cover.
+ * For the page "Are you normal" (normal.js): most: how many windows, second: false for no board on the tower, wide: the width of the
+ * board on the house in windows, over: room kept free above the house, phone: the house in the middle on a large canvas too. */
+export function plan(W, H, low = 60, { most = MOST, second = true, wide = 5.6, over = 0, phone = W < 760 } = {}) {
+  const r = random(23), u = phone ? 1 : clamp(W / 1440, .8, 1.5), ground = H;
   // the house: three floors of 8 windows, three of 10, three of 12, and a ground floor of 12 where the door takes two
-  const cw = Math.min(phone ? W * .0585 : 35 * u, (H * .93 - low) / 17.5), ch = cw * 1.08, mid = W * (phone ? .43 : .7), house = { cw, ch, tiers: [], windows: [], mid };
+  const cw = Math.min(phone ? W * .0585 : 35 * u, (H * .93 - low - over) / 17.5), ch = cw * 1.08, mid = W * (phone ? .43 : .7), house = { cw, ch, tiers: [], windows: [], mid };
   let y = ground - low - cw * .18;
   for (const [cols, rows] of [[12, 1], [12, 3], [10, 3], [8, 3]]) {
     const w = cols * cw + cw * .9, h = rows * ch + cw * .34, x = mid - w / 2;
@@ -31,7 +33,7 @@ export function plan(W, H, low = 60) {
     y -= h + (rows === 1 ? cw * .5 : cw * .82);
   }
   house.top = y;                                                              // where the last roof begins; it is 2 windows high
-  house.sign = { x: mid, y: y - cw * 1.62, w: cw * 5.6, h: cw * 1.75, foot: y - cw * .9, text: "$1.99 a seat" };
+  house.sign = { x: mid, y: y - cw * 1.62, w: cw * wide, h: cw * 1.75, foot: y - cw * .9, text: "$1.99 a seat" };
 
   // the towers: low on the left, where the words stand, high around the house
   const tall = (x) => (phone ? .74 + .26 * Math.sin((x / W) * Math.PI) : .23 + .77 * smooth((x / W - .43) / .17)), towers = [];
@@ -39,13 +41,13 @@ export function plan(W, H, low = 60) {
   for (let x = -30 * u; x < W + 30 * u;) { const w = (58 + r() * 48) * (phone ? .62 : u); put(0, x, w, H * (.6 + r() * .33) * tall(x + w / 2)); x += w * (.96 + r() * .3); }
   for (let x = -50 * u; x < W + 40 * u;) { const w = (74 + r() * 60) * (phone ? .6 : u); put(1, x, w, H * (.36 + r() * .3) * tall(x + w / 2)); x += w * (1.08 + r() * .46); }
   // one tower carries the second price
-  const lw = phone ? W * .3 : 148 * u, lx = phone ? W * .845 - lw / 2 : W * .925 - lw / 2, mark = tower(1, lx, lw, H * (phone ? .74 : .7), ground, r); towers.push(mark);
+  const lw = phone ? W * (second ? .3 : .2) : 148 * u, lx = phone ? W * .845 - lw / 2 : W * .925 - lw / 2, mark = tower(1, lx, lw, H * (phone ? .74 : .7), ground, r); towers.push(mark);
   for (let x = -40 * u; x < W + 40 * u;) { const w = (66 + r() * 52) * (phone ? .62 : u); put(2, x, w, H * (.17 + r() * .15) * (.55 + .45 * tall(x + w / 2))); x += w * (1.2 + r() * .7); }
   const sw = phone ? W * .33 : 178 * u, sign = { x: Math.min(lx + lw / 2, W - sw / 2 - 8), y: mark.peak - sw * .17, w: sw, h: sw * .3, foot: mark.peak + 5, text: "$1.00 a seat" };
 
   // small windows for all the towers: as large as they can be with enough of them in sight
   const boxes = towers.flatMap((t, i) => t.boxes.map((b) => ({ ...b, i }))), front = [...house.tiers.map((t) => ({ x: t.x - cw * .7, y: t.y - cw * .95, w: t.w + cw * 1.4, h: t.h + cw })), { x: mid - cw * 4.6, y: house.top - cw * 2.2, w: cw * 9.2, h: cw * 2.3 }, { x: mid - cw * 7.7, y: ground - low - cw * .5, w: cw * 15.4, h: low + cw }];
-  const signs = [house.sign, sign].map((s) => ({ x: s.x - s.w / 2, y: s.y - s.h / 2, w: s.w, h: s.h })), need = MOST - HOUSE;
+  const signs = (second ? [house.sign, sign] : [house.sign]).map((s) => ({ x: s.x - s.w / 2, y: s.y - s.h / 2, w: s.w, h: s.h })), need = most - HOUSE;
   const hidden = (a, i) => { for (const b of front) if (cut(a, b)) return true; for (const b of signs) if (cut(a, b)) return true; for (const b of boxes) if (b.i > i && cut(a, b)) return true; return a.y + a.h > ground - low * .8 || a.x < 1 || a.x + a.w > W - 1; };
   const all = (s) => towers.map((t, i) => cells(t, s).filter((a) => !hidden(a, i)));
   let a = phone ? 3.3 : 4.5 * u, b = 13; for (let i = 0; i < 11; i++) { const s = (a + b) / 2; if (all(s).reduce((n, l) => n + l.length, 0) >= need) a = s; else b = s; }
@@ -164,13 +166,13 @@ export function light(c, P, i, fresh = false) {
 }
 export function off(c, P, i) { const w = P.windows[i]; if (w) c.clearRect(w.x - .5, w.y - .5, w.w + 1, w.h + 1); }
 
-/** A price on its board, lit or not. */
-export function board(c, P, which, on, font = "sans-serif") {
+/** A price (or another text) on its board, lit or not. */
+export function board(c, P, which, on, font = "sans-serif", text = "") {
   const s = which ? P.sign : P.house.sign, lw = Math.max(2, s.h * .06), x = s.x - s.w / 2, y = s.y - s.h / 2;
   c.strokeStyle = INK; c.lineWidth = lw * 1.7; c.beginPath(); for (const k of [-.3, .3]) { c.moveTo(s.x + s.w * k, s.y); c.lineTo(s.x + s.w * k, s.foot); } c.stroke();
   if (on) { const R = Math.min(s.w * .86, s.y - 1), g = c.createRadialGradient(s.x, s.y, s.h * .2, s.x, s.y, R); g.addColorStop(0, "rgba(255, 178, 92, .5)"); g.addColorStop(.5, "rgba(255, 150, 90, .2)"); g.addColorStop(1, "rgba(255, 150, 90, 0)"); c.fillStyle = g; c.fillRect(s.x - R, s.y - R, R * 2, R * 2); }
   const R = s.h * .17; c.beginPath(); c.moveTo(x + R, y); c.lineTo(x + s.w - R, y); c.quadraticCurveTo(x + s.w, y, x + s.w, y + R); c.lineTo(x + s.w, y + s.h - R); c.quadraticCurveTo(x + s.w, y + s.h, x + s.w - R, y + s.h); c.lineTo(x + R, y + s.h); c.quadraticCurveTo(x, y + s.h, x, y + s.h - R); c.lineTo(x, y + R); c.quadraticCurveTo(x, y, x + R, y); c.closePath();
   c.fillStyle = on ? "#ffe3ae" : "#2a2258"; c.fill(); c.strokeStyle = INK; c.lineWidth = lw; c.stroke();
   c.strokeStyle = on ? "#f0803c" : "#463b7c"; c.lineWidth = lw * .55; c.strokeRect(x + s.h * .11, y + s.h * .11, s.w - s.h * .22, s.h * .78);
-  c.font = `860 ${s.h * .5}px ${font}`; c.textAlign = "center"; c.textBaseline = "middle"; if ("letterSpacing" in c) c.letterSpacing = `${-s.h * .022}px`; c.fillStyle = on ? "#5c1f10" : "#6f64ab"; c.fillText(s.text, s.x, s.y + s.h * .035); if ("letterSpacing" in c) c.letterSpacing = "0px";
+  c.font = `860 ${s.h * .5}px ${font}`; c.textAlign = "center"; c.textBaseline = "middle"; if ("letterSpacing" in c) c.letterSpacing = `${-s.h * .022}px`; c.fillStyle = on ? "#5c1f10" : "#6f64ab"; c.fillText(text || s.text, s.x, s.y + s.h * .035); if ("letterSpacing" in c) c.letterSpacing = "0px";
 }

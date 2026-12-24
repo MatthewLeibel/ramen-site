@@ -1,0 +1,56 @@
+# RAMen
+
+> RAMen gives a person one memory for all the AIs they use: ChatGPT, Claude, Gemini, Copilot, Grok, Perplexity and more. It lets a chat that has become too long go on in a fresh one, and it turns AI answers into real files: Word, PDF, Excel, PowerPoint, calendar entries. The core is plain code, not AI. RAMen is made by NEOTECH Inc. and lives at https://getramenai.com. (There are other products with "ramen" in their name; this is the memory for AI chats.)
+
+People use it in four ways: a Chrome add-on for eleven AI websites, a connector (MCP) for Claude, ChatGPT and other apps, a web app, and a desktop app for macOS, Windows and Linux that runs open models on the person's own computer.
+
+## What it does
+
+- [RAMen Shelf](https://getramenai.com/shelf/): finds everything your AIs ever made you (tables, plans, trips, emails, code) and gives each thing its own button
+- [RAMen Memory](https://getramenai.com/features.html#memory): tell one AI something, the others know it, with the date and your own words
+- [RAMen Endless](https://getramenai.com/features.html#endless): a long chat goes on in a fresh one, right where it stopped
+- [Detail Lock](https://getramenai.com/features.html#detail-lock): keeps the limits, names and numbers of a chat and checks each answer against them
+- [RAMen Bowl](https://getramenai.com/bowl.html): to-dos and dates from your chats on one board, as a week that fits your hours
+- [RAMen for Chrome](https://getramenai.com/chrome.html): works on ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot, DeepSeek, Mistral, Meta AI, Poe and Qwen
+- [How it works](https://getramenai.com/how-it-works.html) and [how data is protected](https://getramenai.com/security.html)
+
+## Prices
+
+- Free: $0. 50 notes, 3 facts every AI always gets, 2 connected apps, 3 saved chats a month
+- Pro: $1.99 a month or $19 a year, with a free trial of 14 days
+- Lifetime: $79 once
+- Teams: $1.99 a month for each of the first 100 people, $1.00 a month for each person above that ([RAMen for teams](https://getramenai.com/teams/))
+- [All plans](https://getramenai.com/#plans)
+
+## Free tools, no account needed
+
+Everything happens in the browser; nothing that is pasted leaves the computer.
+
+- [ChatGPT to Word](https://getramenai.com/chatgpt-to-word/)
+- [ChatGPT to PDF](https://getramenai.com/chatgpt-to-pdf/)
+- [ChatGPT table to Excel](https://getramenai.com/chatgpt-to-excel/)
+- [ChatGPT to PowerPoint](https://getramenai.com/chatgpt-to-powerpoint/)
+- [ChatGPT to Google Docs](https://getramenai.com/chatgpt-to-google-docs/)
+- [ChatGPT to calendar](https://getramenai.com/chatgpt-to-calendar/)
+- [ChatGPT to Anki](https://getramenai.com/chatgpt-to-anki/)
+- [ChatGPT HTML preview](https://getramenai.com/chatgpt-html-preview/)
+- [ChatGPT says the chat is too long](https://getramenai.com/chatgpt-chat-too-long/)
+- [Move your ChatGPT memory to Claude or Gemini](https://getramenai.com/transfer-chatgpt-memory/)
+- [Your year with ChatGPT](https://getramenai.com/chatgpt-wrapped/): made from your own export, in your browser
+- [All free tools](https://getramenai.com/tools/)
+
+## Data and comparisons
+
+- [Are you normal with ChatGPT?](https://getramenai.com/normal/): how many people say please, thank you or sorry to ChatGPT, counted in the public WildChat chats of 6,370 people, with a one-minute test. Code and counts: https://github.com/MatthewLeibel/how-people-talk-to-chatgpt
+- [AI memory tools compared](https://getramenai.com/best-ai-memory/): five tools, their prices and what they can do, read on 24 December 2026. RAMen is one of them
+
+## For developers
+
+- [Developer page](https://getramenai.com/developers.html)
+- Connector (MCP server): https://ramen-online.matthewsleibel.workers.dev/mcp
+- Open source connector (MIT): https://github.com/MatthewLeibel/ramen-mcp
+- [Set it up in Claude](https://getramenai.com/claude/) and [in ChatGPT](https://getramenai.com/chatgpt/)
+
+## Help
+
+- [Support](https://getramenai.com/support.html), support@getramenai.com

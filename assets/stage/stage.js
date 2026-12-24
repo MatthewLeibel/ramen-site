@@ -56,9 +56,9 @@ const edges = $$(".edge"), days = $$(".noon, .leg.light"), grounds = $$(".leg, .
 function go() {
   queued = false; const vh = innerHeight, vw = innerWidth;
   body.classList.toggle("moved", scrollY > vh * .12);
-  const day = days.find((d) => { const r = d.getBoundingClientRect(); return r.top < 30 && r.bottom > 60; });
-  body.classList.toggle("by-day", !!day);
-  let under = day; if (!under) for (const g of grounds) { const r = g.getBoundingClientRect(); if (r.top < 34 && r.bottom > 40) under = g; }
+  // one line for both, the middle of the menu: with two it stood white on cream for a moment between two parts
+  const line = 36 + Math.min(168, Math.max(74, vw * .11)) * .4, here = (e) => { const r = e.getBoundingClientRect(); return r.top <= line && r.bottom > line; } , day = days.find(here); let under = day; if (!under) for (const g of grounds) if (here(g)) under = g;
+  if (under || scrollY < 40) body.classList.toggle("by-day", !!day);
   if (under) { const c = (under.sky ||= getComputedStyle(under).getPropertyValue("--sky").trim() || "#fff6e6"); if (c !== head) body.style.setProperty("--head", head = c); }
   if (foot) body.classList.toggle("at-foot", foot.getBoundingClientRect().top < 84 + Math.min(168, Math.max(74, vw * .11)) * .8);
   if (still) return;
