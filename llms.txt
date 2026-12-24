@@ -42,6 +42,7 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 ## Data and comparisons
 
 - [Are you normal with ChatGPT?](https://getramenai.com/normal/): how many people say please, thank you or sorry to ChatGPT, counted in the public WildChat chats of 6,370 people, with a one-minute test. Code and counts: https://github.com/MatthewLeibel/how-people-talk-to-chatgpt
+- [What do people type into ChatGPT?](https://getramenai.com/what-people-type-into-chatgpt/): the most common replies, how chats begin, politeness by country and by year, the busiest hour, the length of a message. Counted in 3.2 million public chats; free to quote with getramenai.com as the source
 - [AI memory tools compared](https://getramenai.com/best-ai-memory/): five tools, their prices and what they can do, read on 24 December 2026. RAMen is one of them
 
 ## For developers
