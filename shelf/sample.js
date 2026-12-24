@@ -14,8 +14,8 @@ const GAME = `<!DOCTYPE html>
 <style>
   body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; background: #1e2b5e; font-family: ui-rounded, system-ui, sans-serif; color: #fff; text-align: center; }
   h1 { margin: 0; font-size: 26px; }
-  #board { display: grid; grid-template-columns: repeat(4, 78px); gap: 10px; justify-content: center; }
-  .card { height: 78px; border: 0; border-radius: 16px; font-size: 38px; background: #ffb46a; cursor: pointer; transition: transform .15s, background .2s; }
+  #board { display: grid; grid-template-columns: repeat(4, minmax(0, 78px)); gap: 10px; justify-content: center; padding: 0 12px; }
+  .card { aspect-ratio: 1; padding: 0; border: 0; border-radius: 16px; font-size: 38px; background: #ffb46a; cursor: pointer; transition: transform .15s, background .2s; }
   .card:active { transform: scale(.94); }
   .card.open, .card.done { background: #fff3e2; }
   .card.done { opacity: .75; }

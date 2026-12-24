@@ -91,6 +91,7 @@ header nav a:not(.btn):hover { color: var(--ink); }
 .scene { position: relative; isolation: isolate; background: var(--sky, var(--night));
          padding: clamp(80px, 9vw, 132px) 0 calc(56.25vw * var(--show, .58)); }
 .scene::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56.25vw; z-index: -1;
+                 pointer-events: none;      /* over a short section it reaches up into the one before: never over its buttons */
                  background: var(--art, none) center bottom / cover no-repeat;
                  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%); mask-image: linear-gradient(180deg, transparent 0, #000 24%); }
 /* seams: a scene melts into the section after it. The foot of its art goes soft and fades into the next section's

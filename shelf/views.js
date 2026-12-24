@@ -79,6 +79,7 @@ function withTimers(s, name) {
 const stood = new Map();
 function cook(x, show, heat, after) {
   const box = h("div.cook"), host = document.querySelector("dialog[open]");
+  if (!host) { if (!stood.has(x.id)) stood.set(x.id, -1); open(x, { icon: "pot", goOn: true }); return; }      // it stands in a page (inside): cooking gets the whole screen
   if (host.querySelector(".cook")) return;
   let i = stood.has(x.id) ? Math.min(stood.get(x.id), x.steps.length - 1) : -1, lock = null, over = false;
   const close = () => { over = true; stood.delete(x.id); leave(box); box.remove(); if (lock) lock.release().catch(() => {}); removeEventListener("keydown", key, true); redrawTimers(); after(); };
@@ -386,4 +387,6 @@ export function open(x, { redraw, icon: ic, at = 0, own, keep, goOn, week: to } 
   if (goOn && stood.has(x.id)) s.querySelector(":scope > .s-body").goOn();
   return s;
 }
+/** The thing without its dialog, working, to stand in a page (the website's home page) */
+export function inside(x) { const body = h("div.s-body"), foot = h("div.s-foot"); VIEW[faceOf(x)](x, body, foot, () => {}); return { body, foot }; }
 export { NAMES, svg };
