@@ -1,7 +1,7 @@
 // The free tools on RAMen's site: a box to paste an answer in, beside it what becomes of it, and the file. This is the part all of
 // them share. What a tool reads, shows and saves stands in its own file beside this one: paper.js (Word, PDF, Google Docs), grid.js
-// (Excel), plan.js (calendar), cards.js (Anki), run.js (pages and games), carry.js (a chat that got too long), move.js (what an AI
-// remembers about you). Everything happens in this browser; nothing that is pasted
+// (Excel), slides.js (PowerPoint), plan.js (calendar), cards.js (Anki), run.js (pages and games), carry.js (a chat that got too long),
+// move.js (what an AI remembers about you). Everything happens in this browser; nothing that is pasted
 // is sent anywhere.
 
 const root = document.querySelector("[data-make]"), $ = (s, el = root) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -28,7 +28,7 @@ function twin(el) { const c = el.cloneNode(true), b = $$("canvas", c); $$("canva
 function turn(by) {
   const n = (held && held.pages) || 1, to = Math.max(0, Math.min(n - 1, at + by)); if (to === at) return;
   const ghost = calm ? null : twin(inside); at = to; tool().then((t) => { t.draw(held, at); pages(); }); if (!ghost) return;
-  ghost.classList.add("ghost"); inside.after(ghost); ghost.animate(by > 0 ? [{ transform: "none" }, { transform: "translate(-34%, 3%) rotate(-9deg)", opacity: 0 }] : [{ transform: "none" }, { transform: "scale(.95)", opacity: 0 }], { duration: 420, easing: "cubic-bezier(.4, 0, .6, 1)" }).finished.finally(() => ghost.remove());
+  ghost.classList.add("ghost"); inside.after(ghost); ghost.animate(root.dataset.make === "slides" ? [{ opacity: 1 }, { opacity: 0 }] : by > 0 ? [{ transform: "none" }, { transform: "translate(-34%, 3%) rotate(-9deg)", opacity: 0 }] : [{ transform: "none" }, { transform: "scale(.95)", opacity: 0 }], { duration: 420, easing: "cubic-bezier(.4, 0, .6, 1)" }).finished.finally(() => ghost.remove());
 }
 
 // ------------------------------------------------------------ the light that turns marks into the thing itself

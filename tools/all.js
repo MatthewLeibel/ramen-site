@@ -8,15 +8,16 @@ import { cardsIn } from "./cards.js";
 import { pageIn } from "./run.js";
 
 const many = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`, tryIt = (f, or) => { try { return f(); } catch (x) { console.warn(x); return or; } };
-const DOES = { word: "Make a Word file", excel: "Make an Excel file", calendar: "Put it in my calendar", anki: "Make flash cards", run: "Run it" };
+const DOES = { word: "Make a Word file", slides: "Make a PowerPoint", excel: "Make an Excel file", calendar: "Put it in my calendar", anki: "Make flash cards", run: "Run it" };
 /** What an answer can become: { found: { excel: "1 table", … }, best } */
 export function fits(text) {
   const page = tryIt(() => pageIn(text).page, null); if (page) return { found: { run: "1 page" }, best: "run" };
-  const tables = tryIt(() => tablesIn(text), []).filter((t) => t.head[1] !== "What it says"), days = tryIt(() => planIn(text).days, []), cards = tryIt(() => cardsIn(text), { questions: [] }), found = { word: "", pdf: "", docs: "" };
+  const tables = tryIt(() => tablesIn(text), []).filter((t) => t.head[1] !== "What it says"), days = tryIt(() => planIn(text).days, []), cards = tryIt(() => cardsIn(text), { questions: [] }), talk = (text.match(/^\W*(?:slide|folie|diapositiva|diapositive)\s*\d+\b/gim) || []).length, found = { word: "", pdf: "", slides: "", docs: "" };
   if (tables.length) found.excel = many(tables.length, "table"); if (days.length) found.calendar = many(days.length, days.every((d) => /^week/i.test(d.name)) ? "week" : "day"); if (cards.questions.length > 1) found.anki = many(cards.questions.length, "card");
   // two columns of words are something to learn, columns of numbers something to add up; a list with a word in bold before each line is only a list
   const words = tables.length === 1 && tables[0].head.length === 2 && !tables[0].rows.some((r) => valueOf(r[1]) != null), hours = days.reduce((n, d) => n + d.lines.filter((l) => l.from).length, 0);
-  const best = days.length > 1 || hours > 1 ? "calendar" : found.anki && (words || (!tables.length && cards.sure)) ? "anki" : tables.length ? "excel" : "word";
+  if (talk > 1) found.slides = `${talk} slides`;
+  const best = talk > 1 ? "slides" : days.length > 1 || hours > 1 ? "calendar" : found.anki && (words || (!tables.length && cards.sure)) ? "anki" : tables.length ? "excel" : "word";
   return { found, best };
 }
 
@@ -34,4 +35,4 @@ export default ({ root, $, $$, say, keep, mine, text }) => {
     DO: { go() { open(lamps.find((a) => a.dataset.to === best)); }, keep() { if (mine()) return void keep(); say("That is only the example. Paste an answer of your own first."); } },
   };
 };
-const NONE = { excel: "no table in it", calendar: "no days in it", anki: "no cards in it", run: "no code in it", word: "it is code", pdf: "it is code", docs: "it is code" };
+const NONE = { excel: "no table in it", calendar: "no days in it", anki: "no cards in it", run: "no code in it", word: "it is code", pdf: "it is code", slides: "it is code", docs: "it is code" };

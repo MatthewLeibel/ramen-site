@@ -157,6 +157,14 @@ export function equation(tex, z, show, F, ink = LOOK.ink) {
 }
 
 // ------------------------------------------------------------ words into lines
+// Letters our fonts do not have are set in the browser's own (only where F.w is given: the slides). Some join or change their shape:
+// such a word is set as one. Chinese and Japanese may break after every sign, but no line begins with a comma or a small letter.
+const RIGHT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/, JOINED = /[\u0590-\u08ff\u0900-\u109f\u1780-\u18af\ufb1d-\ufdff\ufe70-\ufefc]/, NO_BLANKS = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/;
+const HAN = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}", CLOSE = "、。，．！？：；）」』】〕〉》…‥・ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ％", OPEN = "（「『【〔〈《", SIGNS = new RegExp(`[${OPEN}]*[${HAN}ー々〆〇][${CLOSE}]*|[${OPEN}]+|[^${HAN}${OPEN}]+`, "gu"), IS_HAN = new RegExp(`[${HAN}]`, "u");
+const pieces = (t) => (IS_HAN.test(t) ? t.match(SIGNS) || [t] : NO_BLANKS.test(t) && globalThis.Intl && Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(t)].map((x) => x.segment) : null);
+/** From left to right as it is seen: words of a line that runs to the left, where a name or a year keeps its own order */
+const seen = (row) => { const out = []; let own = []; const turn = () => { let i = 0, j = own.length; while (i < j && own[i].gap) i++; while (j > i && own[j - 1].gap) j--; out.push(...own.slice(0, i), ...own.slice(i, j).reverse(), ...own.slice(j)); own = []; }; for (const t of [...row].reverse()) { if (!t.gap && t.o.some((m) => m.s && RIGHT.test(m.s))) { turn(); out.push(t); } else own.push(t); } turn(); return out; };
+const toLeft = (list) => { let r = 0, l = 0; for (const t of list) for (const m of t.o || []) if (m.s) { r += (m.s.match(/[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/g) || []).length; l += (m.s.match(/[A-Za-z\u00c0-\u024f\u0370-\u052f]/g) || []).length; } return r > l; };
 const fontOf = (r) => (r.c ? "c" : r.b && r.i ? "bi" : r.b ? "b" : r.i ? "i" : "r");
 /** Words as marks that stand side by side: { w, a, d, o, gap } gap: a blank, where a line may end */
 function atoms(runs, z, F, on = {}) {
@@ -170,17 +178,19 @@ function atoms(runs, z, F, on = {}) {
       if (part === "\n") { out.push({ br: 1 }); continue; }
       if (/^ +$/.test(part)) { const w = F[k].width(" ") * size * part.length; out.push({ gap: 1, w, a: 0, d: 0, o: [], href: r.href, under: r.u || r.href, bg: r.c, s: r.s, c, z: size }); continue; }
       // a long address or path may be broken after its marks
-      for (const word of part.length > 28 ? part.split(AFTER_SIGN) : part.split(AFTER_DASH)) {
+      const own = F.w && !SIMPLE.test(part) ? pieces(part) : null; let nth = 0;
+      for (const word of own || (part.length > 28 ? part.split(AFTER_SIGN) : part.split(AFTER_DASH))) {
         const o = []; let w = 0, s = "", now = k;
         const flush = () => { if (s) { o.push({ f: now, z: size, x: w - F[now].width(s) * size, y: dy, s, c }); s = ""; } };
         if (SIMPLE.test(word) && [...word].every((x) => F[k].gid(x))) { s = word; w = F[k].width(word) * size; }
+        else if (F.w && JOINED.test(word)) { now = /b/.test(k) ? "wb" : "w"; s = word; w = F[now].width(word) * size; }
         else for (const ch of signs(word)) {
-          const can = [...ch].length === 1 && !PIC.test(ch) || /^[\p{L}\p{N}]\p{M}+$/u.test(ch) ? [k, "r", "m"].find((q) => F[q] && [...ch.normalize("NFC")].every((x) => F[q].gid(x))) : [...ch].length <= 2 && /^[✓✔✗✘☐☑☒★☆→←↑↓↔•●○■□▪▫◆◇©®™]\ufe0e?$/u.test(ch) ? ["r", "m"].find((q) => F[q] && F[q].gid(ch[0])) : null;
+          const can = F.w && !PIC.test(ch) && /^[\p{L}\p{M}\p{N}\p{P}]+$/u.test(ch) && ![k, "r", "m"].some((q) => F[q] && [...ch.normalize("NFC")].every((x) => F[q].gid(x))) ? (/b/.test(k) ? "wb" : "w") : [...ch].length === 1 && !PIC.test(ch) || /^[\p{L}\p{N}]\p{M}+$/u.test(ch) ? [k, "r", "m"].find((q) => F[q] && [...ch.normalize("NFC")].every((x) => F[q].gid(x))) : [...ch].length <= 2 && /^[✓✔✗✘☐☑☒★☆→←↑↓↔•●○■□▪▫◆◇©®™]\ufe0e?$/u.test(ch) ? ["r", "m"].find((q) => F[q] && F[q].gid(ch[0])) : null;
           if (can) { const t = [...ch.normalize("NFC")].filter((x) => x !== "\ufe0e" && x !== "\ufe0f").join(""); if (can !== now) { flush(); now = can; } s += t; w += F[can].width(t) * size; }
           else { flush(); const e = size * 1.24; o.push({ pic: ch, x: w + size * 0.02, y: dy - size * 0.98, w: e, h: e, c }); w += e + size * 0.04; }
         }
         flush();
-        out.push({ w, a: 0.75 * size - dy, d: 0.25 * size + dy, o, href: r.href, under: r.u || r.href, bg: r.c, s: r.s, c, z: size });
+        out.push({ w, a: 0.75 * size - dy, d: 0.25 * size + dy, o, href: r.href, under: r.u || r.href, bg: r.c, s: r.s, c, z: size, ...(own && nth++ ? { join: 1 } : {}) });
       }
     }
   }
@@ -196,17 +206,20 @@ function broken(tex, z, F, c) {
 }
 /** Lines no wider than `wide`: [{ w, a, d, o, links }] */
 function flow(list, wide, z, first = 0) {
-  const lines = []; let row = [], x = first;
+  const lines = []; let row = [], x = first; const left = !!WIDTH.w && toLeft(list); if (left) lines.left = true;
   const close = (last) => {
     while (row.length && row[row.length - 1].gap) x -= row.pop().w;
     let at = lines.length ? 0 : first, a = 0.75 * z, d = 0.25 * z, o = [], links = [], deco = null;
     const end = () => { if (deco) { const y = deco.under ? 0.11 * z : 0; if (deco.under) o.push({ x: deco.x, y, w: at - deco.x, h: 0.055 * z, c: deco.c }); if (deco.s) o.push({ x: deco.x, y: -0.27 * z, w: at - deco.x, h: 0.055 * z, c: deco.c }); if (deco.bg) o.unshift({ x: deco.x - 1.6, y: -0.8 * z, w: at - deco.x + 3.2, h: 1.06 * z, c: LOOK.shade }); if (deco.href) links.push({ x: deco.x, y: -0.8 * z, w: at - deco.x, h: 1.1 * z, href: deco.href }); deco = null; } };
+    if (left) row = seen(row);
     for (const t of row) {
       const same = deco && deco.href === t.href && !deco.under === !t.under && !deco.bg === !t.bg && !deco.s === !t.s && deco.c === t.c;
       if (!same) { end(); if (t.href || t.under || t.bg || t.s) deco = { x: at, href: t.href, under: t.under, bg: t.bg, s: t.s, c: t.c }; }
       o.push(...move(t, at, 0)); a = Math.max(a, t.a); d = Math.max(d, t.d); at += t.w;
     }
     end();
+    // signs that stand side by side are one word again
+    if (WIDTH.w) for (let i = o.length - 1; i > 0; i--) { const p = o[i - 1], q = o[i]; if (/^wb?$/.test(q.f || "") && p.f === q.f && p.z === q.z && p.y === q.y && p.c === q.c && !JOINED.test(p.s + q.s) && Math.abs(p.x + WIDTH[p.f](p.s) * p.z - q.x) < .05) { p.s += q.s; o.splice(i, 1); } }
     lines.push({ w: at, a, d, o, links, last }); row = []; x = 0;
   };
   for (let i = 0; i < list.length; i++) {
@@ -366,6 +379,18 @@ const run = (g, r) => { const s = r.r != null ? g.createRadialGradient(r.x, r.y,
 const walk = (g, d) => { g.beginPath(); for (const [c, ...n] of d) c === "M" ? g.moveTo(...n) : c === "L" ? g.lineTo(...n) : c === "C" ? g.bezierCurveTo(...n) : g.closePath(); };
 /** The browser's own letters, for scripts ours do not have */
 export const WEB = { w: `400 1px Calibri, Carlito, "Segoe UI", system-ui, sans-serif`, wb: `700 1px Calibri, Carlito, "Segoe UI", system-ui, sans-serif` };
+const web = (g, m) => { g.font = WEB[m.f].replace("1px", `${m.z}px`); if ("direction" in g) g.direction = RIGHT.test(m.s) ? "rtl" : "ltr"; g.textAlign = "left"; };
+/** How wide words are in the browser's own letters, as letters.js says it of ours */
+export function webFonts() {
+  const g = document.createElement("canvas").getContext("2d"), one = (f) => { const known = new Map(); return { gid: () => 1, width: (s) => { let w = known.get(s); if (w == null) { web(g, { f, z: 100, s }); if ("fontKerning" in g) g.fontKerning = "none"; w = g.measureText(s).width / 100; known.set(s, w); } return w; } }; };
+  return { w: one("w"), wb: one("wb") };
+}
+/** Such words as a picture, for a PDF: { w, h, data, box } */
+export function wordPicture(m, F, k = 4) {
+  const wide = F[m.f].width(m.s) * m.z + m.z * .3, high = m.z * 1.7, c = document.createElement("canvas"); c.width = Math.ceil(wide * k); c.height = Math.ceil(high * k); const g = c.getContext("2d", { willReadFrequently: true });
+  g.scale(k, k); if ("fontKerning" in g) g.fontKerning = "none"; web(g, m); g.textBaseline = "alphabetic"; g.fillStyle = m.c; g.fillText(m.s, m.z * .15, m.z * 1.2);
+  return { w: c.width, h: c.height, data: () => g.getImageData(0, 0, c.width, c.height).data, box: { x: m.x - m.z * .15, y: m.y - m.z * 1.2, w: c.width / k, h: c.height / k } };
+}
 export function draw(page, W, H, canvas, k = 2) {
   canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
   const g = canvas.getContext("2d"); g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); if ("fontKerning" in g) g.fontKerning = "none"; if ("textRendering" in g) g.textRendering = "geometricPrecision";      // letters where they belong, not on whole dots
@@ -376,7 +401,8 @@ export function draw(page, W, H, canvas, k = 2) {
     if (m.g) { g.fillStyle = run(g, m.g); g.fillRect(m.x, m.y, m.w, m.h); continue; }
     if (m.pic) { g.drawImage(picture(m.pic, m.c).canvas, m.x, m.y, m.w, m.h); continue; }
     g.fillStyle = m.c;
-    if (m.f) { g.font = WEB[m.f] ? WEB[m.f].replace("1px", `${m.z}px`) : `${m.z}px "paper-${m.f}"`; if (m.sx || m.sy) { g.save(); g.translate(m.x, m.y); g.scale(m.sx || 1, m.sy || 1); g.fillText(m.s, 0, 0); g.restore(); } else g.fillText(m.s, m.x, m.y); }
+    if (WEB[m.f]) { web(g, m); g.fillText(m.s, m.x, m.y); continue; }
+    if (m.f) { g.font = `${m.z}px "paper-${m.f}"`; g.textAlign = "left"; if (("direction" in g)) g.direction = "ltr"; if (m.sx || m.sy) { g.save(); g.translate(m.x, m.y); g.scale(m.sx || 1, m.sy || 1); g.fillText(m.s, 0, 0); g.restore(); } else g.fillText(m.s, m.x, m.y); }
     else if (m.x2 != null) { g.strokeStyle = m.c; g.lineWidth = m.w; g.lineCap = "round"; g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(m.x2, m.y2); g.stroke(); }
     else g.fillRect(m.x, m.y, m.w, m.h);
   }

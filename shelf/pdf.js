@@ -2,7 +2,7 @@
 // bookmarks, and only the letters that were used put into the file. Made in the browser; nothing is sent.
 
 import { cut } from "./letters.js";
-import { picture } from "./paper.js";
+import { picture, wordPicture, WEB } from "./paper.js";
 
 const enc = new TextEncoder(), n2 = (x) => String(Math.round(x * 100) / 100), hex4 = (n) => n.toString(16).padStart(4, "0");
 const rgb = (c) => [1, 3, 5].map((i) => n2(parseInt(c.slice(i, i + 2), 16) / 255)).join(" ");
@@ -30,6 +30,10 @@ export async function pdfOf(set, F, { title = set.title || "Document", made = ne
       }
       if (m.a != null && m.a !== 1) { out += `q ${solid(m.a)}\n`; color = font = ""; }
       if (m.pic) { const key = `${m.pic}|${m.c}`; if (!pics.has(key)) pics.set(key, { n: pics.size, pic: m.pic, c: m.c }); out += `q ${n2(m.w)} 0 0 ${n2(m.h)} ${n2(m.x)} ${n2(H - m.y - m.h)} cm /P${pics.get(key).n} Do Q\n`; if (m.a != null && m.a !== 1) out += "Q\n"; continue; }
+      if (WEB[m.f]) {                                                          // letters that are not ours to put into a file: a sharp picture of the words
+        const key = `${m.f}|${m.z}|${m.s}|${m.c}`, im = pics.has(key) ? pics.get(key).im : wordPicture(m, F); if (!pics.has(key)) pics.set(key, { n: pics.size, im }); const b = { x: m.x - m.z * .15, y: m.y - m.z * 1.2, w: im.box.w, h: im.box.h };
+        out += `q ${n2(b.w)} 0 0 ${n2(b.h)} ${n2(b.x)} ${n2(H - b.y - b.h)} cm /P${pics.get(key).n} Do Q\n`; if (m.a != null && m.a !== 1) out += "Q\n"; continue;
+      }
       const c = rgb(m.c);
       if (m.f) {
         const f = F[m.f], set_ = (used[m.f] = used[m.f] || new Map()); let s = "";
@@ -54,7 +58,7 @@ export async function pdfOf(set, F, { title = set.title || "Document", made = ne
   }
   // ---- emoji, as small pictures with a clear ground
   for (const p of pics.values()) {
-    const im = picture(p.pic, p.c), d = im.data(), n = im.w * im.h, rgbs = new Uint8Array(n * 3), a = new Uint8Array(n);
+    const im = p.im || picture(p.pic, p.c), d = im.data(), n = im.w * im.h, rgbs = new Uint8Array(n * 3), a = new Uint8Array(n);
     for (let i = 0; i < n; i++) { rgbs[i * 3] = d[i * 4]; rgbs[i * 3 + 1] = d[i * 4 + 1]; rgbs[i * 3 + 2] = d[i * 4 + 2]; a[i] = d[i * 4 + 3]; }
     const mask = add(await stream(a, `/Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceGray /BitsPerComponent 8 `));
     p.id = add(await stream(rgbs, `/Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask ${mask} 0 R `));
