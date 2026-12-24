@@ -297,10 +297,10 @@ function quiz(x, body, foot) {
       return;
     }
     const picked = answers[i];
-    box.replaceChildren(h("div.q-top", h("span.quiet", `${i + 1} of ${order.length}`), h("div.progress", h("i", { style: { width: `${(100 * i) / order.length}%` } }))), h("h3.ask", { dir: "auto" }, q.q),
+    box.replaceChildren(...[h("div.q-top", h("span.quiet", `${i + 1} of ${order.length}`), h("div.progress", h("i", { style: { width: `${(100 * i) / order.length}%` } }))), h("h3.ask", { dir: "auto" }, q.q),
       q.options.length ? h("div.opts", q.options.map((o, k) => h(`button${picked != null ? (k === q.answer ? ".right" : k === picked ? (q.answer != null ? ".wrong" : ".pick") : "") : ""}`, { type: "button", dir: "auto", disabled: picked != null, onclick: () => { answers[i] = k; if (k === q.answer) right++; draw(); } }, h("i", "ABCDEFGH"[k]), o)))
         : h("button.flip", { type: "button", onclick: () => { turned = !turned; draw(); } }, turned ? h("b", q.a) : h("span.quiet", "Tap to see the answer")),
-      picked != null || turned ? h("div.after", q.why ? h("p", { dir: "auto" }, q.why) : null, btn(i === order.length - 1 ? "See how I did" : "Next", "right", next, true)) : null);
+      picked != null || turned ? h("div.after", q.why ? h("p", { dir: "auto" }, q.why) : null, btn(i === order.length - 1 ? "See how I did" : "Next", "right", next, true)) : null].filter(Boolean));
     if (picked != null) box.querySelector(".after .b").focus();
   };
   add(body, box); draw();
