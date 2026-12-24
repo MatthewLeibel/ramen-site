@@ -173,18 +173,25 @@ export function planTasks(x, start, left = new Set()) {
 }
 
 // ------------------------------------------------------------ a table as numbers
-/** "$1,250.50" -> 1250.5, "45%" -> 45, "1.250,50 €" -> 1250.5; null for words */
-export function valueOf(c) {
-  let s = one(c).replace(/^[~≈<>±]\s*/, "").replace(/^\((.+)\)$/, "-$1");
-  const m = /^([-+−]?)\s*(?:[$€£¥₹₽₩]|usd|eur|gbp|cad|aud|r\$|kr|zł)?\s*([-−]?)\s*(\d[\d.,\s']*)\s*(k|m|bn|b|%|[$€£¥₹₽₩]|usd|eur|gbp|cad|aud|kr|zł|(?:[a-zµ°]{1,7}(?:\/[a-z]{1,6})?))?\.?$/i.exec(s);
-  if (!m) return null;
-  let d = m[3].replace(/[\s']/g, "");
-  if (/,\d{1,2}$/.test(d) && !/\.\d/.test(d.replace(/,\d+$/, "")) || /^\d{1,3}(?:\.\d{3})+,\d+$/.test(d)) d = d.replace(/\./g, "").replace(",", ".");
-  else if (/^\d{1,3}(?:\.\d{3}){2,}$/.test(d)) d = d.replace(/\./g, "");
-  else d = d.replace(/,/g, "");
-  const n = parseFloat(d) * ({ k: 1e3, bn: 1e9 }[(m[4] || "").toLowerCase()] || (m[4] === "M" ? 1e6 : m[4] === "B" ? 1e9 : 1));
-  return isFinite(n) ? (m[1] === "-" || m[1] === "−" || m[2] ? -n : n) : null;
+const CASH = "[$€£¥₹₽₩₺₪₫฿₴₦]|usd|eur|gbp|cad|aud|chf|inr|r\\$|kr|zł", TIMES = { k: 1e3, bn: 1e9, M: 1e6, B: 1e9 };
+const WRITTEN = new RegExp(`^([~≈<>±]?)\\s*([-+−]?)\\s*((?:${CASH})?)\\s*([-−]?)\\s*(\\d[\\d.,\\s'’]*|[.,]\\d+)(\\s*)(k|m|bn|b|%|${CASH}|(?:[a-zµ°]{1,7}(?:\\/[a-z]{1,6})?))?\\.?$`, "i");
+// the ways to write a number: 1250, 1,250.50, 12,50,000 (India), 1.250,50, 1 250,50, 3.5, 3,5. Anything else with digits and
+// dots (24.12.2026, 1.2.3, a phone number, 02139) is not a number
+const WAYS = [[/^(?:0|[1-9]\d{0,14})$/, (d) => d], [/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/, (d) => d.replace(/,/g, "")], [/^[1-9]\d?(?:,\d{2})+,\d{3}(?:\.\d+)?$/, (d) => d.replace(/,/g, "")],
+  [/^[1-9]\d{0,2}(?:(?:\.\d{3})+,\d+|(?:\.\d{3}){2,})$/, (d) => d.replace(/\./g, "").replace(",", ".")], [/^[1-9]\d{0,2}(?:[\s'’]\d{3})+(?:[.,]\d+)?$/, (d) => d.replace(/[\s'’]/g, "").replace(",", ".")], [/^(?:0|[1-9]\d{0,14})?[.,]\d{1,14}$/, (d) => d.replace(",", ".")]];
+/** A number as it is written: { v, dec, group, pre, post, times }, or null for words, dates, codes and phone numbers */
+export function written(c) {
+  const s = one(c).replace(/^\((.+)\)$/, "-$1"), m = WRITTEN.exec(s);
+  if (!m || (/^\+/.test(m[2]) && /\s\d/.test(m[5]) && !m[7])) return null;          // +1 555 123 456
+  let d = m[5].trim(); const way = WAYS.find(([re]) => re.test(d)), tail = m[7] || "", cash = new RegExp(`^(?:${CASH})$`, "i");
+  if (!way) return null;
+  // with a currency three figures after the one dot are thousands: 1.250 €
+  d = /^[1-9]\d{0,2}\.\d{3}$/.test(d) && (m[3] || cash.test(tail)) ? d.replace(".", "") : way[1](d);
+  const times = TIMES[/^(?:k|bn)$/i.test(tail) ? tail.toLowerCase() : tail] || 1, n = parseFloat(d) * times;
+  return isFinite(n) ? { v: m[2] === "-" || m[2] === "−" || m[4] ? -n : n, dec: (d.split(".")[1] || "").length, group: /\d[,.\s'’]\d{3}(?!\d)/.test(m[5]) && !/^0?[.,]/.test(m[5]) && parseFloat(d) >= 1000, about: m[1], pre: m[3], post: (/\s$/.test(m[5]) && tail ? " " : "") + tail, times } : null;
 }
+/** "$1,250.50" -> 1250.5, "45%" -> 45, "1.250,50 €" -> 1250.5; null for words */
+export const valueOf = (c) => { const n = written(c); return n ? n.v : null; };
 /** What each column is: { num, sign, unit, sum, avg }; a column of numbers when most of its filled cells are */
 export function columnsOf(head, rows) {
   return head.map((h, k) => {
@@ -236,18 +243,30 @@ const sheet = (s) => one(s).replace(/[[\]:*?/\\]/g, " ").slice(0, 30) || "Table"
  * tables ({ title, head, rows }), each on a sheet of its own */
 export function xlsxOf(title, head, rows, more = []) {
   const all = [{ title, head, rows }, ...more], NS = "http://schemas.openxmlformats.org", used = new Set();
-  const cell = (c, r, k, h) => { const v = h ? null : valueOf(c), ref = `${col(k)}${r}`, plain = v != null && /^[-+−]?[$€£¥]?\s*[\d.,\s]+%?$/.test(one(c)); return plain ? `<c r="${ref}"${/%$/.test(one(c)) ? ' s="2"' : /[$€£¥]/.test(c) ? ' s="3"' : ""}><v>${/%$/.test(one(c)) ? v / 100 : v}</v></c>` : `<c r="${ref}" t="inlineStr"${h ? ' s="1"' : ""}><is><t xml:space="preserve">${xml(c ?? "")}</t></is></c>`; };
-  const page = (t) => { const g = [t.head, ...t.rows], wide = t.head.map((_, k) => Math.min(60, Math.max(9, ...g.map((r) => String(r[k] ?? "").length + 2)))); return `${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wide.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${g.map((r, i) => `<row r="${i + 1}">${t.head.map((_, k) => cell(r[k], i + 1, k, i === 0)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(t.head.length - 1)}${g.length}"/></worksheet>`; };
+  // a number keeps the look it was written with ($6,400, 3.7 kW, ~$1.2M, 45%) and is still a number to count with
+  const looks = [], look = (n, cents) => {
+    const q = (s) => (s ? `"${s.replace(/["\\]/g, "")}"` : ""), dec = Math.max(n.dec, cents && n.times === 1 ? 2 : 0), pct = /^\s*%$/.test(n.post), cash = n.pre || new RegExp(`^\\s?(?:${CASH})$`, "i").test(n.post);
+    const code = `${q(n.about + (n.pre && /[a-z]$/i.test(n.pre) ? `${n.pre} ` : n.pre))}${n.group || cash ? "#,##0" : "0"}${dec ? `.${"0".repeat(Math.min(dec, 8))}` : ""}${{ 1e3: ",", 1e6: ",,", 1e9: ",,," }[n.times] || ""}${pct ? "%" : q(n.post)}`;
+    if (code === "0") return 0;          // a plain number
+    if (!looks.includes(code)) looks.push(code);
+    return looks.indexOf(code) + 3;
+  };
+  const CODES = /\b(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version)\b/i;
+  const kinds = (t) => t.head.map((h, k) => { const c = t.rows.map((r) => written(r[k])).filter(Boolean); return { codes: CODES.test(one(h)), right: !CODES.test(one(h)) && c.length > t.rows.length / 2, cents: c.some((n) => n.dec === 2 && (n.pre || /[^\s\w%]/.test(n.post))) }; });
+  const cell = (c, r, k, h, kind, sums) => { const n = h || kind.codes ? null : written(c), ref = `${col(k)}${r}`; if (n && !/[<>±]/.test(n.about)) { const s = look(n, kind.cents && (n.pre || /[^\s\w%]/.test(n.post))); return `<c r="${ref}"${s ? ` s="${s}"` : ""}>${sums ? `<f>SUM(${col(k)}2:${col(k)}${r - 1})</f>` : ""}<v>${/%$/.test(n.post) ? Number((n.v / 100).toPrecision(15)) : n.v}</v></c>`; } return `<c r="${ref}" t="inlineStr"${h ? ` s="${kind.right ? 2 : 1}"` : ""}><is><t xml:space="preserve">${xml(c ?? "")}</t></is></c>`; };
+  // the last row is a total and really is the sum of the rows above: then it stays one when a number is changed
+  const adds = (t, k) => { const up = t.rows.slice(0, -1), last = t.rows[t.rows.length - 1]; if (up.length < 2 || !isTotal(last) || up.some(isTotal)) return false; const n = written(last[k]), v = up.map((r) => written(r[k])); return !!n && !n.about && v.every((x) => x && !x.about && (x.pre || x.post) === (n.pre || n.post)) && !/%$/.test(n.post) && Math.abs(v.reduce((a, x) => a + x.v, 0) - n.v) < 0.005; };
+  const page = (t) => { const g = [t.head, ...t.rows], what = kinds(t), wide = t.head.map((_, k) => Math.min(60, Math.max(9, ...g.map((r) => String(r[k] ?? "").length + 2)))); return `${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wide.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${g.map((r, i) => `<row r="${i + 1}">${t.head.map((_, k) => cell(r[k], i + 1, k, i === 0, what[k], i === g.length - 1 && adds(t, k))).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(t.head.length - 1)}${g.length}"/><pageSetup orientation="${wide.reduce((a, b) => a + b, 0) > 95 ? "landscape" : "portrait"}" fitToHeight="0"/></worksheet>`; };
   // Excel wants every sheet's name to be its own, 31 letters at most
   const name = (t) => { let s = sheet(t.title), n = 1; while (used.has(s.toLowerCase())) s = `${sheet(t.title).slice(0, 26)} ${++n}`; used.add(s.toLowerCase()); return s; };
-  const sign = (/[$€£¥]/.exec(all.flatMap((t) => t.rows).flat().join(" ")) || ["$"])[0], ids = all.map((_, i) => i + 1);
+  const ids = all.map((_, i) => i + 1), pages = Object.fromEntries(all.map((t, i) => [`xl/worksheets/sheet${i + 1}.xml`, page(t)]));
   return zip({
     "[Content_Types].xml": `${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ids.map((i) => `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
     "_rels/.rels": `${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="rId1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     "xl/workbook.xml": `${X}<workbook xmlns="${NS}/spreadsheetml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><sheets>${all.map((t, i) => `<sheet name="${xml(name(t))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
     "xl/_rels/workbook.xml.rels": `${X}<Relationships xmlns="${NS}/package/2006/relationships">${ids.map((i) => `<Relationship Id="rId${i}" Type="${NS}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId${ids.length + 1}" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
-    "xl/styles.xml": `${X}<styleSheet xmlns="${NS}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;${sign}&quot;#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE8D0"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf fontId="0"/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="10" applyNumberFormat="1"/><xf numFmtId="164" applyNumberFormat="1"/></cellXfs></styleSheet>`,
-    ...Object.fromEntries(all.map((t, i) => [`xl/worksheets/sheet${i + 1}.xml`, page(t)])),
+    "xl/styles.xml": `${X}<styleSheet xmlns="${NS}/spreadsheetml/2006/main">${looks.length ? `<numFmts count="${looks.length}">${looks.map((c, i) => `<numFmt numFmtId="${164 + i}" formatCode="${xml(c)}"/>`).join("")}</numFmts>` : ""}<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE8D0"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" applyFont="1"/></cellStyleXfs><cellXfs count="${looks.length + 3}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right"/></xf>${looks.map((_, i) => `<xf numFmtId="${164 + i}" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/>`).join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    ...pages,
   });
 }
 /** Bold, italic and code inside one line, as [{ t, b, i, c, href }] */
@@ -263,29 +282,40 @@ export function runs(s) {
   return out;
 }
 const lineText = (b) => String(b.raw ?? b.text ?? "").replace(/^\s*(?:#{1,6}\s+|[-*•·▪◦–]\s+|\d{1,3}[.)]\s+)/, "").replace(/^\s*(?:(?:[-*•]|\d+[.)])\s*)?(?:\[[ xX]?\]|[☐☑□▢])\s*/u, "").trim();
-/** Any marked text as a Word file */
-export function docxOf(title, md) {
+/** Any marked text as a Word file. parts: a whole chat instead, [{ who, mine, md }]: each turn under the name of who said
+ * it, the person's own words in a box */
+export function docxOf(title, md, parts = null) {
   const r = (x, more = "") => `<w:r><w:rPr>${x.b ? "<w:b/>" : ""}${x.i ? "<w:i/>" : ""}${x.c ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="20"/>' : ""}${more}</w:rPr><w:t xml:space="preserve">${xml(x.t)}</w:t></w:r>`;
-  const para = (s, style = "", ind = 0, lead = "") => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}${ind ? `<w:ind w:left="${ind}" w:hanging="${lead ? 320 : 0}"/>` : ""}</w:pPr>${lead ? `<w:r><w:t xml:space="preserve">${xml(lead)}</w:t></w:r><w:r><w:tab/></w:r>` : ""}${runs(s).map((x) => r(x)).join("")}</w:p>`;
-  const b = blocks(md), body = [], first = b[0];
+  const BOX = `<w:pBdr>${["top", "left", "bottom", "right"].map((k) => `<w:${k} w:val="single" w:sz="4" w:space="6" w:color="F3E3CC"/>`).join("")}</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="FBF3E6"/>`;
+  const para = (s, style = "", ind = 0, lead = "", box = "") => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ""}${box}${ind ? `<w:ind w:left="${ind}" w:hanging="${lead ? 320 : 0}"/>` : ""}</w:pPr>${lead ? `<w:r><w:t xml:space="preserve">${xml(lead)}</w:t></w:r><w:r><w:tab/></w:r>` : ""}${runs(s).map((x) => r(x)).join("")}</w:p>`;
+  const b = parts ? [] : blocks(md), body = [], first = b[0];
   if (title && !(first && first.type === "head" && flat(first.text) === title)) body.push(para(title, "Title"));
-  for (const x of b) {
-    if (x.type === "head") body.push(para(lineText(x).replace(/^\*\*(.*?)\*\*:?\s*$/, "$1"), x.level <= 2 ? "Heading1" : "Heading2"));
+  const put = (x) => {
+    if (x.type === "head") body.push(para(lineText(x).replace(/^\*\*(.*?)\*\*:?\s*$/, "$1"), x.level <= 2 && !parts ? "Heading1" : "Heading2"));
     else if (x.type === "item") body.push(para(lineText(x), "", x.deep ? 1000 : 500, x.n ? `${x.n}.` : "•"));
     else if (x.type === "check") body.push(para(lineText(x), "", 500, x.done ? "☑" : "☐"));
     else if (x.type === "text") body.push(para(x.text));
     else if (x.type === "code") for (const l of x.text.split("\n")) body.push(`<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${r({ t: l, c: 1 })}</w:p>`);
-    else if (x.type === "table") body.push(`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((k) => `<w:${k} w:val="single" w:sz="4" w:color="CCB9A0"/>`).join("")}</w:tblBorders></w:tblPr>${[x.head, ...x.rows].map((row, i) => `<w:tr>${x.head.map((_, k) => `<w:tc><w:tcPr>${i ? "" : '<w:shd w:val="clear" w:fill="FDE8D0"/>'}</w:tcPr><w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${r({ t: row[k] ?? "", b: !i })}</w:p></w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`);
+    else if (x.type === "table") body.push(`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((k) => `<w:${k} w:val="single" w:sz="4" w:color="CCB9A0"/>`).join("")}</w:tblBorders></w:tblPr><w:tblGrid>${x.head.map(() => `<w:gridCol w:w="${Math.floor(9640 / x.head.length)}"/>`).join("")}</w:tblGrid>${[x.head, ...x.rows].map((row, i) => `<w:tr>${x.head.map((_, k) => `<w:tc><w:tcPr>${i ? "" : '<w:shd w:val="clear" w:fill="FDE8D0"/>'}</w:tcPr><w:p><w:pPr><w:spacing w:after="40"/></w:pPr>${r({ t: row[k] ?? "", b: !i })}</w:p></w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`);
+  };
+  b.forEach(put);
+  for (const p of parts || []) {
+    body.push(para(p.who, "Who"));
+    if (p.mine) for (const l of String(p.md).split("\n").filter((s) => s.trim())) body.push(para(l.trim(), "", 0, "", BOX));
+    else blocks(p.md).forEach(put);
   }
   const st = (id, name, size, more = "") => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/>${more}</w:pPr><w:rPr><w:b/><w:sz w:val="${size}"/></w:rPr></w:style>`;
   return zip({
     "[Content_Types].xml": `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`,
     "_rels/.rels": `${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
     "word/_rels/document.xml.rels": `${X}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
-    "word/styles.xml": `${X}<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st("Title", "Title", 44)}${st("Heading1", "heading 1", 32)}${st("Heading2", "heading 2", 26)}</w:styles>`,
+    "word/styles.xml": `${X}<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st("Title", "Title", 44)}${st("Heading1", "heading 1", 32)}${st("Heading2", "heading 2", 26)}<w:style w:type="paragraph" w:styleId="Who"><w:name w:val="Who"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="100"/></w:pPr><w:rPr><w:b/><w:color w:val="9C4F12"/><w:sz w:val="21"/></w:rPr></w:style></w:styles>`,
     "word/document.xml": `${X}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1300" w:left="1300"/></w:sectPr></w:body></w:document>`,
   });
 }
+
+/** A whole chat as Markdown: { title, app, turns: [{ mine, md }] } */
+export const chatMd = (c) => `# ${one(c.title)}\n\n${c.turns.map((t) => `**${t.mine ? "You" : c.app}**\n\n${(t.mine ? String(t.md).split("\n").map((l) => `> ${l}`.trimEnd()).join("\n") : String(t.md)).trim()}`).join("\n\n---\n\n")}\n`;
 
 // ------------------------------------------------------------ marked text on the page, safely
 const inline = (s) => runs(s).map((x) => { const t = esc(x.t); return x.b ? `<b>${t}</b>` : x.i ? `<i>${t}</i>` : x.c ? `<code>${t}</code>` : x.href ? `<a href="${esc(x.href)}" target="_blank" rel="noopener noreferrer nofollow">${t}</a>` : t; }).join("");
@@ -325,7 +355,7 @@ export function pageOf(files) {
 }
 const EXT = { javascript: "js", js: "js", jsx: "jsx", typescript: "ts", ts: "ts", tsx: "tsx", python: "py", py: "py", html: "html", css: "css", sql: "sql", bash: "sh", sh: "sh", shell: "sh", powershell: "ps1", json: "json", yaml: "yml", yml: "yml", cpp: "cpp", "c++": "cpp", c: "c", csharp: "cs", cs: "cs", java: "java", php: "php", go: "go", rust: "rs", r: "R", vba: "bas", lua: "lua", kotlin: "kt", swift: "swift", dart: "dart", ruby: "rb", latex: "tex", tex: "tex", svg: "svg", xml: "xml", markdown: "md", md: "md", csv: "csv" };
 export const extOf = (lang) => EXT[String(lang || "").toLowerCase()] || "txt";
-export const fileName = (title, ext) => `${one(title).replace(/[^\p{L}\p{N} _-]+/gu, "").trim().slice(0, 60).trim() || "From RAMen Shelf"}.${ext}`;
+export const fileName = (title, ext) => `${[...one(title).replace(/[^\p{L}\p{N}\p{M} _'’&,()+.-]+/gu, " ").replace(/\s+/g, " ")].slice(0, 60).join("").replace(/^[.\s]+|[.\s]+$/g, "") || "From RAMen Shelf"}.${ext}`;
 
 // ------------------------------------------------------------ HTML back to marked text
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", deg: "°", times: "×", frac12: "½", frac14: "¼", frac34: "¾", eacute: "é", bull: "•" };

@@ -210,7 +210,7 @@ button.tick.on { color: #9a8474; } button.tick.on span { text-decoration: line-t
 .time { padding: 1px 8px 2px; border: 0; border-radius: 8px; background: #ffe3bf; color: #8a3f06; font: 720 1em/1.3 var(--font); } .time:hover { background: #ffd097; }
 
 /* cooking, one step at a time */
-.cook { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: #24120b; color: #fff3e2; }
+.sheet:has(> .cook) { background: #24120b; } .cook { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: #24120b; color: #fff3e2; }
 .cook-top, .cook-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; } .cook-top { font: 760 16px/1 var(--font); color: #f3c79d; } .cook .x { color: #f3c79d; } .cook .x:hover { background: #42241a; color: #fff; }
 .cook-in { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center; padding: 10px clamp(22px, 6vw, 70px); }
 .now { margin: 0; font: 760 clamp(26px, 3.8vw, 42px)/1.25 var(--font); letter-spacing: -.025em; } .now .time { background: var(--go); color: #1d0c02; } .uses { margin: 26px 0 0; color: #f3c79d; font-size: 18px; }
