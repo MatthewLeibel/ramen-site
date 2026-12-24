@@ -16,8 +16,10 @@ root.classList.toggle("no-stage", still); body.classList.toggle("calmed", calm);
 const parts = (s, d) => (s ? s.split(",").map(Number) : d);
 const scenes = [];
 /** box: what holds the canvas; leg: the stretch of scroll it belongs to (null for a band at the foot of a section) */
+// how far a picture is gone into at most: beyond this what stands in front gets ragged edges (looked at on every page, 24 Dec 2026)
+const DEEP = innerWidth < 561 ? .15 : .19;
 function scene(box, name, leg) {
-  const s = { box, name, leg, api: null, canvas: null, near: false, far: 0, dive: parts(box.dataset.dive, [leg ? .16 : .05])[0], from: parts(box.dataset.from, [0])[0], at: parts(box.dataset.at, [.5, 1]), eye: parts(box.dataset.eye, [.5, .62]) };
+  const s = { box, name, leg, api: null, canvas: null, near: false, far: 0, dive: Math.min(DEEP, parts(box.dataset.dive, [leg ? .16 : .05])[0]), from: Math.min(DEEP * .6, parts(box.dataset.from, [0])[0]), at: parts(box.dataset.at, [.5, 1]), eye: parts(box.dataset.eye, [.5, .62]) };
   scenes.push(s); return s;
 }
 for (const v of $$(".view[data-scene]")) scene(v, v.dataset.scene, v.closest(".leg"));
