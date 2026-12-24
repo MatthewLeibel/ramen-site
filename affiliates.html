@@ -22,173 +22,125 @@
 <link rel="canonical" href="https://getramenai.com/affiliates.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v4/street.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v4/street-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/demos.css">
 <style>
-  /* Affiliates page only: the hero over the night market, the warm terms section and the application form.
-     The shared look is in assets/site.css. */
-  .a-hero { text-align: center; padding-top: clamp(86px, 9vw, 132px); }
-  .a-hero h1 { margin: 18px auto 0; font-size: clamp(46px, 6.4vw, 88px); line-height: .95; letter-spacing: -0.052em;
-               text-shadow: var(--outline); }
-  .a-hero .lede { max-width: 56ch; color: #ece6f6; }
-  .a-hero .ticket i { font-style: normal; color: #b4520b; }
+.plain { max-width: 860px; margin: clamp(26px, 3vw, 44px) auto 0; padding: 0; list-style: none; } .plain li { padding: 15px 2px 15px 30px; border-top: 1px solid rgba(43, 20, 6, .2); color: #43210a; font-size: 17px; line-height: 1.5; position: relative; } .plain li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: var(--broth); } .plain li a { color: #b4520b; font-weight: 700; }
+.try .versus { padding: 26px 30px 30px; }
+.inst { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; overflow: hidden; } .inst video { display: block; width: 100%; height: 100%; object-fit: cover; background: #1a120d; } .inst > div { padding: 22px 22px 24px; border-left: 3px solid var(--ink); } .inst h3 { color: #2b1a10; font: 860 23px/1.1 var(--font); letter-spacing: -.045em; text-shadow: none; } .inst p { margin: 8px 0 16px; color: #6b4a33; font-size: 16px; }
+@media (max-width: 760px) { .inst { grid-template-columns: minmax(0, 1fr); } .inst > div { border-left: 0; border-top: 3px solid var(--ink); } }
 
-  .a-how .strip { margin-top: 64px; }
-  .a-how .strip b { font-size: clamp(44px, 7vw, 84px); }
-  .a-how .rows { margin-top: 64px; }
-  .a-how { padding-bottom: clamp(24px, 3vw, 40px); }          /* the same sky as the next section: one calm stretch */
-  .a-gets, .a-faq { padding-bottom: clamp(80px, 9vw, 128px); }
-  .a-gets .more { margin-top: 44px; }
-
-  .a-terms { padding-bottom: clamp(80px, 9vw, 120px); }
-  .a-terms .callouts { margin-top: 54px; }
-  .a-terms .callout.cream > img { width: 80px; height: 80px; }
-  .a-terms .fine { color: #6b3f19; margin-top: 38px; }
-
-  .a-apply .lede { max-width: 52ch; }
-  .apply { position: relative; max-width: 840px; margin: 50px auto 0; padding: 32px 32px 28px; border: 2.5px solid var(--ink);
-           border-radius: 26px; background: var(--cream); color: #2b1406; text-align: left;
-           box-shadow: 0 8px 0 var(--ink), 0 44px 90px -34px rgba(0, 0, 0, .7); }
-  .apply .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 22px; }
-  .apply label { display: flex; flex-direction: column; gap: 8px; color: #7a3d0f; font: 780 12.5px/1.3 var(--font);
-                 letter-spacing: .1em; text-transform: uppercase; }
-  .apply label .opt { color: #a0714a; font-weight: 650; letter-spacing: .02em; text-transform: none; }
-  .apply .wide { grid-column: 1 / -1; }
-  .apply input, .apply select, .apply textarea { width: 100%; min-width: 0; height: 50px; padding: 0 15px; border: 2px solid var(--ink);
-           border-radius: 13px; background: #fffaf3; color: #2b1406; font: 520 16.5px/1.35 var(--font); letter-spacing: -0.01em;
-           box-shadow: inset 0 2px 0 rgba(43, 20, 6, .06); transition: box-shadow .15s, background .15s; }
-  .apply select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
-           background: #fffaf3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23070a17' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 17px center / 14px 9px no-repeat; }
-  .apply textarea { height: auto; min-height: 112px; padding: 13px 15px; resize: vertical; }
-  .apply input::placeholder, .apply textarea::placeholder { color: #ad8a6c; }
-  .apply input:focus, .apply select:focus, .apply textarea:focus { outline: none; background-color: #fff; box-shadow: 0 0 0 4px rgba(242, 154, 67, .55); }
-  .apply .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
-  .apply .msg { margin: 0; flex: 1 1 260px; color: #5a3416; font-size: 15px; line-height: 1.5; }
-  .apply .msg a { color: #b4520b; }
-  .apply .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .apply .done { padding: 18px 6px 10px; text-align: center; }
-  .apply .done img { width: 104px; height: 104px; margin: 0 auto 8px; object-fit: contain; }
-  .apply .done h3 { color: #2b1406; font-size: 26px; letter-spacing: -0.03em; text-shadow: none; }
-  .apply .done p { margin: 8px auto 0; max-width: 46ch; color: #5a3416; }
-  .a-apply .after { margin-top: 30px; }
-
-  @media (max-width: 640px) {
-    .apply { padding: 24px 18px 22px; border-radius: 22px; }
-    .apply .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .apply .send .btn { width: 100%; }
-  }
-  @media (max-width: 560px) {
-    .a-hero h1 { font-size: 46px; }
-    .a-hero .ticket { row-gap: 4px; font-size: 15px; }
-    .a-hero .ticket i { display: none; }
-    .a-how .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-    .a-how .strip > div + div { border-top: 0; padding-top: 6px; }
-    .a-how .strip > div:nth-child(2n) { border-left: 1px solid var(--line); }
-    .a-how .strip b { font-size: 52px; }
-  }
+.leg.tall .try { position: relative; left: auto; bottom: auto; margin: 44px auto 0; translate: none; }
+.form { padding: clamp(20px, 3vw, 36px); text-align: left; } .apply .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; } .apply label { display: block; color: #2b1a10; font-weight: 720; font-size: 15.5px; letter-spacing: -.02em; } .apply .wide { grid-column: 1 / -1; } .apply .opt { color: #8b7363; font-weight: 560; } .apply :is(input, select, textarea) { display: block; width: 100%; height: 50px; margin-top: 6px; padding: 0 14px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; color: #2b1a10; font: 500 16px/1.4 var(--font); } .apply textarea { height: 104px; padding-top: 11px; resize: vertical; } .apply :is(input, select, textarea):focus { outline: none; box-shadow: 0 0 0 4px rgba(242, 154, 67, .5); } .apply ::placeholder { color: #a08a78; } .apply .hp { position: absolute; left: -9999px; }
+.apply .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; } .apply .msg { flex: 1 1 240px; margin: 0; color: #6b4a33; font-size: 15px; font-weight: 520; text-shadow: none; } .form a { color: #b4520b; font-weight: 700; } .form .done { text-align: center; padding: 18px 0; } .form .done img { width: 120px; } .form .done h3 { color: #2b1a10; font: 880 34px/1.1 var(--font); letter-spacing: -.05em; text-shadow: none; } .form .done p { color: #6b4a33; }
+@media (max-width: 640px) { .apply .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#terms">Terms</a>
-      <a href="#faq">Questions</a>
-      <a href="index.html">RAMen</a>
-      <a class="btn sm primary" href="#apply">Apply</a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="shelf/">Shelf</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
+      <a href="index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="scene a-hero" style="--sky:#46367d;--art:url(/assets/v2/market.jpg);--art-m:url(/assets/v2/market-m.jpg);--show:.74">
-  <div class="wrap">
-    <span class="kick rise"><i>✦</i> RAMen affiliate program <i>✦</i></span>
-    <h1 class="rise">Share RAMen.<br> <span class="shine">Earn half of every sale.</span></h1>
-    <p class="lede rise">For creators who cover AI. Your code gives 50% off RAMen Lifetime, you earn 50% of each sale, and you get a month of Pro free to try it.</p>
-    <div class="btns rise">
-      <a class="btn primary" href="#apply">Apply now</a>
-      <a class="btn line" href="#how">How it works</a>
+<section class="leg open " style="--sky:#392471;--long:66">
+  <div class="hold">
+    <div class="view" data-scene="v4/street" data-dive="0.28" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v4/street-m.jpg"><img src="assets/v4/street.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>Share RAMen.</span><span><em class="shine">Earn half.</em></span></h1>
+      <p>For creators who cover AI. Your code gives your people half off RAMen Lifetime, and half of what they pay is yours.</p>
+      <div class="btns"><a class="btn primary" href="#apply">Apply now</a><a class="btn line" href="#how">How it works</a></div>
     </div>
-    <div class="ticket rise"><span>Your audience pays <b>$39.50</b>, not $79</span><i>✦</i><span>You earn about <b>$19</b> a sale</span></div>
+    <div class="fly" data-deep="1.6" style="--l:5%;--t:40%;--ml:3%;--mt:54%;--d:0s" aria-hidden="true"><div class="memo" style="--c:#7fd8cf"><small><b>RAMen Lifetime</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">Today</span></small><span>You earned $19</span></div></div><div class="fly wide" data-deep="1.2" style="--l:82%;--t:32%;--ml:0;--mt:0;--d:-3s" aria-hidden="true"><div class="memo" style="--c:#7fd8cf"><small><b>RAMen Lifetime</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">Yesterday</span></small><span>You earned $19</span></div></div><div class="fly" data-deep="2.1" style="--l:78%;--t:60%;--ml:56%;--mt:59%;--d:-5s" aria-hidden="true"><div class="memo" style="--c:#7fd8cf"><small><b>RAMen Lifetime</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">Tuesday</span></small><span>You earned $19</span></div></div>
   </div>
 </section>
 
-<section class="scene a-how" id="how" style="--sky:#141b40;--show:0">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> How it works <i>✦</i></span>
-      <h2 class="rise">Four steps to <span class="shine">your first payout.</span></h2>
-      <p class="lede rise">Your code does the tracking, so there are no links to set up and nothing to add to your site.</p>
+<section class="leg has-try " id=earn style="--sky:#46367e;--long:86">
+  <div class="edge" style="--cf:#46367e;--cb:#6d5197;--cl:#7e72a5" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/market" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/market-m.jpg"><img src="assets/v2/market.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>What is it <span class="shine">worth to you?</span></h2>
     </div>
-    <div class="strip rise">
-      <div><b>50%</b><span>off RAMen Lifetime for your audience</span></div>
-      <div><b>50%</b><span>of every sale made with your code, for you</span></div>
-      <div><b>$0</b><span>to join, with a free month of Pro</span></div>
-      <div><b>∞</b><span>no time limit: every order with your code counts</span></div>
-    </div>
-    <ol class="rows">
-      <li class="rise"><img class="float" src="assets/v3/icons/scroll.webp" alt="" loading="lazy" onerror="this.remove()"><div><span class="n">STEP 01</span><h3>Apply</h3><p>Tell us where your audience is and the code you'd like.</p></div></li>
-      <li class="rise"><img class="float b" src="assets/v2/icons/free.webp" alt="" loading="lazy" onerror="this.remove()"><div><span class="n">STEP 02</span><h3>Get your code and a free month</h3><p>50% off for your audience, and a month of Pro free for you.</p></div></li>
-      <li class="rise"><img class="float c" src="assets/v3/icons/film.webp" alt="" loading="lazy" onerror="this.remove()"><div><span class="n">STEP 03</span><h3>Share it your way</h3><p>Any format earns the same. No script, no obligation.</p></div></li>
-      <li class="rise"><img class="float b" src="assets/v3/icons/party.webp" alt="" loading="lazy" onerror="this.remove()"><div><span class="n">STEP 04</span><h3>Get paid every month</h3><p>Half of every sale, by PayPal or e-transfer. A private page shows each one.</p></div></li>
-    </ol>
+    <div class="try" style=--wide:760px><div class="paper" data-demo="earn"></div></div>
   </div>
 </section>
 
-<section class="scene a-gets" style="--sky:#141b40;--show:0">
+<section class="calm " id=how style="--sky:#38296b">
+  <div class="edge" style="--cf:#38296b;--cb:#644889;--cl:#746997" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> What your audience gets <i>✦</i></span>
-      <h2 class="rise">One memory for <span class="shine">every AI they use.</span></h2>
-      <p class="lede rise">RAMen Lifetime is everything: Memory in Claude and ChatGPT, Endless for long chats, Detail Lock in Chrome, and Desktop for local AI. A good demo: tell Claude something, then ask ChatGPT.</p>
+    <h2 class="big-h">Four steps <span class="shine">to your first payout.</span></h2>
+    <div class="pins four">
+      <div class="pin"><small>First</small><h3>Apply</h3><p>Tell us where your audience is and the code you'd like.</p></div>
+      <div class="pin"><small>Then</small><h3>Get your code and a free month</h3><p>50% off for your audience, and a month of Pro free for you.</p></div>
+      <div class="pin"><small>Then</small><h3>Share it your way</h3><p>Any format earns the same. No script, no obligation.</p></div>
+      <div class="pin"><small>And then</small><h3>Get paid every month</h3><p>Half of every sale, by PayPal or e-transfer. A private page shows each one.</p></div>
     </div>
-    <div class="feats">
-      <div class="feat rise"><img class="float" src="assets/v2/icons/saved.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Chats that come back in seconds</h3><p>Every conversation is saved on the computer and comes back in seconds, even after a reboot, instead of being read again from the start.</p></div>
-      <div class="feat rise"><img class="float b" src="assets/v2/icons/reopen.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Learns while they sleep</h3><p>At the end of the day, their own model keeps notes of what they told it.</p></div>
-      <div class="feat rise"><img class="float c" src="assets/v2/icons/speed.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Fast on long chats</h3><p>Long chats and agent sessions stay fast, and many agents can share one GPU without reading their history again.</p></div>
-      <div class="feat rise"><img class="float b" src="assets/v2/icons/engine.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Models bigger than memory</h3><p>Mixture-of-experts models larger than the computer's memory still run, like gpt-oss 120B on a 16 GB Mac.</p></div>
-      <div class="feat rise"><img class="float" src="assets/v2/icons/apps.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Works with their apps</h3><p>Claude Code, Codex, Cline, Continue, Aider, OpenCode, Open WebUI and apps made for Ollama, with the models they already downloaded.</p></div>
-      <div class="feat rise"><img class="float c" src="assets/v2/icons/private.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Local chats stay local</h3><p>Chats with their own models stay on their computer unless they link it to their RAMen account, and it works offline. On Mac, Windows and Linux.</p></div>
-    </div>
-    <p class="fine center more rise">14-day trial of everything <i>✦</i> <a href="index.html#features">Everything RAMen does</a></p>
+    <p class="endline">Your code does the tracking, so there are no links to set up and nothing to add to your site.</p>
   </div>
 </section>
 
-<section class="scene a-terms light" id="terms" style="--sky:#f6c27e;--show:0">
+<section class="calm " style="--sky:#141b40">
+  <div class="edge" style="--cf:#141b40;--cb:#4a3e6b;--cl:#5a5f79" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> The terms <i>✦</i></span>
-      <h2 class="rise">The terms, <span class="shine">in plain words.</span></h2>
+    <h2 class="big-h">What your people <span class="shine">get.</span></h2>
+    <p class="below">RAMen Lifetime is everything, for good. A good demo: tell Claude something, then ask ChatGPT.</p>
+    <div class="pins ">
+      <div class="pin"><h3>One memory for every AI</h3><p>What they tell Claude, ChatGPT knows, with the day and their own words.</p></div>
+      <div class="pin"><h3>Long chats that go on</h3><p>Saved, and picked up in a fresh chat or another AI.</p></div>
+      <div class="pin"><h3>Details that hold</h3><p>Detail Lock in Chrome lists what they set and checks the answers.</p></div>
+      <div class="pin"><h3>Their own AI, faster</h3><p>On their computer, a long chat comes back in seconds, even after a restart. Many agents can share one GPU.</p></div>
+      <div class="pin"><h3>Models bigger than memory</h3><p>Like gpt-oss 120B on a 16 GB Mac.</p></div>
+      <div class="pin"><h3>Works with their tools</h3><p>Claude Code, Codex, Cline, Continue, Aider, OpenCode, Open WebUI and apps made for Ollama. Chats with their own models stay on their computer unless they link it.</p></div>
     </div>
-    <div class="callouts">
-      <div class="callout cream rise"><img src="assets/v2/icons/pro.webp" alt="" loading="lazy" onerror="this.remove()"><h3>50% of every sale</h3><p>Half of what your audience pays for RAMen Lifetime (Pro for life) with your code, before tax: about $19 a sale.</p></div>
-      <div class="callout cream rise"><img src="assets/v3/icons/scroll.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Tracked by your code</h3><p>No links, clicks or cookies to lose. Every order with your code counts, on any device, with no time limit.</p></div>
-      <div class="callout cream rise"><img src="assets/v3/icons/refund.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Paid every month</h3><p>By PayPal or e-transfer, no minimum. Refunded orders don't count.</p></div>
-      <div class="callout cream rise"><img src="assets/v2/icons/free.webp" alt="" loading="lazy" onerror="this.remove()"><h3>A free month of Pro</h3><p>A month of Pro free for you, to try everything before you share it.</p></div>
-      <div class="callout cream rise"><img src="assets/v3/icons/phone.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Your own page</h3><p>A private link shows your sales, earnings and payouts.</p></div>
-      <div class="callout cream rise"><img src="assets/v3/icons/shield.webp" alt="" loading="lazy" onerror="this.remove()"><h3>Fair play</h3><p>Say you earn from your code. No ads on the RAMen name, no coupon sites, no spam.</p></div>
-    </div>
-    <p class="fine center rise">If these terms ever change, you will hear from us by email 30 days before. What you have already earned is always paid.</p>
+    <div class="btns"><a class="btn line" href="features.html">Everything RAMen does</a></div>
   </div>
 </section>
 
-<section class="scene a-faq" id="faq" style="--sky:#141b40;--show:0">
+<section class="calm noon " id=terms>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Questions <i>✦</i></span>
-      <h2 class="rise">Good to know.</h2>
+    <h2 class="big-h">The terms, <span class="shine">in plain words.</span></h2>
+    <div class="pins ">
+      <div class="pin"><h3>50% of every sale</h3><p>Half of what your audience pays for RAMen Lifetime (Pro for life) with your code, before tax: about $19 a sale.</p></div>
+      <div class="pin"><h3>Tracked by your code</h3><p>No links, clicks or cookies to lose. Every order with your code counts, on any device, with no time limit.</p></div>
+      <div class="pin"><h3>Paid every month</h3><p>By PayPal or e-transfer, no minimum. Refunded orders don't count.</p></div>
+      <div class="pin"><h3>A free month of Pro</h3><p>To try everything before you share it.</p></div>
+      <div class="pin"><h3>Your own page</h3><p>A private link shows your sales, earnings and payouts.</p></div>
+      <div class="pin"><h3>Fair play</h3><p>Say you earn from your code. No ads on the RAMen name, no coupon sites, no spam.</p></div>
     </div>
+    <p class="endline">If these terms ever change, you will hear from us by email 30 days before. What you have already earned is always paid.</p>
+  </div>
+</section>
+
+<section class="calm noon flush" id=faq>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good to know.</h2>
     <div class="faq">
       <details><summary>Who can apply?</summary><p>Anyone who makes content about AI, coding or self-hosting. No minimum audience.</p></details>
       <details><summary>Do I have to make a whole video?</summary><p>No. Any format earns the same, and there's no script.</p></details>
@@ -197,19 +149,20 @@
       <details><summary>When and how do I get paid?</summary><p>Monthly, by PayPal or e-transfer, for sales older than 30 days (after the refund window has passed).</p></details>
       <details><summary>Do you also pay for sponsored videos?</summary><p>Not at the moment. For now the program is commission only.</p></details>
       <details><summary>What does my audience need?</summary><p>Claude, or ChatGPT on a paid plan, for the RAMen connector; Chrome on a computer for the add-on; and for RAMen Desktop, a Mac with Apple silicon, or a Windows or Linux PC.</p></details>
-      <details><summary>Who runs the program?</summary><p>RAMen is made by NEOTECH Inc. Questions about the program: <a href="mailto:support@getramenai.com">support@getramenai.com</a>.</p></details>
+      <details><summary>Who runs the program?</summary><p>RAMen is made by NEOTECH Inc. Questions about the program: <a href="mailto:support@getramenai.com?subject=RAMen%20affiliate%20program">support@getramenai.com</a>.</p></details>
     </div>
   </div>
 </section>
 
-<section class="scene a-apply" id="apply" style="--sky:#4e327f;--art:url(/assets/v2/rooftops.jpg);--art-m:url(/assets/v2/rooftops-m.jpg);--show:.6">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Apply <i>✦</i></span>
-      <h2 class="rise">Ready to <span class="shine">share RAMen?</span></h2>
-      <p class="lede rise">Tell us a little about where you share. We read every application and answer by email with your code and your free month.</p>
+<section class="leg has-try last tall" id=apply style="--sky:#4e327f;--long:90">
+  <div class="edge" style="--cf:#4e327f;--cb:#734e97;--cl:#8370a5" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/rooftops" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/rooftops-m.jpg"><img src="assets/v2/rooftops.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Ready to <span class="shine">share it?</span></h2>
+      <p>Tell us a little about where you share. We read every application and answer by email with your code and your free month.</p>
     </div>
-    <form class="apply rise" id="apply-form" novalidate>
+    <div class="try" style="--wide:860px"><div class="paper form"><form class="apply" id="apply-form" novalidate>
       <div class="grid">
         <label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Ada Byte"></label>
         <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
@@ -232,33 +185,24 @@
         <button class="btn primary" type="submit">Send my application</button>
         <p class="msg" role="status" aria-live="polite">Used only to answer you and run the program. <a href="privacy.html">Privacy</a></p>
       </div>
-    </form>
-    <p class="fine center after rise">Rather write? <a href="mailto:support@getramenai.com?subject=RAMen%20affiliate%20program">support@getramenai.com</a></p>
+    </form></div></div>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license).</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
-
-<script>
-  // fade sections in as they scroll into view (everything shows at once when motion is reduced)
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (e) { e.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 <script>
   // the application form: sent to the affiliate Worker (site/worker/partners.js), which keeps it for us to answer
   (function () {
@@ -289,8 +233,8 @@
     });
   })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="assets/seams.js" defer></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

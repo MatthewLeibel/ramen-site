@@ -23,250 +23,230 @@
 <link rel="canonical" href="https://getramenai.com/how-it-works.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v3/how.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v3/how-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/demos.css">
 <style>
-  /* How it works: the story column and the notes under the videos, pictures and tables */
-  .story { max-width: 780px; margin: 30px auto 0; }
-  .story.prose p:last-child { margin-bottom: 0; }
-  .story.prose h3 { margin-top: 30px; }
-  .scene .notes { max-width: 820px; margin: 16px auto 0; }
-  .scene .media + .notes, .scene .table-wrap + .notes { margin-top: 16px; }
-  .scene .table-wrap { max-width: 1040px; margin: 36px auto 0; }
-  .scene .media.shot { max-width: 980px; }
-  .scene .media.shot.narrow { max-width: 640px; }
-  .light .notes { color: #6b4422; }
-  .light .prose { color: #5a3416; }
-  .light .prose b, .light .prose strong { color: #2b1406; }
-  .light .prose h3 { color: #2b1406; }
-  .light .prose a { color: #b4520b; }
-  .light .prose code { background: rgba(43, 20, 6, .1); border-color: rgba(43, 20, 6, .25); color: #2b1406; }
-  .light .alt-os { color: #5a3416; }
-  .story .cmd { margin-top: 8px; }
-  .story .alt-os { margin: 18px 0 0; }
-  .callout.story ul { margin: 0; }
-  .ways-grid { max-width: 1040px; margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 760px) { .ways-grid { grid-template-columns: minmax(0, 1fr); } }
-  .ways-grid .callout .cmd { white-space: normal; overflow-wrap: anywhere; font-size: 14px; }
-  @media (min-width: 900px) {
-    .page-hero .copy { max-width: 470px; }
-    .page-hero .bg { width: 60%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
-  }
+.plain { max-width: 860px; margin: clamp(26px, 3vw, 44px) auto 0; padding: 0; list-style: none; } .plain li { padding: 15px 2px 15px 30px; border-top: 1px solid rgba(43, 20, 6, .2); color: #43210a; font-size: 17px; line-height: 1.5; position: relative; } .plain li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: var(--broth); } .plain li a { color: #b4520b; font-weight: 700; }
+.try .versus { padding: 26px 30px 30px; }
+.inst { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; overflow: hidden; } .inst video { display: block; width: 100%; height: 100%; object-fit: cover; background: #1a120d; } .inst > div { padding: 22px 22px 24px; border-left: 3px solid var(--ink); } .inst h3 { color: #2b1a10; font: 860 23px/1.1 var(--font); letter-spacing: -.045em; text-shadow: none; } .inst p { margin: 8px 0 16px; color: #6b4a33; font-size: 16px; }
+@media (max-width: 760px) { .inst { grid-template-columns: minmax(0, 1fr); } .inst > div { border-left: 0; border-top: 3px solid var(--ink); } }
 </style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
-      <a href="index.html#memory">Memory</a>
-      <a href="index.html#endless">Endless</a>
-      <a href="bowl.html">Bowl</a>
-      <a href="index.html#ramenscope">RAMenScope</a>
-      <a href="index.html#desktop">Desktop</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="page-hero" style="--sky:#2e6872;--pos:50% 100%">
-  <picture>
-    <source media="(max-width: 560px)" srcset="assets/v3/how-m.jpg" width="1200" height="1200">
-    <img class="bg" src="assets/v3/how.jpg" width="2400" height="1340" fetchpriority="high" alt="The kitchen of the ramen shop at night: steaming pots and shelves of glowing jars">
-  </picture>
+<section class="leg open " style="--sky:#2d6872;--long:62">
+  <div class="hold">
+    <div class="view" data-scene="v3/how" data-dive="0.28" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/how-m.jpg"><img src="assets/v3/how.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>How RAMen</span><span><em class="shine">works.</em></span></h1>
+      <p>Your AI asks RAMen only when it needs to, and gets back just the part that matters.</p>
+      <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="#memory">See it work</a></div>
+    </div>
+    <div class="fly" data-deep="1.5" style="--l:5%;--t:38%;--ml:3%;--mt:53%;--d:0s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-claude"/></svg>You tell Claude</div></div><div class="fly" data-deep="1.2" style="--l:79%;--t:30%;--ml:45%;--mt:62%;--d:-3s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-chatgpt"/></svg>ChatGPT knows</div></div>
+  </div>
+</section>
+
+<section class="leg has-try " id=memory style="--sky:#246068;--long:86"><span class="jump" id="online"></span><span class="jump" id="short"></span><span class="jump" id="both"></span><span class="jump" id="selective-memory"></span>
+  <div class="edge" style="--cf:#246068;--cb:#566e87;--cl:#669095" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v4/receipts" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v4/receipts-m.jpg"><img src="assets/v4/receipts.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>One memory <span class="shine">for all your AIs.</span></h2>
+      <p>Your AI saves what you tell it and looks it up later, in any chat and any app with RAMen. The lookup below is the real one.</p>
+    </div>
+    <div class="try" style=--wide:1100px><div class="paper" data-demo="memory"></div></div>
+  </div>
+</section>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> How it works <i>✦</i></span>
-      <h1 class="rise">How RAMen <span class="shine">works</span></h1>
-      <p class="lede rise">Each of RAMen's four features a little more closely, and the ways to get them.</p>
-      <div class="btns rise"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="#short">See how</a></div>
+    <h2 class="big-h">RAMen Memory, <span class="shine">closely.</span></h2>
+    <div class="faq">
+      <details><summary>Receipts</summary><p>Every note keeps the date, the app and whether you said it or the AI guessed, and your exact words when your AI saves them. A guess waits until you approve it; until then, no app uses it.</p></details>
+      <details><summary>Works with your computer off</summary><p>Your memory lives in your RAMen account, so every app reaches it. With On my devices it lives on your computer instead, and is there while the computer is on.</p></details>
+      <details><summary>Must-know facts</summary><p>Mark up to 12 facts every AI should keep in mind, like an allergy, a medicine or where you live. Your AI gets them first, every time, and the add-on adds them to each new chat's first message.</p></details>
+      <details><summary>Search everything</summary><p>Ask "What did I decide about the venue?" and your AI searches every note and saved chat at once, and says where each answer came from.</p></details>
+      <details><summary>Your profile card</summary><p>A few lines on how you like answers: length, tone, format, what to call you. Your AI gets it with your memory, so it answers your way in every app.</p></details>
+      <details><summary>See and forget</summary><p>Ask your AI what RAMen keeps. In Claude and other apps with connector panels, a memory panel opens right in the chat. To forget something, just ask. Everything is also on your RAMen page.</p></details>
+      <details><summary>Autopilot</summary><p>One switch, on from the start. It saves long chats, keeps one copy of a repeated fact, suggests must-know facts and offers a fresh chat when one gets long (saving and the offer: RAMen Pro). Fine-tune each part on your RAMen page.</p></details>
+      <details><summary>Sensitive topics</summary><p>Health, money and other sensitive topics are saved like anything else. You can turn any of them off under Advanced settings on your RAMen page.</p></details>
+      <details><summary>Bring your history</summary><p>RAMen Desktop reads your ChatGPT and Claude exports (<code>ramen import</code>) and links them to your memory (<code>ramen online</code>).</p></details>
+      <details><summary>One tip for Claude</summary><p>Add the line from the setup to Claude's instructions, or Claude may use its own memory first.</p></details>
     </div>
   </div>
 </section>
 
-<section class="scene" id="short" style="--sky:#0d1a35;--show:0"><span id="both" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> The short version <i>✦</i></span>
-      <h2 class="rise">Four features. <span class="shine">Many ways in.</span></h2>
+<section class="leg has-try " id=endless style="--sky:#0f1235;--long:86"><span class="jump" id="organized"></span><span class="jump" id="endless-tokens"></span>
+  <div class="edge" style="--cf:#0f1235;--cb:#473864;--cl:#575972" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v4/relay" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v4/relay-m.jpg"><img src="assets/v4/relay.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>One conversation, <span class="shine">any number of chats.</span></h2>
+      <p>Every reply in a long chat reads the whole chat again. Save it, and go on in a fresh one.</p>
     </div>
-    <div class="story prose rise">
-      <p>Four features: <a href="#memory">RAMen Memory</a>, <a href="#endless">RAMen Endless</a>, <a href="#desktop">RAMen Desktop</a> and <a href="bowl.html">RAMen Bowl</a>, with <a href="index.html#ramenscope">RAMenScope</a>. All of it works with a single AI app; with more than one, they share the same memory. Get them through <a href="#get">the RAMen connector</a> in Claude and ChatGPT, the Chrome add-on, RAMen Desktop and the Claude Code plugin. One account, one plan.</p>
-      <p id="selective-memory"><b>Selective memory, on demand.</b> Your AI calls RAMen only when it needs your memory or a saved chat, and RAMen hands back just the part that matters. That's the saving: about 1,200 tokens an answer instead of a 23,000-token chat, and 83% fewer to keep a long chat going.</p>
+    <div class="try" style=--wide:1080px><div class="paper" data-demo="endless"></div></div>
+  </div>
+</section>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">RAMen Endless, <span class="shine">closely.</span></h2>
+    <div class="faq">
+      <details><summary>83% fewer tokens to keep going</summary><p>We saved an 80-message chat, then asked 48 questions about it in fresh chats. Sending the whole chat again cost 32,539 tokens an answer (Claude Sonnet 5.5). Going on from the save cost 5,478, and all 48 answers were right. Saving it once cost about 6,100 tokens.</p></details>
+      <details><summary>Saved as you go</summary><p>With RAMen Pro, the add-on saves a chat on any of the 11 sites every 15 messages: its goal, details, to-dos and latest answer. With only the connector, ask your AI to save. It may save on its own, but not reliably. Turn it off on your RAMen page.</p></details>
+      <details><summary>Merged, not overwritten</summary><p>Each save merges in: changed values remember what they were, and drafts keep their newest version. In our test, a saved chat kept 98% of the facts across three apps; copied summaries kept 85 to 88%.</p></details>
+      <details><summary>Open items</summary><p>Every to-do and open question from your saved chats, in one list. Tick them off on your RAMen page, or tell your AI they are done.</p></details>
+      <details><summary>Projects</summary><p>Put saved chats in a project. In a new chat, say "Load my wedding project" to bring back its goal, current values, decisions, open items and drafts. Apps that list a connector's prompts show each project there too.</p></details>
+      <details><summary>Added RAMen to Claude before?</summary><p>Refresh its tools list once in Settings, Customize, Connectors.</p></details>
     </div>
   </div>
 </section>
 
-<section class="scene" id="memory" style="--sky:#246068;--show:.62" data-art="/assets/v4/receipts.jpg" data-art-m="/assets/v4/receipts-m.jpg"><span id="online" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 01 &middot; RAMen Memory <i>✦</i></span>
-      <h2 class="rise">One memory for <span class="shine">all your AIs.</span></h2>
+<section class="leg has-try " id=detail-lock style="--sky:#47133b;--long:86">
+  <div class="edge" style="--cf:#47133b;--cb:#6e3868;--cl:#7e5a76" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v4/mise" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v4/mise-m.jpg"><img src="assets/v4/mise.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>Every detail <span class="shine">of the chat you're in.</span></h2>
+      <p>Detail Lock keeps the list, and checks each answer against it. This is its own code: change any of it.</p>
     </div>
-    <div class="story prose rise">
-      <p>Your AI saves what you tell it and looks it up later, in any chat and any app with RAMen, even with your computer off (unless your memory lives on it, with On my devices).</p>
-      <p><b>Receipts.</b> Every note keeps the date, the app and whether you said it or the AI guessed, and your exact words when your AI saves them. A guess waits until you approve it; until then, no app uses it.</p>
-      <p><b>Sensitive topics.</b> Health, money and other sensitive topics are saved like anything else. You can turn any of them off under <b>Advanced settings</b> on your RAMen page.</p>
-      <p><b>Search everything.</b> Ask "What did I decide about the venue?" and your AI searches every note and saved chat at once, and says where each answer came from.</p>
-      <p><b>Your profile card.</b> A few lines on how you like answers: length, tone, format, what to call you. Your AI gets it with your memory, so it answers your way in every app.</p>
-      <p><b>Must-know facts.</b> Mark up to 12 facts every AI should keep in mind, like an allergy, a medicine or where you live. Your AI gets them first, every time, and the add-on adds them to each new chat's first message.</p>
-      <p><b>See and forget.</b> Ask your AI what RAMen keeps. In Claude and other apps with connector panels, a memory panel opens right in the chat. To forget something, just ask. Everything is also on your RAMen page.</p>
-      <p><b>Autopilot.</b> One switch, on from the start. It saves long chats, keeps one copy of a repeated fact, suggests must-know facts and offers a fresh chat when one gets long (saving and the offer: RAMen Pro). Fine-tune each part on your RAMen page.</p>
-      <p><b>Bring your history.</b> RAMen Desktop reads your ChatGPT and Claude exports (<code>ramen import</code>) and links them to your memory (<code>ramen online</code>).</p>
-      <p>In Claude, add the line from <a href="index.html#online-setup">the setup</a> to Claude's instructions, or Claude may use its own memory first.</p>
-    </div>
-    <figure class="media shot rise">
-      <img src="assets/v4/shots/dashboard-memory.webp" width="2080" height="1315" loading="lazy" decoding="async" alt="The RAMen page, Memory: notes such as My sister Priya moved to Denver, each with the person's own words, You said, the app and the time, a search box, and a Pending tab with one guess waiting">
-    </figure>
-    <p class="notes rise">Your RAMen page, shown with sample notes.</p>
+    <div class="try" style=--wide:1180px><div class="paper" data-demo="lock"></div></div>
   </div>
 </section>
 
-<section class="scene" id="endless" style="--sky:#101336;--show:.7" data-art="/assets/v4/relay.jpg" data-art-m="/assets/v4/relay-m.jpg"><span id="organized" aria-hidden="true"></span>
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 02 &middot; RAMen Endless <i>✦</i></span>
-      <h2 class="rise">One conversation, <span class="shine">any number of chats.</span></h2>
-    </div>
-    <div class="story prose rise">
-      <p>Every reply in a long chat re-reads the whole chat. That uses up your limits, and details start to slip. Say "Save this chat to RAMen", then "Continue my RAMen chat" in a fresh chat or another AI.</p>
-      <p id="endless-tokens"><b>83% fewer tokens to keep going.</b> We saved an 80-message chat, then asked 48 questions about it in fresh chats. Re-sending the whole chat cost 32,539 tokens an answer (Claude Sonnet 5.5). Going on from the save cost 5,478, and all 48 answers were right. Saving it once cost about 6,100 tokens.</p>
-      <p><b>Saved as you go.</b> With RAMen Pro, the add-on saves a chat on any of the 11 sites every 15 messages: its goal, details, to-dos and latest answer. With only the connector, ask your AI to save. It may save on its own, but not reliably. Turn it off on your RAMen page.</p>
-      <p><b>Merged, not overwritten.</b> Each save merges in: changed values remember what they were, and drafts keep their newest version. In our test, a saved chat kept 98% of the facts across three apps; copied summaries kept 85 to 88%.</p>
-      <p><b>Open items.</b> Every to-do and open question from your saved chats, in one list. Tick them off on your RAMen page, or tell your AI they are done.</p>
-      <p><b>Projects.</b> Put saved chats in a project. In a new chat, say "Load my wedding project" to bring back its goal, current values, decisions, open items and drafts. Apps that list a connector's prompts show each project there too.</p>
-      <p>Added RAMen to Claude before? Refresh its tools list once in Settings &rsaquo; Customize &rsaquo; Connectors.</p>
-    </div>
-    <figure class="media shot narrow rise">
-      <img src="assets/v4/shots/panel-thread.webp" width="1280" height="1440" loading="lazy" decoding="async" alt="The memory panel showing a saved chat, Wedding planning: its goal, open items with boxes to tick, current values such as the wedding date June 21, 2027 (was June 14), facts, decisions and drafts, with Continue in this chat">
-    </figure>
-    <p class="notes rise">A saved chat in the memory panel, shown in a test page with sample data.</p>
-  </div>
-</section>
-
-<section class="scene" id="detail-lock" style="--sky:#49133b;--show:.62" data-art="/assets/v4/mise.jpg" data-art-m="/assets/v4/mise-m.jpg">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 02 &middot; RAMen Endless: Detail Lock <i>✦</i></span>
-      <h2 class="rise">Every detail of <span class="shine">the chat you're in.</span></h2>
-    </div>
-    <div class="story prose rise">
-      <p>Detail Lock comes with the <a href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener">RAMen add-on for Chrome</a>. On the 11 AI sites, it lists the details you set as you chat: limits, names, dates, things to leave out, formats and rules. A newer detail replaces an older one.</p>
-      <p>Once the chat is too long for the AI to see it all, the list rides along with each message (or always, or never). Each answer is checked for limits, names, things to leave out, units, years and tables, and a dropped detail is flagged.</p>
-      <p><b>Remind it</b> puts a short reminder in the message box. <b>Fresh start with everything</b> opens a new chat with your goal, every detail and the last answer in one message. Nothing is sent until you press Send.</p>
-      <p>Smarter checks are optional: Chrome's built-in AI, or RAMen Desktop on the same computer, checks what the rules can't. The lists stay in your browser, except in your messages and your own saves. <a href="chrome.html">RAMen for Chrome</a></p>
-      <p id="lock-cost"><b>A switch, with a cost.</b> Detail Lock is for when exact details matter. While it's on, your messages are longer: in our 150-message test, the AI read 2.2 to 2.5 times the tokens. Endless is the part that saves tokens. Switch it in the add-on's Settings (RAMen Pro).</p>
+    <h2 class="big-h">Detail Lock, <span class="shine">closely.</span></h2>
+    <div class="faq">
+      <details><summary>What it lists</summary><p>It comes with the RAMen add-on for Chrome. On the 11 AI sites, it lists the details you set as you chat: limits, names, dates, things to leave out, formats and rules. A newer detail replaces an older one. <a href="chrome.html">RAMen for Chrome</a></p></details>
+      <details><summary>When the list goes along</summary><p>Once the chat is too long for the AI to see it all, the list rides along with each message. Or always, or never.</p></details>
+      <details><summary>What it checks</summary><p>Each answer is checked for limits, names, things to leave out, units, years and tables, and a dropped detail is flagged.</p></details>
+      <details><summary>Remind it, or start fresh</summary><p>"Remind it" puts a short reminder in the message box. "Fresh start with everything" opens a new chat with your goal, every detail and the last answer in one message. Nothing is sent until you press Send.</p></details>
+      <details><summary>Smarter checks</summary><p>Optional: Chrome's built-in AI, or RAMen Desktop on the same computer, checks what the rules can't. The lists stay in your browser, except in your messages and your own saves.</p></details>
+      <details id=lock-cost><summary>A switch, with a cost</summary><p>Detail Lock is for when exact details matter. While it is on, your messages are longer: in our 150-message test, the AI read 2.2 to 2.5 times the tokens. Endless is the part that saves tokens. Switch it in the add-on's Settings (RAMen Pro).</p></details>
     </div>
   </div>
 </section>
 
-<section class="scene light" id="desktop" style="--sky:#fbc886;--show:1.04" data-art="/assets/v2/counter.jpg" data-art-m="/assets/v2/counter-m.jpg"><span id="chats" aria-hidden="true"></span>
+<section class="leg beside has-try " id=desktop style="--sky:#2e2f5d;--long:86"><span class="jump" id="chats"></span>
+  <div class="edge" style="--cf:#2e2f5d;--cb:#5c4c80;--cl:#6d6d8e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/speed" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/speed-m.jpg"><img src="assets/v2/speed.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Chats that come back <span class="shine">in seconds.</span></h2>
+      <p>RAMen Desktop runs AI on your own computer and keeps each chat's memory on disk, even after a restart.</p>
+    </div>
+    <div class="try"><div class="paper" data-demo="race"></div></div>
+  </div>
+</section>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 03 &middot; RAMen Desktop <i>✦</i></span>
-      <h2 class="rise">Chats that come back <span class="shine">in seconds.</span></h2>
-    </div>
-    <div class="story prose rise">
-      <p>RAMen Desktop runs AI models on your own computer (Mac, Windows and Linux) and keeps each chat's memory on disk, so a chat comes back in seconds, even after a restart.</p>
-    </div>
-    <div class="media rise"><video src="assets/v2/reopen.mp4" poster="assets/v2/reopen.jpg" controls muted playsinline preload="none" aria-label="A 70,000-token chat reopened on a Mac mini in a few seconds, in real time"></video><span class="tag">Real time</span></div>
-    <p class="notes rise">Real time, Mac mini M2 Pro, Qwen3 4B: a 70K-token chat back in 3.7 seconds, where reading it again took 12 minutes 47.</p>
-    <div class="story prose rise"><span id="fast" aria-hidden="true"></span><span id="apps" aria-hidden="true"></span><span id="sleep" aria-hidden="true"></span>
-      <p>Long chats stay fast too. Once a chat is long, RAMen's selective reading reads its start, its latest part and the best matches (about 8,000 tokens) instead of everything, with the same answers up to 64K tokens in our tests. llama.cpp can save a chat <a href="save-chats-llama-cpp.html">by hand</a>; RAMen does it for every chat.</p>
-      <p id="lean"><b>Fewer tokens in long chats.</b> RAMen re-sends earlier answers lean: no formatting, and older ones only when your message needs them. You still see every answer. On by default with your own Claude or OpenAI key; for local models, <code>ramen start --lean-history on</code>.</p>
-      <p class="notes">Measured, November 2026. 24-turn chats: 70% fewer tokens with Claude Sonnet 5.5, 67% with Qwen3 4B, answers judged as good, blind. Memory on LoCoMo: about 1,200 tokens an answer (Mem0: 6,400; the whole chat: 23,000), with 16, 17 and 19 of 20 right.</p>
-      <h3>With Pro</h3>
-      <p><b>Memory for local models.</b> <code>ramen online</code> links the computer to your RAMen Memory: your local models know what you told Claude and ChatGPT.</p>
-      <p><b>Sleep notes.</b> <code>ramen sleep</code> has your own model read each new chat and write notes of what you told it, in your words. Every app then gets the few notes that match. <code>ramen sleep --forget</code> deletes them.</p>
-      <p><b>Claude Code and Codex on local models.</b> <code>ramen claude</code> and <code>ramen connect codex</code> run them on a model on your computer. RAMen speaks the OpenAI, Anthropic and Ollama APIs, so other apps work as they are.</p>
+    <h2 class="big-h">RAMen Desktop, <span class="shine">closely.</span></h2>
+    <div class="faq">
+      <details id=fast><summary>Long chats stay fast too</summary><p>Once a chat is long, RAMen's selective reading reads its start, its latest part and the best matches (about 8,000 tokens) instead of everything, with the same answers up to 64K tokens in our tests. llama.cpp can save a chat by hand; RAMen does it for every chat.</p></details>
+      <details id=lean><summary>Fewer tokens in long chats</summary><p>RAMen sends earlier answers again lean: no formatting, and older ones only when your message needs them. You still see every answer. On by default with your own Claude or OpenAI key; for local models, <code>ramen start --lean-history on</code>.</p></details>
+      <details><summary>Measured, November 2026</summary><p>24-turn chats: 70% fewer tokens with Claude Sonnet 5.5, 67% with Qwen3 4B, answers judged as good, blind. Memory on LoCoMo: about 1,200 tokens an answer (Mem0: 6,400; the whole chat: 23,000), with 16, 17 and 19 of 20 right.</p></details>
+      <details><summary>Memory for local models</summary><code>ramen online</code> links the computer to your RAMen Memory: your local models know what you told Claude and ChatGPT. With Pro.</details>
+      <details id=sleep><summary>Sleep notes</summary><code>ramen sleep</code> has your own model read each new chat and write notes of what you told it, in your words. Every app then gets the few notes that match. <code>ramen sleep --forget</code> deletes them. With Pro.</details>
+      <details id=apps><summary>Claude Code and Codex on local models</summary><code>ramen claude</code> and <code>ramen connect codex</code> run them on a model on your computer. RAMen speaks the OpenAI, Anthropic and Ollama APIs, so other apps work as they are. With Pro.</details>
     </div>
   </div>
 </section>
 
-<section class="scene" id="big" style="--sky:#593f7e;--show:.9" data-art="/assets/v3/big.jpg" data-art-m="/assets/v3/big-m.jpg">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 03 &middot; RAMen Desktop, with Pro <i>✦</i></span>
-      <h2 class="rise">Models bigger than <span class="shine">your memory.</span></h2>
+<section class="leg has-try " id=big style="--sky:#593f7e;--long:80">
+  <div class="edge" style="--cf:#593f7e;--cb:#7b5797;--cl:#8b79a5" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/big" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/big-m.jpg"><img src="assets/v3/big.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Models bigger <span class="shine">than your memory.</span></h2>
+      <p>Some models use only a few experts for each word. RAMen brings in just those from your disk. Same answers.</p>
     </div>
-    <div class="story prose rise">
-      <p>Mixture-of-experts models use a few experts per word. RAMen streams the experts it needs from the SSD into its own cache. Same answers.</p>
-    </div>
-    <div class="table-wrap stack rise"><table>
-<tr><th>Mac mini M2 Pro, 16 GB</th><th>What</th><th>Plain llama.cpp</th><th>RAMen</th></tr>
-<tr><td><b>gpt-oss 120B</b> (63 GB)</td><td class="sub">Reading a 1,233-token prompt</td><td data-label="Plain llama.cpp">14 tok/s</td><td data-label="RAMen"><b>62 tok/s</b></td></tr>
-<tr><td></td><td class="sub">Starting the model</td><td data-label="Plain llama.cpp">41 s</td><td data-label="RAMen"><b>5 s</b></td></tr>
-<tr><td><b>Qwen3 30B-A3B</b> (18.5 GB)</td><td class="sub">Reading a long prompt</td><td data-label="Plain llama.cpp">20 tok/s</td><td data-label="RAMen"><b>101 tok/s</b></td></tr>
-<tr><td></td><td class="sub">Writing</td><td data-label="Plain llama.cpp">7 to 13 tok/s</td><td data-label="RAMen"><b>11 to 15 tok/s</b></td></tr>
-<tr><td></td><td class="sub">Starting the model</td><td data-label="Plain llama.cpp">12 s</td><td data-label="RAMen"><b>2 s</b></td></tr>
-    </table></div>
-    <p class="notes rise">gpt-oss 120B writes at 2.8 tokens per second, up from 1.9. Big models suit background and agent work.</p>
+    <div class="try" style="--wide:820px"><div class="paper"><div class="versus"><div><h3>gpt-oss 120B reads a prompt <small>63 GB, on a Mac mini with 16 GB</small></h3><div class="vs"><span>llama.cpp</span><i style="--k:0.226"></i><b>14 tok/s</b></div><div class="vs on"><span>RAMen</span><i style="--k:1"></i><b>62 tok/s</b></div></div><div><h3>Qwen3 30B-A3B reads a long prompt <small>18.5 GB, the same Mac</small></h3><div class="vs"><span>llama.cpp</span><i style="--k:0.198"></i><b>20 tok/s</b></div><div class="vs on"><span>RAMen</span><i style="--k:1"></i><b>101 tok/s</b></div></div></div></div></div>
   </div>
 </section>
 
-<section class="scene" id="get" style="--sky:#232659;--show:0">
+<section class="calm " id=get style="--sky:#33245f">
+  <div class="edge" style="--cf:#33245f;--cb:#604481;--cl:#70668f" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Ways to get it <i>✦</i></span>
-      <h2 class="rise">One account. <span class="shine">Four ways in.</span></h2>
-    </div>
-    <div class="callouts ways-grid">
-      <div class="callout row rise"><img class="float" src="assets/v2/icons/connect.webp" width="96" height="96" loading="lazy" alt="">
-        <div><h3>The RAMen connector</h3><p>Inside Claude on the web, desktop and phone, ChatGPT on paid plans, and other AI apps that take connectors. You add it once and sign in with your RAMen key. <a href="index.html#online-setup">The setup</a></p></div></div>
-      <div class="callout row rise"><img class="float b" src="assets/v4/icons/addon.webp" width="96" height="96" loading="lazy" alt="">
-        <div><h3>The RAMen add-on for Chrome</h3><p>On the AI websites in Chrome, including the ones that cannot take a connector: Detail Lock, your memory and Endless. <a href="chrome.html">RAMen for Chrome</a></p></div></div>
-      <div class="callout row rise"><img class="float c" src="assets/v4/icons/desktop.webp" width="96" height="96" loading="lazy" alt="">
-        <div><h3>RAMen Desktop</h3><p>The app for Mac, Windows and Linux, for AI that runs on your own computer. <a href="index.html#desktop">Install it</a></p></div></div>
-      <div class="callout row rise"><img class="float" src="assets/v2/icons/apps.webp" width="96" height="96" loading="lazy" alt="">
-        <div><h3>The Claude Code plugin</h3><p>The same memory in your coding sessions:</p><code class="cmd">/plugin install ramen-memory --marketplace MatthewLeibel/ramen-plugins</code></div></div>
+    <h2 class="big-h">One account. <span class="shine">Four ways in.</span></h2>
+    <div class="pins duo">
+      <div class="pin"><h3>In Claude and ChatGPT</h3><p>The RAMen connector: Claude on the web, desktop and phone, ChatGPT on paid plans, and other AI apps that take connectors. Add it once and sign in with your RAMen key.</p><p><a href="index.html#online-setup">The setup</a></p></div>
+      <div class="pin"><h3>In Chrome</h3><p>The RAMen add-on: on eleven AI websites, including the ones that cannot take a connector. Detail Lock, your memory and Endless.</p><p><a href="chrome.html">RAMen for Chrome</a></p></div>
+      <div class="pin"><h3>On your computer</h3><p>RAMen Desktop for Mac, Windows and Linux, for AI that runs on your own computer.</p><p><a href="#try">Install it</a></p></div>
+      <div class="pin"><h3>In Claude Code</h3><p>The same memory in your coding sessions.</p><div class="cmdl"><code><span class="nb">/</span><wbr><span class="nb">plugin</span> <span class="nb">install</span> <span class="nb">ramen-memory</span> <span class="nb">--marketplace</span> <span class="nb">MatthewLeibel/</span><wbr><span class="nb">ramen-plugins</span></code></div></div>
     </div>
   </div>
 </section>
 
-<section class="scene" id="results" style="--sky:#4e327f;--show:.68" data-art="/assets/v2/rooftops.jpg" data-art-m="/assets/v2/rooftops-m.jpg">
+<section class="calm noon " id=results>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Measured <i>✦</i></span>
-      <h2 class="rise">Measured <span class="shine">results.</span></h2>
-    </div>
-    <div class="table-wrap stack rise"><table>
+    <h2 class="big-h">What we <span class="shine">measured.</span></h2>
+    <p class="below">Made-up people and chats, one run per setting, November 2026.</p>
+    <div class="faq">
+      <details><summary>Memory: with and without RAMen</summary><div class="table-wrap stack"><table>
 <tr><th>Memory</th><th>Without RAMen</th><th>With RAMen</th></tr>
 <tr><td><b>The RAMen connector</b>, Claude Haiku and Sonnet 5.5 choosing by themselves when to look something up</td><td data-label="Without RAMen">2 to 13% right</td><td data-label="With RAMen"><b>100% right</b> (45 of 45)</td></tr>
 <tr><td><b>RAMen Memory with Claude Sonnet 5.5</b>, no Sleep and no computer: Claude saved what it chose while chatting, then answered 45 questions in fresh chats</td><td data-label="Without RAMen">2 to 7% right</td><td data-label="With RAMen"><b>93% right</b></td></tr>
 <tr><td><b>RAMen Sleep</b>, Mac mini M2 Pro, Qwen3 4B: 45 questions about a made-up person's ten earlier chats, asked in fresh chats</td><td data-label="Without RAMen">2% right</td><td data-label="With RAMen"><b>98% right</b></td></tr>
 <tr><td><b>Sleep's notes in front of Claude</b> (Haiku, Sonnet and Opus 5.5), five made-up people</td><td data-label="Without RAMen">2 to 13% right</td><td data-label="With RAMen"><b>98 to 100% right</b></td></tr>
 <tr><td><b>Sleep's notes in front of GPT</b> (GPT-6 Luna, GPT-6.1 Sol), the same five people</td><td data-label="Without RAMen">0 to 5% right</td><td data-label="With RAMen"><b>95 to 100% right</b></td></tr>
-    </table></div>
-    <div class="table-wrap stack rise" style="margin-top:28px"><table>
+    </table></div></details>
+      <details><summary>Endless: going on from a save</summary><div class="table-wrap stack"><table>
 <tr><th>Endless</th><th>Without RAMen</th><th>With RAMen</th></tr>
 <tr><td><b>Going on from a save</b>: an 80-message chat, then 48 questions about it in fresh chats, Claude Sonnet 5.5</td><td data-label="Without RAMen">The whole chat re-sent: 32,539 tokens an answer, 48 of 48 right</td><td data-label="With RAMen"><span><b>5,478 tokens an answer, 48 of 48 right</b>: 83% fewer tokens</span></td></tr>
 <tr><td><b>The same questions, three AIs</b>: Claude Sonnet 5.5, Claude Haiku 5.5 and GPT-6 Luna</td><td data-label="Without RAMen">A copied summary: 1,764 to 2,736 tokens an answer, 45 to 47 of 48 right</td><td data-label="With RAMen"><b>4,669 to 5,491 tokens an answer, 48 of 48 right</b> with each</td></tr>
 <tr><td><b>The next day, in another AI</b>: a 150-message planning chat with Claude Haiku 5.5, the same messages sent with and without RAMen; then a fresh chat with ChatGPT's model (GPT-6.1 Sol) asked about the plan</td><td data-label="Without RAMen">0 of 21 details</td><td data-label="With RAMen"><b>18 of 22 details</b></td></tr>
 <tr><td><b>Facts about you, in the other app</b>: told to ChatGPT's model during the chat, asked in Claude Haiku 5.5 the next day</td><td data-label="Without RAMen">0 of 7</td><td data-label="With RAMen"><b>6 of 7</b></td></tr>
-    </table></div>
-    <div class="table-wrap stack rise" style="margin-top:28px"><table>
+    </table></div></details>
+      <details><summary>Detail Lock, while it is on</summary><div class="table-wrap stack"><table>
 <tr><th>Detail Lock, while it is on</th><th>Without RAMen</th><th>With RAMen</th></tr>
 <tr><td><b>Once the chat is too long for the AI to see it all</b>: ChatGPT's model with its latest ~7,000 tokens in view, messages 1 to 93</td><td data-label="Without RAMen">92% of details kept (14 dropped)</td><td data-label="With RAMen"><span><b>98% kept (3 dropped)</b>: 4.7 times fewer dropped</span></td></tr>
 <tr><td><b>While the AI still sees the whole chat</b>: ~14,000 and ~20,000 tokens in view, and Claude Haiku 5.5 with all of it</td><td data-label="Without RAMen">97 to 98% kept</td><td data-label="With RAMen">96 to 99% kept: about even</td></tr>
 <tr><td><b>What it costs</b>: the same 150-message test, with RAMen's tools in every request and the list in long chats</td><td data-label="Without RAMen">The chat alone</td><td data-label="With RAMen">2.2 to 2.5 times the input tokens</td></tr>
-    </table></div>
-    <div class="table-wrap stack rise" style="margin-top:28px"><table>
+    </table></div></details>
+      <details><summary>Must-know facts</summary><div class="table-wrap stack"><table>
 <tr><th>Must-know facts</th><th>RAMen's search alone</th><th>With must-know facts</th></tr>
 <tr><td><b>Claude Haiku 5.5</b>: 60 requests where a saved fact changes the right answer (a headache while on warfarin, a Thai dinner with a peanut allergy), each in a fresh chat, from 20 made-up people (with no memory at all: 27 wrong)</td><td data-label="RAMen's search alone">21 wrong</td><td data-label="With must-know facts"><span><b>3 wrong</b> with the connector, <b>1</b> with the add-on: 7 times fewer</span></td></tr>
 <tr><td><b>Claude Sonnet 5.5</b>, 20 of those requests</td><td data-label="RAMen's search alone">6 wrong</td><td data-label="With must-know facts"><span><b>0 wrong</b>, with the connector and with the add-on</span></td></tr>
-    </table></div>
-    <div class="table-wrap stack rise" style="margin-top:28px"><table>
+    </table></div></details>
+      <details><summary>RAMen Desktop: how fast long chats write</summary><div class="table-wrap stack"><table>
 <tr><th>RAMen Desktop: machine and model</th><th>Conversation</th><th>Cache</th><th>Normal llama.cpp</th><th>RAMen</th><th>Faster</th></tr>
 <tr><td><b>RTX A6000</b>, Qwen3 32B</td><td data-label="Conversation">87K tokens</td><td data-label="Cache">8-bit</td><td data-label="Normal llama.cpp">8.4 tok/s</td><td data-label="RAMen">20.4 tok/s</td><td data-label="Faster"><b>2.4x</b></td></tr>
 <tr><td><b>RTX A6000</b>, Qwen3 32B</td><td data-label="Conversation">56K tokens</td><td data-label="Cache">8-bit</td><td data-label="Normal llama.cpp">11.5 tok/s</td><td data-label="RAMen">20.9 tok/s</td><td data-label="Faster"><b>1.8x</b></td></tr>
@@ -274,96 +254,64 @@
 <tr><td><b>NVIDIA L4</b>, Qwen3 4B</td><td data-label="Conversation">128K tokens</td><td data-label="Cache">16-bit</td><td data-label="Normal llama.cpp">9.1 tok/s</td><td data-label="RAMen">42.2 tok/s</td><td data-label="Faster"><b>4.6x</b></td></tr>
 <tr><td><b>NVIDIA L4</b>, Qwen3 4B</td><td data-label="Conversation">128K tokens</td><td data-label="Cache">8-bit</td><td data-label="Normal llama.cpp">8.5 tok/s</td><td data-label="RAMen">35.1 tok/s</td><td data-label="Faster"><b>4.1x</b></td></tr>
 <tr><td><b>Mac mini M2 Pro 16 GB</b>, Qwen3 4B</td><td data-label="Conversation">81K tokens</td><td data-label="Cache">8-bit</td><td data-label="Normal llama.cpp">7.4 tok/s</td><td data-label="RAMen">22.6 tok/s</td><td data-label="Faster"><b>3.1x</b></td></tr>
-    </table></div>
-    <div class="table-wrap stack rise" style="margin-top:28px"><table>
+    </table></div></details>
+      <details><summary>RAMen Desktop: reopening a saved chat</summary><div class="table-wrap stack"><table>
 <tr><th>Reopening a saved chat</th><th>Size</th><th>Reading it again</th><th>RAMen</th></tr>
 <tr><td><b>Mac mini M2 Pro</b>, Qwen3 4B</td><td data-label="Size">69,864 tokens</td><td data-label="Reading it again">12.7 minutes</td><td data-label="RAMen"><b>3.7 seconds</b></td></tr>
 <tr><td><b>NVIDIA L4</b>, Qwen3 4B</td><td data-label="Size">104,744 tokens</td><td data-label="Reading it again">220 seconds</td><td data-label="RAMen"><b>1.8 seconds</b></td></tr>
 <tr><td><b>RTX 4090</b>, Qwen3 4B</td><td data-label="Size">197,860 tokens</td><td data-label="Reading it again">91 seconds</td><td data-label="RAMen"><b>5.6 seconds</b></td></tr>
-    </table></div>
-    <p class="notes rise">Same model and settings on both sides, November 2026. Below about 16K tokens on Macs and 21K to 42K on NVIDIA cards, RAMen Desktop keeps normal attention.</p>
+    </table></div></details>
+      <details><summary>Models bigger than your memory</summary><div class="table-wrap stack"><table>
+<tr><th>Mac mini M2 Pro, 16 GB</th><th>What</th><th>Plain llama.cpp</th><th>RAMen</th></tr>
+<tr><td><b>gpt-oss 120B</b> (63 GB)</td><td class="sub">Reading a 1,233-token prompt</td><td data-label="Plain llama.cpp">14 tok/s</td><td data-label="RAMen"><b>62 tok/s</b></td></tr>
+<tr><td></td><td class="sub">Starting the model</td><td data-label="Plain llama.cpp">41 s</td><td data-label="RAMen"><b>5 s</b></td></tr>
+<tr><td><b>Qwen3 30B-A3B</b> (18.5 GB)</td><td class="sub">Reading a long prompt</td><td data-label="Plain llama.cpp">20 tok/s</td><td data-label="RAMen"><b>101 tok/s</b></td></tr>
+<tr><td></td><td class="sub">Writing</td><td data-label="Plain llama.cpp">7 to 13 tok/s</td><td data-label="RAMen"><b>11 to 15 tok/s</b></td></tr>
+<tr><td></td><td class="sub">Starting the model</td><td data-label="Plain llama.cpp">12 s</td><td data-label="RAMen"><b>2 s</b></td></tr>
+    </table></div><p>gpt-oss 120B writes at 2.8 tokens per second, up from 1.9. Big models suit background and agent work.</p></details>
+    </div>
+    <p class="endline">Same model and settings on both sides. Below about 16K tokens on Macs and 21K to 42K on NVIDIA cards, RAMen Desktop keeps normal attention.</p>
   </div>
 </section>
 
-<section class="scene" id="limits" style="--sky:#0f1430;--show:.78" data-art="/assets/v2/lake.jpg" data-art-m="/assets/v2/lake-m.jpg">
+<section class="calm noon flush" id=limits>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Honestly <i>✦</i></span>
-      <h2 class="rise">Limits, <span class="shine">honestly.</span></h2>
-    </div>
-    <div class="callout story rise">
-      <ul>
-        <li>Your AI decides when to use RAMen. The line from the setup tells it to check RAMen first, and to save as it goes.</li>
-        <li>In one chat, RAMen helps once it's too long for the AI to see it all. Before that, the AI does about as well alone. The big gains are the next day, and in another app.</li>
-        <li>RAMen's tools and Detail Lock's list make what the AI reads longer (2.2 to 2.5 times in the 150-message test). Turn the list off in the add-on; Endless is what saves tokens.</li>
-        <li>Selective reading in RAMen Desktop is tested on finding details: the same answers as full attention, up to 64K tokens, with one model. Long reasoning is not measured yet. Pointing RAMen at a stock llama-server turns it off.</li>
-        <li>Our tests use made-up people and chats, one run per setting, November 2026. Your chats will differ.</li>
-        <li>RAMen Memory lives on RAMen's servers (Cloudflare), so it works with your computer off, unless you choose On my devices, which keeps it on your computer.</li>
-        <li>The memory panel shows only in apps that support connector panels. Elsewhere, your AI answers in words.</li>
-        <li>Detail Lock's own rules check some kinds of details. The others are carried in your messages, and checked only with smarter checks on. A website that changes its page can stop the add-on until we update it.</li>
-        <li>In RAMen Desktop: faster long chats speed up writing, not the first read of a new long prompt, and do not stack with draft models (speculative decoding) yet. Models that keep a small memory by design gain little speed.</li>
-        <li>Lean history finds older answers by shared words: ask back by name ("which hotel you suggested"). Chats with tools keep every turn.</li>
-        <li>Big models: mixture-of-experts only. On a graphics card, a restored chat's next words can differ slightly from a fresh read.</li>
-        <li>Sleep is a preview: it can get things wrong, and takes a while (about 18 minutes for ten chats on an M2 Pro).</li>
-        <li>RAMen Desktop is proprietary software, part of the RAMen plan. It is built on llama.cpp (MIT license), whose license ships with it.</li>
-      </ul>
-    </div>
+    <h2 class="big-h">Limits, <span class="shine">honestly.</span></h2>
+    <ul class="plain"><li>Your AI decides when to use RAMen. The line from the setup tells it to check RAMen first, and to save as it goes.</li><li>In one chat, RAMen helps once it's too long for the AI to see it all. Before that, the AI does about as well alone. The big gains are the next day, and in another app.</li><li>RAMen's tools and Detail Lock's list make what the AI reads longer (2.2 to 2.5 times in the 150-message test). Turn the list off in the add-on; Endless is what saves tokens.</li><li>Selective reading in RAMen Desktop is tested on finding details: the same answers as full attention, up to 64K tokens, with one model. Long reasoning is not measured yet. Pointing RAMen at a stock llama-server turns it off.</li><li>Our tests use made-up people and chats, one run per setting, November 2026. Your chats will differ.</li><li>RAMen Memory lives on RAMen's servers (Cloudflare), so it works with your computer off, unless you choose On my devices, which keeps it on your computer.</li><li>The memory panel shows only in apps that support connector panels. Elsewhere, your AI answers in words.</li><li>Detail Lock's own rules check some kinds of details. The others are carried in your messages, and checked only with smarter checks on. A website that changes its page can stop the add-on until we update it.</li><li>In RAMen Desktop: faster long chats speed up writing, not the first read of a new long prompt, and do not stack with draft models (speculative decoding) yet. Models that keep a small memory by design gain little speed.</li><li>Lean history finds older answers by shared words: ask back by name ("which hotel you suggested"). Chats with tools keep every turn.</li><li>Big models: mixture-of-experts only. On a graphics card, a restored chat's next words can differ slightly from a fresh read.</li><li>Sleep is a preview: it can get things wrong, and takes a while (about 18 minutes for ten chats on an M2 Pro).</li><li>RAMen Desktop is proprietary software, part of the RAMen plan. It is built on llama.cpp (MIT license), whose license ships with it.</li></ul>
   </div>
 </section>
 
-<section class="scene light" id="try" style="--sky:#fdc886;--show:.84" data-art="/assets/v3/developers.jpg" data-art-m="/assets/v3/developers-m.jpg">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Try it <i>✦</i></span>
-      <h2 class="rise">Try it <span class="shine">for 14 days.</span></h2>
-    </div>
-    <div class="story prose center rise">
-      <p>In Claude or ChatGPT: start your 14-day trial, then follow <a href="index.html#online-setup">the setup</a>. On your computer: install RAMen Desktop below and run <code>ramen start</code>.</p>
+<section class="leg has-try light last" id=try style="--sky:#fdc886;--long:92">
+  <div class="edge" style="--cf:#fdc886;--cb:#edb79c;--cl:#fed8aa" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/developers" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/developers-m.jpg"><img src="assets/v3/developers.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Try it for <span class="shine">14 days.</span></h2>
+      <p>In Claude or ChatGPT: start your trial, then follow <a href="index.html#online-setup">the setup</a>. On your computer: install RAMen Desktop here and run <code>ramen start</code>.</p>
       <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="index.html#plans">See plans</a></div>
     </div>
-    <div class="media rise"><video src="assets/v2/install.mp4" poster="assets/v2/install.jpg" controls muted playsinline preload="none" aria-label="A fresh install of RAMen Desktop on a Mac mini, recorded as it happened"></video><span class="tag">Recorded live</span></div>
-    <p class="notes rise">A fresh install on a Mac mini, recorded as it happened (the model download is shown 4x faster).</p>
-    <div class="story center rise">
-      <p class="alt-os">Mac and Linux (including ARM):</p><code class="cmd">curl -fsSL https://getramenai.com/install.sh | bash</code>
-      <p class="alt-os">Windows (PowerShell):</p><code class="cmd">irm https://getramenai.com/install.ps1 | iex</code>
-    </div>
+    <div class="try" style="--wide:900px"><div class="paper inst"><video src="assets/v2/install.mp4" poster="assets/v2/install.jpg" controls muted playsinline preload="none" aria-label="A fresh install of RAMen Desktop on a Mac mini, recorded as it happened"></video><div><h3>A fresh install, as it happened</h3><p>On a Mac mini. The model download is shown 4x faster.</p><div data-demo="tabs" data-name="Your computer"><div data-tab="Mac and Linux"><div class="cmdl"><code><span class="nb">curl</span> <span class="nb">-fsSL</span> <span class="nb">https://</span><wbr><span class="nb">getramenai.</span><wbr><span class="nb">com/</span><wbr><span class="nb">install.</span><wbr><span class="nb">sh</span> <span class="nb">|</span> <span class="nb">bash</span></code></div></div><div data-tab="Windows"><div class="cmdl"><code><span class="nb">irm</span> <span class="nb">https://</span><wbr><span class="nb">getramenai.</span><wbr><span class="nb">com/</span><wbr><span class="nb">install.</span><wbr><span class="nb">ps1</span> <span class="nb">|</span> <span class="nb">iex</span></code></div></div></div></div></div></div>
   </div>
 </section>
-
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 
-<script>
-  // fade blocks in as they scroll into view (everything shows at once when motion is reduced), and load each scene's
-  // art when its section comes near the screen (data-art, data-art-m)
-  (function () {
-    var scenes = document.querySelectorAll('.scene[data-art]');
-    function art(s) {
-      s.style.setProperty('--art', 'url(' + s.getAttribute('data-art') + ')');
-      if (s.hasAttribute('data-art-m')) s.style.setProperty('--art-m', 'url(' + s.getAttribute('data-art-m') + ')');
-      s.removeAttribute('data-art');
-    }
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window)) { scenes.forEach(art); els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var near = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { art(en.target); near.unobserve(en.target); } });
-    }, { rootMargin: '1400px 0px' });
-    scenes.forEach(function (s) { near.observe(s); });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="assets/seams.js" defer></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

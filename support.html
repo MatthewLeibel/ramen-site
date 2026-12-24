@@ -22,143 +22,121 @@
 <link rel="canonical" href="https://getramenai.com/support.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v4/relay.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v4/relay-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/text.css">
+<style>
+.scanbox { background: none; --sky: transparent; }
+</style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
-      <a href="index.html#memory">Memory</a>
-      <a href="index.html#endless">Endless</a>
-      <a href="bowl.html">Bowl</a>
-      <a href="index.html#ramenscope">RAMenScope</a>
-      <a href="index.html#desktop">Desktop</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="page-hero" style="--sky:#151839">
-  <picture>
-    <source media="(max-width: 560px)" srcset="assets/v3/docs-m.jpg">
-    <img class="bg" src="assets/v3/docs.jpg" width="2400" height="1340" alt="" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> Help <i>✦</i></span>
-      <h1 class="rise">RAMen <span class="shine">Support</span></h1>
-      <p class="lede rise">Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>, or ask on <a href="#discord">our Discord</a>. A real person answers both.</p>
+<section class="leg open brief" style="--sky:#0f1235;--long:26">
+  <div class="hold">
+    <div class="view" data-scene="v4/relay" data-dive="0.24" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v4/relay-m.jpg"><img src="assets/v4/relay.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>RAMen</span><span><em class="shine">Support</em></span></h1>
+      <p>Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>, or ask on <a href="#discord">our Discord</a>. A real person answers both.</p>
+      <div class="btns"><a class="btn primary" href="#fix">Find a quick fix</a><a class="btn line" href="mailto:support@getramenai.com">Write to us</a></div>
     </div>
+    <div class="fly" data-deep="1.6" style="--l:5%;--t:38%;--ml:3%;--mt:50%;--d:0s" aria-hidden="true"><div class="memo" style="--c:#ffb46a"><small><b>You</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">in any app</span></small><span>ChatGPT doesn't see my notes</span></div></div><div class="fly wide" data-deep="1.2" style="--l:79%;--t:34%;--ml:0;--mt:0;--d:-3s" aria-hidden="true"><div class="memo" style="--c:#7fd8cf"><small><b>A real person</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">answers</span></small><span>Refresh RAMen's tools once</span></div></div>
   </div>
 </section>
-<section class="scene" style="--sky:#0f1430;--art:url(/assets/v2/lake.jpg);--art-m:url(/assets/v2/lake-m.jpg);--show:.75">
-  <div class="wrap read">
-    <article class="prose">
-<h2 id="reach">Two ways to reach us</h2>
-<p>Email <a href="mailto:support@getramenai.com">support@getramenai.com</a>, or ask in #support on the RAMen Discord. Please don't send your license key: your email is enough.</p>
-<div class="qr-card qr-discord rise" id="discord">
-  <div class="qr-code"><img src="assets/qr/qr-discord.svg" width="104" height="104" loading="lazy" alt="QR code that opens the RAMen Discord invite"><span class="qr-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span></div>
-  <div><p class="qr-t">Get help on Discord</p><p class="qr-s"><span class="qr-desk">Scan the code to open it in the Discord app on your phone. </span>Ask in #support: a real person answers, and so do others who use RAMen.</p><a class="btn sm" href="https://discord.gg/UZbzwWvxcv" rel="noopener">Join the Discord</a></div>
-</div>
 
-<h2 id="fix">Fix it yourself</h2>
-<p>Most problems have a quick fix. Find what you see below. Is RAMen itself down? The <a href="status.html">status page</a> says.</p>
-
-<h3 id="connect">Connecting Claude or ChatGPT</h3>
-<p>Step by step, with everything to copy: <a href="claude/">RAMen in Claude</a>, <a href="chatgpt/">RAMen in ChatGPT</a> (paid plans) and <a href="developers.html#editors">other apps</a>. When asked to sign in, paste your RAMen key.</p>
-
-<h3 id="key-refused">"Could not connect" when you sign in</h3>
-<ul>
+<section class="calm noon " id=fix>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Fix it yourself</h2>
+    <p class="below">Most problems have a quick fix. Find what you see below. Is RAMen itself down? The <a href="status.html">status page</a> says.</p>
+    <label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" placeholder="Type what you see" aria-label="Type what you see" autocomplete="off" spellcheck="false"></label>
+    <div class="topics">
+      <details id="connect"><summary>Connecting Claude or ChatGPT</summary><div><p>Step by step, with everything to copy: <a href="claude/">RAMen in Claude</a>, <a href="chatgpt/">RAMen in ChatGPT</a> (paid plans) and <a href="developers.html#editors">other apps</a>. When asked to sign in, paste your RAMen key.</p></div></details>
+      <details id="key-refused"><summary>"Could not connect" when you sign in</summary><div><ul>
 <li><strong>"That license key was not found, or its plan has ended":</strong> copy the key again from your Polar email (it starts with <code>RAMEN-</code>); stray quotes or spaces are fine. Plan ended? <a href="index.html#plans">RAMen Free</a> with the same email keeps your memory.</li>
 <li><strong>"Too many tries":</strong> wait fifteen minutes, then connect again from the app.</li>
 <li><strong>"Busy right now":</strong> new sign-ins are paused for a while. Apps you already connected keep working. Try again in an hour.</li>
 <li><strong>"Not connected: RAMen Free connects up to 2 apps":</strong> disconnect one on <a href="https://ramen-online.matthewsleibel.workers.dev/app">your RAMen page</a> (Connections), then connect again.</li>
-</ul>
-
-<h3 id="used-before">"You have used RAMen before"</h3>
-<p>Your email already has a RAMen memory. Paste the key you used before (in your earlier Polar email or your <a href="https://polar.sh/ramen/portal">customer portal</a>) to keep it, or start fresh. RAMen asks because families and teams can share an email.</p>
-
-<h3 id="not-using">Your AI does not use RAMen</h3>
-<ul>
+</ul></div></details>
+      <details id="used-before"><summary>"You have used RAMen before"</summary><div><p>Your email already has a RAMen memory. Paste the key you used before (in your earlier Polar email or your <a href="https://polar.sh/ramen/portal">customer portal</a>) to keep it, or start fresh. RAMen asks because families and teams can share an email.</p></div></details>
+      <details id="not-using"><summary>Your AI does not use RAMen</summary><div><ul>
 <li>Add the one line from the setup page to your app's instructions (Claude: Settings &rsaquo; Your Claude &rsaquo; Instructions; ChatGPT: Custom instructions). It tells your AI to use RAMen.</li>
 <li>In Claude, check that RAMen is switched on for the chat, in the chat box's tools menu.</li>
 <li><strong>ChatGPT shows fewer than 7 RAMen tools?</strong> It keeps the list from the day you added RAMen. Refresh RAMen in ChatGPT's settings. Your memory stays.</li>
 <li>You can always ask in plain words: "Check RAMen for my dentist" or "Save this to RAMen".</li>
-</ul>
-
-<h3 id="not-found">RAMen did not find something you told it</h3>
-<ul>
+</ul></div></details>
+      <details id="not-found"><summary>RAMen did not find something you told it</summary><div><ul>
 <li>Look on <a href="https://ramen-online.matthewsleibel.workers.dev/app">your RAMen page</a> under Notes (search it). If an AI only guessed it, it waits for your OK under Pending.</li>
 <li>Ask in other words, or name the chat it came from: "What did we decide in the wedding chat?"</li>
 <li>If you turned a sensitive topic off (Settings, Advanced), RAMen does not save new notes about it.</li>
-</ul>
+</ul></div></details>
+      <details id="long-chats"><summary>Going on with a long chat</summary><div><p>In the long chat, say "Save this chat to RAMen". In a fresh chat or another AI, say "Continue my RAMen chat" and its name.</p></div></details>
+      <details id="free-limits"><summary>"Not saved" on RAMen Free</summary><div><p>RAMen Free keeps 50 notes, 3 must-know facts, 3 chat saves a month and 2 apps. You're warned before a limit, and nothing saved is lost. Delete what you don't need, or <a href="index.html#plans">move to Pro</a>.</p></div></details>
+      <details id="computer-offline"><summary>Your memory is on your computer, and it is offline</summary><div><p>With On my devices, your memory lives on your own computer, so apps reach it only while RAMen runs there. Start it again on that computer: <code>node ~/.ramen/ramen-vault.mjs start</code>.</p></div></details>
+      <details id="key"><summary>Your license key</summary><div><p>Your key is in the email from Polar, RAMen's store, and in the customer portal at <a href="https://polar.sh/ramen/portal">polar.sh/ramen/portal</a>: sign in there with the email you got RAMen with.</p></div></details>
+      <details id="bowl"><summary>RAMen Bowl and its AI</summary><div><p>Bowl puts your saved chats and notes on one board, with a timeline, a calendar and a daily briefing. Open it from <a href="https://ramen-online.matthewsleibel.workers.dev/app/bowl">your RAMen page</a>. It comes with RAMen Pro and the trial; RAMen Free shows the Board and the Timeline of your latest project. In Bowl's settings you pick its AI: Automatic, free AI on your phone or computer or in Chrome, RAMen Cloud AI, your own key, or no AI (RAMen rules). If Bowl says it uses its own rules, the AI you picked is off, out of credits, or can't run on this device.</p></div></details>
+      <details id="credits"><summary>RAMen Cloud AI's plans and credits</summary><div><p>RAMen Cloud AI is Claude by Anthropic, reading for Bowl. A plan comes with credits each month: Light $9.99 (1,500 credits), Daily $24.99 (4,500) or All day $39.99 (7,500). A briefing uses about 110 credits, a question about 9, reading a chat about 3. Bowl's settings show how many are left. Run out? Buy more there, any amount from $2 (100 credits for each $1). Bought credits never expire and are used after your plan's. Change or cancel a plan in the customer portal at <a href="https://polar.sh/ramen/portal">polar.sh/ramen/portal</a>. Within 14 days of a payment you can ask for a refund of the credits you haven't used (<a href="refunds.html">refund policy</a>).</p></div></details>
+      <p class="none" hidden>Nothing here about that. Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>.</p>
+    </div>
+  </div>
+</section>
 
-<h3 id="long-chats">Going on with a long chat</h3>
-<p>In the long chat, say "Save this chat to RAMen". In a fresh chat or another AI, say "Continue my RAMen chat" and its name.</p>
-
-<h3 id="free-limits">"Not saved" on RAMen Free</h3>
-<p>RAMen Free keeps 50 notes, 3 must-know facts, 3 chat saves a month and 2 apps. You're warned before a limit, and nothing saved is lost. Delete what you don't need, or <a href="index.html#plans">move to Pro</a>.</p>
-
-<h3 id="computer-offline">Your memory is on your computer, and it is offline</h3>
-<p>With On my devices, your memory lives on your own computer, so apps reach it only while RAMen runs there. Start it again on that computer: <code>node ~/.ramen/ramen-vault.mjs start</code>.</p>
-
-<h3 id="key">Your license key</h3>
-<p>Your key is in the email from Polar, RAMen's store, and in the customer portal at <a href="https://polar.sh/ramen/portal">polar.sh/ramen/portal</a>: sign in there with the email you got RAMen with.</p>
-
-<h3 id="bowl">RAMen Bowl and its AI</h3>
-<p>Bowl puts your saved chats and notes on one board, with a timeline, a calendar and a daily briefing. Open it from <a href="https://ramen-online.matthewsleibel.workers.dev/app/bowl">your RAMen page</a>. It comes with RAMen Pro and the trial; RAMen Free shows the Board and the Timeline of your latest project. In Bowl's settings you pick its AI: Automatic, free AI on your phone or computer or in Chrome, RAMen Cloud AI, your own key, or no AI (RAMen rules). If Bowl says it uses its own rules, the AI you picked is off, out of credits, or can't run on this device.</p>
-
-<h3 id="credits">RAMen Cloud AI's plans and credits</h3>
-<p>RAMen Cloud AI is Claude by Anthropic, reading for Bowl. A plan comes with credits each month: Light $9.99 (1,500 credits), Daily $24.99 (4,500) or All day $39.99 (7,500). A briefing uses about 110 credits, a question about 9, reading a chat about 3. Bowl's settings show how many are left. Run out? Buy more there, any amount from $2 (100 credits for each $1). Bought credits never expire and are used after your plan's. Change or cancel a plan in the customer portal at <a href="https://polar.sh/ramen/portal">polar.sh/ramen/portal</a>. Within 14 days of a payment you can ask for a refund of the credits you haven't used (<a href="refunds.html">refund policy</a>).</p>
-
-<h2 id="your-data">Seeing, changing or deleting what RAMen keeps</h2>
-<p>On <a href="https://ramen-online.matthewsleibel.workers.dev/app">your RAMen page</a>, see, edit or delete any note or saved chat, turn sensitive topics off and disconnect apps. Or just ask your AI to forget something. Settings has <strong>Download your memory</strong> and <strong>Delete everything</strong>. <a href="privacy.html#how-long">How long we keep things</a></p>
-
-<h2 id="write">Still stuck?</h2>
-<p>Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a> or ask in #support on <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">the RAMen Discord</a>. Say which app you use and what you see. A real person answers. Don't send your license key.</p>
-
-<h2 id="more">More</h2>
-<p><a href="privacy.html">Privacy policy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refunds.html">Refunds</a></p>
-    </article>
+<section class="calm " id=write style="--sky:#1b2050"><span class="jump" id="reach"></span><span class="jump" id="your-data"></span>
+  <div class="edge" style="--cf:#1b2050;--cb:#4f4176;--cl:#5f6384" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <div class="pins">
+      <div class="pin"><h3>Two ways to reach us</h3><p>Email <a href="mailto:support@getramenai.com">support@getramenai.com</a>, or ask in #support on the RAMen Discord. Please don't send your license key: your email is enough.</p></div>
+      <div class="pin"><h3>Seeing, changing or deleting what RAMen keeps</h3><p>On <a href="https://ramen-online.matthewsleibel.workers.dev/app">your RAMen page</a>, see, edit or delete any note or saved chat, turn sensitive topics off and disconnect apps. Or just ask your AI to forget something. Settings has <strong>Download your memory</strong> and <strong>Delete everything</strong>. <a href="privacy.html#how-long">How long we keep things</a></p></div>
+      <div class="pin"><h3>Still stuck?</h3><p>Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a> or ask in #support on <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">the RAMen Discord</a>. Say which app you use and what you see. A real person answers. Don't send your license key.</p></div>
+    </div>
+    <div class="noon scanbox"><div class="scan" id="discord"><div class="qr"><img src="assets/qr/qr-discord.svg" width="128" height="128" loading="lazy" alt="QR code that opens the RAMen Discord invite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span></div><div><h3>Get help on Discord</h3><p><span class="desk">Scan the code to open it in the Discord app on your phone. </span>Ask in #support: a real person answers, and so do others who use RAMen.</p><a class="btn sm primary" href="https://discord.gg/UZbzwWvxcv" rel="noopener">Join the Discord</a></div></div></div>
+    <p class="endline" id="more"><a href="privacy.html">Privacy policy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="refunds.html">Refunds</a></p>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license).</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
-
-<script>
-  // fade sections in as they scroll into view (everything shows at once when motion is reduced)
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (e) { e.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script type="module" src="assets/stage/find.js"></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

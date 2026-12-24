@@ -14,11 +14,11 @@
     now: { place: { logo: [0, 0], desc: [0, 1], test: [0, 2], shoot: [1, 0], email: [1, 1], open: [2, 0] }, late: [],
       pill: "All on time", say: "Your plan as it is. Try a future: the cards move to where they would land." },
     client: { place: { logo: [0, 0], desc: [1, 0], test: [1, 1], shoot: [1, 2], email: [2, 0], open: [2, 1] }, late: ["email", "open"],
-      pill: "2 at risk", say: "Your future moved: 10 hours a week for a client pushes your work back. The launch email and the opening are now at risk." },
+      pill: "2 at risk", say: "Your future moved: 10 hours a week for a client push your own work back. The newsletter and the launch are at risk now." },
     launch: { place: { logo: [0, 0], desc: [0, 1], test: [0, 2], shoot: [1, 0], email: [2, 0], open: [2, 1] }, late: [],
-      pill: "All on time", say: "Your future moved: the launch email and the opening move a week. Everything fits, with room to spare." },
+      pill: "All on time", say: "Your future moved: the newsletter and the launch move a week. Everything fits, with room to spare." },
     fridays: { place: { logo: [0, 0], desc: [0, 1], test: [1, 0], shoot: [1, 1], email: [1, 2], open: [2, 0] }, late: [],
-      pill: "All on time", say: "Your future moved: the checkout test moves to next week, still before the launch email." },
+      pill: "All on time", say: "Your future moved: testing the bookings moves to next week, still in time for the newsletter." },
   };
   let now = "now";
   const past = [];

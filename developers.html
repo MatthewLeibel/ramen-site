@@ -22,82 +22,99 @@
 <link rel="canonical" href="https://getramenai.com/developers.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v3/developers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v3/developers-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/text.css">
+<link rel="stylesheet" href="assets/stage/demos.css">
+<style>
+.editors { padding: 24px 26px 26px; } .editors p { margin: 0 0 14px; color: #6b4a33; font-size: 16.5px; line-height: 1.5; } .editors p code { padding: .13em .42em; border-radius: 7px; background: #f3e0bd; color: #43210a; font-size: .88em; overflow-wrap: anywhere; } .editors .code { margin: 0; } .editors .code pre { white-space: pre-wrap; overflow-wrap: anywhere; } .editors a { color: #a84908; font-weight: 700; } .editors [data-tab] { min-height: 178px; }
+@media (max-width: 700px) { .editors { padding: 18px 14px 18px; } .editors [data-tab] { min-height: 0; } }
+</style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
-      <a href="index.html#memory">Memory</a>
-      <a href="index.html#endless">Endless</a>
-      <a href="bowl.html">Bowl</a>
-      <a href="index.html#ramenscope">RAMenScope</a>
-      <a href="index.html#desktop">Desktop</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="page-hero" style="--sky:#151839">
-  <picture>
-    <source media="(max-width: 560px)" srcset="assets/v3/docs-m.jpg">
-    <img class="bg" src="assets/v3/docs.jpg" width="2400" height="1340" alt="" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> For developers <i>✦</i></span>
-      <h1 class="rise">RAMen inside <span class="shine">your app.</span></h1>
-      <p class="lede rise">Give your app's local AI a memory: chats come back in seconds and stay fast. On computers, use RAMen like any model server. On phones, the kit goes inside your app.</p>
+<section class="leg open light " style="--sky:#fdc886;--long:40">
+  <div class="hold">
+    <div class="view" data-scene="v3/developers" data-dive="0.2" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/developers-m.jpg"><img src="assets/v3/developers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>RAMen inside</span><span><em class="shine">your app.</em></span></h1>
+      <p>Give your app's local AI a memory: chats come back in seconds and stay fast. On computers, use RAMen like any model server. On phones, the kit goes inside your app.</p>
+      <div class="btns"><a class="btn primary" href="#editors">Add it to your editor</a><a class="btn line" href="#phones">On phones</a></div>
     </div>
+    <div class="fly" data-deep="1.5" style="--l:6%;--t:36%;--ml:4%;--mt:55%;--d:0s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-cursor"/></svg>Cursor</div></div><div class="fly wide" data-deep="1.1" style="--l:80%;--t:28%;--ml:0;--mt:0;--d:-2s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg>VS Code</div></div><div class="fly wide" data-deep="2" style="--l:3%;--t:64%;--ml:0;--mt:0;--d:-4s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-codex"/></svg>Codex</div></div><div class="fly" data-deep="1.8" style="--l:85%;--t:60%;--ml:62%;--mt:60%;--d:-5s" aria-hidden="true"><div class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-zed"/></svg>Zed</div></div>
   </div>
 </section>
-<section class="scene" style="--sky:#0f1430;--art:url(/assets/v2/lake.jpg);--art-m:url(/assets/v2/lake-m.jpg);--show:.6">
-  <div class="wrap read">
-    <article class="prose rise">
-<h2>On a computer or a server</h2>
-<p>Run <code>ramen start</code> and point your app at it. It speaks the APIs your app already uses:</p>
-<ul>
-<li><strong>OpenAI:</strong> <code>http://127.0.0.1:8090/v1</code> (chat completions and Responses)</li>
-<li><strong>Anthropic Messages:</strong> <code>http://127.0.0.1:8090</code></li>
-<li><strong>Ollama:</strong> <code>ramen start --ollama replace</code> answers at Ollama's own address, with your Ollama models</li>
-<li><strong>RAMen Memory over MCP:</strong> <code>ramen mcp</code> on your computer (stdio), or RAMen Online for remote MCP clients, with OAuth sign-in: <code>https://ramen-online.matthewsleibel.workers.dev/mcp</code></li>
-</ul>
-<p>Apps that take an OpenAI, Anthropic or Ollama address work with it as they are, for example Open WebUI, Continue, Cline, Aider and OpenCode. Send the whole conversation each time. Name one with an <code>X-Session-Id</code> header.</p>
-<h2 id="editors">In your code editor</h2>
-<p>Your RAMen Memory and saved chats in Cursor, VS Code, Codex, Windsurf and Zed: add RAMen as a remote MCP server at this address, with no key or header in the file. The editor opens RAMen's sign-in page, where you enter your RAMen license key.</p>
-<pre><code>https://ramen-online.matthewsleibel.workers.dev/mcp</code></pre>
-<p><strong>Cursor:</strong> in <code>~/.cursor/mcp.json</code> (every project) or <code>.cursor/mcp.json</code> (one project):</p>
-<pre><code>{ "mcpServers": { "ramen": { "url": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code></pre>
-<p><strong>VS Code</strong> (GitHub Copilot, agent mode): run <code>MCP: Add Server</code> from the Command Palette, choose HTTP and paste the address, or put this in <code>.vscode/mcp.json</code>:</p>
-<pre><code>{ "servers": { "ramen": { "type": "http", "url": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code></pre>
-<p><strong>Codex:</strong></p>
-<pre><code>codex mcp add ramen --url https://ramen-online.matthewsleibel.workers.dev/mcp
-codex mcp login ramen</code></pre>
-<p><strong>Windsurf:</strong> in its <code>mcp_config.json</code>: <code>{ "mcpServers": { "ramen": { "serverUrl": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code>. <strong>Zed:</strong> Settings, AI, MCP Servers, Add Remote Server, and paste the address.</p>
-<p>Editors that cannot sign in to an MCP server themselves (JetBrains AI Assistant, Continue) can reach it through <code>npx mcp-remote https://ramen-online.matthewsleibel.workers.dev/mcp</code>, which does the sign-in for them. In Claude Code, use the <a href="index.html#get">RAMen plugin</a>.</p>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">On a computer <span class="shine">or a server.</span></h2>
+    <p class="below">Run <code>ramen start</code> and point your app at it. It speaks the APIs your app already uses:</p>
+    <div class="pins duo">
+      <div class="pin"><h3>OpenAI</h3><p>Chat completions and Responses.</p><div class="cmdl"><code><span class="nb">http://</span><wbr><span class="nb">127.</span><wbr><span class="nb">0.</span><wbr><span class="nb">0.</span><wbr><span class="nb">1:8090/</span><wbr><span class="nb">v1</span></code></div></div>
+      <div class="pin"><h3>Anthropic Messages</h3><p>The same address, without the ending.</p><div class="cmdl"><code><span class="nb">http://</span><wbr><span class="nb">127.</span><wbr><span class="nb">0.</span><wbr><span class="nb">0.</span><wbr><span class="nb">1:8090</span></code></div></div>
+      <div class="pin"><h3>Ollama</h3><p>Answers at Ollama's own address, with your Ollama models.</p><div class="cmdl"><code><span class="nb">ramen</span> <span class="nb">start</span> <span class="nb">--ollama</span> <span class="nb">replace</span></code></div></div>
+      <div class="pin"><h3>RAMen Memory over MCP</h3><p>On your computer (stdio), or RAMen Online for remote MCP clients, with OAuth sign-in.</p><div class="cmdl"><code><span class="nb">ramen</span> <span class="nb">mcp</span></code></div><div class="cmdl"><code><span class="nb">https://</span><wbr><span class="nb">ramen-online.</span><wbr><span class="nb">matthewsleibel.</span><wbr><span class="nb">workers.</span><wbr><span class="nb">dev/</span><wbr><span class="nb">mcp</span></code></div></div>
+    </div>
+    <p class="endline">Apps that take an OpenAI, Anthropic or Ollama address work with it as they are, for example Open WebUI, Continue, Cline, Aider and OpenCode. Send the whole conversation each time. Name one with an <code>X-Session-Id</code> header.</p>
+  </div>
+</section>
+
+<section class="leg has-try " id=editors style="--sky:#2e2f5d;--long:80">
+  <div class="edge" style="--cf:#2e2f5d;--cb:#5c4c80;--cl:#6d6d8e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/speed" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/speed-m.jpg"><img src="assets/v2/speed.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>In your <span class="shine">code editor.</span></h2>
+      <p>Your RAMen Memory and saved chats in Cursor, VS Code, Codex, Windsurf and Zed: add RAMen as a remote MCP server, with no key or header in the file. The editor opens RAMen's sign-in page, where you enter your RAMen license key.</p>
+    </div>
+    <div class="try" style="--wide:900px"><div class="paper editors"><div data-demo="tabs" data-name="Your editor"><div data-tab="Cursor"><p>In <code>~/.cursor/mcp.json</code> (every project) or <code>.cursor/mcp.json</code> (one project):</p><div class="code"><pre tabindex="0"><code>{ "mcpServers": { "ramen": { "url": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code></pre></div></div><div data-tab="VS Code"><p>GitHub Copilot, agent mode: run <code>MCP: Add Server</code> from the Command Palette, choose HTTP and paste the address, or put this in <code>.vscode/mcp.json</code>:</p><div class="code"><pre tabindex="0"><code>{ "servers": { "ramen": { "type": "http", "url": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code></pre></div></div><div data-tab="Codex"><p>In your terminal:</p><div class="code"><pre tabindex="0"><code>codex mcp add ramen --url https://ramen-online.matthewsleibel.workers.dev/mcp
+codex mcp login ramen</code></pre></div></div><div data-tab="Windsurf"><p>In its <code>mcp_config.json</code>:</p><div class="code"><pre tabindex="0"><code>{ "mcpServers": { "ramen": { "serverUrl": "https://ramen-online.matthewsleibel.workers.dev/mcp" } } }</code></pre></div></div><div data-tab="Zed"><p>Settings, AI, MCP Servers, Add Remote Server, and paste the address:</p><div class="code"><pre tabindex="0"><code>https://ramen-online.matthewsleibel.workers.dev/mcp</code></pre></div></div><div data-tab="Claude Code"><p>Use the <a href="index.html#get">RAMen plugin</a>:</p><div class="code"><pre tabindex="0"><code>/plugin install ramen-memory --marketplace MatthewLeibel/ramen-plugins</code></pre></div></div><div data-tab="Others"><p>Editors that cannot sign in to an MCP server themselves (JetBrains AI Assistant, Continue) can reach it through <code>mcp-remote</code>, which does the sign-in for them:</p><div class="code"><pre tabindex="0"><code>npx mcp-remote https://ramen-online.matthewsleibel.workers.dev/mcp</code></pre></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="calm noon " id=phones>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+<div class="sheet-in"><article class="prose">
 <h2>On Android: the RAMen kit</h2>
 <p><strong>1.</strong> In <code>settings.gradle.kts</code>, inside <code>dependencyResolutionManagement { repositories { ... } }</code>:</p>
-<pre><code>exclusiveContent {
+<div class="code"><pre tabindex="0"><code>exclusiveContent {
     forRepository { maven { url = uri("https://getramenai.com/maven") } }
     filter { includeGroup("com.getramenai") }
-}</code></pre>
+}</code></pre></div>
 <p><strong>2.</strong> In <code>app/build.gradle.kts</code> (minSdk 29):</p>
-<pre><code>implementation("com.getramenai:ramen:0.9.1")</code></pre>
+<div class="code"><pre tabindex="0"><code>implementation("com.getramenai:ramen:0.9.1")</code></pre></div>
 <p><strong>3.</strong> Hello world:</p>
-<pre><code>val ramen = Ramen.open(context, File(context.filesDir, "Qwen3-1.7B-Q4_K_M.gguf"))
+<div class="code"><pre tabindex="0"><code>val ramen = Ramen.open(context, File(context.filesDir, "Qwen3-1.7B-Q4_K_M.gguf"))
 ramen.reply(listOf(Message.user("Name three kinds of noodles.")), session = "chat-1") { r -&gt;
     when (r) {
         is Reply.Text -&gt; answer.append(r.text)
@@ -105,13 +122,13 @@ ramen.reply(listOf(Message.user("Name three kinds of noodles.")), session = "cha
         is Reply.Failed -&gt; Log.e("app", r.message)
         is Reply.Started -&gt; {}
     }
-}</code></pre>
+}</code></pre></div>
 <p>Send the whole conversation each time; RAMen reads only what is new. <code>history</code>, <code>forget</code> and <code>close()</code> manage it. Any GGUF model, no permissions. A 0.9.1 preview.</p>
 <h2>On iPhone: the RAMen Swift package</h2>
 <p><strong>1.</strong> In Xcode: File &gt; Add Package Dependencies, enter <code>https://github.com/MatthewLeibel/ramen-swift</code>, choose version 0.9.0 and add the <code>RAMen</code> library to your app. Or in <code>Package.swift</code>:</p>
-<pre><code>.package(url: "https://github.com/MatthewLeibel/ramen-swift", from: "0.9.0")</code></pre>
+<div class="code"><pre tabindex="0"><code>.package(url: "https://github.com/MatthewLeibel/ramen-swift", from: "0.9.0")</code></pre></div>
 <p><strong>2.</strong> Hello world:</p>
-<pre><code>import RAMen
+<div class="code"><pre tabindex="0"><code>import RAMen
 
 let ramen = try Ramen.open(model: modelURL)   // a GGUF file your app ships or downloads
 let chat: [Ramen.Message] = [.user("Name three kinds of noodles.")]
@@ -121,36 +138,29 @@ for try await reply in ramen.reply(chat, session: "chat-1") {
     case .done(let done): print("read \(done.readTokens) new tokens, memory: \(done.memory)")
     case .started: break
     }
-}</code></pre>
+}</code></pre></div>
 <p>The same rules as on Android. iOS 16.4 or newer, iPhone 11 and later. A 0.9.0 preview: <a href="mailto:support@getramenai.com">write to us</a> before shipping it on the App Store.</p>
-    </article>
+</article></div>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 
-<script>
-  // fade sections in as they scroll into view (everything shows at once when motion is reduced)
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (e) { e.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="assets/seams.js" defer></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

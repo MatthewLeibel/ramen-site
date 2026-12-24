@@ -1,0 +1,53 @@
+/* cut out of /shelf/shelf.css by research/seo: do not edit here */
+:root { --k: #160a10; --wood: #be7143; --wood-hi: #d28c59; --wood-lo: #9c5830; --paper: #fffaf1; --paper-2: #f8eedd; --word: #2b1a10; --soft: #75594a; --hair: #eadcc6; --orange: #b4520b; --go: #f29a43; }
+.year .i { width: 1.25em; height: 1.25em; flex: none; }
+.year .lg { width: 1.1em; height: 1.1em; flex: none; }
+:where(dialog.year) { border: 0; padding: 0; color: inherit; background: none; }
+.year:focus, .year:focus-visible { outline: 0; }
+.year .x { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 0; border-radius: 12px; background: none; color: var(--soft); font-size: 18px; cursor: pointer; }
+.year .x:hover { background: var(--paper-2); color: var(--word); }
+.year { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--sky, #693154); color: #fff3e2; transition: background .45s; }
+.year[open] { display: grid; }
+.bars { position: absolute; left: 20px; right: 20px; top: 16px; display: flex; gap: 6px; }
+.bars i { flex: 1; height: 4px; border-radius: 3px; background: rgba(255, 255, 255, .25); }
+.bars i.on { background: #ffb46a; }
+.year > .x { position: absolute; right: 16px; top: 32px; z-index: 2; color: #fff; }
+.year > .x:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.side { position: absolute; top: 50%; display: grid; place-items: center; width: 54px; height: 54px; margin-top: -27px; border: 2.5px solid rgba(255, 255, 255, .5); border-radius: 50%; background: none; color: #fff; font-size: 21px; cursor: pointer; }
+.side:hover { background: rgba(255, 255, 255, .14); }
+.side:disabled { opacity: .2; }
+.side.l { left: 28px; }
+.side.r { right: 28px; }
+.stage { display: grid; place-items: center; padding: 60px 24px 40px; overflow: auto; }
+.slide { display: grid; justify-items: center; gap: 12px; width: min(720px, 100%); text-align: center; }
+.slide > * { animation: up .55s both cubic-bezier(.2, .8, .2, 1); }
+.slide > :nth-child(2) { animation-delay: .08s; }
+.slide > :nth-child(3) { animation-delay: .16s; }
+.slide > :nth-child(n + 4) { animation-delay: .24s; }
+@keyframes up { from { opacity: 0; transform: translateY(24px); } }
+.slide p { margin: 0; }
+.slide .k { font: 760 clamp(20px, 2.6vw, 27px)/1.3 var(--font); letter-spacing: -.02em; }
+.slide .big { font: 920 clamp(88px, 17vw, 210px)/.95 var(--font); letter-spacing: -.06em; color: #ffb46a; text-shadow: var(--outline); font-variant-numeric: tabular-nums; }
+.slide .big.word { font-size: clamp(50px, 9vw, 112px); }
+.slide .s { font: 720 clamp(21px, 3vw, 32px)/1.25 var(--font); letter-spacing: -.02em; }
+.slide .t { color: rgba(255, 243, 226, .86); font-size: clamp(17px, 2vw, 21px); }
+.apps { display: grid; gap: 12px; width: min(460px, 100%); margin-top: 26px; }
+.apps div { display: grid; grid-template-columns: 26px 88px minmax(0, 1fr) 60px; align-items: center; gap: 10px; text-align: left; font-size: 18px; }
+.apps span { display: flex; }
+.apps .lg { width: 22px; height: 22px; }
+.apps i { height: 16px; width: var(--w); border-radius: 8px; background: #ffb46a; }
+.apps em { font-style: normal; font-weight: 750; text-align: right; }
+.months, .hours { display: flex; align-items: flex-end; gap: 7px; width: min(560px, 100%); height: 170px; margin: 26px 0 8px; }
+.months div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; height: 100%; font-size: 14px; }
+.months i { width: 100%; height: var(--h); border-radius: 7px 7px 3px 3px; background: #c9b6ff; }
+.hours { gap: 5px; }
+.hours i { flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: #5d86c9; }
+.hours i.on { background: #ffb46a; }
+.slide .made { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 38px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 18px; text-align: left; }
+.slide .made li { display: flex; align-items: center; gap: 9px; }
+.slide .made b { font-weight: 870; font-size: 23px; }
+.slide .made .i { color: #ffb46a; }
+.slide canvas { width: auto; height: min(68dvh, 720px); border: 2.5px solid var(--k); border-radius: 18px; }
+.slide .btns { margin-top: 14px; }
+@media (max-width: 700px) { .side { top: auto; bottom: 18px; margin: 0; } .stage { padding-bottom: 96px; } .slide .made { grid-template-columns: repeat(2, auto); gap: 14px 24px; } }
+@media (prefers-reduced-motion: reduce) { .slide > * { transition: none; animation: none; } }

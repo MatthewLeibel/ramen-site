@@ -130,7 +130,7 @@ button, input, select, textarea { font-family: inherit; }
 /* a table: a sheet */
 .f-table .face { width: 264px; height: 204px; padding: 0; background: #fff; }
 .f-table .t { padding: 11px 13px 10px; -webkit-line-clamp: 1; background: #1f8a5b; color: #fff; }
-.f-table .face table { margin: 0; } .f-table .face th { background: #e8f4ee; font-weight: 750; } .f-table .face td, .f-table .face th { padding: 5px 9px; border: 1px solid #dbe5df; border-left: 0; }
+.f-table .face table { margin: 0; } .f-table .face th { background: #e8f4ee; font-weight: 750; } .f-table .face td, .f-table .face th { padding: 5px 8px; border: 1px solid #dbe5df; border-left: 0; }
 /* a list: a pad with a torn top */
 .f-checklist .face { width: 200px; height: 226px; padding-top: 24px; background: linear-gradient(180deg, #f0705f 0 12px, var(--k) 12px 14px, transparent 14px) no-repeat, #fffdf6; }
 .f-checklist .t { -webkit-line-clamp: 2; }
@@ -166,7 +166,7 @@ button, input, select, textarea { font-family: inherit; }
 .frame { height: 146px; padding: 12px; border: 2px solid var(--k); background: linear-gradient(160deg, #ffd9a0, #f2a3c7 55%, #8fd6d2); color: #2b1006; font-weight: 600; overflow: hidden; }
 .f-code .face { width: 256px; height: 204px; padding: 32px 14px 0; background: radial-gradient(circle at 15px 16px, #f0705f 4.5px, transparent 5px), radial-gradient(circle at 31px 16px, #f6c04d 4.5px, transparent 5px), radial-gradient(circle at 47px 16px, #35b07a 4.5px, transparent 5px), #161b2a; color: #e8ecf6; }
 .f-code .t { -webkit-line-clamp: 1; } .f-code .face small { color: #9aa6c4; }
-.f-code pre { margin: 9px 0 0; font: 500 10.5px/1.5 var(--mono); white-space: pre; overflow: hidden; }
+.f-code pre { margin: 9px 0 0; font: 500 10.5px/1.5 var(--mono); white-space: pre; overflow: hidden; } .f-code pre.one { margin-top: 13px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre i { font-style: normal; } pre i.k { color: #ff9d7a; } pre i.s { color: #a5e29a; } pre i.n { color: #ffd08a; } pre i.r { color: #8590ad; } pre i.t { color: #8fc7ff; }
 /* a page that runs, on its own screen */
 .f-page .face { width: 292px; height: 224px; padding: 9px 9px 0; background: #23232d; border-radius: 13px 13px 4px 4px; } .f-page .t { margin: 8px 4px 0; -webkit-line-clamp: 1; color: #fff; font-size: 13.5px; }

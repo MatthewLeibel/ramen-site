@@ -1,0 +1,46 @@
+/* RAMen Shelf's page on the stage: what is around the shelf (shelfpage.js). The shelf itself is dressed by shelf/shelf.css. */
+
+/* ------------------------------------------------ Sam's cards come out of the shelves and past the camera */
+.fly-in .swarm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; }
+.swarm > div { position: absolute; left: var(--ox, 50%); top: var(--oy, 72%); width: 0; height: 0; }
+.swarm .sw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.swarm .sw > .thing { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; } .swarm .by { display: none; }
+.swarm .face { border-radius: 11px; border-bottom-width: 2.5px; box-shadow: 0 6px 0 var(--k), 0 34px 50px -14px rgba(10, 4, 16, .72); animation: sway 7s ease-in-out infinite; animation-delay: var(--d, 0s); transition: none; } .swarm .thing:hover .face { transform: none; }
+@keyframes sway { 0%, 100% { translate: 0 -5px; rotate: -1.4deg; } 50% { translate: 0 6px; rotate: 1.6deg; } }
+.no-stage .swarm, .no-stage .later { display: none; } 
+.leg.open.fly-in .words { z-index: 0; } .later { opacity: 0; pointer-events: none; } .fly-in .later h2 { font-size: min(5.9vw, 10.4svh, 96px); } .later span, .later em { display: block; }
+
+/* ------------------------------------------------ the shelf: its cards land on it once, and a lamp goes along with the mouse */
+#shelf.calm { padding-top: clamp(40px, 5vw, 76px); padding-bottom: var(--foot); } #does.calm { padding-bottom: var(--foot); }
+#cabinet.waiting .thing { opacity: 0; }
+#cabinet.landing .thing { animation: land .62s cubic-bezier(.25, 1.25, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 42ms); }
+@keyframes land { 0% { opacity: 0; transform: translateY(-150px) rotate(-7deg); } 55% { opacity: 1; } 78% { transform: translateY(5px) rotate(.8deg); } 100% { transform: none; } }
+@media (min-width: 1021px) { #side { grid-area: 1 / 1; } #cabinet { grid-area: 1 / 2; } }
+.lamp { grid-area: 1 / 2; align-self: stretch; position: relative; z-index: 4; overflow: hidden; border-radius: 20px; pointer-events: none; }
+.lamp i { position: absolute; left: -420px; top: -420px; width: 840px; height: 840px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 206, 132, .3), rgba(255, 190, 110, .13) 45%, transparent); transform: translate3d(var(--x, 50%), var(--y, 200px), 0); opacity: 0; transition: opacity .4s; will-change: transform; } .lamp.on i { opacity: 1; }
+@media (max-width: 1020px) { .lamp { display: none; } }
+
+/* ------------------------------------------------ one card for each kind of thing: press it, and one opens */
+.kinds .pin { display: flex; flex-direction: column; } .kinds .pin > .i { width: 40px; height: 40px; margin-bottom: 12px; color: #b4520b; stroke-width: 1.7; } .kinds .pin p { margin-bottom: 18px; } .kinds .pin .d-b { align-self: flex-start; margin-top: auto; }
+.kinds .d-b::after { content: ""; position: absolute; inset: -3px; border-radius: 22px; } .kinds .pin:hover .d-b { background: var(--broth); } .kinds .pin:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); } .kinds .d-b:focus-visible { outline: 0; } .kinds .d-b:focus-visible::after { box-shadow: 0 0 0 5px rgba(242, 120, 30, .75); }
+
+/* ------------------------------------------------ the year, a card to turn */
+.leg#your-year { padding-bottom: 0; }
+.leg.beside .yearcard { width: min(38vw, 61svh, 560px); right: max(8vw, calc(50vw - 560px)); perspective: 1300px; }
+.tilt { position: relative; border-radius: 26px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; box-shadow: 0 10px 0 var(--ink), 0 60px 90px -26px rgba(0, 0, 0, .75); } .tilt canvas { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 26px; }
+.tilt::after { content: ""; position: absolute; inset: 3px; border-radius: 23px; pointer-events: none; background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .26) 47%, rgba(255, 255, 255, .05) 56%, transparent 68%) no-repeat var(--gx, 60%) 0 / 260% 100%; }
+@media (hover: none) { .js .staged:not(.calmed) .tilt { animation: turn 9s ease-in-out infinite; } @keyframes turn { 0%, 100% { transform: rotateY(-7deg) rotateX(2deg); } 50% { transform: rotateY(7deg) rotateX(-2deg); } } }
+
+/* ------------------------------------------------ with Pro: the pictures look out over their cards */
+.pics { margin-top: clamp(84px, 8vw, 118px); } .pics .pin { padding-top: 58px; text-align: center; } .pics .pin::before { display: none; } .pics .pin img { position: absolute; left: 50%; top: -62px; width: 112px; height: 112px; margin-left: -56px; object-fit: contain; filter: drop-shadow(0 7px 0 rgba(7, 10, 23, .28)); transition: transform .45s cubic-bezier(.2, 1.6, .35, 1); } .pics .pin:hover img { transform: translateY(-10px) rotate(-6deg) scale(1.08); }
+
+.offer { display: flex; align-items: center; gap: 14px 24px; width: fit-content; max-width: min(780px, 100%); margin: clamp(40px, 4.4vw, 64px) auto 0; padding: 20px 28px 20px 22px; } .offer .btn { flex: none; } .leg .offer p { margin: 0; color: #6b4a33; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+
+/* ------------------------------------------------ three steps */
+.calm .way-out { max-width: 1080px; margin: clamp(30px, 3.6vw, 52px) auto 0; }
+.pin.step { padding-left: 84px; } .pin.step > b { position: absolute; left: 22px; top: 30px; display: grid; place-items: center; width: 46px; height: 46px; border: 3px solid var(--ink); border-radius: 50%; background: var(--c); font: 900 23px/1 var(--font); letter-spacing: -.04em; }
+
+@media (max-width: 1000px) { .pins.pics { --n: 2; row-gap: 84px; } }
+@media (max-width: 900px) { .leg.beside .yearcard { right: auto; width: min(76vw, 400px); } }
+.no-stage .leg.beside .yearcard { width: min(500px, 100% - 32px); }
+@media (max-width: 700px) { .fly-in .later h2 { font-size: min(10.6vw, 7svh, 66px); } .offer { flex-direction: column; padding: 18px 18px 20px; text-align: center; } .offer .btn { width: 100%; } .pins.kinds { --n: 2; gap: 18px 13px; } .kinds .pin { padding: 24px 14px 16px; } .kinds .pin h3 { font-size: 19px; } .kinds .pin p { font-size: 15px; line-height: 1.38; margin-bottom: 14px; } .kinds .pin > .i { width: 32px; height: 32px; margin-bottom: 9px; } .kinds .d-b { min-height: 38px; padding: 0 13px; font-size: 14px; } .pins.pics { --n: 1; row-gap: 80px; } .pin.step { padding-left: 76px; } }

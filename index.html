@@ -1,570 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-flight" data-assets="assets/" data-shelf="shelf/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className += ' js';</script>
-<title>RAMen: remember everything, see what's next</title>
-<meta name="description" content="RAMen remembers you in every chat and every AI you use, with receipts. Long chats keep going on far fewer tokens, and what you said becomes one board and a look at the week ahead. In Claude, ChatGPT and Chrome, on the plan you already pay for. $1.99 a month, 14 days free.">
+<script>document.documentElement.className = 'js'; addEventListener('load', function () { setTimeout(function () { if (!window.ramenHome) document.documentElement.classList.add('no-flight'); }, 4000); });</script>
+<title>RAMen: save and use what ChatGPT, Claude and Gemini make you, with one memory for all your AIs</title>
+<meta name="description" content="Paste any answer from ChatGPT, Claude or Gemini and use it: tables become charts, trips go in your calendar, emails get sent, quizzes and games run. RAMen keeps it all on one shelf and gives every AI you use the same memory. Free to start, $1.99 a month.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RAMen">
-<meta property="og:title" content="RAMen: remember everything, see what's next">
-<meta property="og:description" content="Your AI remembers you in every chat, and every AI you use shares it. Long chats on far fewer tokens. Your week ahead on one board.">
+<meta property="og:title" content="Your AI made it. Now use it.">
+<meta property="og:description" content="RAMen saves what ChatGPT, Claude and Gemini make you, makes it work, and gives all your AIs one memory of you.">
 <meta property="og:url" content="https://getramenai.com/">
-<meta property="og:image" content="https://getramenai.com/assets/og.jpg">
+<meta property="og:image" content="https://getramenai.com/assets/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RAMen: never start over in a new chat. One memory for all your AIs.">
+<meta property="og:image:alt" content="A ramen shop on a hill at night, with charts, trips, emails and games flying out of the steam">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@getramenai">
-<meta name="twitter:title" content="RAMen: remember everything, see what's next">
-<meta name="twitter:description" content="Your AI remembers you in every chat, and every AI you use shares it. Long chats on far fewer tokens. Your week ahead on one board.">
-<meta name="twitter:image" content="https://getramenai.com/assets/og.jpg">
+<meta name="twitter:title" content="Your AI made it. Now use it.">
+<meta name="twitter:description" content="RAMen saves what ChatGPT, Claude and Gemini make you, makes it work, and gives all your AIs one memory of you.">
+<meta name="twitter:image" content="https://getramenai.com/assets/og-home.jpg">
 <link rel="canonical" href="https://getramenai.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RAMen","url":"https://getramenai.com/","description":"RAMen Memory: one memory for all your AIs, with receipts. RAMen Endless: long chats that keep the thread, with Detail Lock. RAMen Desktop: RAMen on your own computer for local AI. In Claude and ChatGPT through the RAMen connector, on AI websites through the RAMen add-on for Chrome, and in Claude Code through the plugin.","applicationCategory":"ProductivityApplication","operatingSystem":"Web, Chrome, macOS, Windows, Linux","image":"https://getramenai.com/assets/og.jpg","publisher":{"@type":"Organization","name":"NEOTECH Inc.","url":"https://getramenai.com/"},"offers":[{"@type":"Offer","name":"Pro, monthly","price":"1.99","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RAMen","url":"https://getramenai.com/","description":"RAMen saves and organizes what ChatGPT, Claude and Gemini make for you and makes each thing work: tables become charts and Excel files, trips go into your calendar, emails open in your own mail, quizzes, games and pages run. It also gives all your AIs one shared memory with receipts, continues long chats on far fewer tokens, and lays out your plans on one board.","applicationCategory":"ProductivityApplication","operatingSystem":"Web, Chrome, macOS, Windows, Linux","image":"https://getramenai.com/assets/og-home.jpg","publisher":{"@type":"Organization","name":"NEOTECH Inc.","url":"https://getramenai.com/"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"1.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, yearly","price":"19","priceCurrency":"USD"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  /* Main page only: the hero, the ribbon, the story cards, the ways to get it, the plans and the sign-up form. The
-     shared look (tokens, header, scenes, components, motion, phone sizes) is in assets/site.css. */
-  /* hero: the words sit on the art's calm left sky; no empty band above */
-  .s-hero { position: relative; padding: 0; min-height: clamp(620px, 55.8vw, 100svh); display: flex; align-items: center;
-            overflow: hidden; background: var(--night); }
-  .s-hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 76% 40%; }
-  .s-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-                    background: linear-gradient(90deg, rgba(9, 16, 41, .92) 0%, rgba(9, 16, 41, .78) 30%, rgba(9, 16, 41, .25) 52%, transparent 64%),
-                                linear-gradient(0deg, rgba(9, 16, 41, .7) 0%, transparent 22%); }
-  .s-hero .wrap { position: relative; z-index: 2; padding: 96px 0 120px; }
-  .s-hero .copy { max-width: 640px; text-align: left; }
-  .s-hero h1 { margin: 16px 0 0; font-size: clamp(46px, 5.6vw, 86px); line-height: .95; letter-spacing: -0.052em; text-shadow: var(--outline); }
-  .s-hero .lede { margin: 22px 0 0; max-width: 42ch; color: #ece6f6; }
-  .s-hero .btns { justify-content: flex-start; }
-  .br-wide { display: none; }
-  @media (min-width: 700px) { .br-wide { display: inline; } }
-
-  /* the apps RAMen works with: their logos roll by under the hero (the names are trademarks of their owners; see the
-     footer). Single-colour logos take the cream text colour; the others keep their own colours. */
-  .works { position: relative; z-index: 3; background: var(--ink); border-block: 2.5px solid #000; padding: 20px 0 22px; }
-  .works-h { margin: 0 0 14px; text-align: center; color: var(--faint); font: 800 12px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; }
-  .logos { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-           mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-  .logos-track { display: flex; width: max-content; animation: roll 64s linear infinite; }
-  .logos:hover .logos-track { animation-play-state: paused; }
-  .logos ul { display: flex; margin: 0; padding: 0; list-style: none; }
-  .logos li { display: inline-flex; align-items: center; gap: 12px; padding: 0 24px; color: var(--cream);
-              font: 700 15.5px/1 var(--font); letter-spacing: -.005em; white-space: nowrap; }
-  .logos li .tile { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 11px;
-                    background: #fff3e2; color: #14101f; box-shadow: 0 0 0 1.5px #000, 0 6px 14px -6px rgba(0, 0, 0, .7); }
-  .logos li .lg { width: 23px; height: 23px; }
-  .lg { width: 26px; height: 26px; flex: none; }
-  .app-tiles { display: flex; gap: 8px; margin: 0 0 14px; }
-  .app-tiles .tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff3e2;
-                     color: #14101f; box-shadow: 0 0 0 1.5px #000, 3px 3px 0 #000; }
-  .app-tiles .lg { width: 24px; height: 24px; }
-  @media (prefers-reduced-motion: reduce) {
-    .logos { -webkit-mask-image: none; mask-image: none; }
-    .logos-track { animation: none; width: auto; justify-content: center; }
-    .logos ul { flex-wrap: wrap; justify-content: center; row-gap: 16px; }
-    .logos ul[aria-hidden] { display: none; }
-  }
-
-  /* the four features */
-  /* each card a soft color from its own icon (peach, sakura, aqua, lilac), so the row stands out on the night sky */
-  .feat-cards .feat { position: relative; padding: 24px 22px 24px; border: 2.5px solid var(--ink); border-radius: 22px;
-                   background: var(--card-bg, #fff3e2); color: #2a1406; box-shadow: 7px 7px 0 var(--ink); text-decoration: none;
-                   display: block; transition: transform .2s, filter .2s; }
-  .feat-cards .feat:nth-child(1) { --card-bg: #ffe6cc; }
-  .feat-cards .feat:nth-child(2) { --card-bg: #ffdeec; }
-  .feat-cards .feat:nth-child(3) { --card-bg: #d6f6ef; }
-  .feat-cards .feat:nth-child(4) { --card-bg: #ece4ff; }
-  @media (min-width: 1101px) { .feat-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; } }
-  @media (max-width: 1100px) and (min-width: 641px) { .feat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .feat-cards a.feat:hover { transform: translateY(-3px); filter: brightness(1.04); }
-  .feat-cards a.feat:focus-visible { outline: 3px solid var(--broth-hi); outline-offset: 4px; }
-  .feat-cards .feat img { width: 104px; height: 104px; filter: drop-shadow(0 6px 10px rgba(42, 20, 6, .25)); }
-  .feat-cards .feat h3 { font-size: 22px; color: #1b1206; text-shadow: none; }
-  .feat-cards .feat p { color: #4d3b2c; }
-  .feat-cards .feat .go { display: inline-block; margin-top: 12px; color: #9a4508; font-weight: 780; font-size: 15px; }
-  .no-list { margin-top: 40px; color: var(--cream); font-weight: 700; font-size: 16px; }
-
-  /* Bowl: the whiteboard on a computer, its timeline on a phone in front of it; on a wide screen it stays in view
-     beside the words as they scroll (as RAMenScope's board does) */
-  .split > .combo { margin: 0; }
-  @media (min-width: 901px) {
-    #bowl .split, #ramenscope .split { align-items: start; }
-    #bowl .split > .combo, #ramenscope .split > .scope-demo { position: sticky; top: 112px; }
-    #bowl .split > .combo { margin-top: 40px; }
-  }
-  #bowl .words .btns, #ramenscope .words .btns { justify-content: flex-start; }
-  .combo { position: relative; padding: 0 0 16% 0; }
-  .combo > .media { margin: 0; }
-  .combo .combo-phone { position: absolute; left: -5%; bottom: 0; width: 29%; border-radius: 20px; box-shadow: 0 6px 0 var(--ink), 0 28px 60px -24px rgba(0, 0, 0, .8); }
-  .combo .combo-phone img { aspect-ratio: auto; }
-  @media (max-width: 900px) { .combo .combo-phone { left: 2%; width: 31%; } }
-
-  /* what RAMen did in our tests, under the cards (17 Nov 2026, Matthew: "RAMen has massive benefit for users that even
-     just use one ai platform"): measured numbers only, each one on the how-it-works page */
-  .stats { list-style: none; margin: 46px auto 0; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .stats li { padding: 18px 18px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: rgba(255, 243, 226, .07);
-              box-shadow: 5px 5px 0 var(--ink); text-align: left; }
-  .stats b { display: block; font: 850 clamp(22px, 2.4vw, 30px)/1.05 var(--font); letter-spacing: -.03em; color: var(--broth-hi); }
-  .stats span { display: block; margin-top: 8px; color: var(--cream); font-size: 14.5px; line-height: 1.4; }
-  @media (max-width: 1100px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 480px) { .stats { grid-template-columns: minmax(0, 1fr); } }
-
-  /* who RAMen is for (17 Nov 2026, Matthew: "it talks to both audiences ... caters to anybody that uses ai
-     frequently"): one card for each way people use AI, each to the part of the page that shows it */
-  .who { list-style: none; margin: 40px auto 0; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .who a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 22px 20px 20px; border: 2.5px solid var(--ink);
-           border-radius: 20px; background: rgba(255, 243, 226, .08); box-shadow: 6px 6px 0 var(--ink); color: inherit; text-decoration: none;
-           transition: transform .18s ease, background-color .18s ease; }
-  .who a:hover { transform: translateY(-3px); background: rgba(255, 243, 226, .13); }
-  .who a:focus-visible { outline: 3px solid var(--broth-hi); outline-offset: 4px; }
-  .who .who-k { align-self: flex-start; padding: 5px 11px; border: 2px solid var(--ink); border-radius: 999px; background: var(--broth-hi);
-                color: #1b1206; font-size: 13px; font-weight: 800; letter-spacing: .01em; }
-  .who h3 { margin: 16px 0 8px; font-size: 21px; line-height: 1.2; }
-  .who p { margin: 0; color: var(--cream); font-size: 15.5px; line-height: 1.5; flex: 1; }
-  .who .go { margin-top: 14px; color: var(--broth-hi); font-weight: 780; font-size: 15px; }
-  @media (prefers-reduced-motion: reduce) { .who a { transition: none; } .who a:hover { transform: none; } }
-  @media (max-width: 1100px) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .who { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
-
-  /* the overview's line under the cards: RAMen Desktop, for the AI on your own computer */
-  .also { margin-top: 30px; color: var(--cream); font-size: 16px; }
-  .also a { color: var(--broth-hi); font-weight: 750; }
-  /* RAMenScope's crystal ball, the app's own drawing */
-  .scope-ball { width: 104px; height: 104px; filter: drop-shadow(0 8px 14px rgba(20, 8, 40, .45)); }
-  .feat-cards .feat svg.scope-ball { display: block; margin-bottom: 6px; filter: drop-shadow(0 6px 10px rgba(42, 20, 6, .25)); }
-
-  /* RAMenScope (17 Nov 2026): a violet night with a few quiet stars, and "Try a future" (assets/scope-demo.js): a sample
-     plan on a small whiteboard whose cards hop to where they would land; the ones that slip turn red; Undo goes back */
-  .scope-scene { background:
-      radial-gradient(1.6px 1.6px at 8% 22%, rgba(255, 255, 255, .7) 50%, transparent 52%),
-      radial-gradient(1.2px 1.2px at 21% 64%, rgba(255, 255, 255, .55) 50%, transparent 52%),
-      radial-gradient(1.8px 1.8px at 37% 12%, rgba(255, 243, 226, .7) 50%, transparent 52%),
-      radial-gradient(1.2px 1.2px at 58% 30%, rgba(255, 255, 255, .5) 50%, transparent 52%),
-      radial-gradient(1.6px 1.6px at 77% 9%, rgba(255, 255, 255, .7) 50%, transparent 52%),
-      radial-gradient(1.2px 1.2px at 91% 48%, rgba(255, 255, 255, .55) 50%, transparent 52%),
-      radial-gradient(1.4px 1.4px at 66% 86%, rgba(255, 243, 226, .55) 50%, transparent 52%),
-      radial-gradient(ellipse 70% 55% at 72% 18%, rgba(123, 92, 255, .35), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 10% 90%, rgba(242, 154, 67, .14), transparent 70%),
-      var(--sky); }
-  .scope-demo { padding: 18px 18px 16px; border-radius: 26px; overflow: visible; color: var(--cream);
-                background: linear-gradient(160deg, rgba(52, 33, 100, .96), rgba(21, 13, 48, .98));
-                box-shadow: 8px 8px 0 var(--ink), 0 34px 90px -34px rgba(123, 92, 255, .7); }
-  .sd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .sd-title { font: 800 17px/1.15 var(--font); letter-spacing: -.01em; color: #fff; }
-  .sd-title span { display: block; margin-top: 4px; font-weight: 600; font-size: 13.5px; color: #cfc4ee; }
-  .sd-pill { flex: none; padding: 8px 13px; border-radius: 999px; font: 800 13px/1 var(--font); background: #1d6a49; color: #eafff4;
-             box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); transition: background-color .35s; }
-  .sd-pill.bad { background: #962247; color: #fff1f4; }
-  .sd-board { position: relative; height: 280px; border-radius: 18px; overflow: hidden; --row: 80px;
-              background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-  .sd-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sd-cols span { padding: 11px 12px; font: 760 11.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: #b3a6dc;
-                  border-right: 1px dashed rgba(255, 255, 255, .14); }
-  .sd-cols span:last-child { border-right: 0; }
-  .sd-card { position: absolute; left: calc(var(--c, 0) * 33.333% + 8px); top: calc(34px + var(--r, 0) * var(--row)); width: calc(33.333% - 16px);
-             min-height: 58px; padding: 9px 11px; border-radius: 14px; display: grid; align-content: start; gap: 4px; color: #1c1236;
-             background: linear-gradient(180deg, #fffdf9, #f3ecff); box-shadow: inset 4px 0 0 var(--broth), 0 10px 20px -12px rgba(0, 0, 0, .75);
-             transition: background-color .3s, box-shadow .3s; }
-  .sd-card b { font: 760 13.5px/1.2 var(--font); }
-  .sd-card span { font: 620 12px/1.25 var(--font); color: #5a4b80; }
-  .sd-card.sd-day { box-shadow: inset 4px 0 0 var(--violet), 0 10px 20px -12px rgba(0, 0, 0, .75); }
-  .sd-card.late { background: linear-gradient(180deg, #fff4f6, #ffe3ea); box-shadow: inset 4px 0 0 #df3460, 0 0 0 2.5px #df3460, 0 12px 26px -12px rgba(223, 52, 96, .7); }
-  .sd-card.late span::after { content: " · at risk"; color: #b0123f; font-weight: 800; }
-  .sd-say { min-height: 46px; margin: 14px 2px; color: #ece6ff; font-size: 15px; line-height: 1.45; }
-  .sd-btns { display: flex; flex-wrap: wrap; gap: 9px; }
-  .sd-btns button { min-height: 44px; padding: 0 15px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: #2a1406;
-                    font: 760 14px/1 var(--font); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, background-color .2s; }
-  .sd-btns button[aria-pressed="true"] { background: var(--broth); }
-  .sd-btns button:hover:not(:disabled) { transform: translateY(-1px); }
-  .sd-btns button:focus-visible { outline: 3px solid var(--broth-hi); outline-offset: 3px; }
-  .sd-btns .sd-undo { background: transparent; color: var(--cream); border-color: rgba(255, 243, 226, .7); box-shadow: none; }
-  .sd-btns .sd-undo:disabled { opacity: .45; cursor: default; }
-  .scope-demo figcaption { margin-top: 14px; color: #bdb2dc; font-size: 13px; line-height: 1.45; }
-  @media (prefers-reduced-motion: reduce) { .sd-pill, .sd-card, .sd-btns button { transition: none; } }
-  @media (max-width: 560px) {
-    .scope-demo { padding: 14px 12px 12px; box-shadow: 6px 6px 0 var(--ink), 0 24px 60px -30px rgba(123, 92, 255, .7); }
-    .sd-board { height: 290px; --row: 80px; }
-    .sd-cols span { padding: 9px 6px; font-size: 9.5px; letter-spacing: .05em; }
-    .sd-card { left: calc(var(--c, 0) * 33.333% + 4px); width: calc(33.333% - 8px); min-height: 62px; padding: 7px 7px; border-radius: 11px; }
-    .sd-card b { font-size: 11.5px; }
-    .sd-card span { font-size: 10.5px; }
-    .sd-card.late span::after { content: " · risk"; }
-    .sd-btns button { flex: 1 1 calc(50% - 9px); padding: 0 10px; font-size: 13.5px; }
-  }
-
-  /* story cards: three framed moments (ink outline, hard shadow, chat bubbles) */
-  .story { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; max-width: 1080px;
-           margin: 56px auto 0; padding: 0; }
-  .story li { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 22px 26px;
-              border: 2.5px solid var(--ink); border-radius: 22px; background: rgba(255, 255, 255, .07); box-shadow: 7px 7px 0 var(--ink); }
-  .story li.night { background: rgba(7, 10, 23, .62); }
-  .story li + li::before { content: ""; position: absolute; left: -26px; top: 50%; width: 26px; height: 3px; background: var(--broth);
-                           border-radius: 3px; }
-  .story .when { font: 800 12.5px/1.2 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--broth-hi); }
-  .story .you, .story .ai { margin: 0; max-width: 92%; padding: 12px 15px; border-radius: 17px; font-size: 15.5px; line-height: 1.45; }
-  .story .you { align-self: flex-end; background: var(--cream); color: #2b1406; border-bottom-right-radius: 6px; }
-  .story .ai { align-self: flex-start; background: rgba(255, 255, 255, .13); color: #fff; border: 1.5px solid var(--line-2);
-               border-bottom-left-radius: 6px; }
-  .story .who { display: block; margin-bottom: 4px; font: 760 11.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase;
-                opacity: .7; }
-  .story .note { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .story .badge-icon { position: absolute; top: -30px; right: 16px; width: 70px; height: 70px; object-fit: contain; }
-  @media (max-width: 900px) {
-    .story { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 30px; }
-    .story li + li::before { left: 50%; top: -30px; width: 3px; height: 30px; }
-  }
-
-  /* Detail Lock: the words beside the real side panel */
-  .s-lock .words > img { width: 104px; height: 104px; object-fit: contain; margin: 0 0 14px -8px; }
-  .s-lock .words .flabel { margin: 34px 0 0; text-align: left; }
-  .s-lock .words .btns { justify-content: flex-start; margin-top: 28px; }
-  .s-lock .words .fine { margin-top: 14px; }
-
-  /* RAMen Desktop: its commands wrap on narrow screens */
-  #desktop .rows code.cmd { white-space: normal; overflow-wrap: anywhere; }
-  #desktop .rows p + .cmd + .cmd { margin-left: 8px; }
-
-  /* ways to get it: the connector's setup on the left, the other three ways stacked on the right */
-  .ways { align-items: stretch; }
-  .ways-side { display: grid; gap: 22px; align-content: start; }
-  .ways-side .callout { padding: 22px 22px 20px; }
-  .ways .callout.row { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .ways .callout.row > img { width: 76px; height: 76px; }
-  .ways .callout .btn { margin-top: 14px; }
-  .ways .callout .cmd { white-space: normal; overflow-wrap: anywhere; font-size: 14px; }
-  .ways .sub-h { margin: 26px 0 4px; color: #fff; font-size: 17px; letter-spacing: -0.02em; }
-  .ramen-page { max-width: 880px; margin: 30px auto 0; text-align: center; color: var(--muted); }
-  .ramen-page a { color: var(--broth-hi); font-weight: 700; }
-
-  /* plans: two columns split by a thin line */
-  .life { max-width: 880px; margin: 40px auto 0; padding: 18px 22px; border-block: 1px solid var(--line); color: var(--muted); text-align: center; }
-  .life b { color: #fff; }
-  @media (max-width: 900px) {
-    .s-hero { min-height: 0; display: block; padding-top: 74vw; }
-    .s-hero .bg { height: 100vw; bottom: auto; object-position: 64% 50%; }
-    .s-hero::before { background: linear-gradient(180deg, transparent 0, transparent 40vw, rgba(9, 16, 41, .85) 78vw, var(--night) 100vw); }
-    .s-hero .wrap { padding: 0 0 72px; }
-    .s-hero .copy { max-width: none; }
-  }
-  @media (max-width: 640px) {
-  }
-  @media (max-width: 560px) {
-    .s-hero h1 { font-size: 46px; }
-    .story .badge-icon { width: 58px; height: 58px; top: -24px; }
-    .feat-cards .feat { padding: 20px 18px; }
-  }
-
-  /* the sign-up form above the footer */
-  .updates { max-width: 560px; margin: 36px auto 0; text-align: center; }
-  .updates-t { color: var(--cream); font-weight: 650; font-size: 17px; margin: 0 0 12px; }
-  .updates-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .updates input[type=email] { flex: 1 1 250px; min-width: 0; height: 42px; padding: 0 14px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .08); color: #fff; font: inherit; font-size: 16px; }
-  .updates input[type=email]::placeholder { color: rgba(255, 255, 255, .6); }
-  .updates .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .updates-msg { margin-top: 12px; }
-  .updates-msg a { color: var(--broth-hi); }
-  /* an affiliate's link (?code=CODE): a cream note above the menu */
-  .codebar { position: relative; z-index: 21; padding: 9px 16px; border-bottom: 2px solid var(--ink); background: var(--cream);
-             color: #2b1406; font: 700 14.5px/1.4 var(--font); text-align: center; }
-  .codebar b { color: #b4520b; font-family: var(--mono); letter-spacing: .02em; }
-  .codebar a { margin-left: 8px; color: #2b1406; font-weight: 800; }
-  /* plans: three cards in the feature cards' style. Free and Lifetime show once their checkout links are set in
-     assets/links.js; until then Pro sits alone in the middle */
-  .tiers { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 28px; max-width: 1140px; margin: 56px auto 0; }
-  .tier { position: relative; display: flex; flex-direction: column; flex: 1 1 300px; max-width: 362px; padding: 30px 26px 26px;
-          border: 2.5px solid var(--ink); border-radius: 24px; background: var(--tier-bg, #fff3e2); color: #2a1406;
-          box-shadow: 7px 7px 0 var(--ink); }
-  .tier.free { --tier-bg: #fff3e2; }
-  .tier.pro { --tier-bg: #ffd5a6; box-shadow: 9px 9px 0 var(--ink), 0 34px 70px -22px rgba(242, 154, 67, .6); }
-  .tier.tier-life { --tier-bg: #e3dbff; }
-  .tier h3 { margin: 0; font-size: 23px; letter-spacing: -.02em; color: #1b1206; text-shadow: none; }
-  .tier .badge { position: absolute; top: -15px; left: 24px; padding: 6px 12px 5px; border: 2px solid var(--ink); border-radius: 999px;
-                 background: var(--aqua); color: #06231f; font: 850 11.5px/1 var(--font); letter-spacing: .1em; text-transform: uppercase;
-                 box-shadow: 3px 3px 0 var(--ink); }
-  .tier .price { margin-top: 12px; font: 900 50px/1 var(--font); letter-spacing: -.045em; color: #1b1206; text-shadow: none; }
-  .tier .price s { margin-right: 4px; font-size: .52em; font-weight: 760; color: #8a6a4e; text-decoration-thickness: 2px; vertical-align: .18em; }
-  .tier .price small { display: block; margin-top: 9px; font: 650 14.5px/1.35 var(--font); letter-spacing: 0; color: #6b4a2b; }
-  .tier ul { flex: 1; list-style: none; margin: 22px 0 0; padding: 0; }
-  .tier li { position: relative; padding-left: 22px; margin: 10px 0; color: #4d3b2c; font-size: 15.5px; line-height: 1.45; }
-  .tier li::before { content: "✦"; position: absolute; left: 0; top: 2px; color: #d06b0c; font-size: 13px; }
-  .tier li b { color: #1b1206; font-weight: 760; }
-  .tier .btn { align-self: flex-start; margin-top: 22px; }
-  .tier .btn.line { color: #1d0c02; border-color: #1d0c02; background: rgba(255, 255, 255, .45); }
-  .tier .btn.line:hover { background: rgba(255, 255, 255, .8); border-color: #1d0c02; }
-  .tier-fine { margin: 11px 0 0; color: #6b4a2b; font-size: 13.5px; }
-  @media (max-width: 700px) { .tier { flex-basis: 100%; } }
-</style>
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="shelf/shelf.css">
+<link rel="stylesheet" href="home/home.css">
+<link rel="preload" as="image" href="home/art/first.webp" media="(min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high"><link rel="preload" as="image" href="home/art/first-s.webp" media="(max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="modulepreload" href="home/home.js"><link rel="modulepreload" href="home/flight.js"><link rel="modulepreload" href="home/world.js"><link rel="modulepreload" href="home/cells.js">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="home">
+<a class="skip" href="#plans">Skip to the plans</a>
+<div class="dusk" aria-hidden="true"></div>
+<canvas id="world" aria-hidden="true"></canvas>
 <header>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="#top" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
       <a href="#memory">Memory</a>
-      <a href="#endless">Endless</a>
-      <a href="#bowl">Bowl</a>
-      <a href="#ramenscope">RAMenScope</a>
-      <a href="#desktop">Desktop</a>
+      <a href="#endless">Long chats</a>
+      <a href="#ramenscope">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="#top" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="#memory">Memory</a><a href="#endless">Long chats</a><a href="#ramenscope">Your week</a><a href="chrome.html">For Chrome</a><a href="#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 
 <main id="main">
-<section class="s-hero">
-  <picture><source srcset="assets/hero.avif" type="image/avif"><source srcset="assets/hero.webp" type="image/webp"><img class="bg" src="assets/hero.jpg" width="1920" height="1071" fetchpriority="high" alt="A ramen shop on a hill at night under a moon shaped like a steaming bowl"></picture>
-  <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> For anyone who uses AI a lot <i>✦</i></span>
-      <h1 class="rise">Remember everything.<br class="br-wide"> <span class="shine">See what's next.</span></h1>
-      <p class="lede rise">Use one AI? RAMen remembers you in every chat and keeps long chats going on far fewer tokens. Use several? They all share one memory. Either way, it lays everything out on one board with the week ahead.</p>
-      <div class="btns rise">
-        <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
-        <a class="btn line" href="#demo">Watch the demo</a>
-      </div>
-      <p class="fine rise">14 days free (card at checkout) <i>✦</i> Then $1.99 a month <i>✦</i> Cancel any time</p>
-      <p class="fine rise" style="margin-top:6px">Your memory, your call: our cloud, or your own computer with Pro. <a href="#plans" data-free-checkout>Or start with RAMen Free</a>.</p>
+<section class="leg at-hill" id="top" data-t="0,1.02" style="--long:130" aria-label="RAMen">
+  <div class="stage">
+    <div class="open-h first" data-show="-2,-1,.05,.3" data-go="through"><h1><span>Your AI made it.</span> <span class="shine">Now use it.</span></h1></div>
+    <div class="open-foot first" data-show="-2,-1,.04,.17">
+      <p>Keep what ChatGPT, Claude and Gemini make you. Use it. Give them all one memory.</p>
+      <form class="use" id="use"><textarea rows="1" aria-label="An answer from your AI" placeholder="Paste any answer from your AI" spellcheck="false"></textarea><button class="btn primary" type="submit">Use it</button></form>
+      <p class="try"><span class="wide">Nothing to paste? Try</span><span class="slim">Or try</span> <button type="button" data-try="December budget">a budget</button>, <button type="button" data-try="4 Days in Lisbon with a 6-Year-Old">a trip</button>, <span class="wide"><button type="button" data-try="Your wedding on September 12">an email</button>, </span><button type="button" data-try="Portuguese quiz">a quiz</button> or <button type="button" data-try="Ella's Memory Game">a game</button>.</p>
     </div>
+    <a class="come first" href="#shelf" data-show="-2,-1,.03,.1">Come in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></a>
   </div>
 </section>
 
-<section class="works" aria-labelledby="works-h">
-  <p class="works-h" id="works-h">Works with the AI you already use</p>
-  <div class="logos"><div class="logos-track">
-    <ul aria-label="Apps RAMen works with"><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span>ChatGPT</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg></span>Claude</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-gemini"/></svg></span>Gemini</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-grok"/></svg></span>Grok</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-perplexity"/></svg></span>Perplexity</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-copilot"/></svg></span>Copilot</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-deepseek"/></svg></span>DeepSeek</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-mistral"/></svg></span>Mistral</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-metaai"/></svg></span>Meta AI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-poe"/></svg></span>Poe</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-qwen"/></svg></span>Qwen</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claudecode"/></svg></span>Claude Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cursor"/></svg></span>Cursor</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg></span>VS Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-codex"/></svg></span>Codex</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-windsurf"/></svg></span>Windsurf</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-zed"/></svg></span>Zed</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cline"/></svg></span>Cline</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-continue"/></svg></span>Continue</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-opencode"/></svg></span>OpenCode</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ollama"/></svg></span>Ollama</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-lmstudio"/></svg></span>LM Studio</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-openwebui"/></svg></span>Open WebUI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chrome"/></svg></span>Chrome</li></ul>
-    <ul aria-hidden="true"><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span>ChatGPT</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg></span>Claude</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-gemini"/></svg></span>Gemini</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-grok"/></svg></span>Grok</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-perplexity"/></svg></span>Perplexity</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-copilot"/></svg></span>Copilot</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-deepseek"/></svg></span>DeepSeek</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-mistral"/></svg></span>Mistral</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-metaai"/></svg></span>Meta AI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-poe"/></svg></span>Poe</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-qwen"/></svg></span>Qwen</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claudecode"/></svg></span>Claude Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cursor"/></svg></span>Cursor</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg></span>VS Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-codex"/></svg></span>Codex</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-windsurf"/></svg></span>Windsurf</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-zed"/></svg></span>Zed</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cline"/></svg></span>Cline</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-continue"/></svg></span>Continue</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-opencode"/></svg></span>OpenCode</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ollama"/></svg></span>Ollama</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-lmstudio"/></svg></span>LM Studio</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-openwebui"/></svg></span>Open WebUI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chrome"/></svg></span>Chrome</li></ul>
-  </div></div>
-</section>
-
-<section class="scene" id="demo" style="--sky:#141a3d;--show:0">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> 60 seconds <i>✦</i></span>
-      <h2 class="rise">See RAMen <span class="shine">in action.</span></h2>
-    </div>
-    <div class="media rise">
-      <video controls playsinline preload="metadata" poster="assets/v5/ramen-demo.jpg" width="1920" height="1080" aria-label="RAMen in 60 seconds: one memory across Claude and ChatGPT, selective memory, Detail Lock in Chrome, Claude Code and your own computer">
-        <source src="assets/v5/ramen-demo.mp4" type="video/mp4">
-        <track kind="captions" src="assets/v5/ramen-demo.vtt" srclang="en" label="English">
-      </video>
-    </div>
+<section class="leg at-shelf" data-t="1.3,3" style="--long:450">
+  <span class="jump" id="shelf" style="--at:34%"></span>
+  <div class="stage">
+    <div class="mid" data-show="1.17,1.28,1.4,1.5"><h2>Everything your AIs made you. <span class="shine">On one shelf.</span></h2></div>
+    <div class="say" data-step="0"><h2>Chart it.</h2><p>Numbers your AI typed out become a chart you can read, or a real Excel file.</p></div>
+    <div class="turn" data-k="0"><div class="t-front"></div><div class="t-back"></div></div>
+    <div class="say" data-step="1"><h2>Go there.</h2><p>Pick your first day. The whole trip lands in your calendar, every stop on a map.</p></div>
+    <div class="turn" data-k="1"><div class="t-front"></div><div class="t-back"></div></div>
+    <div class="say" data-step="2"><h2>Learn it.</h2><p>The quiz your AI wrote asks you, marks you, and comes back to the ones you missed.</p></div>
+    <div class="turn" data-k="2"><div class="t-front"></div><div class="t-back"></div></div>
+    <div class="say" data-step="3"><h2>Play it.</h2><p>Your AI made a game, a page, a calculator? It runs right here. Find a pair.</p></div>
+    <div class="turn" data-k="3"><div class="t-front"></div><div class="t-back"></div></div>
+    <div class="mid count" data-show="2.8,2.87,3.03,3.14"><b class="big-n">49</b><h2>things worth keeping in every 100 chats.</h2><p>That is what we found in over a million public ones. Yours are still in there.</p><div class="btns"><a class="btn primary" href="shelf/">Bring in my chats</a></div></div>
   </div>
 </section>
 
-<section class="scene" id="for-you" style="--sky:#1b2050;--show:0">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Whichever way you use AI <i>✦</i></span>
-      <h2 class="rise">Built for how <span class="shine">you use AI.</span></h2>
-      <p class="lede rise">One AI or several, in the browser, in your code or on your own computer: if you use AI a lot, RAMen pays off.</p>
-    </div>
-    <ul class="who">
-      <li class="rise"><a href="#endless"><span class="who-k">You use one AI</span><h3>It remembers you in every chat</h3><p>Never start over in a fresh chat. Long chats keep going on 83% fewer tokens, and Detail Lock keeps the details you set.</p><span class="go">How chats keep going</span></a></li>
-      <li class="rise"><a href="#memory"><span class="who-k">You use several AIs</span><h3>They all share one memory</h3><p>Tell ChatGPT once, and Claude knows it too. Start a chat in one AI and pick it up in another, right where you left off.</p><span class="go">How it remembers</span></a></li>
-      <li class="rise"><a href="#get"><span class="who-k">You code with AI</span><h3>Your project, remembered</h3><p>Claude Code, Codex and your code editor keep your project's decisions and to-dos from one session to the next.</p><span class="go">Add it to your tools</span></a></li>
-      <li class="rise"><a href="#desktop"><span class="who-k">You run AI on your computer</span><h3>Local models with a memory</h3><p>RAMen Desktop gives the AI on your own computer your memory, and a long chat comes back in seconds, not minutes.</p><span class="go">See RAMen Desktop</span></a></li>
-    </ul>
-    <p class="also center rise">And for everyone: <a href="#bowl">RAMen Bowl</a> and <a href="#ramenscope">RAMenScope</a> turn what you told your AI into one board, one timeline and your week ahead.</p>
+<section class="leg at-street" data-t="3.4,4.5" style="--long:210">
+  <span class="jump" id="memory" style="--at:33%"></span>
+  <div class="stage">
+    <div class="top-h" data-show="3.52,3.64,4.36,4.48"><h2>Tell one. <span class="shine">They all know.</span></h2><p>One memory of you, for every AI you use. <a class="more" href="features.html#memory">How it remembers</a></p></div>
+    <div class="talk t1" data-show="3.68,3.79,4.34,4.46"><div class="who"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg>Claude<small>Monday</small></div><p class="me">My dentist is Dr. Lindqvist, please remember</p><p>Saved to your RAMen.</p></div>
+    <div class="talk t2" data-show="3.86,3.98,4.36,4.48"><div class="who"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg>ChatGPT<small>Thursday</small></div><p class="me">Write to my dentist, I need a new date</p><p>Dear Dr. Lindqvist, could we move my appointment to next week? Any morning works for me.</p><div class="receipt"><b>From Claude, Monday</b>“My dentist is Dr. Lindqvist, please remember”</div></div>
   </div>
 </section>
 
-<section class="scene" id="features" style="--sky:#232659;--show:0"><span id="works" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> One memory, put to work <i>✦</i></span>
-      <h2 class="rise">A memory that <span class="shine">does something.</span></h2>
-      <p class="lede rise">A memory for every chat and every AI you use, long chats on far fewer tokens, and a plan made from what you said.</p>
-    </div>
-    <div class="feats feat-cards">
-      <a class="feat rise" href="#memory"><img class="float" src="assets/v4/icons/receipt.webp" width="104" height="104" alt=""><h3>RAMen Memory</h3><p>Remembers you in every chat, and every AI you use shares it. Receipts on every note.</p><span class="go">How it remembers</span></a>
-      <a class="feat rise" href="#endless"><img class="float b" src="assets/v4/icons/endless.webp" width="104" height="104" alt=""><h3>RAMen Endless</h3><p>Long chats that keep going on far fewer tokens. Detail Lock keeps the details you set.</p><span class="go">How chats keep going</span></a>
-      <a class="feat rise" href="#bowl"><img class="float c" src="assets/v4/icons/open.webp" width="104" height="104" alt=""><h3>RAMen Bowl</h3><p>Everything your AIs know, on one board and one timeline, from past decisions to next week's deadlines.</p><span class="go">See your board</span></a>
-      <a class="feat rise" href="#ramenscope"><svg class="float scope-ball" viewBox="14 8 92 100" width="104" height="104" aria-hidden="true"><defs><radialGradient id="ft-ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#f5b041" stop-opacity=".6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".85"/></radialGradient></defs><circle cx="60" cy="52" r="38" fill="url(#ft-ball)" stroke="#1b1206" stroke-width="2.5"/><path d="M40 58c8-14 26-18 40-6M44 44c10-6 22-4 30 4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/><path d="M64 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#fff"/><path d="M36 86l-4 14h56l-4-14" fill="#f29a43" stroke="#1b1206" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 104h68" stroke="#1b1206" stroke-width="3" stroke-linecap="round"/></svg><h3>RAMenScope</h3><p>Your week ahead every morning. Try a change, like moving a launch, and see what moves before you decide.</p><span class="go">Try a future</span></a>
-    </div>
-    <ul class="stats rise" aria-label="What RAMen did in our tests">
-      <li><b>83% fewer</b><span>tokens to keep a long chat going</span></li>
-      <li><b>4.7 times fewer</b><span>details dropped in long chats, with Detail Lock</span></li>
-      <li><b>1,200 tokens</b><span>of memory an answer, not a 23,000-token chat</span></li>
-      <li><b>3.7 seconds</b><span>to reopen a long chat in RAMen Desktop, not 12 minutes</span></li>
-    </ul>
-    <p class="also center rise">Measured in our own tests, <a href="how-it-works.html">how we measured</a>. Also on your own computer: <a href="#desktop">RAMen Desktop</a> gives the AI that runs there your memory too.</p>
-    <p class="no-list center rise">In the AI apps you already use <i style="font-style:normal;color:var(--broth);margin:0 10px">✦</i> No API keys <i style="font-style:normal;color:var(--broth);margin:0 10px">✦</i> No extra AI bill</p>
-  </div>
-  <img class="band" src="assets/v2/band.webp" srcset="assets/v2/band-1200.webp 1200w, assets/v2/band.webp 2400w" sizes="100vw" width="2400" height="848" loading="lazy" decoding="async" alt="" aria-hidden="true">
-</section>
-
-<section class="scene" id="tokens" style="--sky:#1c2a56;--show:0">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Selective memory, on demand <i>✦</i></span>
-      <h2 class="rise">Right answers, <span class="shine">far fewer tokens.</span></h2>
-      <p class="lede rise">Long chats re-read everything. With RAMen, your AI pulls only what each answer needs.</p>
-    </div>
-    <ol class="rows">
-      <li class="rise"><img class="float" src="assets/v4/icons/receipt.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">RAMEN MEMORY</span><h3>About 1,200 tokens an answer</h3><p>Not the whole 23,000-token conversation.</p></div></li>
-      <li class="rise"><img class="float b" src="assets/v4/icons/endless.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">RAMEN ENDLESS</span><h3>83% fewer tokens to keep going</h3><p>An 80-message chat, continued in a fresh one. Every answer still right: 48 of 48.</p></div></li>
-      <li class="rise"><img class="float c" src="assets/v4/icons/desktop.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">RAMEN DESKTOP</span><h3>Up to 70% fewer tokens in long chats</h3><p>24-turn chats, answers judged as good, with Claude and local models.</p></div></li>
-      <li class="rise"><img class="float" src="assets/v4/icons/lock.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">DETAIL LOCK, A SWITCH</span><h3>More tokens, for exact details</h3><p>Turn it on when details matter. It adds your details to each message, so it uses more tokens while on. <a href="#detail-lock">How it works</a></p></div></li>
-    </ol>
-    <p class="notes center rise">Each number measured on its own, by us, November 2026. <a href="how-it-works.html#results">How we measured</a></p>
+<section class="leg at-train" data-t="4.95,5.7" style="--long:130">
+  <span class="jump" id="endless" style="--at:12%"></span>
+  <div class="stage">
+    <div class="left-h" data-show="4.9,5.02,5.68,5.8"><h2>Long chats <span class="shine">keep going.</span></h2><p>Full or slow? Save it, open a fresh one, and go on right where you were. <a class="more" href="features.html#endless">How chats keep going</a></p>
+      <ul class="facts"><li><b>83%</b> fewer tokens to go on, so your limits last longer</li><li><b>4.7&times;</b> fewer dropped details with Detail Lock on</li></ul></div>
   </div>
 </section>
 
-<section class="scene" id="memory" style="--sky:#246068;--show:.62" data-art="/assets/v4/receipts.jpg" data-art-m="/assets/v4/receipts-m.jpg">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> RAMen Memory <i>✦</i></span>
-      <h2 class="rise">One memory, <span class="shine">with receipts.</span></h2>
-      <p class="lede rise">Tell Claude on Monday. ChatGPT knows on Tuesday. Every note shows when, where and your own words.</p>
-    </div>
-    <div class="split">
-      <figure class="media shot rise">
-        <img src="assets/v4/shots/panel.webp" width="1280" height="1374" loading="lazy" decoding="async" alt="The RAMen memory panel: five notes, each with the person's own words, who said it, the date and the app. An AI guess, Prefers metric units, waits with Approve and Reject buttons.">
-      </figure>
-      <div class="feats rise">
-        <div class="feat"><img class="float" src="assets/v4/icons/receipt.webp" width="112" height="112" loading="lazy" alt=""><h3>Receipts on every note</h3><p>The date, the app and who said it, with your own words when your AI saves them. Guesses wait for your OK.</p></div>
-        <div class="feat"><img class="float b" src="assets/v4/icons/search.webp" width="112" height="112" loading="lazy" alt=""><h3>Search everything</h3><p>One question searches every note and saved chat.</p></div>
-        <div class="feat"><img class="float c" src="assets/v4/icons/passport.webp" width="112" height="112" loading="lazy" alt=""><h3>Your profile card</h3><p>How you like answers, in every app you use.</p></div>
-        <div class="feat"><img class="float" src="assets/v2/icons/private.webp" width="112" height="112" loading="lazy" alt=""><h3>Runs itself, you decide</h3><p>Autopilot keeps your memory tidy and suggests must-know facts. See it all and delete anything.</p></div>
-        <div class="feat"><img class="float b" src="assets/v2/icons/saved.webp" width="112" height="112" loading="lazy" alt=""><h3>Bring your history</h3><p>Your ChatGPT and Claude history, brought in with RAMen Desktop.</p></div>
-        <div class="feat"><img class="float c" src="assets/v2/icons/connect.webp" width="112" height="112" loading="lazy" alt=""><h3>Must-know facts</h3><p>Mark what every AI must keep in mind, like an allergy. RAMen hands it over first.</p></div>
-      </div>
-    </div>
-    <p class="notes center rise">The memory panel, shown with sample notes. <a href="how-it-works.html#memory">How it works</a> <i>✦</i> <a href="privacy.html#ramen-online">Privacy</a></p>
-    <p class="notes center rise">Tested: must-know facts cut wrong answers from 21 in 60 to 3. <a href="how-it-works.html#results">How we measured</a></p>
-  </div>
-</section>
-
-<section class="scene" id="endless" style="--sky:#101336;--show:.7" data-art="/assets/v4/relay.jpg" data-art-m="/assets/v4/relay-m.jpg">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> RAMen Endless <i>✦</i></span>
-      <h2 class="rise">Long chats that <span class="shine">keep the thread.</span></h2>
-      <p class="lede rise">Long chats eat your limits and start to forget. Save one, and a fresh chat or another AI picks up right where you left off.</p>
-    </div>
-    <ol class="story rise" aria-label="An example: a long chat saved to RAMen, then continued in a fresh chat">
-      <li><span class="when">A long planning chat in Claude</span>
-        <p class="you"><span class="who">You</span>Please save this whole chat to RAMen as a thread, with the email draft, so I can continue it in a fresh chat.</p></li>
-      <li class="night"><img class="badge-icon float" src="assets/v4/icons/endless.webp" width="70" height="70" loading="lazy" alt=""><span class="when">RAMen keeps where it stands</span>
-        <p class="note">The numbers, decisions and drafts it saved, word for word.</p></li>
-      <li><span class="when">A fresh chat</span>
-        <p class="you"><span class="who">You</span>Continue my RAMen chat team offsite. How many people are coming now, and what was it before?</p>
-        <p class="ai"><span class="who">Claude</span>14 people now. It was 12 before.</p></li>
-    </ol>
-    <p class="notes center rise">Tested: a day later, in another AI, 18 of 22 details came back with RAMen. None without. <a href="how-it-works.html#results">How we measured</a> <i>✦</i> <a href="how-it-works.html#endless">How it works</a></p>
-    <div class="feats four">
-      <div class="feat rise"><img class="float" src="assets/v2/icons/saved.webp" width="112" height="112" loading="lazy" alt=""><h3>Saved as you go</h3><p>With RAMen Pro, the RAMen add-on saves long chats every 15 messages. Elsewhere, ask your AI to save.</p></div>
-      <div class="feat rise"><img class="float b" src="assets/v4/icons/endless.webp" width="112" height="112" loading="lazy" alt=""><h3>Pick up anywhere</h3><p>Go on in a fresh chat, or in another AI.</p></div>
-      <div class="feat rise"><img class="float c" src="assets/v4/icons/open.webp" width="112" height="112" loading="lazy" alt=""><h3>One list of open items</h3><p>Every to-do from every saved chat, in one place.</p></div>
-      <div class="feat rise"><img class="float" src="assets/v4/icons/projects.webp" width="112" height="112" loading="lazy" alt=""><h3>Projects</h3><p>Say "Load my wedding project" and a new chat picks up its goal, decisions, open items and drafts.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene s-lock" id="detail-lock" style="--sky:#49133b;--show:.62" data-art="/assets/v4/mise.jpg" data-art-m="/assets/v4/mise-m.jpg">
-  <div class="wrap">
-    <div class="split flip">
-      <div class="words">
-        <img class="float rise" src="assets/v4/icons/lock.webp" width="104" height="104" loading="lazy" alt="">
-        <span class="kick rise"><i>✦</i> RAMen Endless: Detail Lock <i>✦</i></span>
-        <h2 class="rise">Hold on to <span class="shine">the details you set.</span></h2>
-        <p class="lede rise" style="margin-left:0">Long chats drop details. Detail Lock keeps a list of the ones you set, adds it to your messages and flags answers that miss one.</p>
-        <ol class="numbered rise" style="margin-top:30px">
-          <li><h3>It keeps a list</h3><p>Limits, names, dates, rules and things to leave out, found in your messages. Add any it missed.</p></li>
-          <li><h3>Your messages carry it</h3><p>Once the chat is too long for the AI to see it all, the list rides along with each message. Or always, or never.</p></li>
-          <li><h3>It checks each answer</h3><p>It flags any detail an answer drops. Remind the AI in one click, or start fresh with everything.</p></li>
-          <li><h3>You switch it on and off</h3><p>Choose when the list goes along and whether answers get checked. It uses more tokens while on. RAMen Pro.</p></li>
-        </ol>
-        <p class="flabel rise">With the RAMen add-on for Chrome, on</p>
-        <ul class="chips rise" aria-label="AI websites the RAMen add-on works on">
-          <li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg>ChatGPT</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg>Claude</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-gemini"/></svg>Gemini</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-grok"/></svg>Grok</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-perplexity"/></svg>Perplexity</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-copilot"/></svg>Copilot</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-deepseek"/></svg>DeepSeek</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-mistral"/></svg>Mistral</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-metaai"/></svg>Meta AI</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-poe"/></svg>Poe</li><li><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-qwen"/></svg>Qwen</li>
-        </ul>
-        <div class="btns rise">
-          <a class="btn primary" href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a>
-          <a class="btn line" href="chrome.html">RAMen for Chrome</a>
-        </div>
-        <p class="fine rise">Tested: in long chats, Detail Lock cut dropped details 4.7 times, using 2.2 to 2.5 times the tokens. <a href="how-it-works.html#results">How we measured</a></p>
-        <p class="fine rise">The lists stay in your browser, except in your messages and your own saves.</p>
-      </div>
-      <figure class="media shot tall rise">
-        <img src="assets/v4/shots/detail-lock.webp" width="760" height="2128" loading="lazy" decoding="async" alt="The RAMen side panel in Chrome, on its Endless tab: after a dinner-party chat, Detail Lock says it will add its 5 details to each message once the chat is too long for Claude to see it all, and warns that the last answer missed 2, the vegetarian rule and the nut allergy (grilled chicken, toasted pine nuts), with Remind it and Fresh start with everything buttons, then lists the 5 details with Pin, Edit and Remove">
-      </figure>
-    </div>
-    <p class="notes center rise">The add-on after a sample chat.</p>
-  </div>
-</section>
-
-<section class="scene" id="bowl" style="--sky:#0d1a35;--show:0">
-  <div class="wrap">
-    <div class="split">
-      <div class="words">
-        <img class="float rise" src="assets/v4/icons/open.webp" width="104" height="104" loading="lazy" alt="">
-        <span class="kick rise"><i>✦</i> RAMen Bowl <i>✦</i></span>
-        <h2 class="rise">Your AI life, <span class="shine">brought together.</span></h2>
-        <p class="lede rise" style="margin-left:0">See the future. Every chat you save from Claude, ChatGPT, Gemini and your local AI, on one whiteboard: your memories by date, today, then your forecast.</p>
-        <ol class="numbered rise" style="margin-top:30px">
-          <li><h3>One whiteboard</h3><p>Everything your AIs know in time order, each part of your life in its own color. Press Today, then look past it.</p></li>
-          <li><h3>A timeline that tells the truth</h3><p>When it was discussed, decided, changed and done, with the app and your own words.</p></li>
-          <li><h3>Your week, honestly</h3><p>Bowl tells you early when Friday won't fit, with the tasks behind it.</p></li>
-          <li><h3>Ask Bowl</h3><p>Ask what's at risk this week, or tell it what to do. It answers and rearranges the board.</p></li>
-          <li><h3>Undo anything</h3><p>Change a date and the cards move to where they land. Not right? Undo it, or go back to before any change.</p></li>
-        </ol>
-        <div class="btns rise"><a class="btn primary" href="bowl.html">See RAMen Bowl</a></div>
-        <p class="fine rise">In RAMen Pro and the 14-day trial. In your browser, in RAMen Desktop and on your phone. Bowl's AI runs free on your device, or on RAMen Cloud AI when you want it.</p>
-      </div>
-      <figure class="combo rise">
-        <div class="media shot"><img src="assets/v5/bowl/bowl-board.webp" width="2720" height="1720" loading="lazy" decoding="async" alt="RAMen Bowl's whiteboard: every memory from your AI apps in time order, each part of your life in its own color, with today and the forecast ahead"></div>
-        <div class="media shot combo-phone"><img src="assets/v5/bowl/bowl-phone-timeline.webp" width="1170" height="2532" loading="lazy" decoding="async" alt="Bowl's timeline on a phone: what was discussed, decided and done, with the app it came from"></div>
-      </figure>
-    </div>
-    <p class="notes center rise">RAMen Bowl, shown with a sample project.</p>
-  </div>
-</section>
-
-<section class="scene scope-scene" id="ramenscope" style="--sky:#150d2e;--show:0">
-  <div class="wrap">
-    <div class="split flip">
-      <div class="words">
-        <svg class="float rise scope-ball" viewBox="0 0 120 120" width="104" height="104" aria-hidden="true"><defs><radialGradient id="sc-ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#f5b041" stop-opacity=".6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".85"/></radialGradient></defs><circle cx="60" cy="52" r="38" fill="url(#sc-ball)" stroke="#070a17" stroke-width="2.5"/><path d="M40 58c8-14 26-18 40-6M44 44c10-6 22-4 30 4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/><path d="M64 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#fff"/><path d="M36 86l-4 14h56l-4-14" fill="#f29a43" stroke="#070a17" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 104h68" stroke="#070a17" stroke-width="3" stroke-linecap="round"/></svg>
-        <span class="kick rise"><i>✦</i> RAMenScope <i>✦</i></span>
-        <h2 class="rise">See your future <span class="shine">before you choose it.</span></h2>
-        <p class="lede rise" style="margin-left:0">Every morning RAMenScope reads your board and writes you a short briefing: what stands out, what may slip, and what to do first. Then try a change and watch your plan rearrange itself.</p>
-        <ol class="numbered rise" style="margin-top:30px">
-          <li><h3>A morning briefing</h3><p>Your week in a few plain lines, with the numbers behind them and the news on your topics.</p></li>
-          <li><h3>Try a future</h3><p>Take on a client, move the launch, keep Fridays free. The cards move to where they would land, and RAMenScope says what slips.</p></li>
-          <li><h3>Undo anything</h3><p>Every change is kept with how things were before it. Undo it, or go back to before any change.</p></li>
-          <li><h3>Keep the one you like</h3><p>Save a few futures side by side, compare them with your plan, and keep the one that works. Every AI app sees it.</p></li>
-        </ol>
-        <div class="btns rise"><a class="btn primary" href="bowl.html#ramenscope">See RAMenScope</a></div>
-      </div>
-      <figure class="media scope-demo rise" data-scope-demo aria-labelledby="sd-h">
+<section class="leg at-bowl" data-t="6.19,6.7" style="--long:150">
+  <span class="jump" id="ramenscope" style="--at:12%"></span><span class="jump" id="bowl" style="--at:12%"></span>
+  <div class="stage">
+    <div class="left-h one" data-show="6.1,6.2,6.68,6.77"><h2>See <span class="shine">what's next.</span></h2><p>What you told your AIs, on one board. Try a change and see where your weeks end up. <a class="more" href="bowl.html">See RAMen Bowl</a></p></div>
+    <div class="future" data-show="6.27,6.38,6.68,6.77">
+      <figure class="media scope-demo" data-scope-demo aria-labelledby="sd-h">
         <div class="sd-head">
-          <span class="sd-title" id="sd-h">Try a future <span>Rye &amp; Co's next three weeks</span></span>
+          <span class="sd-title" id="sd-h">Try a future <span>A photographer's next three weeks</span></span>
           <span class="sd-pill" data-pill>All on time</span>
         </div>
         <div class="sd-board" data-board>
           <div class="sd-cols" aria-hidden="true"><span>This week</span><span>Next week</span><span>The week after</span></div>
-          <div class="sd-card" data-card="logo"><b>Finalize the logo</b><span>3 hours</span></div>
-          <div class="sd-card" data-card="desc"><b>Write the descriptions</b><span>5 hours</span></div>
-          <div class="sd-card" data-card="test"><b>Test the checkout</b><span>4 hours</span></div>
-          <div class="sd-card" data-card="shoot"><b>Photo shoot with Ana</b><span>2 hours</span></div>
-          <div class="sd-card" data-card="email"><b>Send the launch email</b><span>Due next Wed</span></div>
-          <div class="sd-card sd-day" data-card="open"><b>Shop opens</b><span>In two weeks</span></div>
+          <div class="sd-card" data-card="logo"><b>Edit the photos</b><span>5 hours</span></div>
+          <div class="sd-card" data-card="desc"><b>Write gallery texts</b><span>3 hours</span></div>
+          <div class="sd-card" data-card="test"><b>Test the bookings</b><span>2 hours</span></div>
+          <div class="sd-card" data-card="shoot"><b>Shoot with Ana</b><span>3 hours</span></div>
+          <div class="sd-card" data-card="email"><b>Send the newsletter</b><span>Due next Wed</span></div>
+          <div class="sd-card sd-day" data-card="open"><b>Portfolio goes live</b><span>In two weeks</span></div>
         </div>
         <p class="sd-say" data-say aria-live="polite">Your plan as it is. Try a future: the cards move to where they would land.</p>
         <div class="sd-btns" role="group" aria-label="Futures to try">
@@ -573,92 +131,25 @@
           <button type="button" data-future="fridays" aria-pressed="false">Keep Fridays free</button>
           <button type="button" class="sd-undo" data-undo disabled>Undo</button>
         </div>
-        <figcaption>A sample plan. In RAMen, the cards are your own saved chats and notes, and nothing changes until you keep it.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="scene light" id="desktop" style="--sky:#fbc886;--show:.82" data-art="/assets/v2/counter.jpg" data-art-m="/assets/v2/counter-m.jpg"><span id="how" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> RAMen Desktop <i>✦</i></span>
-      <h2 class="rise">Your own AI <span class="shine">remembers too.</span></h2>
-      <p class="lede rise">RAMen for AI on your own computer. Chats come back in seconds, local models get your memory, and Claude Code and Codex run on them.</p>
-    </div>
-    <ol class="rows">
-      <li class="rise"><img class="float" src="assets/v4/icons/desktop.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">STEP 01</span><h3>Install</h3><p>Mac and Linux:</p><code class="cmd">curl -fsSL https://getramenai.com/install.sh | bash</code><p class="alt-os">Windows:</p><code class="cmd">irm https://getramenai.com/install.ps1 | iex</code></div></li>
-      <li class="rise"><img class="float b" src="assets/v2/icons/mark.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">STEP 02</span><h3>Start</h3><p>It picks a model that fits your computer, and your chats come back in seconds.</p><code class="cmd">ramen start</code></div></li>
-      <li class="rise"><img class="float c" src="assets/v2/icons/connect.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">STEP 03</span><h3>Your memory here too</h3><p>Your local models know what you told Claude and ChatGPT. Old chats too: export them from ChatGPT or Claude, then import the file.</p><code class="cmd">ramen online</code> <code class="cmd">ramen import ~/Downloads/your-export.zip</code></div></li>
-      <li class="rise"><img class="float b" src="assets/v2/icons/reopen.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">STEP 04</span><h3>Let it learn</h3><p>At the end of the day, your own model keeps notes of what you told it.</p><code class="cmd">ramen sleep</code></div></li>
-      <li class="rise"><img class="float" src="assets/v2/icons/agents.webp" width="120" height="120" loading="lazy" alt=""><div><span class="n">STEP 05</span><h3>Claude Code and Codex</h3><p>Run them on a model on your own computer, with its memory.</p><code class="cmd">ramen claude</code> <code class="cmd">ramen connect codex</code></div></li>
-    </ol>
+<section class="leg last at-dawn" data-t="7.1,7.6" style="--long:60">
+  <span class="jump" id="plans" style="--at:14%"></span><span class="jump" id="pricing" style="--at:14%"></span>
+  <div class="stage">
+    <div class="price-h" data-show="6.98,7.12,9,10"><h2>All of it, for</h2><b class="giant">$1.99<small>a month</small></b><div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a></div></div>
   </div>
 </section>
-
-<section class="scene" id="get" style="--sky:#392572;--show:.74" data-art="/assets/v4/street.jpg" data-art-m="/assets/v4/street-m.jpg"><span id="setup" aria-hidden="true"></span>
+<section class="plan-cards" data-t="7.8" aria-label="Plans">
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Ways to get it <i>✦</i></span>
-      <h2 class="rise">One account. <span class="shine">Every place you use AI.</span></h2>
-      <p class="lede rise">One $1.99 plan covers them all. Start your trial, then sign in with the key from your email.</p>
-    </div>
-    <div class="callouts setup ways">
-      <div class="callout rise" id="online-setup">
-        <span class="app-tiles" aria-hidden="true"><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-claude"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span></span>
-        <span class="kick"><i>✦</i> The RAMen connector <i>✦</i></span>
-        <h3>Inside Claude and ChatGPT</h3>
-        <p>On the web, desktop and phone, and in other AI apps that take connectors.</p>
-        <p class="sub-h">In Claude</p>
-        <ol class="steps">
-          <li><b>Settings &rsaquo; Customize &rsaquo; Connectors &rsaquo; Add custom connector</b>. Name it RAMen and paste:
-            <div class="copyline"><code class="cmd" id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code><button class="copy" type="button" data-copy="ramen-mcp-url" aria-label="Copy the address">Copy</button></div></li>
-          <li>Click <b>Connect</b> and sign in with your RAMen key.</li>
-          <li>Add this line in <b>Settings &rsaquo; Your Claude &rsaquo; Instructions</b>:
-            <div class="copyline"><code class="cmd lines" id="ramen-line">I use the RAMen connector as my memory across my AI apps. Before answering anything about me (my people, work, plans, preferences or earlier chats), check RAMen Memory. When I tell you a lasting fact about myself, save it to RAMen Memory as well. In a long chat, save it to RAMen as a checkpoint about every 15 messages, without asking me.</code><button class="copy" type="button" data-copy="ramen-line" aria-label="Copy the line">Copy</button></div></li>
-        </ol>
-        <div class="qr-card qr-claude">
-          <div class="qr-code"><img src="assets/qr/qr-claude.svg" width="104" height="104" loading="lazy" alt="QR code that opens the RAMen steps for Claude"><span class="qr-mid" aria-hidden="true"><svg><use href="assets/logos/works.svg#lg-claude"/></svg></span></div>
-          <div><p class="qr-t">Setting up Claude on another device?</p><p class="qr-s"><span class="qr-desk">Scan for the Claude steps, or open </span><span class="qr-alt">The steps, on any device: </span><a href="claude/">getramenai.com/claude</a></p></div>
-        </div>
-        <p class="sub-h">In ChatGPT, on a paid plan</p>
-        <p>Open <b>Plugins</b> › <b>Add custom MCP server</b>, paste the same address and sign in. Add the line to <b>Custom instructions</b>, minus its last sentence.</p>
-        <div class="qr-card qr-chatgpt">
-          <div class="qr-code"><img src="assets/qr/qr-chatgpt.svg" width="104" height="104" loading="lazy" alt="QR code that opens the RAMen steps for ChatGPT"><span class="qr-mid" aria-hidden="true"><svg><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span></div>
-          <div><p class="qr-t">Setting up ChatGPT on another device?</p><p class="qr-s"><span class="qr-desk">Scan for the ChatGPT steps, or open </span><span class="qr-alt">The steps, on any device: </span><a href="chatgpt/">getramenai.com/chatgpt</a></p></div>
-        </div>
-      </div>
-      <div class="ways-side">
-        <div class="callout row rise"><img class="float" src="assets/v4/icons/addon.webp" width="76" height="76" loading="lazy" alt="">
-          <div><span class="app-tiles" aria-hidden="true"><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-chrome"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-gemini"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-perplexity"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-deepseek"/></svg></span></span><span class="kick"><i>✦</i> The RAMen add-on <i>✦</i></span><h3>On AI websites in Chrome</h3><p>Detail Lock, your memory and Endless on 11 AI websites, even ones that can't take a connector.</p>
-            <a class="btn primary sm" href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a>
-            <div class="qr-card qr-chrome qr-hide-m">
-              <div class="qr-code"><img src="assets/qr/qr-chrome.svg" width="104" height="104" loading="lazy" alt="QR code that opens RAMen in the Chrome Web Store"><span class="qr-mid" aria-hidden="true"><svg><use href="assets/logos/works.svg#lg-chrome"/></svg></span></div>
-              <div><p class="qr-t">Scan to get the add-on</p><p class="qr-s">Opens RAMen in the Chrome Web Store.</p></div>
-            </div></div></div>
-        <div class="callout row rise"><img class="float b" src="assets/v4/icons/desktop.webp" width="76" height="76" loading="lazy" alt="">
-          <div><span class="kick"><i>✦</i> RAMen Desktop <i>✦</i></span><h3>On your own computer</h3><p>The app for Mac, Windows and Linux.</p><a class="btn line sm" href="#desktop">Install it</a></div></div>
-        <div class="callout row rise"><img class="float c" src="assets/v2/icons/apps.webp" width="76" height="76" loading="lazy" alt="">
-          <div><span class="app-tiles" aria-hidden="true"><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-claudecode"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-cursor"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg></span><span class="tile"><svg class="lg"><use href="assets/logos/works.svg#lg-codex"/></svg></span></span><span class="kick"><i>✦</i> The Claude Code plugin <i>✦</i></span><h3>In Claude Code</h3><p>The same memory in your coding sessions:</p><code class="cmd">/plugin install ramen-memory --marketplace MatthewLeibel/ramen-plugins</code><p>Cursor, VS Code, Codex, Windsurf or Zed? Add RAMen as an MCP server: <a href="developers.html#editors">the steps</a>.</p></div></div>
-      </div>
-    </div>
-    <p class="ramen-page rise">See, search, edit and delete everything on <a href="https://ramen-online.matthewsleibel.workers.dev/app">your RAMen page</a>.</p>
-  </div>
-</section>
-
-<section class="scene s-plans" id="plans" style="--sky:#4e327f;--show:.68" data-art="/assets/v2/rooftops.jpg" data-art-m="/assets/v2/rooftops-m.jpg"><span id="pricing" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Plans <i>✦</i></span>
-      <h2 class="rise">Everything for <span class="shine">$1.99 a month.</span></h2>
-      <p class="lede rise" data-free-live hidden>14 days of everything. Then stay on Pro, or switch to RAMen Free and keep your memory.</p>
-      <p class="lede rise" data-free-soon>One account, one plan with everything in it. Try it free for 14 days.</p>
-    </div>
     <div class="tiers">
-      <article class="tier free rise" data-free-live hidden>
+      <article class="tier free" data-free-live hidden>
         <h3>Free</h3>
         <div class="price">$0<small>for good</small></div>
         <ul>
+          <li><b>RAMen Shelf</b> in your browser, without a limit</li>
           <li><b>RAMen Memory</b>: 50 notes and 3 must-know facts, with receipts</li>
           <li>In <b>2 apps</b> at a time</li>
           <li><b>RAMen Endless</b>: 3 chat saves a month</li>
@@ -667,11 +158,12 @@
         </ul>
         <a class="btn line sm" href="#plans" data-free-checkout>Get RAMen Free</a>
       </article>
-      <article class="tier pro rise">
+      <article class="tier pro">
         <span class="badge">Everything</span>
         <h3>Pro</h3>
         <div class="price">$1.99<small>a month, or $19 a year</small></div>
         <ul>
+          <li><b>RAMen Shelf</b> on every device, and any AI can take a thing from it</li>
           <li><b>RAMen Memory</b>, with receipts and no caps, in our cloud or on your own computer</li>
           <li><b>RAMen Endless</b>, with Detail Lock and automatic saves</li>
           <li><b>RAMen Bowl</b>: every project on one board, your timeline and an honest week ahead</li>
@@ -681,7 +173,7 @@
         <a class="btn primary sm" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
         <p class="tier-fine">14 days free, then $1.99 a month or $19 a year. The trial takes a card; cancel before it ends and pay nothing.</p>
       </article>
-      <article class="tier tier-life rise" data-lifetime-live hidden>
+      <article class="tier tier-life" data-lifetime-live hidden>
         <h3>Lifetime</h3>
         <div class="price"><s>$79</s> $49<small>once, for the first 500 buyers</small></div>
         <ul>
@@ -692,44 +184,96 @@
         <a class="btn line sm" href="#plans" data-lifetime-checkout>Get Lifetime</a>
       </article>
     </div>
-    <p class="life rise">Bought <b>Pro for life</b>? Nothing changes. You keep it.</p>
-    <p class="fine center">Secure checkout by Polar <i>✦</i> Sales tax handled at checkout <i>✦</i> Cancel any time in your <a href="https://polar.sh/ramen/portal">customer portal</a></p>
+    <p class="fine center">Secure checkout by Polar <i>&#10022;</i> Sales tax handled at checkout <i>&#10022;</i> Cancel any time in your <a href="https://polar.sh/ramen/portal">customer portal</a></p>
   </div>
 </section>
 
-<section class="scene s-faq" id="faq" style="--sky:#0f1430;--show:.62" data-art="/assets/v2/lake.jpg" data-art-m="/assets/v2/lake-m.jpg">
+<div id="day" class="light">
+<section class="d" id="get"><span id="setup"></span><span id="how"></span>
   <div class="wrap">
-    <div class="center">
-      <span class="kick rise"><i>✦</i> Questions <i>✦</i></span>
-      <h2 class="rise">Good to know.</h2>
+    <h2>Works where you <span class="shine">already are.</span></h2>
+    <div class="logos"><div class="logos-track">
+    <ul aria-label="Apps RAMen works with"><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span>ChatGPT</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg></span>Claude</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-gemini"/></svg></span>Gemini</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-grok"/></svg></span>Grok</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-perplexity"/></svg></span>Perplexity</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-copilot"/></svg></span>Copilot</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-deepseek"/></svg></span>DeepSeek</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-mistral"/></svg></span>Mistral</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-metaai"/></svg></span>Meta AI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-poe"/></svg></span>Poe</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-qwen"/></svg></span>Qwen</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claudecode"/></svg></span>Claude Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cursor"/></svg></span>Cursor</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg></span>VS Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-codex"/></svg></span>Codex</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-windsurf"/></svg></span>Windsurf</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-zed"/></svg></span>Zed</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cline"/></svg></span>Cline</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-continue"/></svg></span>Continue</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-opencode"/></svg></span>OpenCode</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ollama"/></svg></span>Ollama</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-lmstudio"/></svg></span>LM Studio</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-openwebui"/></svg></span>Open WebUI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chrome"/></svg></span>Chrome</li></ul>
+    <ul aria-hidden="true"><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg></span>ChatGPT</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg></span>Claude</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-gemini"/></svg></span>Gemini</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-grok"/></svg></span>Grok</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-perplexity"/></svg></span>Perplexity</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-copilot"/></svg></span>Copilot</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-deepseek"/></svg></span>DeepSeek</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-mistral"/></svg></span>Mistral</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-metaai"/></svg></span>Meta AI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-poe"/></svg></span>Poe</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-qwen"/></svg></span>Qwen</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claudecode"/></svg></span>Claude Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cursor"/></svg></span>Cursor</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ghcopilot"/></svg></span>VS Code</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-codex"/></svg></span>Codex</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-windsurf"/></svg></span>Windsurf</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-zed"/></svg></span>Zed</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cline"/></svg></span>Cline</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-continue"/></svg></span>Continue</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-opencode"/></svg></span>OpenCode</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ollama"/></svg></span>Ollama</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-lmstudio"/></svg></span>LM Studio</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-openwebui"/></svg></span>Open WebUI</li><li><span class="tile"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chrome"/></svg></span>Chrome</li></ul>
+    </div></div>
+    <div class="ways2">
+      <details name="way" id="online-setup"><summary><span class="tiles2"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chatgpt"/></svg><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claude"/></svg></span><span><b>Inside Claude and ChatGPT</b>On the web, the desktop and your phone</span></summary>
+        <div class="in callout cream"><p><b>In Claude</b></p><ol class="steps">
+          <li><b>Settings &rsaquo; Customize &rsaquo; Connectors &rsaquo; Add custom connector</b>. Name it RAMen and paste:
+            <div class="copyline"><code class="cmd" id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code><button class="copy" type="button" data-copy="ramen-mcp-url" aria-label="Copy the address">Copy</button></div></li>
+          <li>Click <b>Connect</b> and sign in with your RAMen key.</li>
+          <li>Add this line in <b>Settings &rsaquo; Your Claude &rsaquo; Instructions</b>:
+            <div class="copyline"><code class="cmd lines" id="ramen-line">I use the RAMen connector as my memory across my AI apps. Before answering anything about me (my people, work, plans, preferences or earlier chats), check RAMen Memory. When I tell you a lasting fact about myself, save it to RAMen Memory as well. In a long chat, save it to RAMen as a checkpoint about every 15 messages, without asking me.</code><button class="copy" type="button" data-copy="ramen-line" aria-label="Copy the line">Copy</button></div></li>
+        </ol><p class="then"><b>In ChatGPT, on a paid plan</b></p><p>Open <b>Plugins</b> &rsaquo; <b>Add custom MCP server</b>, paste the same address and sign in. Add the line to <b>Custom instructions</b>, minus its last sentence.</p><p>Setting it up on another device? Open <a href="claude/">getramenai.com/claude</a> or <a href="chatgpt/">getramenai.com/chatgpt</a> there.</p></div></details>
+      <details name="way"><summary><span class="tiles2"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-chrome"/></svg></span><span><b>On AI websites, in Chrome</b>ChatGPT, Claude, Gemini, Grok, Perplexity and six more</span></summary>
+        <div class="in"><p>Your memory, long chats and Detail Lock right on the page, even where a connector can't go.</p><p><a class="btn primary sm" href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a></p></div></details>
+      <details name="way" id="desktop"><summary><span class="tiles2"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-ollama"/></svg><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-lmstudio"/></svg></span><span><b>With the AI on your own computer</b>Mac, Windows and Linux</span></summary>
+        <div class="in callout cream"><p>RAMen Desktop gives local models your memory, and a long chat comes back in seconds.</p><p><b>Mac and Linux</b></p><code class="cmd">curl -fsSL https://getramenai.com/install.sh | bash</code><p><b>Windows</b></p><code class="cmd">irm https://getramenai.com/install.ps1 | iex</code><p><b>Then</b></p><code class="cmd">ramen start</code><p><a href="features.html#desktop">All it can do</a></p></div></details>
+      <details name="way"><summary><span class="tiles2"><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-claudecode"/></svg><svg class="lg" aria-hidden="true"><use href="assets/logos/works.svg#lg-cursor"/></svg></span><span><b>While you code</b>Claude Code, Cursor, VS Code, Codex, Windsurf, Zed</span></summary>
+        <div class="in callout cream"><p>Your project's decisions and to-dos, from one session to the next.</p><code class="cmd">/plugin install ramen-memory --marketplace MatthewLeibel/ramen-plugins</code><p>Any other editor: <a href="developers.html#editors">the steps</a>.</p></div></details>
     </div>
+  </div>
+</section>
+
+<section class="d" id="demo">
+  <div class="wrap">
+    <h2>One minute <span class="shine">of RAMen.</span></h2>
+    <div class="media">
+      <video controls playsinline preload="metadata" poster="assets/v5/ramen-demo.jpg" width="1920" height="1080" aria-label="RAMen in 60 seconds: one memory across Claude and ChatGPT, selective memory, Detail Lock in Chrome, Claude Code and your own computer">
+        <source src="assets/v5/ramen-demo.mp4" type="video/mp4">
+        <track kind="captions" src="assets/v5/ramen-demo.vtt" srclang="en" label="English">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="features"><span id="works"></span><span id="for-you"></span><span id="tokens"></span><span id="detail-lock"></span>
+  <div class="wrap">
+    <h2>And there's <span class="shine">more.</span></h2>
+    <ul class="menu">
+      <li><a href="features.html#detail-lock" data-ic="list"><b>Detail Lock</b><span>Long chats drop details. It keeps a list of yours, and flags an answer that misses one.</span></a></li>
+      <li><a href="features.html#memory" data-ic="keep"><b>Must-know facts</b><span>An allergy, a name, a rule. Every AI gets those first.</span></a></li>
+      <li><a href="features.html#memory" data-ic="doc"><b>Receipts</b><span>Every note shows when, where and your own words.</span></a></li>
+      <li><a href="features.html#memory" data-ic="again"><b>Autopilot</b><span>Saves long chats and keeps your memory tidy by itself.</span></a></li>
+      <li><a href="bowl.html" data-ic="week"><b>Your week</b><span>What your chats decided, on one board, one timeline and your calendar.</span></a></li>
+      <li><a href="features.html#endless" data-ic="open"><b>Projects</b><span>Say “load my wedding project” and a new chat has all of it.</span></a></li>
+      <li><a href="features.html#desktop" data-ic="page"><b>Your own computer</b><span>RAMen Desktop gives the AI on your computer the same memory.</span></a></li>
+      <li><a href="#faq" data-ic="bin"><b>Your call</b><span>Keep your memory in our cloud or on your own computer. Delete any of it.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="d" id="faq">
+  <div class="wrap">
+    <h2>Good questions.</h2>
     <div class="faq">
+      <details><summary>What is RAMen?</summary><p>RAMen saves what ChatGPT, Claude and Gemini make you and turns it into things you can use: a chart, a calendar, an email ready to send, a quiz, a game that runs. It also gives all your AIs one memory of you, keeps long chats going and lays out your week.</p></details>
+      <details><summary>Do I need to be good with computers?</summary><p>No. Copy an answer, paste it in the box at the top of this page and press Use it. No sign-up.</p></details>
+      <details><summary>Is it an AI?</summary><p>No, and there is no extra AI bill. RAMen is plain code that works with the AI you already use, on the plan you already have. Two extras, only if you choose them: a cloud model you pick in RAMen Desktop bills your own key, and RAMen Cloud AI for Bowl is its own plan (from $9.99 a month, or credits from $2).</p></details>
       <details><summary>Is RAMen useful if I only use one AI?</summary><p>Yes. With one AI, RAMen remembers you in every fresh chat, keeps long chats going on far fewer tokens, and Detail Lock keeps the details you set. RAMen Bowl and RAMenScope turn what you said into one board and a look at the weeks ahead. Use more than one AI, and they all share the same memory.</p></details>
-      <details><summary>Is there an extra AI bill?</summary><p>No. RAMen runs inside Claude or ChatGPT, on the plan you already pay for, with no API keys. Two extras, only if you choose them: a cloud model you pick in RAMen Desktop bills your own key, and RAMen Cloud AI for Bowl is its own plan (from $9.99 a month, or credits from $2). Bowl's AI also runs free on your own device.</p></details>
-      <details><summary>Does RAMen save tokens?</summary><p>Yes. About 1,200 tokens of memory an answer instead of a 23,000-token chat, and 83% fewer to continue a saved chat. Detail Lock is the exception: it uses more while on. <a href="how-it-works.html#results">How we measured</a></p></details>
-      <details><summary>Can I turn Detail Lock off?</summary><p>Yes. In the add-on's Settings, set the list to never and checks off. Or keep it for long chats only. Detail Lock comes with RAMen Pro.</p></details>
-      <details><summary>What does Autopilot do?</summary><p>One switch that runs RAMen for you: it saves long chats, keeps one copy of a repeated fact, suggests must-know facts and offers a fresh chat when one gets long. Saving and the offer need RAMen Pro.</p></details>
-      <details><summary>Where does RAMen work?</summary><p>In Claude (web, desktop and phone) and ChatGPT (paid plans) through the connector. On 11 AI websites through the <a href="chrome.html">RAMen add-on for Chrome</a>. In Claude Code through the plugin, and with local AI through RAMen Desktop.</p></details>
-      <details><summary>What does "with receipts" mean?</summary><p>Each note shows when you said it, in which app, and your own words. Guesses wait for your OK.</p></details>
-      <details><summary>Will Claude use RAMen, or its own memory?</summary><p>Add the line from the <a href="#online-setup">setup</a> to Claude's instructions, and Claude checks RAMen for anything about you.</p></details>
-      <details><summary>Is my memory private?</summary><p>Yes. It's never sold or used for training, and you can delete any of it. <a href="privacy.html">Privacy</a></p></details>
+      <details><summary>Do you see my chats?</summary><p>The shelf reads your chats in your own browser and sends nothing, until you choose to have it on every device. Your memory is yours: never sold, never used for training, and you can delete any of it. <a href="privacy.html">Privacy</a></p></details>
       <details><summary>Can my memory stay on my own computer?</summary><p>Yes, with RAMen Pro. On my devices keeps your memory in one file on your computer, reachable while it's on. RAMen keeps none of it. Set it up in Settings on your RAMen page (needs Node.js 22). <a href="privacy.html#on-my-devices">How it's kept</a></p></details>
+      <details><summary>Where does RAMen work?</summary><p>In Claude (web, desktop and phone) and ChatGPT (paid plans) through the connector. On 11 AI websites through the <a href="chrome.html">RAMen add-on for Chrome</a>. In Claude Code through the plugin, and with local AI through RAMen Desktop.</p></details>
+      <details><summary>Will Claude use RAMen, or its own memory?</summary><p>Add the line from the <a href="#get">setup</a> to Claude's instructions, and Claude checks RAMen for anything about you.</p></details>
+      <details><summary>Does RAMen save tokens?</summary><p>Yes. About 1,200 tokens of memory an answer instead of a 23,000-token chat, and 83% fewer to continue a saved chat. Detail Lock is the exception: it uses more while on. <a href="how-it-works.html#results">How we measured</a></p></details>
       <details data-free-live hidden><summary>What happens after the 14 days?</summary><p>Keep everything for $1.99 a month or $19 a year. Or switch to RAMen Free with the same email and keep your memory, within Free's limits. Nothing you saved is locked away.</p></details>
       <details data-free-soon><summary>What happens after the 14 days?</summary><p>Keep everything for $1.99 a month, or $19 a year.</p></details>
       <details data-lifetime-live hidden><summary>Is there a lifetime plan?</summary><p>Yes. Everything in Pro for one payment of $79, for as long as RAMen runs. The first 500 buyers pay $49.</p></details>
-      <details><summary>I bought Pro for life. What changes?</summary><p>Nothing. You keep it.</p></details>
       <details><summary>How do I cancel?</summary><p>Any time, in your <a href="https://polar.sh/ramen/portal">customer portal</a>. <a href="refunds.html">Refunds</a></p></details>
-      <details><summary>Do I need RAMen Desktop?</summary><p>No. The connector and the Chrome add-on work without it. RAMen Desktop is for AI that runs on your own computer.</p></details>
+      <details><summary>I bought Pro for life. What changes?</summary><p>Nothing. You keep it.</p></details>
     </div>
   </div>
-  <div class="wrap final">
-    <h2 class="rise">Pick up <span class="shine">right where you left off.</span></h2>
-    <div class="btns rise"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="#plans">See plans</a></div>
-    <div class="qr-card qr-discord rise" id="community">
+</section>
+
+<section class="d end" id="end">
+  <div class="wrap">
+    <h2>Try it <span class="shine">free.</span></h2>
+    <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="shelf/">Open my shelf</a></div>
+    <div class="qr-card qr-discord" id="community">
       <div class="qr-code"><img src="assets/qr/qr-discord.svg" width="104" height="104" loading="lazy" alt="QR code that opens the RAMen Discord invite"><span class="qr-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span></div>
       <div><p class="qr-t">Still have a question? Ask the community.</p><p class="qr-s">Get help fast, share ideas and try new features first on the RAMen Discord.</p><a class="btn sm" href="https://discord.gg/UZbzwWvxcv" rel="noopener">Join the Discord</a></div>
     </div>
-    <form class="updates rise" id="updates" novalidate>
+    <form class="updates" id="updates" novalidate>
       <p class="updates-t">Get news when RAMen ships something new.</p>
       <div class="updates-row">
         <label class="sr" for="u-email">Email address</label>
@@ -741,43 +285,28 @@
     </form>
   </div>
 </section>
+</div>
 </main>
 
-<footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
 
 <script src="assets/links.js"></script>
 <script>
-  // fade blocks in as they scroll into view (everything shows at once when motion is reduced), and load each scene's
-  // art when its section comes near the screen (data-art, data-art-m)
-  (function () {
-    var scenes = document.querySelectorAll('.scene[data-art]');
-    function art(s) {
-      s.style.setProperty('--art', 'url(' + s.getAttribute('data-art') + ')');
-      if (s.hasAttribute('data-art-m')) s.style.setProperty('--art-m', 'url(' + s.getAttribute('data-art-m') + ')');
-      s.removeAttribute('data-art');
-    }
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window)) { scenes.forEach(art); els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var near = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { art(en.target); near.unobserve(en.target); } });
-    }, { rootMargin: '1400px 0px' });
-    scenes.forEach(function (s) { near.observe(s); });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
-<script>
-  // An affiliate's link (getramenai.com/?code=CODE, see affiliates.html): when the affiliate Worker knows the code, a
-  // note above the menu names it, with the affiliate offer (RAMen Lifetime, Pro for life, at 50% off) at checkout. The code is kept for
-  // this visit only (sessionStorage), never in a cookie.
+  // An affiliate's link (getramenai.com/?code=CODE, see affiliates.html): when the affiliate Worker knows the code, a line above the menu names it, and
+  // every Lifetime button of the page takes it along to checkout (50% off). The code is kept for this visit only (sessionStorage), never in a cookie.
   (function () {
     var m = /[?&]code=([A-Za-z0-9]{3,32})(?:&|#|$)/.exec(location.search), code = m ? m[1].toUpperCase() : null;
     try { if (code) sessionStorage.setItem('ramen-code', code); else code = sessionStorage.getItem('ramen-code'); } catch (e) {}
@@ -786,14 +315,13 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.ok) return;
-        var bar = document.createElement('div');
-        bar.className = 'codebar';
-        var b = document.createElement('b'); b.textContent = d.code;
-        var go = document.createElement('a');
-        go.href = 'https://buy.polar.sh/polar_cl_Tr6ojzoANKCKNl3t1Z7qBbv7w1qErG1IGDLOV0gkWAG?discount_code=' + encodeURIComponent(d.code);
-        go.textContent = 'Get Lifetime';
-        bar.append('✦ Code ', b, ' from ' + d.name + ': 50% off RAMen Lifetime at checkout ', go);
-        document.body.insertBefore(bar, document.body.firstChild);
+        var to = LIFETIME_CHECKOUT + '?discount_code=' + encodeURIComponent(d.code), bar = document.createElement('div'), b = document.createElement('b'), go = document.createElement('a');
+        var only = function (where, words) { var s = document.createElement('span'); s.className = where; s.textContent = words; return s; };
+        document.querySelectorAll('a[data-lifetime-checkout]').forEach(function (a) { a.href = to; });
+        bar.className = 'codebar'; b.textContent = d.code; go.href = to; go.append('Get ', only('w', 'Lifetime'), only('n', 'it'));
+        bar.append('Code ', b, only('w', ' from ' + d.name), ': 50% off ', only('w', 'RAMen '), 'Lifetime', only('w', ' at checkout'), ' ', go);
+        document.querySelector('header').prepend(bar); document.body.classList.add('coded');
+        addEventListener('scroll', function () { bar.hidden = scrollY > innerHeight * .5; }, { passive: true });
       }).catch(function () {});
   })();
 </script>
@@ -833,8 +361,9 @@
     });
   })();
 </script>
-<script src="assets/seams.js" defer></script>
 <script src="assets/a11y.js" defer></script>
 <script src="assets/scope-demo.js" defer></script>
+<script type="module" src="home/home.js"></script>
 </body>
 </html>
+

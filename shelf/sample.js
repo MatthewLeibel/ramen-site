@@ -1,4 +1,4 @@
-// The sample shelf: invented chats of Sam, who runs a small bakery (the person in RAMen's other pictures). They go
+// The sample shelf: invented chats of Sam, a freelance photographer with a six-year-old. They go
 // through the same sorter as a real export, so what a visitor sees is what the code really does.
 
 import { moreOf } from "./sample2.js";
@@ -54,30 +54,29 @@ const CALC = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Loaf price calculator</title>
+<title>Split the bill</title>
 <style>
-  body { margin: 0; padding: 28px; background: #fff7ea; font-family: system-ui, sans-serif; color: #3a2413; }
+  body { margin: 0; padding: 28px; background: #eef4ff; font-family: system-ui, sans-serif; color: #14213d; }
   h1 { margin: 0 0 18px; font-size: 24px; }
   label { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 10px 0; font-weight: 600; }
-  input { width: 110px; padding: 9px 11px; border: 2px solid #e3c9a4; border-radius: 10px; font: inherit; text-align: right; background: #fff; }
-  .out { margin-top: 22px; padding: 18px 20px; border-radius: 16px; background: #b45c10; color: #fff; }
+  input { width: 110px; padding: 9px 11px; border: 2px solid #b9cbee; border-radius: 10px; font: inherit; text-align: right; background: #fff; }
+  .out { margin-top: 22px; padding: 18px 20px; border-radius: 16px; background: #1d4ed8; color: #fff; }
   .out b { font-size: 34px; display: block; }
 </style>
 </head>
 <body>
-<h1>What should a loaf cost?</h1>
-<label>Ingredients per loaf ($) <input id="ing" type="number" step="0.01" value="1.10"></label>
-<label>Minutes of work <input id="min" type="number" value="9"></label>
-<label>Pay per hour ($) <input id="pay" type="number" value="18"></label>
-<label>Oven and rent per loaf ($) <input id="rent" type="number" step="0.01" value="0.65"></label>
-<label>Profit you want (%) <input id="mar" type="number" value="30"></label>
-<div class="out">Charge<b id="price"></b><span id="note"></span></div>
+<h1>Who pays what?</h1>
+<label>The bill ($) <input id="bill" type="number" step="0.01" value="146.50"></label>
+<label>Tip (%) <input id="tip" type="number" value="18"></label>
+<label>How many people <input id="people" type="number" min="1" value="5"></label>
+<label>Somebody only had a coffee ($) <input id="less" type="number" step="0.01" value="4.50"></label>
+<div class="out">Everyone pays<b id="each"></b><span id="note"></span></div>
 <script>
   const v = (id) => Number(document.getElementById(id).value) || 0;
   const show = () => {
-    const cost = v("ing") + (v("min") / 60) * v("pay") + v("rent"), price = cost / (1 - Math.min(90, v("mar")) / 100);
-    document.getElementById("price").textContent = "$" + price.toFixed(2);
-    document.getElementById("note").textContent = "It costs you $" + cost.toFixed(2) + ", so you keep $" + (price - cost).toFixed(2) + ".";
+    const tip = 1 + v("tip") / 100, less = Math.min(v("less"), v("bill")), n = Math.max(1, v("people")), others = less ? Math.max(1, n - 1) : n;
+    document.getElementById("each").textContent = "$" + (((v("bill") - less) * tip) / others).toFixed(2);
+    document.getElementById("note").textContent = less ? "The one with the coffee pays $" + (less * tip).toFixed(2) + "." : "With the tip it is $" + (v("bill") * tip).toFixed(2) + " in all.";
   };
   document.querySelectorAll("input").forEach((i) => i.addEventListener("input", show)); show();
 </script>
@@ -166,25 +165,21 @@ Would you like a rice recipe to go with it?`],
 5. Bake for 32 to 35 minutes, until a skewer comes out clean.
 6. Cool for 1 hour. Beat the cream cheese, powdered sugar and the rest of the juice, then fill and cover the cake.`]),
 
-  chat("Gemini", "No-knead focaccia", d(2, 2, 8, 15),
-    ["easiest focaccia recipe, overnight in the fridge", `# Overnight No-Knead Focaccia
+  chat("Gemini", "Cancel the gym", d(2, 2, 8, 15),
+    ["email to cancel my gym membership, I moved away and they keep charging me", `Here's a short one that leaves no room for a "but":
 
-**Serves:** 8
-**Prep time:** 10 minutes, plus one night
+**Subject:** Please cancel my membership, number [Member Number]
 
-**Ingredients**
-* 500 g bread flour
-* 400 ml warm water
-* 7 g dried yeast
-* 10 g salt
-* 60 ml olive oil
-* 2 sprigs rosemary
+Hello,
 
-**Instructions**
-1. Stir the flour, yeast, salt and water until no dry flour is left. Cover and leave in the fridge for 12 hours.
-2. Oil a tray, tip the dough in and let it rise for 2 hours.
-3. Heat the oven to 220°C. Press your fingers deep into the dough, then add the rest of the oil, the rosemary and salt.
-4. Bake for 25 minutes, until deep golden.`]),
+I moved to another city in January, so I'm cancelling my membership as of today, February 2.
+
+I was charged $45 again yesterday. Please stop all further payments, refund this one, and confirm the end date in writing by [Date].
+
+Thank you for your help.
+
+Sam [Last Name]
+[Phone Number]`]),
 
   chat("ChatGPT", "4 days in Lisbon", d(11, 20, 21, 10),
     ["Plan 4 days in Lisbon in March for two adults and a 6 year old. We like food, views, not too much walking.", `# 4 Days in Lisbon with a 6-Year-Old
@@ -245,7 +240,7 @@ Want me to add restaurants with a kids' menu?`]),
 If a week goes badly, repeat it. Two easy weeks beat one injury.`]),
 
   chat("Gemini", "3-day strength plan", d(1, 15, 6, 50),
-    ["3 day gym workout plan for someone who stands all day at work, 45 min each, dumbbells and a barbell", `## 3-Day Strength Plan
+    ["3 day gym workout plan for someone who carries heavy cameras all day, 45 min each, dumbbells and a barbell", `## 3-Day Strength Plan
 
 ### Day 1: Legs and back
 * Goblet squat: 4 x 8, rest 90 sec
@@ -268,7 +263,7 @@ If a week goes badly, repeat it. Two easy weeks beat one injury.`]),
 Add a little weight when you can do every rep of every set.`]),
 
   chat("ChatGPT", "High-protein week", d(5, 3, 19, 30),
-    ["weekly meal plan, high protein, quick, I start work at 4am so breakfast has to be portable", `Here's a week that travels well:
+    ["weekly meal plan, high protein, quick, I leave early for shoots so breakfast has to be portable", `Here's a week that travels well:
 
 | Day | Breakfast | Lunch | Dinner |
 |---|---|---|---|
@@ -280,32 +275,32 @@ Add a little weight when you can do every rep of every set.`]),
 | Saturday | Omelette | Lentil soup | Homemade pizza |
 | Sunday | Pancakes with Ella | Roast chicken | Soup from the bones |`]),
 
-  chat("Claude", "What each loaf costs", d(9, 14, 14, 25),
-    ["Make a table: what each of my breads costs me and what I sell it for, with the profit. Sourdough 2.35 cost sells 6, baguette 1.05 sells 4, rye 2.70 sells 7, brioche 2.90 sells 6.50, focaccia 1.80 sells 5.50, cinnamon roll 0.95 sells 4.25", `Here it is, sorted by what you keep from each one.
+  chat("Claude", "What each shoot brings in", d(9, 14, 14, 25),
+    ["Make a table: what each kind of shoot costs me and what I charge, with the profit. Weddings cost me 620 and I charge 2800, portraits 45 and 320, families 60 and 380, newborns 70 and 420, products 120 and 650, events 150 and 780", `Here it is, sorted by what you keep from each one.
 
-### Cost and profit per bread
+### Cost and profit per shoot
 
-| Bread | Costs | Sells for | Profit | Sold a week |
+| Shoot | Costs | Price | Profit | Booked this year |
 |---|---|---|---|---|
-| Rye | $2.70 | $7.00 | $4.30 | 60 |
-| Focaccia | $1.80 | $5.50 | $3.70 | 45 |
-| Sourdough | $2.35 | $6.00 | $3.65 | 210 |
-| Brioche | $2.90 | $6.50 | $3.60 | 40 |
-| Cinnamon roll | $0.95 | $4.25 | $3.30 | 180 |
-| Baguette | $1.05 | $4.00 | $2.95 | 150 |
+| Wedding | $620 | $2,800 | $2,180 | 14 |
+| Event | $150 | $780 | $630 | 19 |
+| Products | $120 | $650 | $530 | 22 |
+| Newborn | $70 | $420 | $350 | 11 |
+| Family | $60 | $380 | $320 | 46 |
+| Portrait | $45 | $320 | $275 | 58 |
 
-Rye earns the most per loaf, but sourdough and cinnamon rolls pay the rent.`]),
+A wedding earns the most, but portraits and families fill the months in between.`]),
 
-  chat("ChatGPT", "Card readers compared", d(8, 22, 11, 45),
-    ["compare Stripe, Square and SumUp for a small bakery, as a table", `### Card readers for a small shop
+  chat("ChatGPT", "Summer camps compared", d(3, 22, 11, 45),
+    ["compare these three summer camps for Ella, as a table: price, hours, lunch, how far", `### Summer camps for Ella
 
-| Provider | Reader | Fee in person | Fee online | Monthly | Good for |
+| Camp | A week | Hours | Lunch | Drive | Good for |
 |---|---|---|---|---|---|
-| Square | $59 | 2.6% | 2.9% | $0 | Shop and orders in one place |
-| Stripe | $59 | 2.7% | 2.9% | $0 | Your own website |
-| SumUp | $39 | 2.75% | 3.5% | $0 | Markets and pop-ups |
+| Forest Fox Camp | $285 | 8:30 to 15:30 | Included | 25 min | Being outside all day |
+| Art Barn | $340 | 9:00 to 16:00 | Bring your own | 10 min | Painting and pottery |
+| Splash Week | $310 | 9:00 to 15:00 | Included | 15 min | Learning to swim |
 
-Fees change, so check each site before you sign up.`]),
+Splash Week and Art Barn fill up first, so I'd write to them this week.`]),
 
   chat("Gemini", "December budget", d(12, 1, 20, 40),
     ["put our december budget in a table: rent 1450, groceries 620, childcare 480, presents 350, lisbon flights 612, gas 140, phones 85, gym 45", `### December budget
@@ -322,18 +317,18 @@ Fees change, so check each site before you sign up.`]),
 | Gym | $45 | Pause for a month |
 | **Total** | **$3,782** | |`]),
 
-  chat("ChatGPT", "Email about the second oven", d(6, 4, 9, 5),
-    ["write a polite email to my landlord asking if I can put in a second oven, I'd pay for the wiring", `Sure! Here's a friendly, clear version:
+  chat("ChatGPT", "Asking the landlord about a cat", d(6, 4, 9, 5),
+    ["write a polite email to my landlord asking if we can have a cat, I'd pay a deposit", `Sure! Here's a friendly, clear version:
 
-**Subject:** Adding a second oven at [Shop Address]
+**Subject:** Asking about a cat at [Address]
 
 Dear [Landlord's Name],
 
-I hope you're well. The bakery is growing, and I'd like to add a second oven in the back kitchen before the autumn.
+I hope you're well. My daughter would love to adopt a cat, and I'd like to ask you before we do anything.
 
-It needs its own electrical line. I would pay for a licensed electrician, share the plans with you first, and leave everything in place if I ever move out.
+It would be one grown, neutered indoor cat from the shelter. I would pay an extra deposit, look after the floors and doors, and have the flat cleaned if we ever move out.
 
-Would you be open to this? I can show you the spot any afternoon after 2 pm, or on [Date].
+Would you be open to this? I'm happy to talk about it any afternoon after 4 pm, or on [Date].
 
 Thank you for considering it.
 
@@ -343,16 +338,16 @@ Sam
 
 Let me know if you'd like it shorter!`]),
 
-  chat("Claude", "Wedding catering quote", d(10, 19, 13, 0),
-    ["Draft an email with a quote for a wedding: 80 guests, dessert table, $1,150, 30% deposit, delivery included. Couple is Priya and Tom.", `Subject: Your dessert table, September 12
+  chat("Claude", "Wedding photo quote", d(10, 19, 13, 0),
+    ["Draft an email with a quote for a wedding: 8 hours, 80 guests, $2,800, 30% deposit, online gallery included. Couple is Priya and Tom.", `Subject: Your wedding on September 12
 
 Hi Priya and Tom,
 
-Congratulations, and thank you for asking us to be part of your day.
+Congratulations, and thank you for asking me to be part of your day.
 
-For 80 guests I suggest a dessert table with a lemon layer cake, mini cinnamon rolls, rye cookies and fruit tarts. The price is $1,150, with delivery and setup included.
+For 80 guests I suggest eight hours, from getting ready to the first dances. You get about 500 finished photos in a private online gallery, three weeks after the wedding. The price is $2,800, with travel included.
 
-To hold the date I ask for a 30% deposit ($345), and the rest a week before the wedding. I'd love to have you both in for a tasting on a Thursday afternoon.
+To hold the date I ask for a 30% deposit ($840), and the rest a week before the wedding. I'd love to meet you both for a coffee on a Thursday afternoon.
 
 Shall I put your name on the calendar?
 
@@ -360,23 +355,23 @@ Warmly,
 Sam`]),
 
   chat("ChatGPT", "Unpaid invoice reminder", d(7, 9, 16, 10),
-    ["email to a cafe that hasn't paid invoice 1042, 3 weeks late, friendly but firm", `**Subject:** Invoice 1042, now three weeks late
+    ["email to a cafe that hasn't paid invoice 1042 for their menu photos, 3 weeks late, friendly but firm", `**Subject:** Invoice 1042, now three weeks late
 
 Hi [Name],
 
-I hope the terrace season is going well. Invoice 1042 for $486 was due on June 18, and I haven't seen the payment yet.
+I hope the terrace season is going well, and that the new menu photos are working hard for you. Invoice 1042 for $486 was due on June 18, and I haven't seen the payment yet.
 
-Could you let me know when it will go out? If it's already on its way, please ignore this note. I'll pause new deliveries after [Date] if it's still open, which I'd really like to avoid.
+Could you let me know when it will go out? If it's already on its way, please ignore this note. If it's still open after [Date] I'll have to add the late fee, which I'd really like to avoid.
 
 Thanks,
 Sam`]),
 
   chat("Gemini", "Reply to a one-star review", d(11, 28, 18, 20),
-    ["write a short reply to a 1 star review: bread was sold out at 11am and staff was rude", `**Option 1: Warm**
-Thank you for telling us, and I'm sorry. You came for bread and left with nothing, and nobody should be short with you on top of that. I've talked with the team. Next time, call before nine and we'll hold a loaf with your name on it. Sam
+    ["write a short reply to a 1 star review: photos came a week late and nobody answered the phone", `**Option 1: Warm**
+Thank you for telling me, and I'm sorry. You waited a week longer than I promised, and nobody should have to chase their own family photos. I've changed how I plan the busy months. I'd love to give you a free print of your favorite one. Sam
 
 **Option 2: Short**
-I'm sorry about both the empty shelves and how you were treated. We're baking a second batch on Saturdays from now on. I'd love a chance to make it right. Sam`]),
+I'm sorry about both the wait and the silence. Every gallery now has a date on it, and I call before it slips. I'd love a chance to make it right. Sam`]),
 
   chat("ChatGPT", "Lisbon packing list", d(11, 17, 20, 30),
     ["packing list for 4 days in lisbon in march, 2 adults and a 6 year old, carry on only", `### Lisbon packing list (carry-on only)
@@ -402,22 +397,23 @@ I'm sorry about both the empty shelves and how you were treated. We're baking a 
 - [ ] Power bank
 - [ ] Sunscreen under 100 ml`]),
 
-  chat("Claude", "Opening day checklist", d(4, 30, 15, 45),
-    ["checklist for the morning of our reopening after the renovation", `### Reopening morning
+  chat("Claude", "Moving day", d(4, 30, 15, 45),
+    ["checklist for moving day, two adults, a kid and a third floor flat", `### Moving day
 
-**4:00, before anyone comes**
-- [ ] Ovens on, first sourdough in by 4:30
-- [ ] Test the card reader with a $1 sale
-- [ ] Float in the till, $150 in small notes
+**The evening before**
+- [ ] One bag each for the first night
+- [ ] Fridge empty, door open
+- [ ] Park the car where the van has to stand
 
-**6:30, last half hour**
-- [ ] Prices on every basket
-- [ ] Free coffee sign outside
-- [ ] Music on, lights warm
+**In the morning**
+- [ ] Photos of every room before we leave
+- [ ] Read the meters and write down the numbers
+- [ ] Keys, papers and chargers stay with me
 
-**After closing**
-- [ ] Write down what sold out and when
-- [ ] Thank the team, cake for everyone`]),
+**At the new place**
+- [ ] Ella's bed first, then ours
+- [ ] Find the main water tap and the fuse box
+- [ ] Pizza for everyone who carried something`]),
 
   chat("ChatGPT", "Portuguese quiz", d(11, 21, 21, 45),
     ["quiz me on basic portuguese for our trip, multiple choice, 6 questions with answers", `Vamos! Here's your quiz:
@@ -467,38 +463,38 @@ C) Ela quer nozes
 D) Ela não come carne
 **Answer: B**`]),
 
-  chat("Gemini", "Food hygiene practice test", d(2, 10, 14, 0),
-    ["practice test for the food hygiene certificate, multiple choice", `1. What is the safest temperature for a fridge?
-A) 1 to 4°C
-B) 6 to 8°C
-C) 9 to 12°C
+  chat("Gemini", "Driving theory practice test", d(2, 10, 14, 0),
+    ["practice test for the driving theory exam for my nephew, multiple choice", `1. What does an eight-sided red sign tell you?
+A) Stop
+B) Give way
+C) No entry
 
-2. How long should you wash your hands?
-A) 5 seconds
-B) 10 seconds
-C) 20 seconds
+2. What happens to your stopping distance on a wet road?
+A) It gets shorter
+B) It stays the same
+C) It gets longer
 
-3. Where does raw meat go in the fridge?
-A) Top shelf
-B) Bottom shelf
-C) In the door
+3. A ball rolls into the street in front of you. What do you expect?
+A) Nothing
+B) A child running after it
+C) A sharp bend
 
-4. Cooked food should reach a core temperature of at least:
-A) 50°C
-B) 60°C
-C) 75°C
+4. Who has to wear a seat belt?
+A) Only the driver
+B) Everybody in the car
+C) Only the people in front
 
-5. Which one is a common allergen?
-A) Sesame
-B) Rice
-C) Apple
+5. You feel tired on a long drive. What helps?
+A) Opening the window
+B) Louder music
+C) Stopping for a rest
 
 Answer Key:
 1. A
 2. C
 3. B
-4. C
-5. A`]),
+4. B
+5. C`]),
 
   chat("ChatGPT", "Memory game for Ella", d(9, 11, 19, 15),
     ["make a simple memory game for my daughter that runs in the browser", `Here's a complete game in one file. Save it as \`memory.html\` and open it in your browser:
@@ -509,8 +505,8 @@ ${GAME}
 
 It has 8 pairs. Want me to add Ella's favorite animals?`]),
 
-  chat("Claude", "Loaf price calculator", d(12, 2, 10, 20),
-    ["Build me a little page where I type my costs and it tells me what to charge for a loaf", `# Loaf price calculator
+  chat("Claude", "Split the bill", d(12, 2, 10, 20),
+    ["Build me a little page that splits a restaurant bill with the tip, also when somebody only had a coffee", `# Split the bill
 
 \`\`\`html
 ${CALC}
@@ -545,13 +541,13 @@ Run it like this:
 
 \`\`\`bash
 pip install pillow
-python rename_photos.py "/Users/sam/Pictures/Bakery"
+python rename_photos.py "/Users/sam/Pictures/Lisbon"
 \`\`\``]),
 
   chat("Claude", "Ella and the dancing tree", d(12, 12, 19, 50),
     ["Write a short bedtime story for Ella (6) about a Christmas tree that can't stand still", `# The Tree That Couldn't Stand Still
 
-On the corner by the bakery, where the snow always smells a little of cinnamon, there stood a small green tree that could not keep its branches quiet.
+On the corner by the post office, where the snow always smells a little of cinnamon, there stood a small green tree that could not keep its branches quiet.
 
 When the tram went by, it swayed. When the bells rang, it bounced. And when Mr. Oliver put on his radio, the tree danced so hard that every silver ball fell down, plink, plonk, plink.
 
@@ -559,50 +555,52 @@ When the tram went by, it swayed. When the bells rang, it bounced. And when Mr. 
 
 "I tried," said the tree. "My roots tickle."
 
-Ella put down her bag of rolls. She picked up a silver ball and thought about it, the way she thought about everything, with her tongue a little bit out.
+Ella put down her school bag. She picked up a silver ball and thought about it, the way she thought about everything, with her tongue a little bit out.
 
 "Maybe you don't need balls," she said. "Maybe you need bells."
 
-So they hung up bells, forty small ones, borrowed from bicycles and cats and the bakery door. And that evening, when the radio played, the little tree danced, and the whole street rang.
+So they hung up bells, forty small ones, borrowed from bicycles and cats and the toy shop door. And that evening, when the radio played, the little tree danced, and the whole street rang.
 
-People came out in their slippers. The baker brought warm rolls. Even the lamp post, who thought nobody was looking, blinked twice in time.
+People came out in their slippers. Somebody brought hot chocolate. Even the lamp post, who thought nobody was looking, blinked twice in time.
 
 And if you walk past that corner tonight, very quietly, you may hear one bell. That is the tree, trying to sleep. Its roots still tickle.
 
 Good night, Ella.`]),
 
   chat("ChatGPT", "Toast for Mom's 65th", d(11, 10, 21, 30),
-    ["write a short toast for my mom's 65th birthday, funny but warm, she taught me to bake", `Everyone, a quick word before the cake disappears.
+    ["write a short toast for my mom's 65th birthday, funny but warm, she gave me my first camera", `Everyone, a quick word before the cake disappears.
 
-Mom, you taught me to bake when I was seven, standing on a chair, with more flour on the dog than in the bowl. You told me two things that day: never open the oven early, and never trust a thin cook.
+Mom, you gave me my first camera when I was seven. It had twenty-four pictures in it. I took twenty-three of the dog and one of my own thumb, and you put every single one in an album.
 
-I built a whole bakery on those two rules.
+You told me two things that day: wait for the light, and never tell people to say cheese.
 
-What you didn't say, but showed us every single day, is that a warm kitchen fixes almost everything. A bad grade, a broken heart, a Tuesday.
+I built a whole job on those two rules.
 
-So here's to sixty-five years of you: still warm, still rising, and still better than anything I will ever make. To Mom!`]),
+What you didn't say, but showed us every day, is that the best pictures happen when somebody is really looking. You always were. At bad grades, at broken hearts, on ordinary Tuesdays.
 
-  chat("Claude", "Names for the rye cookie", d(8, 8, 12, 30),
-    ["Give me 10 name ideas for a dark rye chocolate cookie with sea salt", `### Playful
-1. **Rye Not?** Easy to say at the counter, and it makes people smile
-2. **The Night Shift** Dark, a little bitter, made at 4 am
-3. **Salty Sailor** For the sea salt
-4. **Catcher in the Rye** Everyone gets it
+So here's to sixty-five years of you: still curious, still laughing, and still impossible to photograph with your eyes open. To Mom!`]),
 
-### Plain and proud
-5. **Dark Rye No. 1** Sounds like it has always been there
-6. **Black Forest Floor** Rye, cocoa, a bit wild
-7. **The Baker's Break** What you eat yourself
+  chat("Claude", "Names for our cat", d(8, 8, 12, 30),
+    ["Give me 10 name ideas for a grey cat, photographer's household, Ella wants something funny", `### Playful
+1. **Pixel** Small, grey and always in the picture
+2. **Sir Fluffington** Ella will say the whole name every time
+3. **Flash** For the one who runs at three in the morning
+4. **Pancake** You'll see why when it lies in the sun
+
+### Quiet and proud
+5. **Ansel** After a man who loved grey
+6. **Juniper** Soft, with something wild in it
+7. **Smoke** What it looks like going round a corner
 
 ### Short
-8. **Ember**
-9. **Rugged**
-10. **Midnight Rye**`]),
+8. **Mo**
+9. **Olive**
+10. **Fig**`]),
 
-  chat("ChatGPT", "Instagram captions, winter menu", d(12, 3, 8, 40),
-    ["3 instagram captions for our new winter menu: cardamom buns, chestnut bread, hot chocolate", `1. "It smells like cardamom on the corner again. Winter menu is in, and the first tray is gone by nine. ❄️ #winterbakes #cardamombuns"
-2. "Chestnut bread: crackly outside, soft and a little sweet inside. We made it for soup. You'll eat it in the car. 🌰"
-3. "Hot chocolate thick enough to hold up a spoon. Bring gloves, take one off. ☕ #hotchocolate #neighborhoodbakery"`]),
+  chat("ChatGPT", "Instagram captions, winter shoots", d(12, 3, 8, 40),
+    ["3 instagram captions for my winter family shoots: snow, twenty minutes, warm drinks", `1. "Twenty minutes in the snow, one lost mitten, forty pictures you'll keep forever. Winter shoots are open. ❄️ #familyphotos #winterlight"
+2. "Nobody has to smile. Bring the dog, bring the grumpy one, bring the good scarf. 📷"
+3. "The best light of the year is at 3:40 in the afternoon, and it lasts as long as a cup of cocoa. ☕ #goldenhour #winterfamily"`]),
 
   chat("Gemini", "Dishwasher won't drain", d(6, 19, 21, 0),
     ["how to fix a dishwasher that won't drain", `Most of the time it's a clog you can clear in ten minutes.
@@ -616,20 +614,20 @@ So here's to sixty-five years of you: still warm, still rising, and still better
 
 If it still won't drain, the pump has probably failed.`]),
 
-  chat("ChatGPT", "Christmas market poster", d(12, 1, 11, 25),
-    ["image prompt for a poster for our christmas market stall", `A cozy night market stall in falling snow, warm lantern light on trays of cinnamon rolls and dark rye loaves, steam curling up into a deep blue sky, hand-drawn poster style with thick ink outlines, cream, orange and teal, a small dog looking up at the counter, empty space at the top for a title, vertical 2:3.`]),
+  chat("ChatGPT", "School fair poster", d(12, 1, 11, 25),
+    ["image prompt for a poster for Ella's school winter fair", `A cheerful winter fair in a school yard at dusk, strings of warm lights between bare trees, children in bright scarves around a game stall, paper stars in the windows, a big friendly dog pulling a sled, hand-drawn poster style with thick ink outlines, deep blue, teal and orange, empty space at the top for a title, vertical 2:3.`]),
 
   chat("Claude", "Allergy card in Portuguese", d(11, 25, 9, 50),
     ["Translate to Portuguese (Portugal), polite, for restaurants: My daughter is allergic to nuts and sesame. Even a small amount makes her very ill. Please tell us which dishes are safe.", `A minha filha é alérgica a frutos secos e a sésamo. Mesmo uma quantidade muito pequena faz-lhe muito mal. Por favor, diga-nos quais são os pratos seguros para ela. Muito obrigado.`]),
 
   chat("Gemini", "Lease in plain words", d(5, 16, 13, 15),
-    ["summarize this lease in plain words, what do I have to watch out for? [lease.pdf]", `**The short version:** five years, $1,450 a month, and you fix almost everything yourself.
+    ["summarize this lease in plain words, what do I have to watch out for? [lease.pdf]", `**The short version:** two years, $1,450 a month, and small repairs are yours.
 
 - **Rent** goes up 3% every January.
-- **Repairs** inside the shop are yours, the roof and pipes are the landlord's.
-- **Leaving early** costs three months' rent, unless you find a new tenant they accept.
-- **Changes** to walls or wiring need a written yes first.
-- **The date to remember:** tell them by June 30, 2029 if you don't want to renew, or it runs two more years.`]),
+- **Repairs** under $100 inside the flat are yours, everything bigger is the landlord's.
+- **Pets** need a written yes first.
+- **Leaving early** costs two months' rent, unless you find a new tenant they accept.
+- **The date to remember:** tell them by March 31, 2028 if you want to move out, or it runs one more year.`]),
 
   chat("Claude", "Portuguese in 4 weeks", d(11, 22, 20, 15),
     ["Make me a 4 week study plan to learn enough Portuguese for a trip, 15 minutes a day", `# Portuguese in 4 Weeks, 15 Minutes a Day
@@ -641,7 +639,7 @@ If it still won't drain, the pump has probably failed.`]),
 
 ## Week 2: Food and numbers
 - Numbers 1 to 100
-- Order coffee, bread, the bill
+- Order coffee, water, the bill
 - Read a menu from Lisbon and mark what you know
 
 ## Week 3: Getting around
@@ -654,10 +652,10 @@ If it still won't drain, the pump has probably failed.`]),
 - Learn the allergy card by heart
 - Take the quiz again and beat your score`]),
 
-  chat("ChatGPT", "About page for the bakery", d(2, 18, 10, 30),
-    ["rewrite my about page so it sounds more like me: We are a family owned bakery established 2019 offering high quality artisanal products", `We're a small bakery on a corner, open since 2019. Sam starts the ovens at four, so the bread is still warm when you walk in.
+  chat("ChatGPT", "About page for my photos", d(2, 18, 10, 30),
+    ["rewrite my about page so it sounds more like me: I am a professional photographer established 2019 offering high quality photography services", `I'm Sam. I take pictures of people who say they hate having their picture taken.
 
-We make six breads, one very dark cookie, and whatever the season brings. When it's gone, it's gone, and we'll see you tomorrow.`]),
+I've done it since 2019: weddings, families, babies who won't sleep, companies who need to look like humans. We talk, we walk, and somewhere in between there's the photo you'll put on the wall.`]),
   ...moreOf(chat, d),
 ];
 

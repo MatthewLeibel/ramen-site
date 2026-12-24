@@ -9,101 +9,83 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v2/market.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v2/market-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/text.css">
 <style>
-  /* A partner's own page: their code, their links, their sales and payouts, from the affiliate Worker
-     (site/worker/partners.js). The private key is in the link after the #, so it never reaches a server log. */
-  .p-top { padding-bottom: clamp(70px, 8vw, 110px); text-align: center; }
-  .p-top h1 { margin: 18px auto 0; font-size: clamp(42px, 5.4vw, 72px); line-height: .96; letter-spacing: -0.05em; text-shadow: var(--outline); }
-  .p-top .who { margin: 16px 0 0; color: var(--muted); font-size: 18px; }
-  .p-top .who b { color: var(--cream); font-family: var(--mono); font-weight: 700; letter-spacing: .02em; }
-  .links { display: grid; gap: 14px; max-width: 820px; margin: 40px auto 0; text-align: left; }
-  .link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 18px;
-          border: 2.5px solid var(--ink); border-radius: 18px; background: rgba(13, 18, 45, .8); box-shadow: 0 6px 0 var(--ink); }
-  .link span { color: var(--cream); font: 760 12.5px/1.3 var(--font); letter-spacing: .12em; text-transform: uppercase; }
-  .link code { grid-column: 1; display: block; overflow-x: auto; white-space: nowrap; color: #fff; font: 600 15px/1.5 var(--mono); }
-  .link .btn { grid-column: 2; grid-row: 1 / span 2; }
-  .p-top .strip { margin-top: 56px; }
-  .p-top .strip b { font-size: clamp(38px, 6vw, 72px); }
-  .wait { margin: 26px auto 0; color: var(--muted); }
-  .p-body { padding-top: 0; padding-bottom: clamp(80px, 9vw, 120px); }
-  .p-body .wrap { max-width: 980px; }
-  .p-body h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 0 0 18px; }
-  .p-body .table-wrap + h2 { margin-top: 56px; }
-  .p-body .empty { color: var(--muted); }
-  .p-body td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .state { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--line-2); font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .state.cleared { border-color: var(--aqua); color: var(--aqua); }
-  .state.waiting { border-color: var(--broth-hi); color: var(--broth-hi); }
-  .state.refunded { color: var(--faint); }
-  .p-body .fine { margin-top: 40px; }
-  .gone { max-width: 620px; margin: 30px auto 0; }
-  @media (max-width: 640px) {
-    .link { grid-template-columns: minmax(0, 1fr); }
-    .link .btn { grid-column: 1; grid-row: auto; justify-self: start; }
-  }
+.who, .gone { position: absolute; left: 50%; top: min(44svh, 420px); width: max-content; max-width: min(620px, 100% - 40px); margin: 0; padding: 13px 22px 14px; translate: -50% 0; border: 3px solid var(--ink); border-radius: 18px; background: #fffaf1; color: #2b1a10; box-shadow: 0 6px 0 var(--ink); text-align: center; font-weight: 680; font-size: 18px; line-height: 1.42; } .gone { padding: 22px 28px 24px; font-size: 20px; } .gone p { margin: 0; } .who b { font-family: var(--mono); }
+.nums { padding: 26px 28px 28px; } .nrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: center; } .nrow b { display: block; font: 900 clamp(34px, 5.4vw, 74px)/.95 var(--font); letter-spacing: -.065em; font-variant-numeric: tabular-nums; } .nrow span { display: block; margin-top: 7px; color: #6b4a33; font-weight: 640; font-size: 15px; line-height: 1.3; } .wait { margin: 18px 0 0; text-align: center; color: #7a4a22; font-size: 15.5px; } .plink { margin-top: 18px; } .plink > span { display: block; margin-bottom: 7px; font-weight: 740; font-size: 15px; }
+.noon .big-h { font-size: clamp(30px, 4vw, 52px); text-align: left; margin: 0 0 20px; } .noon .table-wrap + .big-h { margin-top: 60px; } .state { display: inline-block; font-weight: 740; white-space: nowrap; } .state.cleared { color: #0f6a3f; } .state.waiting { color: #a84908; } .state.refunded { color: #8b7363; } td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 900px) { .who, .gone { position: relative; top: auto; margin-top: 26px; } .nrow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .nums { padding: 22px 16px; } }
 </style>
 </head>
-<body>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
-    <nav>
-      <a href="affiliates.html#terms">Terms</a>
-      <a href="affiliates.html#faq">Questions</a>
-      <a class="btn sm primary" href="mailto:support@getramenai.com?subject=My%20RAMen%20affiliate%20page">Write to us</a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="shelf/">Shelf</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
+      <a href="index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
-<main>
-<section class="scene p-top" style="--sky:#141b40;--show:0">
-  <div class="wrap">
-    <span class="kick"><i>✦</i> Your affiliate page <i>✦</i></span>
-    <h1>Your <span class="shine">RAMen numbers.</span></h1>
-    <p class="who" id="who" aria-live="polite">Loading your numbers...</p>
-    <div id="view" hidden>
-      <div class="links">
-        <div class="link"><span>Your link: shows your code on the site</span><code id="l-site"></code><button class="btn sm line" type="button" data-copy="l-site">Copy</button></div>
-        <div class="link"><span>Straight to checkout, code applied</span><code id="l-checkout"></code><button class="btn sm line" type="button" data-copy="l-checkout">Copy</button></div>
-      </div>
-      <div class="strip">
-        <div><b id="t-sales">0</b><span>sales with your code</span></div>
-        <div><b id="t-earned">$0</b><span>earned in all, at 50%</span></div>
-        <div><b id="t-due">$0</b><span>due at the next payout</span></div>
-        <div><b id="t-paid">$0</b><span>paid to you so far</span></div>
-      </div>
-      <p class="wait" id="t-wait" hidden></p>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open has-try" style="--sky:#46367e;--long:26">
+  <div class="hold">
+    <div class="view" data-scene="v2/market" data-dive="0.2" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/market-m.jpg"><img src="assets/v2/market.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>Your</span><span><em class="shine">RAMen numbers.</em></span></h1>
     </div>
-    <div class="gone" id="gone" hidden><p class="lede" id="gone-text"></p></div>
+    <p class="who" id="who" aria-live="polite">Loading your numbers...</p>
+    <div class="gone" id="gone" hidden><p id="gone-text"></p></div>
+    <div class="try" id="view" style="--wide:980px" hidden><div class="paper nums"><div class="nrow"><div><b id="t-sales">0</b><span>sales with your code</span></div><div><b id="t-earned">$0</b><span>earned in all, at 50%</span></div><div><b id="t-due">$0</b><span>due at the next payout</span></div><div><b id="t-paid">$0</b><span>paid to you so far</span></div></div>
+      <p class="wait" id="t-wait" hidden></p><div class="plink"><span>Your link: shows your code on the site</span><div class="cmdl own"><code id="l-site"></code><button type="button" data-copy="l-site">Copy</button></div></div><div class="plink"><span>Straight to checkout, code applied</span><div class="cmdl own"><code id="l-checkout"></code><button type="button" data-copy="l-checkout">Copy</button></div></div></div></div>
   </div>
 </section>
-<section class="scene p-body" id="body" style="--sky:#141b40;--show:0" hidden>
+
+<section class="calm noon" id="body" hidden>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <h2>Sales</h2>
+<div class="sheet-in"><h2 class="big-h">Sales</h2>
     <div class="table-wrap stack"><table><thead><tr><th>Date</th><th>Your audience paid</th><th>Your 50%</th><th>Status</th></tr></thead><tbody id="sales"></tbody></table></div>
-    <h2>Payouts</h2>
+    <h2 class="big-h">Payouts</h2>
     <div class="table-wrap stack"><table><thead><tr><th>Date</th><th>Amount</th><th>Sent by</th></tr></thead><tbody id="payouts"></tbody></table></div>
-    <p class="fine center">Paid monthly for sales older than 30 days <i>✦</i> <span id="updated"></span> <i>✦</i> Keep this link private.</p>
+    <p class="endline">Paid monthly for sales older than 30 days. <span id="updated"></span>. Keep this link private.</p></div>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license).</span>
-    <span><a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 <script>
 (function () {
   var API = 'https://ramen-partners.matthewsleibel.workers.dev/stats';
@@ -171,7 +153,8 @@
   });
 })();
 </script>
-<script src="assets/seams.js" defer></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+
 </body>
 </html>

@@ -1,0 +1,62 @@
+/* Pages to read on the stage: help, guides, what's new, the legal pages, the setup pages (pages_text.py). Cream paper under the clouds,
+   a list of the parts beside the text with a pin that goes along as you read. */
+
+/* an opening that leaves room for the text to show under it */
+.leg.brief { --h: max(78svh, 480px); height: calc(var(--h) + 48svh); } .leg.brief > .hold { height: max(100svh, 480px); } .leg.brief .view { bottom: auto; height: calc(var(--h) - 3.4vw); } .leg.brief + section { margin-top: -48svh; }
+.leg.brief h1 { font-size: min(7.4vw, 12svh, 116px); } .leg.brief h1.long { font-size: min(5.4vw, 9.2svh, 86px); }
+@media (max-width: 700px) { .leg.brief h1 { font-size: min(16.6vw, 10svh, 96px); } .leg.brief h1.long { font-size: min(12.4vw, 8svh, 74px); } }
+.no-stage .leg.brief { height: auto; } .no-stage .leg.brief > .hold { height: auto; min-height: min(78svh, 700px); } .no-stage .leg.brief .view { bottom: 0; height: auto; } .no-stage .leg.brief + section { margin-top: 0; }
+
+/* ------------------------------------------------ the sheet */
+.sheet-in { max-width: 780px; margin: 0 auto; }
+.sheet-in.with-toc { display: grid; grid-template-columns: 236px minmax(0, 720px); gap: 72px; max-width: none; justify-content: center; }
+.noon .prose { color: #4f2c12; font-size: 18px; line-height: 1.68; letter-spacing: -.006em; }
+.noon .prose h2 { margin: 66px 0 14px; color: #2b1406; font: 900 clamp(29px, 3.1vw, 42px)/1.04 var(--font); letter-spacing: -.05em; text-shadow: none; text-wrap: balance; scroll-margin-top: 104px; } .noon .prose > h2:first-child { margin-top: 0; }
+.noon .prose h3 { color: #2b1406; text-shadow: none; scroll-margin-top: 104px; }
+.noon .prose p, .noon .prose li { color: #4f2c12; } .noon .prose :is(strong, b) { color: #2b1406; font-weight: 780; }
+.noon .prose a:not(.btn) { color: #a84908; font-weight: 680; text-decoration-thickness: 2px; text-underline-offset: 3px; } .noon .prose a:not(.btn):hover { color: #2b1406; }
+.noon .prose ul > li { margin: 13px 0; padding-left: 30px; } .noon .prose ul > li::before { content: ""; left: 4px; top: .62em; width: 10px; height: 10px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--broth); }
+.noon code { padding: .13em .42em; border: 0; border-radius: 7px; background: #f3e0bd; color: #43210a; font-size: .87em; overflow-wrap: anywhere; } .noon .cmdl code { padding: 12px 0; background: none; color: #ffe9cc; font-size: 14.5px; border-radius: 0; }
+
+/* code to copy: a dark plate with its button */
+.code { position: relative; margin: 0 0 24px; border: 3px solid var(--ink); border-radius: 18px; background: #1a120d; box-shadow: 0 5px 0 var(--ink); }
+.code pre, .noon .prose .code pre { margin: 0; padding: 18px 96px 18px 20px; overflow-x: auto; border: 0; border-radius: 15px; background: none; color: #ffe9cc; font: 560 14.5px/1.62 var(--mono); scrollbar-width: thin; scrollbar-color: rgba(255, 233, 204, .35) transparent; } .code code, .noon .code code { padding: 0; background: none; color: inherit; font: inherit; overflow-wrap: normal; }
+.code button { position: absolute; right: 10px; top: 10px; min-height: 36px; padding: 0 13px; border: 0; border-radius: 10px; background: #43301f; color: #ffe9cc; font: 700 14px/1 var(--font); cursor: pointer; } .code button:hover { background: var(--broth); color: #1d0c02; }
+
+/* the parts of the page, with a pin that goes along */
+.toc2 { position: sticky; top: 104px; align-self: start; max-height: calc(100svh - 130px); overflow-y: auto; scrollbar-width: none; font-size: 15.5px; line-height: 1.3; }
+.toc2 p { margin: 0 0 12px; color: #2b1406; font: 850 18px/1.2 var(--font); letter-spacing: -.035em; } .toc2 ol { position: relative; margin: 0; padding: 0 0 0 26px; list-style: none; } .toc2 ol::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; border-left: 3px dotted #d9a56b; }
+.toc2 a { display: block; padding: 8px 0; color: #7a4a22 !important; font-weight: 620 !important; text-decoration: none; transition: color .2s; } .toc2 a:hover, .toc2 a.on { color: #2b1406 !important; } .toc2 a.on { font-weight: 780 !important; }
+.toc2 .pin-at { position: absolute; left: -1px; top: 0; width: 19px; height: 19px; border: 3px solid var(--ink); border-radius: 50%; background: #d3392c; transform: translateY(var(--y, 6px)); transition: transform .45s cubic-bezier(.2, 1.5, .35, 1); }
+@media (max-width: 1000px) {
+  .sheet-in.with-toc { display: block; max-width: 780px; } .toc2 { position: relative; top: auto; max-height: none; margin: 0 0 44px; padding: 20px 20px 12px; border: 3px solid var(--ink); border-radius: 22px; background: #fffaf1; box-shadow: 0 6px 0 var(--ink); } .toc2 ol { padding: 0; columns: 2; column-gap: 26px; } .toc2 ol::before, .toc2 .pin-at { display: none; } .toc2 li { break-inside: avoid; }
+}
+@media (max-width: 600px) { .toc2 ol { columns: 1; } .noon .prose { font-size: 17px; } .noon .prose h2 { margin-top: 52px; } .code pre, .noon .prose .code pre { padding: 58px 16px 16px; font-size: 13.5px; } }
+
+/* ------------------------------------------------ help: type what you see */
+.find { display: block; position: relative; max-width: 780px; margin: clamp(26px, 3vw, 40px) auto 0; } .find input { width: 100%; height: 66px; padding: 0 22px 0 60px; border: 3px solid var(--ink); border-radius: 20px; background: #fff; color: #2b1a10; font: 620 19px/1 var(--font); letter-spacing: -.025em; box-shadow: 0 6px 0 var(--ink); } .find input:focus { outline: none; box-shadow: 0 6px 0 var(--ink), 0 0 0 6px rgba(242, 154, 67, .55); } .find input::placeholder { color: #a08a78; } .find svg { position: absolute; left: 21px; top: 21px; width: 26px; height: 26px; color: #2b1a10; pointer-events: none; }
+.topics { max-width: 780px; margin: 26px auto 0; } .topics details { border-top: 1px solid rgba(43, 20, 6, .22); } .topics details:last-of-type { border-bottom: 1px solid rgba(43, 20, 6, .22); } .topics details[hidden] { display: none; }
+.topics summary { position: relative; padding: 19px 44px 19px 2px; list-style: none; cursor: pointer; color: #2b1406; font-weight: 780; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -.03em; } .topics summary::-webkit-details-marker { display: none; } .topics summary::after { content: "+"; position: absolute; right: 6px; top: 13px; color: #b4520b; font-weight: 700; font-size: 27px; transition: rotate .25s; } .topics details[open] summary::after { rotate: 45deg; } .topics details > div { padding: 0 20px 14px 2px; } .topics details > div > :first-child { margin-top: 0; } .noon .topics :is(p, li) { font-size: 17px; line-height: 1.6; }
+.topics mark { padding: 0 .1em; border-radius: 5px; background: #ffd08f; color: inherit; } .topics .none { padding: 24px 2px; color: #6b4020; font-weight: 620; font-size: 18px; }
+
+/* ------------------------------------------------ what's new: days on a string */
+.days { max-width: 1060px; margin: 0 auto; } .days > article { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 54px; padding: 0 0 64px; } .days > article::before { content: ""; position: absolute; left: 249px; top: 12px; bottom: -12px; border-left: 3px dotted #d9a56b; } .days > article:last-child::before { bottom: 40px; }
+.days h2 { position: sticky; top: 104px; align-self: start; margin: 0; color: #2b1406; text-align: right; font: 850 20px/1.15 var(--font); letter-spacing: -.035em; text-shadow: none; scroll-margin-top: 120px; } .days h2 b { display: block; font-weight: 900; font-size: 92px; line-height: .8; letter-spacing: -.075em; } .days h2::after { content: ""; position: absolute; right: -40px; top: 24px; width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 50%; background: #d3392c; }
+.days ul { margin: 0; padding: 0; list-style: none; } .days li { margin: 0; padding: 15px 0; border-top: 1px solid rgba(43, 20, 6, .18); color: #4f2c12; font-size: 17.5px; line-height: 1.52; } .days li:first-child { padding-top: 4px; border-top: 0; } .days li:first-child, .days li:first-child b { color: #2b1406; } .days li:first-child { font-size: clamp(20px, 1.75vw, 25px); font-weight: 700; line-height: 1.28; letter-spacing: -.03em; }
+@media (max-width: 800px) { .days > article { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 0 48px 34px; } .days > article::before { left: 9px; } .days h2 { position: relative; top: auto; text-align: left; } .days h2 b { font-size: 68px; } .days h2::after { right: auto; left: -36px; top: 15px; } }
+
+/* ------------------------------------------------ is it working? */
+.state-card { padding: 26px 30px 24px; text-align: center; } .state-card #summary { margin: 0; max-width: none; color: #2b1a10; font: 880 clamp(25px, 3.4vw, 46px)/1.04 var(--font); letter-spacing: -.055em; text-shadow: none; } .state-card ul { margin: 14px 0 0; padding: 0; list-style: none; color: #6b4a33; font-size: 17px; } .state-card li { margin: 6px 0; } .state-card .note { margin: 12px 0 0; color: #8b7363; font-size: 14.5px; }
+.state-card .dot { display: inline-block; width: 12px; height: 12px; margin-right: 9px; border: 2px solid var(--ink); border-radius: 50%; background: #e9b949; } .state-card .dot.up { background: #3aa66d; } .state-card .dot.down { background: #d3392c; }
+
+/* ------------------------------------------------ steps to take: RAMen in Claude, in ChatGPT, after an order */
+.steps2 { margin: 0; padding: 26px 28px 24px; list-style: none; counter-reset: s; text-align: left; } .steps2 > li { counter-increment: s; position: relative; padding: 0 0 20px 52px; color: #43210a; font-size: 17px; line-height: 1.5; } .steps2 > li:last-child { padding-bottom: 0; } .steps2 .then { display: block; margin-top: 11px; } .steps2 > li::before { content: counter(s); position: absolute; left: 0; top: -3px; display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; background: var(--broth); color: #1d0c02; font: 880 17px/1 var(--font); } .steps2 > li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; border-left: 3px dotted #d9a56b; } .steps2 b { font-weight: 780; color: #2b1a10; } .steps2 .cmdl { margin-top: 10px; } .steps2 .cmdl code { white-space: normal; } .steps2 .cmdl.long { align-items: flex-start; padding-top: 4px; } .steps2 .cmdl.long code { padding: 9px 0 11px; font-size: 13.5px; } .steps2 .cmdl.long button { margin-top: 5px; }
+.leg .words .logo-tile { display: inline-grid; place-items: center; width: clamp(62px, 6.4vw, 92px); height: clamp(62px, 6.4vw, 92px); margin: 0 0 18px; border: 3px solid var(--ink); border-radius: 26%; background: #fff; color: #0d0d0d; box-shadow: 0 6px 0 var(--ink); } .logo-tile svg { width: 58%; height: 58%; }
+.leg .words .fineprint { margin-top: 18px; font-size: 15px; font-weight: 560; max-width: 44ch; }
+.noon .pin .cmdl { margin-top: 12px; } .noon .pin .alt { margin-top: 12px; }
+.noon .pin p { color: #6b4a33; } .noon .pin code { font-size: .88em; }
+@media (max-width: 700px) { .steps2 { padding: 22px 16px 20px; } .steps2 > li { padding-left: 44px; font-size: 16.5px; } .steps2 > li::before { width: 31px; height: 31px; font-size: 16px; } .steps2 > li:not(:last-child)::after { left: 14px; } .state-card { padding: 24px 16px 22px; } }
+
+/* ------------------------------------------------ a card to scan */
+.scan { display: flex; align-items: center; gap: 22px; max-width: 780px; margin: clamp(34px, 4vw, 56px) auto 0; padding: 22px 26px; border: 3px solid var(--ink); border-radius: 24px; background: linear-gradient(#c6b4ff 0 0) 0 0 / 100% 11px no-repeat, #fffaf1; padding-top: 32px; box-shadow: 0 7px 0 var(--ink); } .scan .qr { position: relative; flex: none; width: 128px; height: 128px; } .scan .qr img { display: block; width: 100%; height: 100%; } .scan .qr span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 9px; background: #fff; color: #5865f2; } .scan .qr svg { width: 24px; height: 24px; } .noon .scan h3 { margin: 0; color: #2b1a10; font: 860 25px/1.1 var(--font); letter-spacing: -.045em; } .noon .scan p { margin: 7px 0 15px; color: #6b4a33; font-size: 16.5px; line-height: 1.45; } @media (max-width: 700px) { .scan { padding: 30px 18px 20px; } .scan .qr, .scan .desk { display: none; } }
+.noon :is(p, li) a { overflow-wrap: anywhere; }

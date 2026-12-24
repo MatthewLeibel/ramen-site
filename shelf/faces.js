@@ -10,14 +10,14 @@ export { kindOf, faceOf, NAMES };
 
 /** The shelves, in their order, and the kinds that stand on each */
 export const SHELVES = [
-  { id: "recipes", name: "Recipes", icon: "pot", kinds: ["recipe"] },
-  { id: "trips", name: "Trips and plans", icon: "pin", kinds: ["trip", "plan", "study plan", "meal plan"] },
   { id: "tables", name: "Tables", icon: "table", kinds: ["table"] },
+  { id: "trips", name: "Trips and plans", icon: "pin", kinds: ["trip", "plan", "study plan", "meal plan"] },
+  { id: "emails", name: "Emails and messages", icon: "mail", kinds: ["email", "cover letter", "letter", "message"] },
   { id: "pages", name: "Games and pages", icon: "page", kinds: ["page"] },
   { id: "lists", name: "Lists and how-to", icon: "list", kinds: ["checklist", "how-to"] },
-  { id: "workouts", name: "Workouts", icon: "gym", kinds: ["workout"] },
-  { id: "emails", name: "Emails and messages", icon: "mail", kinds: ["email", "cover letter", "letter", "message"] },
   { id: "quizzes", name: "Quizzes", icon: "quiz", kinds: ["quiz"] },
+  { id: "workouts", name: "Workouts", icon: "gym", kinds: ["workout"] },
+  { id: "recipes", name: "Recipes", icon: "pot", kinds: ["recipe"] },
   { id: "writing", name: "Writing", icon: "book", kinds: ["story", "poem", "song", "script", "essay", "resume", "rewrite", "summary", "translation"] },
   { id: "ideas", name: "Ideas and posts", icon: "bulb", kinds: ["names and ideas", "social post", "image prompt"] },
   { id: "pictures", name: "Pictures", icon: "photo", kinds: ["picture"] },
@@ -28,7 +28,7 @@ export const shelfOfKind = (x) => ON[kindOf(x)] || "writing";
 
 const short = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s; };
 const plain = (md) => flat(String(md || "").replace(/^#{1,6}\s+/gm, "").replace(/^\s*(?:[-*•]|\d+[.)])\s+/gm, "").replace(/\n+/g, " "));
-export const dayName = (n) => String(n || "").replace(/^((?:days?|weeks?|phase|month|stage)\s*\d+(?:\s*(?:-|–|to|&|and)\s*\d+)?|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\s*[:–—-]\s*/i, "$1\u0001").split("\u0001");
+export const dayName = (n) => String(n || "").replace(/^((?:days?|week-?ends?|weeks?|phase|month|stage)\s*\d+(?:\s*(?:-|–|to|&|and)\s*\d+)?|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\s*[:–—-]\s*/i, "$1\u0001").split("\u0001");
 const hue = (s, n) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % n;
 /** Code with a little color: words, text, numbers and remarks */
 export function paint(code, max = 1e5) {
@@ -93,7 +93,7 @@ const FACE = {
   text: (x) => `<b class="t">${esc(short(x.title, 50))}</b><p>${esc(short(plain(x.text), 230))}</p>`,
   ideas: (x) => `<b class="t">${esc(short(x.title, 40))}</b><ul class="big">${x.items.slice(0, 6).map((i) => `<li>${esc(short(i.text, 24))}</li>`).join("")}</ul>`,
   art: (x) => `<b class="t">${esc(short(x.title, 40))}</b><p class="frame">${esc(short(plain(x.text), 150))}</p>`,
-  code: (x) => { const f = [...x.files].sort((a, b) => b.text.length - a.text.length)[0]; return `<b class="t">${esc(short(x.title, 40))}</b><small>${esc(f.name || x.lang)}</small><pre>${paint(f.text.split("\n").slice(0, 13).map((l) => l.slice(0, 60)).join("\n"))}</pre>`; },
+  code: (x) => { const f = [...x.files].sort((a, b) => b.text.length - a.text.length)[0]; return `<b class="t">${esc(short(x.title, 40))}</b><small>${esc(f.name || x.lang)}</small><pre${f.text.includes("\n") ? "" : ' class="one"'}>${paint(f.text.split("\n").slice(0, 13).map((l, _, all) => l.slice(0, all.length > 1 ? 60 : 240)).join("\n"))}</pre>`; },
   page: (x) => `<span class="screen">${alone(x) ? `<iframe sandbox="allow-scripts" tabindex="-1" aria-hidden="true" title="" data-page="${esc(x.id)}"></iframe>` : `<i>${svg("page")}</i>`}</span><b class="t">${esc(short(x.title, 40))}</b>`,
   picture: (x) => `<img src="${esc(x.thumb)}" alt="${esc(short(x.title, 80))}" loading="lazy">`,
 };

@@ -116,7 +116,7 @@ export function openCart(redraw) {
 
 // ------------------------------------------------------------ trips and plans, workouts
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const soon = (x) => { const d = new Date(); if (/^(?:mon|lun)/i.test((x.days[0] || {}).name || "") || /^weeks?\b/i.test((x.days[0] || {}).name || "")) d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); else d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; };
+const soon = (x) => { const d = new Date(), real = T.realDate((x.days[0] || {}).name); if (real) return real.from; if (/^(?:mon|lun)/i.test((x.days[0] || {}).name || "") || /^weeks?\b/i.test((x.days[0] || {}).name || "")) d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); else d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; };
 function startPicker(x, onpick) {
   const st = state.get(x.id), input = h("input", { type: "date", value: st.start || iso(soon(x)), "aria-label": "First day" });
   const date = () => { const [y, m, d] = (input.value || iso(soon(x))).split("-").map(Number); return new Date(y, m - 1, d); };

@@ -109,19 +109,39 @@ const WD = [["sun", "dom", "son", "dim"], ["mon", "lun", "mon"], ["tue", "mar", 
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
 const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`;
 export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-/** When each day of a plan falls, counted from its first day: [{ from: Date, days }] */
+const MON = ["jan january januar janv janvier enero ene janeiro gennaio gen", "feb february februar févr fév février febrero fevereiro fev febbraio", "mar march märz mrz mars marzo março", "apr april avr avril abril abr aprile", "may mai mayo maio maggio mag", "jun june juni juin junio junho giugno giu", "jul july juli juil juillet julio julho luglio lug", "aug august août agosto ago", "sep sept september septembre septiembre setembro settembre sett", "oct october oktober okt octobre octubre outubro ottobre ott", "nov november novembre noviembre novembro", "dec december dezember dez déc décembre dic diciembre dezembro dicembre"].map((l) => l.split(" "));
+const M_ = `(${MON.flat().sort((a, b) => b.length - a.length).join("|")})`, NTH = "(\\d{1,2})(?:st|nd|rd|th|er|º|\\.)?", TILL = "(?:\\s*(?:-|–|—|to)\\s*(\\d{1,2})(?:st|nd|rd|th)?(?![\\d:]|\\s*(?:am|pm)))?", YEAR = "(?:,?\\s+(?:de\\s+)?(20\\d\\d))?(?![\\p{L}\\d])";
+const FRONT = "^[^\\p{L}\\d]*(?:(?:day|week|tag|woche|día|dia|semana|jour|semaine|giorno|settimana)\\s*\\d+\\s*[:–—,(-]?\\s*)?(?:(?:sun|mon|tue|wed|thu|fri|sat|dom|lun|mar|mié|jue|vie|sáb|son|die|mit|don|fre|sam|mer|jeu|ven|dim)\\p{L}*\\.?\\s*[,(]?\\s*)?(?:the\\s+|den\\s+|le\\s+|el\\s+)?";
+const REAL = [[`(20\\d\\d)-(\\d\\d)-(\\d\\d)`, (m) => [+m[1], m[2] - 1, +m[3]]], [`${M_}\\.?\\s+${NTH}${TILL}${YEAR}(?!\\s*(?:km|kg|%|am\\b|pm\\b|x\\b|miles?\\b))`, (m) => [+m[4] || 0, m[1], +m[2], +m[3]]], [`${NTH}${TILL}\\s+(?:de\\s+|of\\s+)?${M_}\\b\\.?${YEAR}`, (m) => [+m[4] || 0, m[3], +m[1], +m[2]]], ["(\\d{1,2})\\.(\\d{1,2})\\.(20\\d\\d|\\d\\d)?(?!\\d)", (m) => [m[3] ? +m[3] % 100 + 2000 : 0, m[2] - 1, +m[1]]], ["(\\d{1,2})/(\\d{1,2})(?:/(20\\d\\d|\\d\\d))?(?![\\d/])", (m, us) => [m[3] ? +m[3] % 100 + 2000 : 0, (us || +m[2] > 12) && +m[1] <= 12 ? m[1] - 1 : m[2] - 1, (us || +m[2] > 12) && +m[1] <= 12 ? +m[2] : +m[1]]]].map(([re, f]) => [new RegExp(FRONT + re, "iu"), f]);
+/** The date a day's name begins with: "Monday, January 5", "Day 2 (3 May)", "2027-01-12", "Jan 5-9". Without a year the one that is
+ * next, seen from near. -> { from: Date, days, end } (end: where the date ends in the name) or null */
+export function realDate(name, near = new Date()) {
+  const t = String(name || "").replace(/\s+/g, " "); let us = true; try { us = /-US$|^en$/i.test(navigator.language || "en-US"); } catch { /* no browser */ }
+  for (const [re, f] of REAL) {
+    const m = re.exec(t); if (!m) continue; let [y, mo, d, to] = f(m, us); if (typeof mo === "string") mo = MON.findIndex((l) => l.includes(mo.toLowerCase())); if (mo < 0 || mo > 11 || d < 1 || d > 31) continue;
+    if (!y) { y = near.getFullYear(); const gap = (new Date(y, mo, d) - near) / 864e5; if (gap < -90) y++; else if (gap > 275) y--; }
+    const from = new Date(y, mo, d); if (from.getMonth() !== mo) continue; return { from, days: to > d && to <= 31 ? to - d + 1 : 1, end: m[0].length };
+  }
+  return null;
+}
+/** When each day of a plan falls, counted from its first day: [{ from: Date, days }]. Days with a date of their own keep the
+ * distance between those dates. */
 export function datesOf(days, start) {
-  let next = 0;
-  return days.map((d) => {
+  let next = 0, first = null;
+  return days.map((d, i) => {
+    const real = realDate(d.name, start); if (real && first) { const off = Math.round((real.from - first.from) / 864e5) + first.off; next = off + real.days; return { from: addDays(start, off), days: real.days }; }
     const t = String(d.name || "").toLowerCase(), num = (s) => WORDS[s] || Number(s);
     const w = /\b(?:week|weeks|semana|woche|semaine|tydzień|неделя)\s*(\d+|one|two|three)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t), day = !w && /\b(?:days?|día|tag|jour|dzień|день|giorno|dia)\s*(\d+|one|two|three|four|five|six|seven)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t);
+    const e = /\bweek-?ends?\s*(\d+|one|two|three)/.exec(t);
     let off, len = 1;
-    if (w) { off = (num(w[1]) - 1) * 7; len = w[2] ? (num(w[2]) - num(w[1]) + 1) * 7 : 7; }
+    if (e) { off = ((6 - start.getDay() + 7) % 7) + (num(e[1]) - 1) * 7; len = 2; }          // its Saturday and Sunday
+    else if (w) { off = (num(w[1]) - 1) * 7; len = w[2] ? (num(w[2]) - num(w[1]) + 1) * 7 : 7; }
     else if (day) { off = num(day[1]) - 1; if (day[2]) len = Math.max(1, num(day[2]) - num(day[1]) + 1); }
     else {
       const k = WD.findIndex((names) => names.some((n) => new RegExp(`(?:^|[^\\p{L}])${n}\\p{L}*`, "u").test(t.slice(0, 14))));
       off = k >= 0 ? next + ((k - addDays(start, next).getDay() + 7) % 7) : next;
     }
+    if (real && !first) { off = i ? Math.max(next, Math.round((real.from - start) / 864e5)) : 0; len = real.days; first = { from: real.from, off }; }
     next = off + len;
     return { from: addDays(start, off), days: len };
   });
@@ -136,23 +156,24 @@ export function hoursOf(time) {
 }
 const fold = (l) => { const out = []; let s = l; while (new TextEncoder().encode(s).length > 73) { let n = Math.min(s.length, 73); while (new TextEncoder().encode(s.slice(0, n)).length > 73) n--; if (/[\ud800-\udbff]/.test(s[n - 1])) n--; out.push(s.slice(0, n)); s = ` ${s.slice(n)}`; } out.push(s); return out.join("\r\n"); };
 const ics = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+/** A calendar file: [{ from: Date, days }] for whole days, [{ from: Date, at: [h, m], to: [h, m] }] for hours, each with name and about */
+export function icsFile(title, events, stamp = new Date()) {
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RAMen//Shelf//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${ics(title)}`], z = `${stamp.toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, own = Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)), first = events.length ? ymd(events[0].from) : "";
+  events.forEach((e, n) => {
+    const day = ymd(e.from), end = e.at && (e.to || [e.at[0] + 1, e.at[1]]), over = end && (end[0] > 23 || end[0] * 60 + end[1] <= e.at[0] * 60 + e.at[1]);
+    L.push("BEGIN:VEVENT", `UID:${first}-${n}-${own}@getramenai.com`, `DTSTAMP:${z}`, ...(e.at ? [`DTSTART:${day}T${p2(e.at[0])}${p2(e.at[1])}00`, `DTEND:${over ? ymd(addDays(e.from, 1)) : day}T${p2(end[0] % 24)}${p2(end[1])}00`] : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${ymd(addDays(e.from, e.days || 1))}`]), `SUMMARY:${ics(e.name)}`, ...(e.about ? [`DESCRIPTION:${ics(e.about)}`] : []), ...(e.at ? [] : ["TRANSP:TRANSPARENT"]), "END:VEVENT");
+  });
+  return `${[...L, "END:VCALENDAR"].map(fold).join("\r\n")}\r\n`;
+}
 /** The plan as a calendar file: a whole-day event for each day with its lines inside, and one for each line that has
  * an hour of its own. */
 export function icsOf(title, days, start, stamp = new Date()) {
-  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RAMen//Shelf//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${ics(title)}`], when = datesOf(days, start), z = `${stamp.toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`;
-  let n = 0;
-  const ev = (...x) => L.push("BEGIN:VEVENT", `UID:${ymd(start)}-${n++}-${Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7))}@getramenai.com`, `DTSTAMP:${z}`, ...x, "END:VEVENT");
-  days.forEach((d, i) => {
+  const when = datesOf(days, start);
+  return icsFile(title, days.flatMap((d, i) => {
     const w = when[i], name = one(d.name || title);
-    ev(`DTSTART;VALUE=DATE:${ymd(w.from)}`, `DTEND;VALUE=DATE:${ymd(addDays(w.from, w.days))}`, `SUMMARY:${ics(name === title ? title : `${title}: ${name}`)}`, `DESCRIPTION:${ics(d.lines.map((l) => (l.head ? `${l.text}` : `- ${l.time ? `${l.time}: ` : ""}${l.text}${l.sets ? `, ${l.sets} x ${l.reps || ""}` : ""}`)).join("\n"))}`, "TRANSP:TRANSPARENT");
-    for (const l of d.lines) {
-      const h = !l.head && w.days === 1 && hoursOf(l.time);
-      if (!h) continue;
-      const day = ymd(w.from), end = h.to || [h.from[0] + 1, h.from[1]], over = end[0] > 23 || end[0] * 60 + end[1] <= h.from[0] * 60 + h.from[1];
-      ev(`DTSTART:${day}T${p2(h.from[0])}${p2(h.from[1])}00`, `DTEND:${over ? ymd(addDays(w.from, 1)) : day}T${p2(end[0] % 24)}${p2(end[1])}00`, `SUMMARY:${ics(l.text)}`);
-    }
-  });
-  return `${[...L, "END:VCALENDAR"].map(fold).join("\r\n")}\r\n`;
+    return [{ ...w, name: name === title ? title : `${title}: ${name}`, about: d.lines.map((l) => (l.head ? `${l.text}` : `- ${l.time ? `${l.time}: ` : ""}${l.text}${l.sets ? `, ${l.sets} x ${l.reps || ""}` : ""}`)).join("\n") },
+      ...d.lines.flatMap((l) => { const h = !l.head && w.days === 1 && hoursOf(l.time); return h ? [{ from: w.from, at: h.from, to: h.to, name: l.text }] : []; })];
+  }), stamp);
 }
 
 /** A plan as to-dos for the person's week (RAMen Bowl), each on its real date: one for each day of a trip, a workout or a
@@ -161,7 +182,7 @@ export function icsOf(title, days, start, stamp = new Date()) {
 export function planTasks(x, start, left = new Set()) {
   const when = datesOf(x.days, start), ymd2 = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   const by = (i) => ymd2(addDays(when[i].from, when[i].days - 1)), say = (l) => one(`${l.time ? `${l.time} ` : ""}${l.text}${l.sets ? ` ${l.sets} × ${l.reps || ""}` : ""}`);
-  const own = (name) => one(name).replace(/^(?:day|week|tag|semaine|semana|jour|día|dia|woche)\s*\d+(?:\s*[-–]\s*\d+)?\s*[:–—-]?\s*/i, "").replace(/^\((.+)\)$/, "$1");
+  const own = (name) => one(name).replace(/^(?:day|week-?end|week|tag|semaine|semana|jour|día|dia|woche)\s*\d+(?:\s*[-–]\s*\d+)?\s*[:–—-]?\s*/i, "").replace(/^\((.+)\)$/, "$1");
   const open = x.days.map((d, i) => { let k = 0; return d.lines.filter((l) => !l.head && !left.has(`${i}.${k++}`)); });
   const whole = /^(?:trip|workout|meal plan)$/.test(x.kind) || open.reduce((n, l) => n + l.length, 0) > 50;
   return x.days.flatMap((d, i) => {
@@ -239,6 +260,8 @@ export function zip(files) {
 const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', xml = (s) => esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "");
 const col = (k) => { let s = ""; for (k++; k; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(65 + ((k - 1) % 26)) + s; return s; };
 const sheet = (s) => one(s).replace(/[[\]:*?/\\]/g, " ").slice(0, 30) || "Table";
+/** The last row is a total and really is the sum of the rows above it: in Excel it stays one when a number is changed */
+export const addsUp = (rows, k) => { const up = rows.slice(0, -1), last = rows[rows.length - 1]; if (up.length < 2 || !isTotal(last) || up.some(isTotal)) return false; const n = written(last[k]), v = up.map((r) => written(r[k])); return !!n && !n.about && v.every((x) => x && !x.about && (x.pre || x.post) === (n.pre || n.post)) && !/%$/.test(n.post) && Math.abs(v.reduce((a, x) => a + x.v, 0) - n.v) < 0.005; };
 /** An Excel file: the header in bold and kept in view, numbers as numbers, columns wide enough to read. more: further
  * tables ({ title, head, rows }), each on a sheet of its own */
 export function xlsxOf(title, head, rows, more = []) {
@@ -254,8 +277,7 @@ export function xlsxOf(title, head, rows, more = []) {
   const CODES = /\b(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version)\b/i;
   const kinds = (t) => t.head.map((h, k) => { const c = t.rows.map((r) => written(r[k])).filter(Boolean); return { codes: CODES.test(one(h)), right: !CODES.test(one(h)) && c.length > t.rows.length / 2, cents: c.some((n) => n.dec === 2 && (n.pre || /[^\s\w%]/.test(n.post))) }; });
   const cell = (c, r, k, h, kind, sums) => { const n = h || kind.codes ? null : written(c), ref = `${col(k)}${r}`; if (n && !/[<>±]/.test(n.about)) { const s = look(n, kind.cents && (n.pre || /[^\s\w%]/.test(n.post))); return `<c r="${ref}"${s ? ` s="${s}"` : ""}>${sums ? `<f>SUM(${col(k)}2:${col(k)}${r - 1})</f>` : ""}<v>${/%$/.test(n.post) ? Number((n.v / 100).toPrecision(15)) : n.v}</v></c>`; } return `<c r="${ref}" t="inlineStr"${h ? ` s="${kind.right ? 2 : 1}"` : ""}><is><t xml:space="preserve">${xml(c ?? "")}</t></is></c>`; };
-  // the last row is a total and really is the sum of the rows above: then it stays one when a number is changed
-  const adds = (t, k) => { const up = t.rows.slice(0, -1), last = t.rows[t.rows.length - 1]; if (up.length < 2 || !isTotal(last) || up.some(isTotal)) return false; const n = written(last[k]), v = up.map((r) => written(r[k])); return !!n && !n.about && v.every((x) => x && !x.about && (x.pre || x.post) === (n.pre || n.post)) && !/%$/.test(n.post) && Math.abs(v.reduce((a, x) => a + x.v, 0) - n.v) < 0.005; };
+  const adds = (t, k) => addsUp(t.rows, k);
   const page = (t) => { const g = [t.head, ...t.rows], what = kinds(t), wide = t.head.map((_, k) => Math.min(60, Math.max(9, ...g.map((r) => String(r[k] ?? "").length + 2)))); return `${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wide.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${g.map((r, i) => `<row r="${i + 1}">${t.head.map((_, k) => cell(r[k], i + 1, k, i === 0, what[k], i === g.length - 1 && adds(t, k))).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(t.head.length - 1)}${g.length}"/><pageSetup orientation="${wide.reduce((a, b) => a + b, 0) > 95 ? "landscape" : "portrait"}" fitToHeight="0"/></worksheet>`; };
   // Excel wants every sheet's name to be its own, 31 letters at most
   const name = (t) => { let s = sheet(t.title), n = 1; while (used.has(s.toLowerCase())) s = `${sheet(t.title).slice(0, 26)} ${++n}`; used.add(s.toLowerCase()); return s; };

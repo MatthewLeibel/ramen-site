@@ -22,54 +22,61 @@
 <link rel="canonical" href="https://getramenai.com/changelog.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v2/rooftops.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v2/rooftops-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/text.css">
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
-      <a href="index.html#memory">Memory</a>
-      <a href="index.html#endless">Endless</a>
-      <a href="bowl.html">Bowl</a>
-      <a href="index.html#ramenscope">RAMenScope</a>
-      <a href="index.html#desktop">Desktop</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="page-hero" style="--sky:#151839">
-  <picture>
-    <source media="(max-width: 560px)" srcset="assets/v3/docs-m.jpg">
-    <img class="bg" src="assets/v3/docs.jpg" width="2400" height="1340" alt="" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> Changelog <i>✦</i></span>
-      <h1 class="rise">What's <span class="shine">new</span></h1>
-      <p class="lede rise">Every RAMen update, newest first.</p>
+<section class="leg open brief" style="--sky:#4e327f;--long:26">
+  <div class="hold">
+    <div class="view" data-scene="v2/rooftops" data-dive="0.26" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v2/rooftops-m.jpg"><img src="assets/v2/rooftops.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>What's <em class="shine">new</em></span></h1>
+      <p>Every RAMen update, newest first.</p>
     </div>
+    <div class="fly" data-deep="1.6" style="--l:5%;--t:38%;--ml:3%;--mt:48%;--d:0s" aria-hidden="true"><div class="memo" style="--c:#ffb46a"><small><b>RAMen Shelf</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">23 Dec</span></small><span>Everything your AIs made you</span></div></div><div class="fly wide" data-deep="1.2" style="--l:80%;--t:32%;--ml:0;--mt:0;--d:-3s" aria-hidden="true"><div class="memo" style="--c:#7fd8cf"><small><b>RAMen Bowl</b><span style="display:inline;margin:0;font:inherit;letter-spacing:0">17 Nov</span></small><span>Undo anything</span></div></div>
   </div>
 </section>
-<section class="scene" style="--sky:#0f1430;--art:url(/assets/v2/lake.jpg);--art-m:url(/assets/v2/lake-m.jpg);--show:.75">
-  <div class="wrap read">
-    <article class="prose">
-<h2>17 November 2026</h2>
-<ul>
-<li>Undo anything in RAMen Bowl. Every change is kept with how things were before it: Undo right after, Ctrl+Z (⌘Z on a Mac), or open Your changes and go back to before any change.</li>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+<div class="days">
+<article id="23-december-2026"><h2><b>23</b> December 2026</h2><ul><li><b>RAMen Shelf.</b> Everything ChatGPT, Claude and Gemini ever made for you, found in your old chats, sorted, and working. <a href="shelf/">Open your shelf</a>, free, with no sign-up.</li>
+<li>Tables sort, add up, turn into charts and open in Excel. Trips and plans go into your calendar and onto the map. Emails open in your mail, quizzes keep score, and the games and pages an AI wrote for you run.</li>
+<li>Paste a single answer from any AI and it works at once.</li>
+<li>Your year with AI in one picture: how many questions you asked, on how many days, and what your AIs made you. It holds only numbers, never a word from your chats.</li>
+<li>With RAMen Pro your shelf is on all your devices, any AI you connect can open what is on it, and a trip or a plan goes onto its days in RAMen Bowl.</li>
+<li>It is all plain code in your own browser. No AI reads your chats for it. The <a href="privacy.html#ramen-shelf">privacy policy</a> says how.</li></ul></article>
+<article id="17-november-2026"><h2><b>17</b> November 2026</h2><ul><li>Undo anything in RAMen Bowl. Every change is kept with how things were before it: Undo right after, Ctrl+Z (⌘Z on a Mac), or open Your changes and go back to before any change.</li>
 <li>When a change moves your future, Bowl says what moved ("Your future moved: the launch email is now at risk"), and the cards on your whiteboard hop to their new places, the ones whose future moved lighting up as they land.</li>
 <li>The website shows RAMen as a whole: one memory for all your AIs that lays everything out and looks ahead. RAMenScope has its own section, with a sample plan you can try futures on.</li>
 <li>RAMen Cloud AI has three plans with credits each month: Light ($9.99, 1,500 credits), Daily ($24.99, 4,500) and All day ($39.99, 7,500). Run out? Buy more credits in Bowl's settings, any amount from $2. Bought credits never expire.</li>
@@ -82,27 +89,18 @@
 <li>RAMenScope's news from the web on your topics comes through again (it often came back empty), always with its source, and never from pages more than a year old.</li>
 <li>Bowl reads "end of next month", "end of next week" and quarters ("by the end of Q1", "Q2 2027", "next quarter"). What-ifs and briefings write days the way the rest of Bowl does ("Tue 1 Dec").</li>
 <li>The <a href="support.html#bowl">support page</a> answers questions about RAMen Bowl, its AI, and RAMen Cloud AI's plans and credits.</li>
-<li>The <a href="privacy.html">privacy policy</a>, <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a> now cover RAMen Bowl and RAMen Cloud AI.</li>
-</ul>
-<h2>16 November 2026</h2>
-<ul>
-<li>RAMenScope writes a professional daily briefing, with the week's news on your topics from the web.</li>
+<li>The <a href="privacy.html">privacy policy</a>, <a href="terms.html">terms</a> and <a href="refunds.html">refund policy</a> now cover RAMen Bowl and RAMen Cloud AI.</li></ul></article>
+<article id="16-november-2026"><h2><b>16</b> November 2026</h2><ul><li>RAMenScope writes a professional daily briefing, with the week's news on your topics from the web.</li>
 <li>Your main project leads Bowl, and Ask Bowl can open and run RAMenScope for you.</li>
 <li>Automate with AI: one button on a to-do, a forecast or an idea opens your AI app (ChatGPT, Claude, Gemini and more) with a prompt written from your memory, which you see and can change before it goes.</li>
 <li>RAMen Cloud AI picks the right Claude model for each job: Claude Opus 5.5 writes your briefing; Claude Sonnet 5.5 reads your chats and answers Ask Bowl.</li>
 <li>Ask Bowl's answers come through whole, never cut off mid-sentence.</li>
-<li>Hover over anything in Bowl to see what it does.</li>
-</ul>
-<h2>15 November 2026</h2>
-<ul>
-<li>RAMen Bowl: your saved chats and notes on one board, a timeline, a calendar and a daily briefing with a 7-day outlook. In RAMen Pro and the trial; RAMen Free shows the Board and the Timeline of your latest project.</li>
+<li>Hover over anything in Bowl to see what it does.</li></ul></article>
+<article id="15-november-2026"><h2><b>15</b> November 2026</h2><ul><li>RAMen Bowl: your saved chats and notes on one board, a timeline, a calendar and a daily briefing with a 7-day outlook. In RAMen Pro and the trial; RAMen Free shows the Board and the Timeline of your latest project.</li>
 <li>Fill my Bowl: bring in what your AI apps remember, or your whole AI history from their export files.</li>
 <li>Bowl's AI runs free on your phone, in your browser or on your computer, or with your own key, or on RAMen Cloud AI.</li>
-<li>Share one view of a project by link, for 1 to 90 days.</li>
-</ul>
-<h2>14 November 2026</h2>
-<ul>
-<li>License keys work however you paste them: quotes, a stray full stop, odd dashes or a line break are cleaned up.</li>
+<li>Share one view of a project by link, for 1 to 90 days.</li></ul></article>
+<article id="14-november-2026"><h2><b>14</b> November 2026</h2><ul><li>License keys work however you paste them: quotes, a stray full stop, odd dashes or a line break are cleaned up.</li>
 <li>RAMen finds more when you ask in other words ("I moved to Seattle", "a corgi named Waffles"). When nothing matches, your AI checks your newest notes.</li>
 <li>Long lists stay short: "what's left on my list" and loading a big project now fit in one short answer and name the rest.</li>
 <li>Searching inside a long saved chat also searches its older details.</li>
@@ -116,57 +114,41 @@
 <li>Your profile card (how you like answers) now goes along with every lookup, so every AI keeps to it.</li>
 <li>"When" questions find the date ("When is the party?"), and names with an apostrophe match ("Waffles' party").</li>
 <li>Big saved chats open and save 4 to 6 times faster, and a long draft comes back whole only when you ask for it.</li>
-<li>On RAMen Free, the last few notes before the limit are counted, and your RAMen page warns you before a limit, so nothing stops without notice.</li>
-</ul>
-<h2>13 November 2026</h2>
-<ul>
-<li>On my devices: keep your memory on your own computer, with Claude and ChatGPT still able to use it (Pro and the trial).</li>
+<li>On RAMen Free, the last few notes before the limit are counted, and your RAMen page warns you before a limit, so nothing stops without notice.</li></ul></article>
+<article id="13-november-2026"><h2><b>13</b> November 2026</h2><ul><li>On my devices: keep your memory on your own computer, with Claude and ChatGPT still able to use it (Pro and the trial).</li>
 <li>Private memory for local models: the AI apps on your computer share one memory that never leaves it.</li>
 <li>Any length of chat: a very long saved chat keeps its older details in parts that RAMen still searches.</li>
 <li>Your saved chats open as a page on your RAMen page: where it stands, to-dos to tick off, decisions, facts and drafts with Copy.</li>
 <li>A calmer sign-in page with Try again when a key does not work.</li>
-<li>RAMen for Chrome 1.3.1 in the Chrome Web Store.</li>
-</ul>
-<h2>12 November 2026</h2>
-<ul>
-<li>The RAMen connector for other AI apps is open source (MIT): <a href="https://github.com/MatthewLeibel/ramen-mcp">github.com/MatthewLeibel/ramen-mcp</a>.</li>
-<li>The RAMen community on Discord.</li>
-</ul>
-<h2>11 November 2026</h2>
-<ul>
-<li>RAMen Free, RAMen Pro ($1.99 a month with a 14-day trial) and RAMen Lifetime.</li>
+<li>RAMen for Chrome 1.3.1 in the Chrome Web Store.</li></ul></article>
+<article id="12-november-2026"><h2><b>12</b> November 2026</h2><ul><li>The RAMen connector for other AI apps is open source (MIT): <a href="https://github.com/MatthewLeibel/ramen-mcp">github.com/MatthewLeibel/ramen-mcp</a>.</li>
+<li>The RAMen community on Discord.</li></ul></article>
+<article id="11-november-2026"><h2><b>11</b> November 2026</h2><ul><li>RAMen Free, RAMen Pro ($1.99 a month with a 14-day trial) and RAMen Lifetime.</li>
 <li>Must-know facts: up to 12 things every AI keeps in mind first, like an allergy or a medicine.</li>
 <li>Your profile card: how you like answers, read by every AI app with RAMen.</li>
 <li>RAMen in ChatGPT follows OpenAI's rules: it saves only what you say or ask it to keep.</li>
-<li>RAMen Desktop 1.4.2: up to 70% fewer tokens in long chats with local models.</li>
-</ul>
-    </article>
+<li>RAMen Desktop 1.4.2: up to 70% fewer tokens in long chats with local models.</li></ul></article>
+</div>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license).</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 
-<script>
-  // fade sections in as they scroll into view (everything shows at once when motion is reduced)
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (e) { e.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

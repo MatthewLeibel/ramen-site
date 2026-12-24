@@ -22,72 +22,83 @@
 <link rel="canonical" href="https://getramenai.com/thanks.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v3/thanks.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="assets/v3/thanks-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/stage/frame.css">
+<link rel="stylesheet" href="assets/stage/stage.css">
+<link rel="stylesheet" href="assets/stage/text.css">
+<style>
+.noon .pins { align-items: start; } .leg.brief + .calm { padding-top: 44px; } .calm > .wrap > .sr-only + .pins { margin-top: 0; }
+</style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
       <a href="shelf/">Shelf</a>
-      <a href="index.html#memory">Memory</a>
-      <a href="index.html#endless">Endless</a>
-      <a href="bowl.html">Bowl</a>
-      <a href="index.html#ramenscope">RAMenScope</a>
-      <a href="index.html#desktop">Desktop</a>
+      <a href="features.html#memory">Memory</a>
+      <a href="features.html#endless">Long chats</a>
+      <a href="bowl.html">Your week</a>
+      <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="page-hero" style="--sky:#111a39">
-  <picture>
-    <source media="(max-width: 560px)" srcset="assets/v3/thanks-m.jpg" width="1200" height="1200">
-    <img class="bg" src="assets/v3/thanks.jpg" width="2400" height="1340" alt="" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <div class="copy">
-      <span class="kick rise"><i>✦</i> Welcome to RAMen <i>✦</i></span>
-      <h1 class="rise">Thank <span class="shine">you!</span></h1>
-      <p class="lede rise">Your order went through. Here is how to switch on RAMen where you use AI; each step takes a minute.</p>
-      <p class="rise" id="open-ramen" hidden><a class="btn primary" id="open-ramen-link" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen, signed in</a></p>
+<section class="leg open brief" style="--sky:#111a39;--long:26">
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.24" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/thanks-m.jpg"><img src="assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <h1><span>Thank <em class="shine">you!</em></span></h1>
+      <p>Your order went through. Here is how to switch on RAMen where you use AI; each step takes a minute.</p>
+      <div class="btns"><span id="open-ramen" hidden><a class="btn primary" id="open-ramen-link" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen, signed in</a></span></div>
     </div>
+    
   </div>
 </section>
-<section class="scene light tight" style="--sky:#fdc886;--art:url(/assets/v3/developers.jpg);--art-m:url(/assets/v3/developers-m.jpg);--show:.7">
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
     <h2 class="sr-only">Get started in four steps</h2>
-    <ol class="rows">
-      <li class="rise"><img class="float" src="assets/v2/icons/pro.webp" width="120" height="120" alt=""><div><span class="n">STEP 01</span><h3 id="key-title">Find your license key</h3><p id="key-where">It is in the email from Polar (our store) and in your <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. It starts with <code>RAMEN-</code>.</p><div class="copyline" id="key-box" hidden><code class="cmd" id="ramen-key"></code><button class="copy" type="button" data-copy="ramen-key" aria-label="Copy your license key">Copy</button></div><p class="alt-os" id="key-note" hidden>We emailed it to you too. Keep it private: it opens your memory.</p></div></li>
-      <li class="rise"><img class="float b" src="assets/v2/icons/connect.webp" width="120" height="120" alt=""><div><span class="n">STEP 02</span><h3>Add RAMen to Claude or ChatGPT</h3><p>In Claude: Settings &rsaquo; Customize &rsaquo; Connectors &rsaquo; Add custom connector. Name it RAMen, paste this address and sign in with your key:</p><div class="copyline"><code class="cmd" id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code><button class="copy" type="button" data-copy="ramen-mcp-url" aria-label="Copy the address">Copy</button></div><p class="alt-os">In ChatGPT, on a paid plan: Plugins &rsaquo; Add custom MCP server, with the same address. Then add the one line from <a href="index.html#online-setup">the setup</a> to your instructions.</p></div></li>
-      <li class="rise"><img class="float c" src="assets/v4/icons/addon.webp" width="120" height="120" alt=""><div><span class="n">STEP 03</span><h3>The RAMen add-on for Chrome</h3><p>For Detail Lock, and RAMen on ChatGPT, Gemini and the other AI websites it works on. <a href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a></p></div></li>
-      <li class="rise"><img class="float" src="assets/v4/icons/desktop.webp" width="120" height="120" alt=""><div><span class="n">STEP 04</span><h3>RAMen Desktop, if you use AI on your computer</h3><p>Install it (Mac and Linux, in Terminal):</p><code class="cmd">curl -fsSL https://getramenai.com/install.sh | bash</code><p class="alt-os">Windows, in PowerShell:</p><code class="cmd">irm https://getramenai.com/install.ps1 | iex</code><p class="alt-os">Then switch on your plan and start:</p><code class="cmd" id="activate-line">ramen activate YOUR-KEY</code> <code class="cmd">ramen start</code><p class="alt-os">A key works on up to 3 computers. To move it: <code>ramen deactivate</code>.</p></div></li>
-    </ol>
-    <p class="lede center rise">Manage or cancel your plan any time in the <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. Questions? Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>; a real person answers.</p>
+    <div class="pins duo">
+      <div class="pin"><small>First</small><h3 id="key-title">Find your license key</h3><p id="key-where">It is in the email from Polar (our store) and in your <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. It starts with <code>RAMEN-</code>.</p><div class="cmdl" id="key-box" hidden><code id="ramen-key"></code></div><p class="alt" id="key-note" hidden>We emailed it to you too. Keep it private: it opens your memory.</p></div>
+      <div class="pin"><small>Then</small><h3>Add RAMen to Claude or ChatGPT</h3><p>In Claude: Settings &rsaquo; Customize &rsaquo; Connectors &rsaquo; Add custom connector. Name it RAMen, paste this address and sign in with your key:</p><div class="cmdl"><code id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code></div><p class="alt">In ChatGPT, on a paid plan: Plugins &rsaquo; Add custom MCP server, with the same address. Then add the one line from <a href="index.html#online-setup">the setup</a> to your instructions.</p></div>
+      <div class="pin"><small>In Chrome</small><h3>The RAMen add-on for Chrome</h3><p>For Detail Lock, and RAMen on ChatGPT, Gemini and the other AI websites it works on. <a href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a></p></div>
+      <div class="pin"><small>On your computer</small><h3>RAMen Desktop, if you use AI on your computer</h3><p>Install it (Mac and Linux, in Terminal):</p><div class="cmdl"><code>curl -fsSL https://getramenai.com/install.sh | bash</code></div><p class="alt">Windows, in PowerShell:</p><div class="cmdl"><code>irm https://getramenai.com/install.ps1 | iex</code></div><p class="alt">Then switch on your plan and start:</p><div class="cmdl"><code id="activate-line">ramen activate YOUR-KEY</code></div> <div class="cmdl"><code>ramen start</code></div><p class="alt">A key works on up to 3 computers. To move it: <code>ramen deactivate</code>.</p></div>
+    </div>
+    <p class="endline">Manage or cancel your plan any time in the <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. Questions? Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>; a real person answers.</p>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license).</span>
-    <span><a href="how-it-works.html">How it works</a> &nbsp; <a href="chrome.html">RAMen for Chrome</a> &nbsp; <a href="developers.html">Developers</a> &nbsp; <a href="affiliates.html">Affiliates</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="refunds.html">Refunds</a> &nbsp; <a href="support.html">Support</a> &nbsp; <a href="status.html">Status</a> &nbsp; <a href="security.html">Security</a> &nbsp; <a href="changelog.html">What's new</a> &nbsp; <a href="mailto:support@getramenai.com">support@getramenai.com</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="shelf/">RAMen Shelf</a><a href="features.html">Everything it does</a><a href="bowl.html">RAMen Bowl</a><a href="chrome.html">RAMen for Chrome</a><a href="tools/">Free tools</a><a href="best-ai-memory/">Compare AI memories</a><a href="chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="claude/">In Claude</a><a href="chatgpt/">In ChatGPT</a><a href="how-it-works.html">How it works</a><a href="developers.html">Developers</a><a href="support.html">Support</a></div><div><h2>Company</h2><a href="changelog.html">What's new</a><a href="affiliates.html">Affiliates</a><a href="status.html">Status</a><a href="security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
-
-<script src="assets/links.js"></script>
-<script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="assets/links.js"></script><script>
   // The new license key, shown here (14 Nov 2026: before, people had to find Polar's email first). Polar sends a new
   // customer here with a short-lived customer token; the page asks Polar for that customer's keys (their own, over
   // HTTPS, from their browser), shows the newest with Copy, keeps the portal links signed in, and takes the token out
@@ -126,34 +137,9 @@
         .catch(function () { /* the email and the portal still have it */ });
     })();
   })();
-  // Copy buttons: copy the key or the address, or select it when the browser will not copy
-  (function () {
-    function pick(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
-    document.querySelectorAll('button.copy[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var el = document.getElementById(b.getAttribute('data-copy'));
-        if (!el) return;
-        var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800); };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.textContent.trim()).then(done, function () { pick(el); });
-        else pick(el);
-      });
-    });
-  })();
-  // fade sections in as they scroll into view (everything shows at once when motion is reduced)
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(function (e) { e.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="assets/seams.js" defer></script>
+<script type="module" src="assets/stage/stage.js"></script>
 <script src="assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

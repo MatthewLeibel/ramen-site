@@ -1,0 +1,9 @@
+The fonts in this folder are open fonts under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), cut down to the
+signs our pages use:
+
+  text, bold, italic, bolditalic   Carlito, Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito"
+  math                             STIX Two Math, Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts), with Reserved Font Name "TM Math"
+  serif                            Gelasio, Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)
+  mono                             JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+They may be used, studied, changed and passed on freely under that licence, but not sold by themselves.

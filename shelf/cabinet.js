@@ -27,7 +27,7 @@ export const PARTS = `<div class="top" id="shelf-top">
       </div>
       <label class="pastebox" id="paste-box">
         <b>${I('<rect x="5.5" y="5.5" width="13" height="15" rx="2"/><path d="M9 5.5v-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1zM9 11h6M9 14.5h4"/>')}Paste anything an AI made you</b>
-        <textarea id="paste" placeholder="A recipe, a table, a plan, an email, some code" spellcheck="false"></textarea>
+        <textarea id="paste" placeholder="A table, a plan, an email, a recipe, some code" spellcheck="false"></textarea>
         <button class="b main" type="button" id="paste-go" hidden>Make it work</button>
       </label>
     </div>
@@ -187,7 +187,7 @@ export function cabinet(root, o = {}) {
   const text = $("#paste"), go = $("#paste-go");
   async function taken(words, html) {
     const got = words.trim().length < 12 ? [] : fromPaste(words, html);
-    if (!got.length) { note("Paste a whole answer: a recipe, a table, a plan, an email, some code."); return; }
+    if (!got.length) { note("Paste a whole answer: a table, a plan, an email, a recipe, some code."); return; }
     if (st.sample) Object.assign(st, { only: "", app: "", find: "" });
     text.value = ""; go.hidden = true;
     await land(got);

@@ -28,6 +28,8 @@ const CHECK = /^\s*(?:(?:[-*•]|\d+[.)])\s*)?(?:\*\*)?(?:\[( |x|X)?\]|[☐☑�
 const SEP = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
 const cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => one(c.replace(/\\\|/g, "|").replace(/<br\s*\/?>/gi, " / ")));
 
+/** A formula for Excel or Google Sheets: one line is all there is to it */
+const FORMULA = /^\s*=\s*[-+(]*\p{Lu}[\p{Lu}\d.]{0,24}\s*\(/u;
 /** [{ type: "head"|"text"|"item"|"check"|"table"|"code"|"rule", ... }] in reading order */
 export function blocks(answer) {
   const L = String(answer || "").replace(/\r\n?/g, "\n").split("\n"), out = [];
@@ -69,6 +71,7 @@ export function blocks(answer) {
       out.push({ type: "item", n: it[3] ? Number(it[3]) : null, deep: it[1].length >= 2, text: bare(t), lead: lead ? bare(lead[1]) : null, rest: lead ? bare(lead[2]) : null, raw: l });
       continue;
     }
+    if (FORMULA.test(l) && /\)\s*$/.test(l)) { out.push({ type: "code", lang: "excel", name: null, text: l.trim(), closed: true }); continue; }
     const b = /^\s*\*\*([^*]{2,90})\*\*\s*:?\s*$/.exec(l) || (l.trim().length <= 60 && /^\s*([\p{L}][^.!?]{2,58})[:：]\s*$/u.exec(l));
     if (b) { out.push({ type: "head", level: 7, text: bare(b[1]), raw: l }); continue; }
     out.push({ type: "text", text: l.trim(), raw: l });
@@ -168,7 +171,7 @@ function emails(answer, ask, bs, chat, first) {
     if (body.length < 60) continue;
     if (h && !BYE.test(L[end])) continue;
     const k = askKind(ask), kind = k === "cover letter" || /\bcover letter\b/i.test(answer.slice(0, 300)) ? "cover letter" : k === "letter" && !s ? "letter" : "email";
-    out.push({ kind, sure: "shape", title: s ? cut(bare(s[1]).replace(/(.{8,}?)(?:\s*[-–—:|,]|\s+(?:at|for|to|from|with|on|in|about|by))?\s*\[[^\]]*\]\s*$/, "$1")) : titleOf(ask, bs, chat, null, false, first), subject: s ? bare(s[1]) : null, body });
+    out.push({ kind, sure: "shape", title: s ? cut(bare(s[1]).replace(/(.{8,}?)(?:[,\s]+(?:number|no\.?|nr\.?|#|ref\.?))?(?:\s*[-–—:|,]|\s+(?:at|for|to|from|with|on|in|about|by))?\s*\[[^\]]*\]\s*$/, "$1")) : titleOf(ask, bs, chat, null, false, first), subject: s ? bare(s[1]) : null, body });
     from = end + 1;
   }
   return out;
@@ -177,7 +180,7 @@ function emails(answer, ask, bs, chat, first) {
 const SETS = /\b\d+\s*(?:sets?|series|sätze|serie|подход\w*)\b|\b\d+\s*[x×]\s*(?:\d+(?:\s*[-–]\s*\d+)?|max|amrap|failure)\b|\b\d+(?:\s*[-–]\s*\d+)?\s*(?:reps?|repetitions?|repeticiones|wdh|повтор\w*)\b/i;
 const EXER = /\b(?:squats?|deadlifts?|bench|press(?:es)?|rows?|curls?|lunges?|planks?|push[- ]?ups?|pull[- ]?ups?|chin[- ]?ups?|crunch(?:es)?|sit[- ]?ups?|burpees?|jump(?:s|ing jacks?)?|raises?|extensions?|dips?|flyes?|flys?|thrusts?|bridges?|swings?|kettlebells?|dumbbells?|barbell|pulldowns?|pushdowns?|shrugs?|step[- ]?ups?|leg (?:press|curl)|mountain climbers?|russian twists?|cat[- ]?cows?|bird[- ]?dogs?|child'?s pose|dead ?bugs?|wall sits?|hip hinges?|stretch(?:es)?|clam ?shells?|sentadillas?|flexiones|dominadas|kniebeugen|liegestütze|приседани\w*|отжимани\w*|жим|тяга|пресс)\b/i;
 const MEAL = /^(?:\W*)(?:breakfast|lunch|dinner|snacks?|desayuno|almuerzo|cena|frühstück|mittagessen|abendessen|petit[- ]déjeuner|déjeuner|dîner|śniadanie|obiad|kolacja|завтрак|обед|ужин|早餐|午餐|晚餐)(?![\p{L}\p{N}])/iu;
-const DAYHEAD = /^(?:\W*)(?:(days?|nights?|weeks?|months?|phase|stage|sprint|días?|semanas?|tage?|wochen?|jours?|semaines?|dzień|dni|tydzień|tygodnie|день|дни|неделя|недели|giorn[oi]|settiman[ae]|dias?|第(?=\s*\d+\s*(?:天|日|周|週|阶段|階段)))\s*(\d+|one|two|three)|(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun|lunes|martes|miércoles|montag|dienstag|lundi|mardi)(?![\p{L}\p{N}]))/iu;
+const DAYHEAD = /^(?:\W*)(?:(days?|nights?|week-?ends?|weeks?|months?|phase|stage|sprint|días?|semanas?|tage?|wochen?|jours?|semaines?|dzień|dni|tydzień|tygodnie|день|дни|неделя|недели|giorn[oi]|settiman[ae]|dias?|第(?=\s*\d+\s*(?:天|日|周|週|阶段|階段)))\s*(\d+|one|two|three)|(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun|lunes|martes|miércoles|montag|dienstag|lundi|mardi)(?![\p{L}\p{N}]))/iu;
 const T1 = "\\d{1,2}(?::\\d{2})?\\s*(?:am|pm|a\\.m\\.|p\\.m\\.)|\\d{1,2}:\\d{2}";
 const CLOCK = new RegExp(`^\\W*(?:${T1})\\s*(?:(?:[-–—]|to)\\s*(?:${T1}|\\d{1,2})\\s*)?(?:[:|)\\]–—-]|\\*\\*|\\s[A-Z])`, "i");
 
@@ -307,13 +310,13 @@ function pageName(html) {
   return null;
 }
 function codes(bs, ask, chat, first) {
-  const good = bs.map((b, i) => ({ b, i })).filter(({ b }) => b.type === "code" && b.text.trim() && (!PLAIN.test(b.lang) || CODEY.test(b.text)));
+  const good = bs.map((b, i) => ({ b, i })).filter(({ b }) => b.type === "code" && b.text.trim() && (!PLAIN.test(b.lang) || CODEY.test(b.text) || FORMULA.test(b.text)));
   if (!good.length) return [];
   const lines = good.reduce((n, { b }) => n + b.text.split("\n").filter((l) => l.trim()).length, 0);
-  if (lines < 3) return [];
+  if (lines < 3 && !good.some(({ b }) => FORMULA.test(b.text))) return [];
   const big = good.reduce((a, x) => (x.b.text.length > a.b.text.length ? x : a));
   const page = good.some(({ b }) => /<html|<!doctype|<body|<canvas/i.test(b.text));
-  const lang = page ? "Web page" : LANGNAME[big.b.lang] || (big.b.lang ? cap(big.b.lang) : "Code");
+  const lang = page ? "Web page" : FORMULA.test(big.b.text) ? "Formula" : LANGNAME[big.b.lang] || (big.b.lang ? cap(big.b.lang) : "Code");
   const own = page && pageName(good.map(({ b }) => b.text).find((x) => /<title|<h1/i.test(x)) || "");
   return [{ kind: lang === "Command" && lines < 8 ? "command" : "code", sure: "shape", lang, title: cut(own || "", 74) || titleOf(ask, bs, chat, headBefore(bs, big.i), false, first) || lang, lines,
     files: good.map(({ b }) => ({ lang: b.lang || (/<html|<!doctype/i.test(b.text) ? "html" : ""), name: b.name || null, text: b.text })) }];
@@ -380,9 +383,9 @@ const VAGUE = /^(?:yes|no|ok(?:ay)?|sure|next|more|again|continue|go on|thanks?|
 const EDIT = /^(?:(?:now|ok(?:ay)?|please|pls|and|but|also|great|good|nice|thanks?|perfect|hmm+|can you|could you|i want you to|you)[\s,!.]+)*(?:please )?(?:make (?:it|this|that|them|the|each|sure|day)|shorten|lengthen|rewrite|redo|change|replace|remove|delete|add|fix|update|include|convert (?:it|this)|turn (?:it|this)|shorter|longer|simpler|simplify|less|more (?!recipes|ideas|names|options|examples|questions)|try again|again|instead|don'?t|without|expand|improve|adjust|edit|modify|swap|keep|move|use |put |i (?:only|just|don'?t|have|meant)|it(?:'s| is| should)|not |too )/i;
 const TALK = /^\W{0,3}(?:sure(?: thing)?|certainly|of course|absolutely|definitely|great|perfect|awesome|okay|ok|alright|got it|no problem|happy to|glad to|yes|i'd be (?:happy|glad)|here(?:['’]s| is| are| you go| it is)|below (?:is|are)|let(?:['’]s| me)|thank you|thanks for|claro|aquí|por supuesto|natürlich|gerne|hier (?:ist|sind)|bien sûr|voici|конечно|вот)(?![\p{L}])/iu;
 const BYETALK = /^\W{0,3}(?:let me know|feel free|would you like|if you(?:['’]d| would)? (?:like|want|need|prefer|have)|do you want|want me to|shall i|should i|i can (?:also|help)|hope (?:this|that|it)|i hope|just let me|just say|happy to|need (?:any|it|more|help)|is there anything|which (?:one|of these)|avísame|si quieres|¿(?:quieres|te gustaría)|lass mich|möchtest du|n['’]hésitez|si vous|voulez-vous|дайте знать|если (?:хотите|нужно))(?![\p{L}])/iu;
-const GENERIC = /^(?:overview|introduction|intro|summary|notes?|tips?|(?:the )?(?:table|recipe|email|draft|code|plan|itinerary|schedule|list|results?|output|answer|solution|example|examples)|explanation|conclusion|title|subject|steps?|step\s*\d.*|part\s*\d+|section\s*\d+|option\s*\w|version\s*\w+|(?:the )?(?:full|complete|final|updated|revised|new|corrected|improved)(?: \w+){0,2}|key .{0,24}|pros|cons|ingredients?|instructions?|directions?|method|preparation|equipment|.{0,2})$/i;
+const GENERIC = /^(?:overview|introduction|intro|summary|notes?|tips?|(?:the )?(?:table|recipe|email|draft|code|plan|itinerary|schedule|list|results?|output|answer|solution|example|examples)|explanation|conclusion|title|subject|steps?|step\s*\d.*|part\s*\d+|section\s*\d+|explanation of .{0,40}|breakdown.{0,24}|how (?:it|this|the \w+) works|step[- ]by[- ]step.{0,24}|(?:additional|extra|more|some|helpful|useful|quick|final|important|general|other|further) (?:tips?|notes?|considerations|information|resources|details|features|options|examples|points)|(?:example )?usage(?: example)?|requirements|option\s*\w|version\s*\w+|(?:the )?(?:full|complete|final|updated|revised|new|corrected|improved)(?: \w+){0,2}|key .{0,24}|pros|cons|ingredients?|instructions?|directions?|method|preparation|equipment|.{0,2})$/i;
 /** "Here's a 5-day Tokyo itinerary:" says its own name */
-const spoken = (t) => { const m = /\bhere(?:['’]s| is| are) (?:an?|the|your|my|some)?\s*(.{6,80}?)(?:[:.!]|\s(?:for you|that|which|based|with|to help|tailored|designed)\b|$)/i.exec(String(t || "").split("\n")[0]); return m && m[1].split(" ").length >= 2 && !/^(?:the|updated|revised|full|complete|improved|corrected)?\s*(?:version|code|script|table|list|email|answer|one|example)\b/i.test(m[1]) ? cap(flat(m[1])) : null; };
+const spoken = (t) => { const m = /\bhere(?:['’]s| is| are) (?:an?|the|your|my|some)?\s*((?:[^.:!?]|[.:!?](?=\S)){6,80}?)(?:[:.!]|\s(?:for you|that|which|based|with|to help|tailored|designed)\b|$)/i.exec(String(t || "").split("\n")[0]); const n = m && flat(m[1]).replace(/^(?:an?|the|your|my|some)\s+/i, ""); return n && n.split(" ").length >= 2 && !/^(?:updated|revised|full|complete|improved|corrected)?\s*(?:version|code|script|table|list|email|answer|one|example)\b/i.test(n) ? cap(n) : null; };
 const goodName = (t) => !!t && !GENERIC.test(t) && !TALK.test(t) && !DAYHEAD.test(t) && t.split(" ").length <= 16 && /[\p{L}]{2}/u.test(t);
 const EMPTYWORD = /^(?:an?|the|your|my|some|and|or|of|with|for|in|to|\d+|one|two|three|four|five|six|seven|ten|days?|weeks?|months?|minutes?|hours?|steps?|day by day|plans?|recipes?|tables?|lists?|itinerar(?:y|ies)|schedules?|guides?|breakdown|comparisons?|overview|versions?|drafts?|examples?|summary|ways?|sets?|e-?mails?|messages?|letters?|code|scripts?|answers?|workouts?|routines?|quiz(?:zes)?|checklists?|ideas?|options?|suggestions?|outlines?|templates?|samples?|text|results?|info(?:rmation)?|details?|data|page|website|app|game|relaxed|simple|quick|easy|detailed|basic|short|long|full|complete|clean|clear|updated|revised|new|nice|good|great|better|balanced|structured|comprehensive|concise|beginner|friendly|suggested|possible|rough|general|brief|compact|professional|polite|warm|formal|casual|practical|realistic|solid|sample|side|by|organi[sz]ed|well|step|follow|use|high|level|working|single|file|self|contained|html|modern|responsive|formatted|weekly|daily)$/i;
 const says = (t) => t.split(/[\s/–-]+/).some((w) => { const v = w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""); return v && !EMPTYWORD.test(v); });
@@ -421,6 +424,7 @@ function takes(text) {
   if (it.length >= 2 && len > text.length * 0.6) return it.map((l) => ({ name: null, text: flat(l.replace(/^\s*\d+[.)]\s+/, "")).replace(/^["“](.*)["”]$/, "$1") }));
   return null;
 }
+const RESUME_PART = /^\W*(?:(?:professional|career|work|relevant|employment|key|core|technical|academic|personal|volunteer|additional)\s+)*(?:summary|profile|objective|experience|employment|history|background|skills?|competenc(?:y|ies)|education|qualifications?|certifi(?:cations?|cates?)|licen[cs]es?|projects?|languages?|achievements?|accomplishments?|awards?|references|about me)\b.{0,24}$/i;
 const PROSE = new Set(["translation", "rewrite", "summary", "social post", "message", "email"]);
 
 /** Everything made in one answer. chat: the chat's own title, the name of the first thing made in it (first) and of one
@@ -429,7 +433,7 @@ export function thingsIn(ask, answer, chat = "", first = false) {
   answer = String(answer || "");
   const bs = blocks(answer), out = [], long = answer.length, q = one(ask);
   const add = (x) => { if (x) out.push(...[].concat(x)); };
-  const rec = recipes(bs, ask, chat, first), em = emails(answer, ask, bs, chat, first), code = codes(bs, ask, chat, first), asked = askKind(q.slice(0, 600));
+  const rec = recipes(bs, ask, chat, first), em = emails(answer, ask, bs, chat, first), every = codes(bs, ask, chat, first), short1 = every.length && every[0].lang === "Formula" && every[0].lines < 3, code = short1 ? [] : every, asked = askKind(q.slice(0, 600));
   add(rec); add(em); add(code);
   const plan = plans(bs, ask);
   if (plan && !rec.length && !em.length && !(code.length && code[0].lines > 20)) add({ kind: plan.kind, sure: "shape", title: titleOf(ask, bs, chat, null, true, first), days: plan.days, notes: plan.notes });
@@ -459,6 +463,7 @@ export function thingsIn(ask, answer, chat = "", first = false) {
     }
   } else if (asked === "image prompt") { if (long >= 80) put(asked, { text: tidy(answer) }); }
   else if (PROSE.has(asked)) { if (long >= 40) { const text = tidy(answer), v = asked === "summary" || asked === "translation" ? null : takes(text); put(asked, asked === "email" ? { subject: null, body: text } : { text, ...(v ? { variants: v } : {}) }); } }
+  else if (asked === "resume" && !atWork && long >= 220 && !/^(?:what|which|how|why|should|is|are|do|does|did|explain|tips)\b|\b(?:tips?|advice|feedback|mistakes?|interview)\b/i.test(q) && (bs.filter((b) => RESUME_PART.test(b.type === "head" ? b.text : b.lead || "")).length >= 2 || (items >= 3 && new RegExp(`\\b${MAKE}\\b`, "iu").test(q)))) put(asked, { text: tidy(answer) });
   else if (asked && (prose || ((asked === "poem" || asked === "song") && !atWork && bs.filter((b) => b.type === "text").length >= 4))) put(asked, { text: tidy(answer) });
   if (out.length) return out;
   // steps to follow
@@ -473,6 +478,7 @@ export function thingsIn(ask, answer, chat = "", first = false) {
     }
     put("how-to", { steps: steps.filter((x) => x.text) });
   }
+  if (!out.length && short1) add(every);
   return out;
 }
 

@@ -17,98 +17,94 @@
 <link rel="canonical" href="https://getramenai.com/chatgpt/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v3/phone.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="../assets/v3/phone-m.jpg" media="(max-width: 560px)">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../assets/stage/text.css">
 <style>
-  .setup-card { max-width: 760px; margin: 0 auto; }
-  .setup-card .app-logo { width: 56px; height: 56px; border-radius: 16px; background: #fff; display: grid; place-items: center; border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
-  .setup-card .app-logo svg { width: 34px; height: 34px; }
-  .setup-card h1 { margin: 16px 0 0; font-size: clamp(36px, 5vw, 58px); line-height: .98; letter-spacing: -0.04em; }
-  .setup-card .lede { margin: 16px 0 0; text-align: left; }
-  .setup-card .callout { margin-top: 28px; }
-  .setup-card .btns { justify-content: flex-start; }
-  .setup-card .fine a { color: var(--broth-hi); }
+.leg.beside h1 { font-size: min(6.8vw, 12.6svh, 112px); } .steps2 .btn { margin-top: 12px; } @media (max-width: 900px) { .leg.beside h1 { font-size: min(13.5vw, 9svh, 84px); } }
 </style>
 </head>
-<body>
+<body class="staged">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="RAMen home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/>
-        <path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/>
-        <path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span>RAM<b>en</b></span>
-    </a>
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
     <nav aria-label="Main">
-      <a href="../index.html#memory">Memory</a>
-      <a href="../index.html#endless">Endless</a>
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
       <a href="../index.html#plans">Plans</a>
       <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
 </header>
-
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
 <main id="main">
-<section class="scene" style="--sky:#392572;--art:url(/assets/v4/street.jpg);--art-m:url(/assets/v4/street-m.jpg);--show:.6">
-  <div class="wrap">
-    <div class="setup-card">
-      <span class="app-logo rise" aria-hidden="true"><svg><use href="../assets/logos/works.svg#lg-chatgpt"/></svg></span>
-      <h1 class="rise">RAMen in <span class="shine">ChatGPT</span></h1>
-      <p class="lede rise">On a paid ChatGPT plan. Add RAMen once on the web and it works wherever you use ChatGPT.</p>
-      <div class="callout rise">
-        <span class="kick"><i>✦</i> Three steps <i>✦</i></span>
-        <ol class="steps">
-        <li>In ChatGPT, open <b>Plugins</b> and choose <b>Add custom MCP server</b>. Paste:
-          <div class="copyline"><code class="cmd" id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code><button class="copy" type="button" data-copy="ramen-mcp-url" aria-label="Copy the address">Copy</button></div></li>
-        <li>Sign in with your RAMen key.</li>
-        <li>Add this line to <b>Custom instructions</b>:
-          <div class="copyline"><code class="cmd lines" id="ramen-line">I use the RAMen connector as my memory across my AI apps. Before answering anything about me (my people, work, plans, preferences or earlier chats), check RAMen Memory. When I tell you a lasting fact about myself, save it to RAMen Memory as well.</code><button class="copy" type="button" data-copy="ramen-line" aria-label="Copy the line">Copy</button></div>
-          In ChatGPT, RAMen saves a chat when you ask it to.</li>
-                <li><b>Test it:</b> in a new chat, ask "What does RAMen know about me?" Your AI checks RAMen and says what it found (nothing yet, the first time).</li>
-        </ol>
-        <div class="btns">
-          <a class="btn primary" href="https://chatgpt.com/" rel="noopener">Open ChatGPT</a>
-          <a class="btn line" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">No key yet? Start free trial</a>
-        </div>
-        <p class="fine">14 days free, then $1.99 a month. Your key arrives by email. Stuck? Ask on <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">our Discord</a> or write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>.</p>
-        <p class="fine">Added RAMen a while ago? ChatGPT keeps its first list of RAMen's tools. If you see fewer than 7, refresh RAMen in ChatGPT's settings (your memory stays).</p>
-      </div>
+<section class="leg open beside has-try" style="--sky:#2e2f61;--long:34">
+  <div class="hold">
+    <div class="view" data-scene="v3/phone" data-dive="0.2" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v3/phone-m.jpg"><img src="../assets/v3/phone.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="words">
+      <span class="logo-tile" aria-hidden="true"><svg><use href="../assets/logos/works.svg#lg-chatgpt"/></svg></span>
+      <h1><span>RAMen in</span><span><em class="shine">ChatGPT</em></span></h1>
+      <p>On a paid ChatGPT plan. Add RAMen once on the web and it works wherever you use ChatGPT.</p>
+      <div class="btns"><a class="btn primary" href="https://chatgpt.com/" rel="noopener">Open ChatGPT</a><a class="btn line" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">No key yet? Start free trial</a></div>
     </div>
+    <div class="try" style="--wide:640px"><ol class="paper steps2">
+        <li>In ChatGPT, open <b>Plugins</b> and choose <b>Add custom MCP server</b>. Paste:<div class="cmdl"><code id="ramen-mcp-url"><span class="nb">https://</span><wbr><span class="nb">ramen-online.</span><wbr><span class="nb">matthewsleibel.</span><wbr><span class="nb">workers.</span><wbr><span class="nb">dev/</span><wbr><span class="nb">mcp</span></code></div></li>
+        <li>Sign in with your RAMen key.</li>
+        <li>Add this line to <b>Custom instructions</b>:<div class="cmdl long"><code id="ramen-line">I use the RAMen connector as my memory across my AI apps. Before answering anything about me (my people, work, plans, preferences or earlier chats), check RAMen Memory. When I tell you a lasting fact about myself, save it to RAMen Memory as well.</code></div><span class="then">In ChatGPT, RAMen saves a chat when you ask it to.</span></li>
+        <li><b>Test it:</b> in a new chat, ask "What does RAMen know about me?" Your AI checks RAMen and says what it found (nothing yet, the first time).</li>
+      </ol></div>
+  </div>
+</section>
+
+<section class="calm noon ">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Then just <span class="shine">say it.</span></h2>
+    <div class="pins ">
+      <div class="pin"><h3>"What does RAMen know about me?"</h3><p>It says what it keeps, with the day and the app each note came from.</p></div>
+      <div class="pin"><h3>"Check RAMen for my dentist."</h3><p>It looks the note up, whichever AI you told.</p></div>
+      <div class="pin"><h3>"Save this chat to RAMen."</h3><p>In a long chat, before it gets too long.</p></div>
+      <div class="pin"><h3>"Continue my RAMen chat."</h3><p>In a fresh chat or another AI, with its name. It goes on where you stopped.</p></div>
+      <div class="pin"><h3>"What's left on my list?"</h3><p>Every open to-do from your saved chats.</p></div>
+      <div class="pin"><h3>"Forget that."</h3><p>To forget something, just ask. Everything is also on your RAMen page.</p></div>
+    </div>
+    <p class="endline">14 days free, then $1.99 a month. Your key arrives by email. Stuck? Ask on <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">our Discord</a> or write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>.</p>
+    <p class="endline">Added RAMen a while ago? ChatGPT keeps its first list of RAMen's tools. If you see fewer than 7, refresh RAMen in ChatGPT's settings (your memory stays).</p>
   </div>
 </section>
 </main>
-
-<footer>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <span>&copy; 2026 NEOTECH Inc. ChatGPT is a trademark of its owner; RAMen is not affiliated with or endorsed by it.</span>
-    <span><a href="../index.html">getramenai.com</a> &nbsp; <a href="../how-it-works.html">How it works</a> &nbsp; <a href="../support.html">Support</a> &nbsp; <a href="../status.html">Status</a> &nbsp; <a href="../security.html">Security</a> &nbsp; <a href="../changelog.html">What's new</a> &nbsp; <a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a> &nbsp; <a href="../privacy.html">Privacy</a></span>
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
 
-<script>
-  (function () {
-    var els = document.querySelectorAll('.rise');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-  })();
-  (function () {
-    function pick(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
-    document.querySelectorAll('button.copy[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var el = document.getElementById(b.getAttribute('data-copy'));
-        if (!el) return;
-        var done = function () { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800); };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.textContent.trim()).then(done, function () { pick(el); });
-        else pick(el);
-      });
-    });
-  })();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="module" src="../assets/stage/stage.js"></script>
 <script src="../assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
