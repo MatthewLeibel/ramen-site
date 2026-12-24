@@ -24,6 +24,10 @@ var LIFETIME_CHECKOUT = "https://buy.polar.sh/polar_cl_Tr6ojzoANKCKNl3t1Z7qBbv7w
   });
 })();
 
+// TEAM_CHECKOUT: Polar's checkout link of RAMen for teams (seats: $1.99 a month each for the first 100, $1.00 for each above). While it is
+// empty, the button on /teams/ writes an email to support@getramenai.com instead (site/tools/seats.js).
+var TEAM_CHECKOUT = "";
+
 // SHELF_ADDON: the add-on in the Chrome Web Store has RAMen Shelf in it (version 1.6.0 or newer). Until then what needs
 // it stays hidden ([data-shelf-addon-live]) and its stand-in shows ([data-shelf-addon-soon]).
 var SHELF_ADDON = false;

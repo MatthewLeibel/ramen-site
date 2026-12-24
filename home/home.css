@@ -130,7 +130,8 @@ body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 .tier ul { flex: 1; list-style: none; margin: 20px 0 0; padding: 0; } .tier li { margin: 0; padding: 9px 0; border-top: 1px solid rgba(43, 20, 6, .16); color: #4d3b2c; font-size: 15.5px; line-height: 1.42; } .tier li b { color: #1b1206; font-weight: 760; }
 .tier .btn { align-self: stretch; margin-top: 20px; height: 50px; font-size: 16.5px; } .tier .btn.line { color: #1d0c02; border-color: #1d0c02; background: rgba(255, 255, 255, .5); } .tier .btn.line:hover { background: #fff; }
 .tier-fine { margin: 11px 0 0; color: #6b4a2b; font-size: 13.5px; line-height: 1.45; }
-.plan-cards .fine { margin-top: 30px; color: #fff; font-weight: 620; text-shadow: 0 1px 0 var(--ink), 0 0 12px rgba(7, 10, 23, .8); } .plan-cards .fine i { color: #ffd08a; }
+.for-team { margin: 44px 0 0; color: #fff; font-weight: 780; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.35; letter-spacing: -.03em; text-align: center; text-wrap: balance; text-shadow: 0 2px 0 var(--ink), 0 0 16px rgba(7, 10, 23, .85); } .for-team a { color: #ffd08a; text-underline-offset: 5px; }
+.plan-cards .fine { margin-top: 22px; color: #fff; font-weight: 620; text-shadow: 0 1px 0 var(--ink), 0 0 12px rgba(7, 10, 23, .8); } .plan-cards .fine i { color: #ffd08a; }
 
 /* ------------------------------------------------ daylight */
 #day { position: relative; z-index: 2; background: #fff6e6; color: #2b1406; }
