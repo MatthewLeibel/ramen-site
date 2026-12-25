@@ -1,9 +1,4 @@
-/
 /shelf/
-/tools/
-/chatgpt-to-pdf/
-/de/chatgpt-als-pdf-speichern/
-/normal/
+/
 /chatgpt-wrapped/
-/claude-limit-reached/
-/export-ai-chats/
+/chatgpt-to-pdf/
