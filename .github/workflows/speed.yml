@@ -15,6 +15,7 @@ jobs:
       - run: |
           npm i --silent --no-audit --no-fund lighthouse@12 > /dev/null 2>&1
           export CHROME_PATH="$(which google-chrome || which chromium)"
+          if [ -f shift.txt ]; then node shift.cjs $(cat shift.txt); fi
           for u in $(cat pages.txt); do
             npx lighthouse "https://getramenai.com$u" --quiet --output=json --output-path=r.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices $(cat how.txt) || true
             node show.cjs "$u"
