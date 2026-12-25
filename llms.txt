@@ -58,6 +58,7 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 - [ChatGPT Wrapped 2026, made by RAMen](https://getramenai.com/chatgpt-wrapped/): OpenAI has not made one for 2026. Tap what you asked for, paste a prompt, or count your own export in your browser; you get a poster of your year. Free, no sign-up. Also in [German](https://getramenai.com/de/chatgpt-wrapped/), [Spanish](https://getramenai.com/es/chatgpt-wrapped/), [Portuguese](https://getramenai.com/pt/retrospectiva-chatgpt/) and [French](https://getramenai.com/fr/chatgpt-wrapped/)
 - [All free tools](https://getramenai.com/tools/), also in [German](https://getramenai.com/de/), [Spanish](https://getramenai.com/es/), [Portuguese](https://getramenai.com/pt/), [French](https://getramenai.com/fr/), [Italian](https://getramenai.com/it/), [Dutch](https://getramenai.com/nl/), [Polish](https://getramenai.com/pl/), [Turkish](https://getramenai.com/tr/), [Indonesian](https://getramenai.com/id/) and [Japanese](https://getramenai.com/ja/)
 - [Goldie](https://getramenai.com/goldie/): a goldfish that is an AI with a three-second memory. A toy, with no account
+- [A wish by goldfish](https://getramenai.com/wish/): write a New Year's wish, a birthday wish or a thank-you, and a goldfish with a three-second memory delivers it by link. Free, with no account; the message stays inside the link
 
 ## Data and comparisons
 
