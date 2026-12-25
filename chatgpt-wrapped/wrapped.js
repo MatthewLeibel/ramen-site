@@ -153,12 +153,25 @@ $("#film").addEventListener("click", async (e) => {
 
 // ------------------------------------------------------------ the prompt and its answer
 $("#copy").addEventListener("click", () => copy($("#ask").textContent, "", T("Copied. Now paste it into ChatGPT.")));
-/** Reads the list back, whatever the AI put round it. -> { made, broth, nick } or null */
+// the twelve lines of the prompt in their order, and the times of the day as other languages say them
+const ORDER = $("#ask").textContent.split("\n").map((l) => (TOPPINGS.find((t) => t.what === l.replace(/\s*:\s*$/, "").trim()) || {}).id).filter(Boolean);
+const TIMES = [["night", /night|nacht|madrugada|medianoche|nuit|notte|\bnoc|gece|larut|tengah malam|夜|밤/], ["evening", /evening|abend|noche|noite|soir|sera|avond|wiecz|akşam|malam|夕|저녁/], ["morning", /morning|morgen|vormittag|mañana|manhã|matin|mattin|ochtend|\brano|sabah|pagi|朝|午前|아침|오전/], ["midday", /noon|midday|mittag|tarde|mediod|midi|pomeriggio|mezzogiorno|middag|południ|öğle|siang|sore|昼|午後|오후/]];
+/** Which of the four times in the brackets of the prompt was said: "mattina, pomeriggio, sera o notte" -> the third is the evening */
+function slot(four, said) {
+  const v = said.toLowerCase().replace(/[^\p{L}\p{N}]+$/u, "").trim(), parts = (four || "").toLowerCase().split(/\s*[,、]\s*/), last = parts[parts.length - 1]; if (!v || parts.length < 3 || parts.length > 4) return "";
+  let i = parts.indexOf(v); if (i < 0) i = last.endsWith(` ${v}`) ? 3 : parts.length === 3 && last.startsWith(`${v} `) ? 2 : -1; return ["morning", "midday", "evening", "night"][i] || "";
+}
+/** Reads the list back, whatever the AI put round it. A list in another language than this page is read by its order.
+ * -> { made, broth, nick } or null */
 export function heard(text) {
-  const flat = text.replace(/[*_`#>|]/g, " "), got = [];
+  const flat = text.normalize("NFKC").replace(/^\s*\|\s*([^|\n]+?)\s*:?\s*\|\s*([^|\n]*?)\s*\|?\s*$/gm, "$1: $2").replace(/[*_`#>|]/g, " "), got = []; let more = [], b = "";          // a row of a table reads like a line
   for (const t of TOPPINGS) { const w = t.what.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(new RegExp(` ${T("and")} `, "g"), `\\s*(?:${T("and")}|&)\\s*`), m = new RegExp(`(?:^|\\n)[^\\n\\p{L}]*${w}[^\\n\\d]{0,14}([0-5])(?!\\d)`, "iu").exec(flat); if (m) got.push([t.id, +m[1]]); }
-  const says = (label) => new RegExp(`${label}(?:[^\\n(:]*\\([^)\\n]*\\))?[^\\n:?)]*[:?)]\\s*([^\\n]+)`, "i").exec(flat), when = says(T("When I ask most")), nick = says(T("nickname")), w = when ? when[1].toLowerCase() : "", is = (words) => new RegExp(words).test(w);
-  const b = is(T("night|midnight")) ? "night" : is(T("evening")) ? "evening" : is(T("afternoon|midday|noon")) ? "midday" : is(T("morning")) ? "morning" : "";
+  if (got.length < 6) {
+    const lines = flat.split("\n"), hits = lines.map((l, i) => { const m = /^[^\p{L}\d]*(?:\d{1,2}[.)]\s*)?\p{L}[^\d:]{0,60}[:\s]\s*([0-5])(?:\s*\/\s*5)?[\s.]*$/u.exec(l); return m && [i, +m[1]]; }).filter(Boolean);
+    if (hits.length === ORDER.length) { got.splice(0, got.length, ...hits.map(([, n], k) => [ORDER[k], n])); more = lines.slice(hits[hits.length - 1][0] + 1).map((l) => /^[^(:]*(?:\(([^)]*)\))?[^:]*:\s*(\S.*)$/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]); b = more[0] ? slot(more[0][0], more[0][1]) : ""; }
+  }
+  const says = (label) => new RegExp(`${label}(?:[^\\n(:]*\\([^)\\n]*\\))?[^\\n:?)]*[:?)]\\s*([^\\n]+)`, "i").exec(flat), when = more[0] || says(T("When I ask most")), nick = more[1] || says(T("nickname")), w = when ? when[1].toLowerCase() : "", is = (words) => new RegExp(words).test(w);
+  b = b || (is(T("night|midnight")) ? "night" : is(T("evening")) ? "evening" : is(T("afternoon|midday|noon")) ? "midday" : is(T("morning")) ? "morning" : (TIMES.find((x) => x[1].test(w)) || [""])[0]);
   return got.some((g) => g[1]) ? { made: got.filter((g) => g[1]).sort((a, c) => c[1] - a[1]), broth: b || brothNow().id, nick: nick ? nick[1].replace(/["“”.\[\]]/g, "").replace(/\s+/g, " ").trim().slice(0, 28) : "" } : null;
 }
 let typed = 0;

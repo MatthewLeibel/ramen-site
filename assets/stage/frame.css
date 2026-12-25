@@ -9,7 +9,8 @@
 /* ------------------------------------------------ the foot of every page */
 .foot { position: relative; z-index: 3; margin: 0; padding: clamp(34px, 5vw, 70px) 0 calc(34px + env(safe-area-inset-bottom)); background: #f29a43; --sky: #f29a43; color: #2b1406; font-size: 16px; }
 .foot .wrap { display: block; width: min(1240px, 100% - 40px); }
-.foot-h { margin: 0; font: 900 min(12.1vw, 170px)/.88 var(--font); letter-spacing: -.065em; color: #fff3e2; text-shadow: .014em 0 0 var(--ink), -.014em 0 0 var(--ink), 0 .014em 0 var(--ink), 0 -.014em 0 var(--ink), .011em .011em 0 var(--ink), -.011em .011em 0 var(--ink), 0 .045em 0 var(--ink); }
+/* --foot-line, --foot-word: how wide the longest line and word are in ems, set where another language makes them longer (research/stage/tongue.py) */
+.foot-h { margin: 0; font: 900 min(12.1vw, 170px, min(1240px, 100vw - 40px) / var(--foot-line, 1))/.88 var(--font); letter-spacing: -.065em; color: #fff3e2; text-shadow: .014em 0 0 var(--ink), -.014em 0 0 var(--ink), 0 .014em 0 var(--ink), 0 -.014em 0 var(--ink), .011em .011em 0 var(--ink), -.011em .011em 0 var(--ink), 0 .045em 0 var(--ink); }
 .foot-h span { display: block; white-space: nowrap; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; margin: clamp(34px, 5vw, 66px) 0 0; }
 .foot-cols h2 { margin: 0 0 8px; font: 850 21px/1.2 var(--font); letter-spacing: -.035em; color: #2b1406; text-shadow: none; }
@@ -27,7 +28,7 @@
 .menu-b { display: none; }
 
 @media (max-width: 900px) { .menu-b { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -9px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; } .menu-b svg { width: 27px; height: 27px; } }
-@media (max-width: 700px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; } .foot-cols a { padding: 9px 0; font-size: 15.5px; } .foot-h { font-size: 17.2vw; } .foot-h span { white-space: normal; } }
+@media (max-width: 700px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; } .foot-cols a { padding: 9px 0; font-size: 15.5px; } .foot-h { font-size: min(17.2vw, (100vw - 40px) / var(--foot-word, 1)); } .foot-h span { white-space: normal; } }
 /* the colours in the headlines wander on in small steps, and rest while the page is moving */
 .shine { animation-timing-function: steps(180); }
 .going .shine { animation-play-state: paused !important; }

@@ -32,3 +32,5 @@
 /* longer words for "Ask" in other languages: the row stays one line */
 html:not([lang="en"]) .slip .ask { gap: 10px 8px; } html:not([lang="en"]) .slip .ask .btn { padding-inline: 14px; font-size: 17px; letter-spacing: -.035em; white-space: nowrap; } html:not([lang="en"]) .pr-copy { padding-inline: 5px; font-size: 16px; }
 @media (max-width: 380px) { html:not([lang="en"]) .slip .ask .btn { padding-inline: 8px; font-size: 16px; } }
+/* Japanese: whole phrases stay together, and nothing is squeezed */
+:lang(ja) :is(h1, h2, h3, p, b, .btn, .pr-ai button, .pr-copy) { letter-spacing: 0 !important; word-break: auto-phrase; } :lang(ja) .slip pre { line-break: strict; }
