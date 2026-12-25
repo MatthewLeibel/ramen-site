@@ -9,9 +9,9 @@ const root = document.querySelector("[data-make]"), $ = (s, el = root) => el.que
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), touch = matchMedia("(hover: none)").matches;
 const box = $("textarea"), label = $(".mk-top label"), sheet = $(".sheet"), inside = $(".mk-in"), raw = $(".mk-raw"), beam = $(".beam"), still = $(".mk-still"), note = $(".mk-note"), pager = $(".mk-pager");
 const example = box.value, code = root.dataset.make === "run", once = (f) => { let p; return () => (p ||= f()); };
-let mine = false, held = null, next = null, at = 0, run = 0;                  // held: what was read from the box; next: what was pasted, already read; at: the page, card or month in view
+let mine = false, held = null, next = null, at = 0, run = 0, part = null;                  // held: what was read from the box; next: what was pasted, already read; at: the page, card or month in view
 /** The tool's own part: read(text, next, held) -> { title, pages, none }, draw(held, at), DO: what its buttons do, piece(el, text), press(button) */
-const tool = once(async () => (await import(`./${root.dataset.make}.js`)).default({ root, $, $$, inside, calm, touch, say, save, copy, nameOf, again: () => make(false), turn, keep, take, paste: mac ? "⌘V" : T("Ctrl+V"), mine: () => mine, text: () => box.value }));
+const tool = once(async () => (part = (await import(`./${root.dataset.make}.js`)).default({ root, $, $$, inside, calm, touch, say, save, copy, nameOf, again: () => make(false), turn, keep, take, put, add: () => fromClipboard(box.value), paste: mac ? "⌘V" : T("Ctrl+V"), mine: () => mine, text: () => box.value })));
 
 // ------------------------------------------------------------ the page
 /** Reads the box and shows it anew. sweep: the light passes over it */
@@ -19,7 +19,7 @@ async function make(sweep) {
   const me = ++run, text = box.value; if (sweep) show(text);
   const t = await tool(), h = await t.read(text, next && next.text === text ? next : null, held); if (me !== run) return held;
   held = h; h.text = text; at = sweep ? 0 : Math.max(0, Math.min(at, (h.pages || 1) - 1)); await t.draw(h, at); if (me !== run) return held;
-  still.hidden = true; root.classList.toggle("none", !!h.none); pages(); if (mine) say(text.trim() && h.none ? h.none : h.note || ""); if (sweep) light(); return held;
+  still.hidden = true; root.classList.toggle("none", !!h.none); pages(); tell(mine && !h.none ? h.tells : null); if (mine) say(text.trim() && h.none ? h.none : h.note || ""); if (sweep) light(); return held;
 }
 function pages() {
   const n = (held && held.pages) || 1; sheet.dataset.pages = Math.min(3, n); pager.hidden = n < 2 || root.dataset.pager === "off"; $("[data-at]").textContent = T("{0} of {1}", at + 1, n); $("[data-turn='-1']").disabled = !at; $("[data-turn='1']").disabled = at === n - 1;
@@ -58,23 +58,27 @@ function light() {
 /** Marked text wins over the clipboard's HTML; without marks the HTML is read and becomes marked text */
 async function clip(text, html) { const e = await import("../shelf/doc.js"), plain = e.better(text, html) === "text", doc = plain ? e.parse(text) : e.fromHtml(html); return doc.blocks.length ? { text: plain ? text.trim() : e.toMd(doc).trim(), doc } : null; }
 function own(on) { mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? T("Clear") : T("Paste"); b.dataset.now = on ? "clear" : "paste"; }
-async function take(text, html) {
-  const t = await tool(), got = (t.chat && (await t.chat(text, html))) || (await (t.clip || clip)(text, html)); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
+/** was: the chat that is in the box; one more piece of it finds its place there (pieces.js) */
+async function take(text, html, was) {
+  const t = await tool(), got = (t.chat && (await t.chat(text, html, was))) || (await (t.clip || clip)(text, html)); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
   box.value = got.text; next = got; own(true); box.scrollTop = 0; say(""); await make(true); next = null;
 }
-async function fromClipboard() {
+/** Other words for the box, and what becomes of them */
+function put(text) { box.value = text; next = null; own(true); box.scrollTop = 0; return make(true); }
+async function fromClipboard(was) {
   try {
     let text = "", html = "";
     if (navigator.clipboard.read) for (const it of await navigator.clipboard.read()) { if (it.types.includes("text/plain")) text = await (await it.getType("text/plain")).text(); if (it.types.includes("text/html")) html = await (await it.getType("text/html")).text(); }
     else text = await navigator.clipboard.readText();
     if (!text.trim() && !html.trim()) return say(T("Your clipboard is empty. Copy an answer first."));
-    await take(text, html);
-  } catch { box.focus(); box.select(); say(touch ? T("Hold your finger on the box, then tap Paste.") : T("Press {0} to paste.", mac ? "⌘V" : T("Ctrl+V"))); }
+    await take(text, html, was);
+  } catch { box.focus(); if (was) box.setSelectionRange(box.value.length, box.value.length); else box.select(); say(touch ? T("Hold your finger on the box, then tap Paste.") : T("Press {0} to paste.", mac ? "⌘V" : T("Ctrl+V"))); }
 }
 document.addEventListener("paste", (e) => {
   const t = e.target; if (t !== box && t.closest && t.closest("input, textarea, [contenteditable]")) return;
-  const text = e.clipboardData.getData("text/plain"), html = e.clipboardData.getData("text/html"), all = t !== box || !mine || !box.value.trim() || (box.selectionStart === 0 && box.selectionEnd === box.value.length);
-  if (!all || (!text.trim() && !html.trim())) return; e.preventDefault(); take(text, html); if (t !== box) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  const text = e.clipboardData.getData("text/plain"), html = e.clipboardData.getData("text/html"), full = mine && box.value.trim() ? box.value : "", over = t === box && box.selectionStart === 0 && box.selectionEnd === box.value.length, all = t !== box || !full || over;
+  // a chat on a chat: one more piece of it, wherever the cursor stands. Any other words go where the cursor is
+  if ((!text.trim() && !html.trim()) || (!all && !(part && part.talks && part.talks(text, html) && part.talks(full)))) return; e.preventDefault(); take(text, html, over ? "" : full); if (t !== box) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
 });
 let wait = 0;
 box.addEventListener("input", () => { if (!mine && box.value !== example) own(true); say(""); clearTimeout(wait); wait = setTimeout(() => make(false), 260); });
@@ -88,7 +92,13 @@ for (const n of ["dragover", "dragleave", "drop"]) root.addEventListener(n, asyn
 
 // ------------------------------------------------------------ what goes out
 function nameOf(title, ext) { return `${[...(title || "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim()].slice(0, 70).join("").replace(/^[.\s]+|[.\s]+$/g, "") || T("Answer")}.${ext}`; }
-function say(text, more) { note.replaceChildren(text); if (more) note.append(" ", more); note.classList.toggle("on", !!text); }
+function say(text, more) { note.replaceChildren(text); if (more) note.append(" ", more); note.classList.toggle("on", !!text); note.classList.toggle("long", note.textContent.length > 90); }
+/** What the page knows about a chat somebody pasted, [text, what follows it], stands where the line under the headline was: there everybody sees it */
+const intro = $(".mk-say > p:not(.mk-note)"); let told = null;
+function tell(what) {
+  if (!intro) return; if (!told) { if (!what) return; told = document.createElement("p"); told.className = "mk-told"; told.setAttribute("role", "status"); intro.after(told); }
+  told.replaceChildren(...(what ? [what[0], " ", what[1]] : [])); told.hidden = !what; intro.hidden = !!what;
+}
 function save(name, data, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }
 /** Safari lets a page fill the clipboard only in the very moment of the click. So the place is taken then, and the words may follow. */
 const COPIES = { copy: /^(?:run|carry)$/.test(root.dataset.make) ? "text" : "html", sheets: "html", quizlet: "text", list: "text", ask: "text", claude: "text", gemini: "text", chatgpt: "text" }; let place = null;

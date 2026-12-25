@@ -9,7 +9,8 @@ import { factsOf, sentences } from "./facts.js";
 import { LANG, T } from "../assets/words.js";
 import { parse } from "../shelf/doc.js";
 import { htmlOf } from "../shelf/rich.js";
-import { turnsOf } from "../shelf/chat.js";
+import { pieces, turnsOf } from "../shelf/chat.js";
+import { piece as chatPiece, talks, tells } from "./pieces.js";
 export { turnsOf };
 const GOAL_END = behind(String.raw`([.!?]|(?<=\w{4}):)\s.*$`, "", (m, b) => m[1] !== ":" || /\w{4}$/.test(b));
 
@@ -61,7 +62,7 @@ export function textFor(h, { off = new Set(), draft = true, said = true, from = 
 const NEXT = { ChatGPT: "https://chatgpt.com/", Claude: "https://claude.ai/new", Gemini: "https://gemini.google.com/app", Copilot: "https://copilot.microsoft.com/" }, onward = (from) => Object.entries(NEXT).filter(([n]) => (from && from !== "ChatGPT" ? n !== from : n !== "Copilot"));
 const transcript = (c) => c.messages.map((m) => `${m.who === "you" ? "You said:" : "ChatGPT said:"}\n${m.text}`).join("\n\n"), nice = (n) => n.toLocaleString(LANG);
 
-export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
+export default ({ root, $, touch, save, copy, say, nameOf, take, put, add }) => {
   const page = $(".cy"), many = $("[data-set=export]"), on = { draft: true, said: true }; let off = new Set(), held = null, title = "", shown = null; const from = root.dataset.from || "";
   const text = () => textFor(held, { off, ...on, from }), count = () => { const b = $(".cy-n", page); const n = size(text()); if (b) b.innerHTML = n < held.before ? `<b>${nice(held.before)}</b> ${T("words")} <i></i> <b>${nice(n)}</b>` : `<b>${nice(n)}</b> ${T("words")}`; };
   const flag = () => { for (const k in on) { $(`[data-set=${k}]`).setAttribute("aria-pressed", String(on[k])); page.classList.toggle(`no-${k}`, !on[k]); } }; flag();
@@ -79,11 +80,11 @@ export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
     find.addEventListener("input", draw); draw(); shown = "pick"; if (touch) page.scrollIntoView({ block: "center", behavior: "smooth" }); else find.focus({ preventScroll: true });
   }
   return {
-    files,
+    files, talks, chat: async (t, html, was) => chatPiece(t, html, was),
     clip: async (t, html) => { if (turnsOf(t).length || !html) return t.trim() ? { text: t.trim() } : null; const e = await import("../shelf/doc.js"), md = e.toMd(e.fromHtml(html)).trim(); return { text: turnsOf(md).length ? md : t.trim() || md }; },
-    read(t) {
-      const turns = turnsOf(t), name = title; title = ""; if (!turns.length) return { title: "", pages: 1, none: t.trim() ? T("I cannot see who said what. In your browser, click into the chat, press Ctrl A (⌘A on a Mac), then copy. Or write “You:” and “ChatGPT:” over the messages.") : "" };
-      return { ...handOver(turns, name), pages: 1, none: "" };
+    read(t, next) {
+      const all = turnsOf(t), turns = pieces(all).flat(), name = title; title = ""; if (!turns.length) return { title: "", pages: 1, none: t.trim() ? T("I cannot see who said what. In your browser, click into the chat, press Ctrl A (⌘A on a Mac), then copy. Or write “You:” and “ChatGPT:” over the messages.") : "" };
+      return { ...handOver(turns, name), pages: 1, none: "", tells: tells(all, next, { put, add }) };
     },
     draw(h) {
       if (h.none || !h.goal) { if (shown !== "pick") page.hidden = true; return; } if (shown === h) return; shown = held = h; off = new Set(); page.hidden = false;

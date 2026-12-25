@@ -8,7 +8,8 @@ import { paper, draw, missing, needs, pageFor } from "../shelf/paper.js";
 import { letters } from "../shelf/letters.js";
 import { mathOf } from "../shelf/mathml.js";
 import { say as aloud } from "../shelf/tex.js";
-import { chatIn, docOfChat, talkOf, written } from "../shelf/chat.js";
+import { docOfChat, talkOf } from "../shelf/chat.js";
+import { piece as chatPiece, talks, tells } from "./pieces.js";
 import { T } from "../assets/words.js";
 
 /** Does this browser set formulas itself? (Safari and Firefox for many years, Chrome since 2023) */
@@ -18,7 +19,7 @@ let sets = null; const setsMath = () => {
 };
 const quoted = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) => {
+export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste, put, add }) => {
   const canvas = $("canvas"), rich = $(".mk-html"), word = "eqs" in root.dataset, eqs = word ? inside.appendChild(Object.assign(document.createElement("div"), { className: "mk-eqs" })) : null; let size = pageFor(), numbers = true;
   /** One click, and the formula is in the clipboard as Word's own equation */
   const take = async (b, tex, show) => {
@@ -45,10 +46,10 @@ export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) 
   let asked = true; const row = $(".mk-set"), asks = row && row.appendChild(Object.assign(document.createElement("button"), { type: "button", hidden: true, textContent: T("Your questions") })); if (asks) asks.dataset.set = "asked";
   const press = () => { $$("[data-set]", root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === "numbers" ? numbers : b.dataset.set === "asked" ? asked : b.dataset.set === size))); }; press();
   return {
-    async chat(text, html) { const c = chatIn(text, html); return c && { text: written(c, T("You said:"), T("{0} said:", c.app)) }; },
+    talks, chat: async (text, html, was) => chatPiece(text, html, was),
     async read(text, next, held) {
       const same = held && held.text === text && held.asked === asked, talk = same ? held.talk : talkOf(text), doc = same ? held.doc : talk ? docOfChat(talk, { you: T("You"), asked }) : next && next.doc ? next.doc : parse(text); if (asks) asks.hidden = !talk; let F = null; try { F = await letters(needs(doc)); } catch (x) { console.warn(x); }
-      const other = !F || missing(doc, F) > .02, set = other ? null : paper(doc, F, { size, numbers }); return { doc, F, set, other, talk, asked, note: talk ? T("A whole chat with {0}: {1} answers.", talk.app, talk.turns.filter((t) => !t.me).length) : "", title: doc.title, pages: set ? set.pages.length : 1 };          // other: a script our own letters do not have
+      const other = !F || missing(doc, F) > .02, set = other ? null : paper(doc, F, { size, numbers }); return { doc, F, set, other, talk, asked, tells: talk ? tells(talk.turns, next, { put, add }) : null, title: doc.title, pages: set ? set.pages.length : 1 };          // other: a script our own letters do not have
     },
     async draw({ doc, set, other }, at) {
       if (eqs) spots(other ? null : set, at);

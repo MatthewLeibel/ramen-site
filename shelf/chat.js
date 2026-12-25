@@ -49,8 +49,8 @@ const PAGES = [
   ["Grok", ['[data-testid="user-message"]'], ['[data-testid="assistant-message"]']],
   ["Claude", ['[data-testid="user-message"]'], ["[data-is-streaming]", ".font-claude-response", ".font-claude-message"]],
   ["Mistral", ['[data-message-author-role="user"]'], ['[data-message-author-role="assistant"] [data-message-part-type="answer"]']],
-  ["ChatGPT", ['[data-user-message-bubble="true"]', '[data-message-author-role="user"]', '[data-message-role="user"]'],
-    ['[data-content-search-unit-key$=":assistant"]', '[data-message-author-role="assistant"]', '[data-message-role="assistant"]']],
+  ["ChatGPT", ['[data-user-message-bubble="true"]', '[data-content-search-unit-key$=":user"]', '[data-chatgpt-search-unit-key$=":user"]', '[data-message-author-role="user"]', '[data-message-role="user"]'],
+    ['[data-content-search-unit-key$=":assistant"]', '[data-chatgpt-search-unit-key$=":assistant"]', '[data-message-author-role="assistant"]', '[data-message-role="assistant"]']],
   ["Copilot", ['[data-testid="chatOutput"]'], ['[data-testid="copilot-message-reply-div"]']],
   ["Perplexity", ['[class*="group/user-bubble"]'], ['[class*="group/partition"] .prose', "div.prose"]],
   ["DeepSeek", [".ds-message:not(:has(.ds-assistant-message-main-content))"], [".ds-assistant-message-main-content", ".ds-markdown"]],
@@ -94,12 +94,50 @@ export function chatOf(html) {
       }
       if (!text) continue; const last = turns[turns.length - 1]; if (last && last.me === who) last.text += `\n\n${text}`; else turns.push({ me: who, text });
     }
-    if (turns.some((t) => t.me) && turns.some((t) => !t.me)) return { app, turns };
+    // ChatGPT keeps only the messages near the screen on its page, and says so where the list goes on
+    if (turns.some((t) => t.me) && turns.some((t) => !t.me)) return { app, turns, below: !!d.querySelector('[data-virtualized-turns-below="true"]') };
   }
   return null;
 }
 /** What the clipboard holds: its HTML knows the parts, its text only the page's own lines. The one with more of the chat wins */
 export function chatIn(text, html) { const c = chatOf(html), t = talkOf(text || ""); return c && t && t.turns.length > c.turns.length + 1 ? t : c || t; }
+
+// ------------------------------------------------ a long chat in pieces
+/** ChatGPT takes the messages far from the screen off its page (since 2026), other AIs load them while somebody scrolls. So Ctrl A gets a piece
+ *  of a long chat, and the pieces are put together here: where the same messages stand in both, there they belong. GAP: here a piece is missing */
+export const GAP = "[… …]"; const HOLE = /\n*^[ \t]*\[… ?…\][ \t]*$\n*/m;
+const key = (t) => t.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** Every word of x stands in y, in this order, and y has only a few more: the address of a link, "Copy code" */
+const within = (x, y) => { const X = x.split(" "), Y = y.split(" "); if (X.length < 8 || Y.length > X.length * 1.4 + 8) return false; let i = 0; for (const w of Y) if (w === X[i]) i++; return i === X.length; };
+/** The same message: word for word, or cut off at the edge of what was copied, or with a few words more in one of the two */
+const alike = (a, b) => {
+  if (a.me !== b.me) return false; const x = a.k.length < b.k.length ? a.k : b.k, y = x === a.k ? b.k : a.k; if (x === y) return true;
+  return x.length > 24 && (y.startsWith(x) || y.endsWith(x) || (x.slice(0, 9) === y.slice(0, 9) && within(x, y)));
+};
+/** Two pieces as one. null: they do not touch. A "yes" that stands in both is no proof, a sentence is, and so are three short ones in a row */
+function touch(a, b) {
+  const A = a.map((t) => ({ me: t.me, k: key(t) })), B = b.map((t) => ({ me: t.me, k: key(t) })); let best = null;
+  for (let d = 1 - B.length; d < A.length; d++) {
+    let sure = 0, n = 0, ok = true; for (let i = Math.max(0, d); i < Math.min(A.length, d + B.length); i++) { if (!alike(A[i], B[i - d])) { ok = false; break; } n++; sure += Math.min(200, A[i].k.length, B[i - d].k.length); }
+    if (ok && (sure > 23 || n > 2) && (!best || sure > best.sure)) best = { d, sure };
+  }
+  if (!best) return null; const { d } = best, out = [];
+  for (let i = Math.min(0, d); i < Math.max(A.length, d + B.length); i++) { const x = a[i], y = b[i - d]; out.push(x && y ? (y.text.length > x.text.length ? y : x) : x || y); }
+  return out;
+}
+/** The pieces of a chat: its messages, cut where one is missing */
+export function pieces(turns) {
+  const out = [[]]; for (const t of turns) t.text.split(HOLE).forEach((text, i) => { if (i) out.push([]); if (text.trim()) out[out.length - 1].push({ ...t, text: text.trim() }); }); return out.filter((p) => p.length);
+}
+/** Pieces that do not touch, in this order, with the mark between them */
+export const together = (list) => list.flatMap((p, i) => (i < list.length - 1 ? [...p.slice(0, -1), { ...p[p.length - 1], text: `${p[p.length - 1].text}\n\n${GAP}` }] : p));
+/** One more piece for a chat: { turns, grew }, or null when it touches none of them. grew: how many messages are new */
+export function join(turns, more) {
+  const was = pieces(turns), count = (list) => list.reduce((n, p) => n + p.length, 0), rest = []; let piece = pieces(more).flat(), at = -1;
+  for (const p of was) { const both = touch(p, piece); if (!both) { rest.push(p); continue; } piece = both; if (at < 0) at = rest.length; }
+  if (at < 0) return null; rest.splice(at, 0, piece); return { turns: together(rest), grew: count(rest) - count(was) };
+}
+
 /** The chat as text again: the words stand in the box, and the page beside it is made from them */
 export const written = (c, mine, its) => c.turns.map((t) => `${t.me ? mine : its}\n${t.text}`).join("\n\n");
 /** A text in which a chat page's own lines say who is talking. Anything else ("User:" in a story) is an answer like any other */
