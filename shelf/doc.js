@@ -128,7 +128,7 @@ function cells(l) {
 /** Marked text -> { title, blocks }. The title is the first heading when the answer opens with one. */
 export function parse(md) {
   let text = String(md || "").replace(/\r\n?/g, "\n").replace(/[\u200b\u2060\ufeff]/g, "")
-    .replace(/\ue200(?:cite|filecite|navlist|image_group)?[\s\S]{0,400}?\ue201/g, "").replace(/【\d+[^】]{0,60}】/g, "").replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, "").replace(/[\u0001\u0002]/g, "");
+    .replace(/\ue200(?:cite|filecite|navlist|image_group)?[\s\S]{0,400}?\ue201/g, "").replace(/【\d+[^】]{0,60}】/g, "").replace(/:contentReference\[oaicite:\d+\]\{index=\d+\}/g, "").replace(/\[cite_(?:start|end)\][ \t]?|[ \t]?\[cite: ?[\d, ]+\]/g, "").replace(/^[ \t]*Export to Sheets[ \t]*$/gm, "").replace(/[\u0001\u0002]/g, "");
   // the whole answer handed over inside one code block, as "here is the document"
   const all = /^\s*(`{3,})(?:markdown|md)\s*\n([\s\S]*)\n\1\s*$/i.exec(text); if (all) text = all[2];
   const kept = [], refs = {}, parts = [], L0 = text.split("\n");
@@ -207,7 +207,7 @@ function finish(blocks) {
   for (const l of Object.values(seen)) if (l.length > 1 && l.every((b) => b.n === l[0].n)) l.forEach((b, k) => { b.n += k; });
   const h = blocks.find((b) => b.k === "h"), at = blocks.indexOf(h), said = first && first.r ? textOf(first.r).split(SENTENCE)[0] : "";
   const name = h && (at < 4 || h.n === 1) ? textOf(h.r) : said;
-  return { title: name.replace(/\s+/g, " ").replace(/^(?:\d+[.)]|[^\p{L}\p{N}"'“‘(]+)\s*/u, "").replace(/[:.]$/, "").trim().slice(0, 90), blocks };
+  return { title: name.replace(/\s+/g, " ").replace(/^(?:\d+[.)]|[^\p{L}\p{N}"'“‘«„「『(¿¡]+)\s*/u, "").replace(/[:.]$/, "").trim().slice(0, 90), blocks };
 }
 /** Is there anything in it that only an AI's marks would bring? */
 export const marked = (t) => /^\s*(?:#{1,6}\s+\S|\|.+\|\s*$|`{3}|[-*]\s+\S|\d+\.\s+\S)/m.test(t) || /\*\*[^*\n]+\*\*|\\[([][\s\S]+?\\[)\]]|\$\$[\s\S]+?\$\$/.test(t);
@@ -217,7 +217,7 @@ const texOf = (el) => { const a = el.querySelector('annotation[encoding="applica
 /** The page is only read, never put on the screen: DOMParser runs nothing and loads nothing */
 export function fromHtml(html) {
   const doc = new DOMParser().parseFromString(html, "text/html"), out = []; let lists = 0;
-  const SKIP = /^(?:SCRIPT|STYLE|SVG|BUTTON|NOSCRIPT|TEMPLATE|HEAD|TITLE|META|LINK|TEXTAREA|SELECT|IFRAME|VIDEO|AUDIO|CANVAS)$/i, BLOCK = /^(?:P|DIV|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|FIGURE|FIGCAPTION|ADDRESS|DL|DT|DD|DETAILS|SUMMARY|CENTER|FORM|FIELDSET)$/i;
+  const SKIP = /^(?:SCRIPT|STYLE|SVG|BUTTON|NOSCRIPT|TEMPLATE|HEAD|TITLE|META|LINK|TEXTAREA|SELECT|IFRAME|VIDEO|AUDIO|CANVAS|SOURCES?-[A-Z-]+)$/i, BLOCK = /^(?:P|DIV|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|FIGURE|FIGCAPTION|ADDRESS|DL|DT|DD|DETAILS|SUMMARY|CENTER|FORM|FIELDSET)$/i;
   const math = (el) => el.matches(".katex, .katex-display, .math-inline, .math-block, .MathJax, mjx-container, math, [data-math]");
   const code = (el) => { let t = ""; (function go(n) { for (const c of n.childNodes) { if (c.nodeType === 3) t += c.data; else if (c.nodeType === 1 && !SKIP.test(c.tagName)) { if (c.tagName === "BR") t += "\n"; else { const line = /^(?:DIV|P)$/.test(c.tagName) || c.classList.contains("cm-line"); if (line && t && !t.endsWith("\n")) t += "\n"; go(c); if (line && !t.endsWith("\n")) t += "\n"; } } } })(el); return t.replace(/^\n+|\s+$/g, ""); };
   function runs(node, on, to) {                                            // the words of a line

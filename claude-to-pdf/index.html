@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>Claude to PDF: save an answer or the whole chat, free</title>
+<meta name="description" content="Paste an answer from Claude, or the whole chat, and save it as a clean PDF. Code keeps every line and every space. Free, no sign-in and no add-on, made in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Claude to PDF">
+<meta property="og:description" content="Paste an answer from Claude, or the whole chat, and save it as a clean PDF. Code keeps every line and every space. Free, no sign-in and no add-on, made in your browser.">
+<meta property="og:url" content="https://getramenai.com/claude-to-pdf/">
+<meta property="og:image" content="https://getramenai.com/tools/og/claude-to-pdf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chat with Claude turning into a clean PDF page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Claude to PDF">
+<meta name="twitter:description" content="Paste an answer from Claude, or the whole chat, and save it as a clean PDF. Code keeps every line and every space. Free, no sign-in and no add-on, made in your browser.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/claude-to-pdf.jpg">
+<link rel="canonical" href="https://getramenai.com/claude-to-pdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"Claude to PDF","item":"https://getramenai.com/claude-to-pdf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude to PDF","url":"https://getramenai.com/claude-to-pdf/","description":"Paste an answer from Claude, or the whole chat, and save it as a clean PDF. Code keeps every line and every space. Free, no sign-in and no add-on, made in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-in, no limit, and no watermark."}},{"@type":"Question","name":"Can Claude save a chat as a PDF?","acceptedAnswer":{"@type":"Answer","text":"There is no button for it. You can ask Claude to make a PDF file of a text, and it writes one. A whole chat, word for word, you get here."}},{"@type":"Question","name":"How do I save a whole chat with Claude?","acceptedAnswer":{"@type":"Answer","text":"On a computer, click between two messages, press Ctrl A, then Ctrl C (⌘ on a Mac), and paste it here. If the beginning is missing, scroll up in the chat until it is there, and copy it again."}},{"@type":"Question","name":"What about an artifact?","acceptedAnswer":{"@type":"Answer","text":"It opens in a part of its own beside the chat, so copy its text there and paste it here. Slides made as an artifact have an export of their own to PowerPoint and PDF."}},{"@type":"Question","name":"Does it use up my limit?","acceptedAnswer":{"@type":"Answer","text":"No. Claude is not asked for anything. You paste words you already have, and your browser makes the PDF."}},{"@type":"Question","name":"Can I change something before I save it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type in the box, and the page beside it changes with you."}},{"@type":"Question","name":"Does my text leave my computer?","acceptedAnswer":{"@type":"Answer","text":"No. What you see and what you save is made in your browser. What you paste is not sent to us or to anyone else."}},{"@type":"Question","name":"Can I do it on my phone?","acceptedAnswer":{"@type":"Answer","text":"An answer, yes. Copy it in the app, open this page and tap Paste. A whole chat is easier to copy on a computer."}}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v4/street.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="../assets/v4/street-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/whole.css">
+<link rel="alternate" hreflang="en" href="https://getramenai.com/claude-to-pdf/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/claude-a-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/claude-to-pdf/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
+      <a href="../index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#392471;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v4/street" data-dive="0.2" data-eye=".5,.6" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v4/street-m.jpg"><img src="../assets/v4/street.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="../shelf/" style="--veil:58%">
+      <div class="mk-say">
+        <h1><span>Claude</span><span class="shine">to PDF</span></h1>
+        <p>Paste one answer or the whole chat, and save it as a clean PDF. Code keeps every line and every space.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="This is an example. Paste an answer or a whole chat." data-mine="Your answer. You can still change it.">This is an example. Paste an answer or a whole chat.</label><button class="mk-b" type="button" data-do="paste">Paste</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste an answer from Claude, or the whole chat (Ctrl A, Ctrl C)">You said:
+My photos are called IMG_2291.jpg and so on. Can you write something that names them by the day they were taken?
+
+Claude said:
+This little Python program goes through one folder and gives every photo the date and the time as its name.
+
+```python
+from datetime import datetime
+from pathlib import Path
+
+folder = Path(&quot;Photos&quot;)
+for photo in sorted(folder.glob(&quot;*.jpg&quot;)):
+    taken = datetime.fromtimestamp(photo.stat().st_mtime)
+    name = taken.strftime(&quot;%Y-%m-%d %H.%M.%S&quot;)
+    new, n = folder / f&quot;{name}.jpg&quot;, 2
+    while new.exists() and new != photo:
+        new, n = folder / f&quot;{name} ({n}).jpg&quot;, n + 1
+    photo.rename(new)
+```
+
+It takes the date of the file. **Make a copy of the folder first**, so you can go back.
+
+You said:
+And if two photos are from the same second?
+
+Claude said:
+Then the second one gets a number. Nothing is written over:
+
+| Before | After |
+|---|---|
+| IMG_2291.jpg | 2026-08-02 17.40.11.jpg |
+| IMG_2292.jpg | 2026-08-02 17.40.11 (2).jpg |
+| IMG_2293.jpg | 2026-08-02 17.40.26.jpg |
+
+You can run it again later, when new photos have come. The ones it has named already keep their names.</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="pdf">Download PDF</button><button class="btn line" type="button" data-do="word">Word file</button><button class="btn line" type="button" data-do="copy">Copy with formatting</button></div>
+        <div class="mk-set" role="group" aria-label="The file"><button type="button" data-set="letter" aria-pressed="false">Letter</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">Page numbers</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="The page as it will be saved" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true">You said:
+My photos are called IMG_2291.jpg and so on. Can you write something that names them by the day they were taken?
+
+Claude said:
+This little Python program goes through one folder and gives every photo the date and the time as its name.
+
+```python
+from datetime import datetime
+from pathlib import Path
+
+folder = Path(&quot;Photos&quot;)
+for photo in sorted(folder.glob(&quot;*.jpg&quot;)):
+    taken = datetime.fromtimestamp(photo.stat().st_mtime)
+    name = taken.strftime(&quot;%Y-%m-%d %H.%M.%S&quot;)
+    new, n = folder / f&quot;{name}.jpg&quot;, 2
+    while new.exists() and new != photo:
+        new, n = folder / f&quot;{name} ({n}).jpg&quot;, n + 1
+    photo.rename(new)
+```
+
+It takes the date of the file. **Make a copy of the folder first**, so you can go back.
+
+You said:
+And if two photos are from the same second?
+
+Claude said:
+Then the second one gets a number. Nothing is written over:
+
+| Before | After |
+|---|---|
+| IMG_2291.jpg | 2026-08-02 17.40.11.jpg |
+| IMG_2292.jpg | 2026-08-02 17.40.11 (2).jpg |
+| IMG_2293.jpg | 2026-08-02 17.40.26.jpg |
+
+You can run it again later, when new photos have come. The ones it has named already keep their names.</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 of 1</span><button type="button" data-turn="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=whole>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">The whole chat? <span class="shine">Two keys.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Click into the chat</h3><p>Between two messages, not into the box you write in.</p></li>
+        <li><h3><kbd>Ctrl A</kbd> and <kbd>Ctrl C</kbd></h3><p>On a Mac ⌘ A and ⌘ C. Everything on the page turns blue, and that is fine.</p></li>
+        <li><h3>Paste it on this page</h3><p>It knows who said what. The menus, the buttons and your other chats stay out.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=what style="--sky:#2a1a5e">
+  <div class="edge" style="--cf:#2a1a5e;--cb:#5a3d80;--cl:#6a5f8e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Made to be read. <span class="shine">On paper, too.</span></h2>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>```python</b>
+for day in week:
+    if day.free:
+        rest(day)
+<b>```</b></pre><div class="got"></div><h3>Code</h3><p>In letters of one width, with every space at the start of a line. A line that is too long goes on in the next.</p></div>
+      <div class="pin bit" data-bit><pre>You said:
+Is it safe?
+
+Claude said:
+Yes, <b>**</b>if you make a copy first<b>**</b>.</pre><div class="got"></div><h3>Who said what</h3><p>Your questions stand apart from the answers. One click leaves them out.</p></div>
+      <div class="pin bit" data-bit><pre><b>- </b>Plan
+<b>  - </b>rooms
+<b>    - </b>light
+<b>    - </b>doors
+<b>- </b>Build</pre><div class="got"></div><h3>Lists in lists</h3><p>Claude likes them deep. Each level keeps its place.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Plan <b>|</b> Price <b>|</b> Seats <b>|</b>
+<b>|---|---:|---:|</b>
+<b>|</b> Small <b>|</b> $19 <b>|</b> 3 <b>|</b>
+<b>|</b> Large <b>|</b> $49 <b>|</b> 10 <b>|</b></pre><div class="got"></div><h3>Tables</h3><p>Numbers stand under each other, and wide tables fit the page.</p></div>
+      <div class="pin bit" data-bit><pre>&gt; Done is better than perfect.</pre><div class="got"></div><h3>Quotes</h3><p>Set apart from the rest, the way a book does it.</p></div>
+      <div class="pin bit" data-bit><pre>Read the [guide](https://docs.python.org/3/tutorial/) first.</pre><div class="got"></div><h3>Links</h3><p>They stay links. Click one in the PDF, and it opens.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Which way <span class="shine">is best?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>This page</h3><p><b>For an answer or a chat you already have.</b></p><p>It takes the words as they are. No sign-in, no add-on, and it uses none of your Claude limit.</p></div>
+      <div class="way-r"><h3>Ask Claude for a PDF</h3><p><b>For a text you have not started yet.</b></p><p>Claude <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">makes PDF files</a> on every plan. Look in Settings, Capabilities: “Code execution and file creation” has to be on. It writes the text anew, and that counts toward your limit.</p></div>
+      <div class="way-r"><h3>Print from the browser</h3><p><b>When it should look like the chat.</b></p><p>Press Ctrl and P (⌘P on a Mac) and choose “Save as PDF”. Buttons and menus can be on the paper, too.</p></div>
+      <div class="way-r"><h3>Export your data</h3><p><b>For all your chats at once.</b></p><p>In Settings, Privacy, Claude sends you <a href="https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-ai-data" rel="noopener">a file with everything</a>. It is made for computers. Our <a href="../chatgpt-export-viewer/">export viewer</a> opens it and saves single chats as PDF.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="../chatgpt-to-word/"><b>ChatGPT to Word</b><span>A real Word file, with its tables and equations.</span></a>
+      <a href="../chatgpt-to-pdf/"><b>ChatGPT to PDF</b><span>A clean PDF with real text, links and page numbers.</span></a>
+      <a href="../gemini-to-pdf/"><b>Gemini to PDF</b><span>One answer or the whole chat, without the menus.</span></a>
+      <a href="../gemini-to-word/"><b>Gemini to Word</b><span>Real tables, and no [cite_start] marks.</span></a>
+      <a href="../claude-to-word/"><b>Claude to Word</b><span>A Word file you can go on writing in.</span></a>
+      <a href="../chatgpt-to-excel/"><b>ChatGPT to Excel</b><span>Every table in it, with numbers that add up.</span></a>
+      <a href="../chatgpt-to-powerpoint/"><b>ChatGPT to PowerPoint</b><span>Real slides in six looks, with charts and notes.</span></a>
+      <a href="../chatgpt-to-google-docs/"><b>ChatGPT to Google Docs</b><span>Copied with its looks, pasted in one go.</span></a>
+      <a href="../chatgpt-to-calendar/"><b>ChatGPT to calendar</b><span>A trip or a plan, on the right days.</span></a>
+      <a href="../chatgpt-to-anki/"><b>ChatGPT to Anki</b><span>Questions and answers as flash cards.</span></a>
+      <a href="../chatgpt-html-preview/"><b>Run ChatGPT's code</b><span>Pages and games it wrote, running right here.</span></a>
+      <a href="../chatgpt-text-cleaner/"><b>ChatGPT text cleaner</b><span>No stars, no hashes, nothing hidden. Just the words.</span></a>
+      <a href="../chatgpt-export-viewer/"><b>ChatGPT export viewer</b><span>Find, read and save every chat you ever had.</span></a>
+      <a href="../chatgpt-memory-full/"><b>Chat memory full?</b><span>What the notice means, and how to go on.</span></a>
+      <a href="../chatgpt-download-not-working/"><b>File won’t download?</b><span>Get the words back and save them yourself.</span></a>
+      <a href="../chatgpt-equations-to-word/"><b>Equations to Word</b><span>Click a formula, paste it into Word.</span></a>
+      <a href="../chatgpt-chat-too-long/"><b>Chat too long?</b><span>One page with all that counts, for a new chat.</span></a>
+      <a href="../transfer-chatgpt-memory/"><b>Move your memory</b><span>What ChatGPT knows about you, for Claude or Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v3/thanks-m.jpg"><img src="../assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>PDF is one button. <span class="shine">The shelf has them all.</span></h2>
+      <p>RAMen Shelf finds everything your AIs ever made you and gives each thing its own button: tables become charts, trips go in your calendar, emails open in your mail, games run. It is free, and you need no account.</p>
+      <div class="btns"><a class="btn primary" href="../shelf/">Open the shelf</a><a class="btn line" href="../features.html">Everything RAMen does</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good questions.</h2>
+    <div class="faq">
+      <details><summary>Is it free?</summary><p>Yes. No sign-in, no limit, and no watermark.</p></details>
+      <details><summary>Can Claude save a chat as a PDF?</summary><p>There is no button for it. You can ask Claude to <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">make a PDF file</a> of a text, and it writes one. A whole chat, word for word, you get here.</p></details>
+      <details><summary>How do I save a whole chat with Claude?</summary><p>On a computer, click between two messages, press Ctrl A, then Ctrl C (⌘ on a Mac), and paste it here. If the beginning is missing, scroll up in the chat until it is there, and copy it again.</p></details>
+      <details><summary>What about an artifact?</summary><p>It opens in a part of its own beside the chat, so copy its text there and paste it here. Slides made as an artifact have <a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" rel="noopener">an export of their own</a> to PowerPoint and PDF.</p></details>
+      <details><summary>Does it use up my limit?</summary><p>No. Claude is not asked for anything. You paste words you already have, and your browser makes the PDF.</p></details>
+      <details><summary>Can I change something before I save it?</summary><p>Yes. Type in the box, and the page beside it changes with you.</p></details>
+      <details><summary>Does my text leave my computer?</summary><p>No. What you see and what you save is made in your browser. What you paste is not sent to us or to anyone else.</p></details>
+      <details><summary>Can I do it on my phone?</summary><p>An answer, yes. Copy it in the app, open this page and tap Paste. A whole chat is easier to copy on a computer.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../chatgpt-wrapped-prompt/">Wrapped prompts</a><a href="../normal/">Are you normal?</a><a href="../what-people-type-into-chatgpt/">What people type</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../chatgpt-memory-full/">Chat memory full?</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <p class="tongues"><a href="/es/claude-a-pdf/" hreflang="es" lang="es">Español</a></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="../assets/links.js"></script><script type="module" src="../tools/make.js"></script>
+
+<script type="module" src="../assets/stage/stage.js"></script>
+<script src="../assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

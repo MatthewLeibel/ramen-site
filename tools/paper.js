@@ -8,6 +8,7 @@ import { paper, draw, missing, needs, pageFor } from "../shelf/paper.js";
 import { letters } from "../shelf/letters.js";
 import { mathOf } from "../shelf/mathml.js";
 import { say as aloud } from "../shelf/tex.js";
+import { chatIn, docOfChat, talkOf, written } from "../shelf/chat.js";
 import { T } from "../assets/words.js";
 
 /** Does this browser set formulas itself? (Safari and Firefox for many years, Chrome since 2023) */
@@ -40,11 +41,14 @@ export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) 
       b.addEventListener("click", () => take(b, l.eq, !!l.show)); eqs.append(b);
     }
   };
-  const press = () => { $$("[data-set]", root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === "numbers" ? numbers : b.dataset.set === size))); }; press();
+  // a whole chat (../shelf/chat.js): who is talking stands over each part, and the questions can be left out
+  let asked = true; const row = $(".mk-set"), asks = row && row.appendChild(Object.assign(document.createElement("button"), { type: "button", hidden: true, textContent: T("Your questions") })); if (asks) asks.dataset.set = "asked";
+  const press = () => { $$("[data-set]", root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === "numbers" ? numbers : b.dataset.set === "asked" ? asked : b.dataset.set === size))); }; press();
   return {
+    async chat(text, html) { const c = chatIn(text, html); return c && { text: written(c, T("You said:"), T("{0} said:", c.app)) }; },
     async read(text, next, held) {
-      const doc = held && held.text === text ? held.doc : next ? next.doc : parse(text); let F = null; try { F = await letters(needs(doc)); } catch (x) { console.warn(x); }
-      const other = !F || missing(doc, F) > .02, set = other ? null : paper(doc, F, { size, numbers }); return { doc, F, set, other, title: doc.title, pages: set ? set.pages.length : 1 };          // other: a script our own letters do not have
+      const same = held && held.text === text && held.asked === asked, talk = same ? held.talk : talkOf(text), doc = same ? held.doc : talk ? docOfChat(talk, { you: T("You"), asked }) : next && next.doc ? next.doc : parse(text); if (asks) asks.hidden = !talk; let F = null; try { F = await letters(needs(doc)); } catch (x) { console.warn(x); }
+      const other = !F || missing(doc, F) > .02, set = other ? null : paper(doc, F, { size, numbers }); return { doc, F, set, other, talk, asked, note: talk ? T("A whole chat with {0}: {1} answers.", talk.app, talk.turns.filter((t) => !t.me).length) : "", title: doc.title, pages: set ? set.pages.length : 1 };          // other: a script our own letters do not have
     },
     async draw({ doc, set, other }, at) {
       if (eqs) spots(other ? null : set, at);
@@ -52,7 +56,7 @@ export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) 
       rich.hidden = !other; canvas.hidden = other; inside.style.aspectRatio = size === "a4" ? "595.28 / 841.89" : "612 / 792"; if (!set) return;
       draw(set.pages[at], set.w, set.h, canvas, Math.min(3, (inside.clientWidth / set.w) * Math.min(2.5, Math.max(1.5, devicePixelRatio || 1)))); canvas.setAttribute("aria-label", `${T("Page {0} of {1} of the file", at + 1, set.pages.length)}${doc.title ? `: ${doc.title}` : ""}`);
     },
-    press(b) { if (b.dataset.set === "numbers") numbers = !numbers; else size = b.dataset.set; press(); again(); },
+    press(b) { if (b.dataset.set === "numbers") numbers = !numbers; else if (b.dataset.set === "asked") asked = !asked; else size = b.dataset.set; press(); again(); },
     DO: {
       async word(h) { const { docx, DOCX } = await import("../shelf/word.js"); return save(nameOf(h.doc.title, "docx"), docx(h.doc, { F: h.F, size, numbers: numbers && (!h.set || h.set.pages.length > 1) }), DOCX); },
       async pdf(h) {
@@ -62,7 +66,7 @@ export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) 
       async copy(h) { const { htmlOf } = await import("../shelf/rich.js"); say((await copy(h.text, htmlOf(h.doc, word ? { math: mathOf } : {}))) ? root.dataset.copied || T("Copied. Paste it into Google Docs, Word, an email or your notes.") : T("Your browser did not allow it. Use the Word file instead.")); return null; },
     },
     async piece(got, text) {
-      const doc = parse(text), F = await letters(needs(doc));
+      const talk = talkOf(text), doc = talk ? docOfChat(talk, { you: T("You"), head: false }) : parse(text), F = await letters(needs(doc));
       if (missing(doc, F) > 0 && setsMath()) { const { htmlOf } = await import("../shelf/rich.js"); got.innerHTML = `<div class="bit-set">${htmlOf(doc, { math: mathOf })}</div>`; return; }
       const c = $("canvas", got) || got.appendChild(document.createElement("canvas")), wide = got.clientWidth - parseFloat(getComputedStyle(got).paddingLeft) * 2, k = Math.min(1.35, Math.max(1, wide / 250)), set = paper(doc, F, { size: [wide / k, 4000], numbers: false, margin: 1.5 }), high = set.end + 3;
       draw({ marks: set.pages[0].marks }, set.w, high, c, k * Math.min(3, Math.max(2, devicePixelRatio || 1))); c.style.height = `${high * k}px`;

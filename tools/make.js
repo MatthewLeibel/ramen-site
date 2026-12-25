@@ -19,7 +19,7 @@ async function make(sweep) {
   const me = ++run, text = box.value; if (sweep) show(text);
   const t = await tool(), h = await t.read(text, next && next.text === text ? next : null, held); if (me !== run) return held;
   held = h; h.text = text; at = sweep ? 0 : Math.max(0, Math.min(at, (h.pages || 1) - 1)); await t.draw(h, at); if (me !== run) return held;
-  still.hidden = true; root.classList.toggle("none", !!h.none); pages(); if (mine) say(text.trim() && h.none ? h.none : ""); if (sweep) light(); return held;
+  still.hidden = true; root.classList.toggle("none", !!h.none); pages(); if (mine) say(text.trim() && h.none ? h.none : h.note || ""); if (sweep) light(); return held;
 }
 function pages() {
   const n = (held && held.pages) || 1; sheet.dataset.pages = Math.min(3, n); pager.hidden = n < 2 || root.dataset.pager === "off"; $("[data-at]").textContent = T("{0} of {1}", at + 1, n); $("[data-turn='-1']").disabled = !at; $("[data-turn='1']").disabled = at === n - 1;
@@ -59,7 +59,7 @@ function light() {
 async function clip(text, html) { const e = await import("../shelf/doc.js"), plain = e.better(text, html) === "text", doc = plain ? e.parse(text) : e.fromHtml(html); return doc.blocks.length ? { text: plain ? text.trim() : e.toMd(doc).trim(), doc } : null; }
 function own(on) { mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? T("Clear") : T("Paste"); b.dataset.now = on ? "clear" : "paste"; }
 async function take(text, html) {
-  const t = await tool(), got = await (t.clip || clip)(text, html); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
+  const t = await tool(), got = (t.chat && (await t.chat(text, html))) || (await (t.clip || clip)(text, html)); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
   box.value = got.text; next = got; own(true); box.scrollTop = 0; say(""); await make(true); next = null;
 }
 async function fromClipboard() {

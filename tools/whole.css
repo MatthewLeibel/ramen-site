@@ -1,0 +1,34 @@
+/* "The whole chat? Two keys." (research/stage/pages_tools.py, whole): three steps, and beside them what happens, drawn without a word in it: the
+   page of a chat turns blue, and only what was said flies over to the paper. The menu, the list of chats and the box to write in stay behind. */
+.wh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(30px, 5vw, 76px); align-items: center; max-width: 1120px; margin: clamp(30px, 4vw, 56px) auto 0; }
+.wh ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 2.2vw, 30px); counter-reset: wh; text-align: left; }
+.wh li { counter-increment: wh; position: relative; margin: 0; padding: 0 0 0 66px; min-height: 46px; }
+.wh li::before { content: counter(wh); position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffb46a, #f0862a); color: #2a1002; font: 820 21px/1 var(--font); box-shadow: 0 5px 0 #a34c0c; }
+.wh h3 { margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.5; letter-spacing: -.015em; }
+.wh p { margin: 4px 0 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.wh kbd { display: inline-block; padding: 3px 9px 4px; border: 2px solid currentColor; border-bottom-width: 4px; border-radius: 8px; font: 760 .8em/1.1 var(--font); white-space: nowrap; }
+.wc { position: relative; width: 100%; aspect-ratio: 16 / 11; contain: layout; }
+.wc * { position: absolute; }
+.wc .ap { left: 0; top: 7%; width: 60%; height: 80%; border-radius: 14px; background: #141a38; box-shadow: 0 26px 50px -22px rgba(20, 8, 40, .7), inset 0 0 0 1.5px rgba(150, 170, 255, .26); overflow: hidden; }
+.wc .ap b { border-radius: 99px; background: rgba(160, 176, 240, .3); }
+.wc .ap .side { left: 0; top: 0; bottom: 0; width: 27%; border-radius: 0; background: rgba(120, 140, 230, .13); }
+.wc .ap .bub { background: #343f78; border-radius: 99px; }
+.wc .ap .box { background: none; box-shadow: inset 0 0 0 1.5px rgba(160, 176, 240, .4); }
+.wc .blue { inset: 0; background: rgba(74, 138, 255, .46); mix-blend-mode: screen; }
+.wc .pa { right: 1%; top: 0; width: 37%; height: 96%; border-radius: 6px; background: #fffaf0; transform: rotate(1.6deg); box-shadow: 0 30px 46px -22px rgba(30, 10, 10, .62), 0 2px 0 rgba(120, 70, 20, .14); }
+.wc .go { left: var(--a); top: var(--b); width: var(--c); height: 1.9%; border-radius: 99px; background: #7a6555; }
+.wc .go.me { background: #e0822a; }
+.wc .cap { bottom: 0; width: 11%; aspect-ratio: 1; border-radius: 10px; background: linear-gradient(180deg, #fff, #e6def2); box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); display: grid; place-items: center; color: #2c1b52; font: 820 clamp(15px, 1.7vw, 24px)/1 var(--font); }
+.wc .cap::before { content: "A"; } .wc .cap.c::before { content: "C"; } .wc .cap.a { left: 17%; } .wc .cap.c { left: 31%; }
+.wc .cap.t { left: 3%; width: 13%; aspect-ratio: auto; height: 16%; font-size: clamp(11px, 1.05vw, 15px); } .wc .cap.t::before { content: "Ctrl"; }
+@keyframes wh-a { 0%, 9%, 17%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 11%, 15% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }
+@keyframes wh-c { 0%, 28%, 36%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 30%, 34% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }
+@keyframes wh-t { 0%, 8%, 18%, 27%, 37%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 10%, 16%, 29%, 35% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }
+@keyframes wh-blue { 0%, 13% { clip-path: inset(0 0 100% 0); } 20%, 88% { clip-path: inset(0); opacity: 1; } 95%, 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes wh-go { 0%, 34% { left: var(--x); top: var(--y); width: var(--w); opacity: 0; } 36% { left: var(--x); top: var(--y); width: var(--w); opacity: 1; } 50%, 93% { left: var(--a); top: var(--b); width: var(--c); opacity: 1; } 99%, 100% { left: var(--a); top: var(--b); width: var(--c); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wc .cap.a { animation: wh-a 9s linear infinite; } .wc .cap.c { animation: wh-c 9s linear infinite; } .wc .cap.t { animation: wh-t 9s linear infinite; } .wc .blue { animation: wh-blue 9s ease-in-out infinite; }
+  .wc .go { animation: wh-go 9s cubic-bezier(.5, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 70ms); }
+}
+.going .wc *, section:not(.at-hand) .wc * { animation-play-state: paused; }
+@media (max-width: 860px) { .wh { grid-template-columns: minmax(0, 1fr); gap: 34px; } .wc { max-width: 560px; margin: 0 auto; } .wh li { padding-left: 60px; } }

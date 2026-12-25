@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://getramenai.com/chatgpt-to-word/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT to Word","item":"https://getramenai.com/chatgpt-to-word/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT to Word","url":"https://getramenai.com/chatgpt-to-word/","description":"Paste an answer from ChatGPT, Claude or Gemini and save it as a real Word file, with tables, lists and equations in place. Free, no sign-in, made in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-in, no limit, and no watermark."}},{"@type":"Question","name":"Does my text leave my computer?","acceptedAnswer":{"@type":"Answer","text":"No. The page you see and the file you save are made in your browser. What you paste is not sent to us or to anyone else."}},{"@type":"Question","name":"Why do I get stars and hashes when I paste into Word?","acceptedAnswer":{"@type":"Answer","text":"The copy button copies the marks the AI writes with: two stars for bold, hashes for a heading, a stroke for the edge of a table. Word shows them as they are. This page reads them and makes the real thing."}},{"@type":"Question","name":"Do equations work?","acceptedAnswer":{"@type":"Answer","text":"Yes. They become Word's own equations, so you can click one and change it. Fractions, roots, sums, matrices and chemical formulas are fine, too."}},{"@type":"Question","name":"Does it work with Claude, Gemini and the others?","acceptedAnswer":{"@type":"Answer","text":"Yes, with every AI that answers in words: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Copy the answer there, paste it here."}},{"@type":"Question","name":"Can I do it on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the answer in the app, open this page and tap Paste. The file goes to your downloads."}},{"@type":"Question","name":"Can I open the file in something other than Word?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a normal .docx file. Pages, LibreOffice and Google Docs open it as well."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-in, no limit, and no watermark."}},{"@type":"Question","name":"Does my text leave my computer?","acceptedAnswer":{"@type":"Answer","text":"No. The page you see and the file you save are made in your browser. What you paste is not sent to us or to anyone else."}},{"@type":"Question","name":"Why do I get stars and hashes when I paste into Word?","acceptedAnswer":{"@type":"Answer","text":"The copy button copies the marks the AI writes with: two stars for bold, hashes for a heading, a stroke for the edge of a table. Word shows them as they are. This page reads them and makes the real thing."}},{"@type":"Question","name":"Do equations work?","acceptedAnswer":{"@type":"Answer","text":"Yes. They become Word's own equations, so you can click one and change it. Fractions, roots, sums, matrices and chemical formulas are fine, too."}},{"@type":"Question","name":"How do I get a whole chat into Word?","acceptedAnswer":{"@type":"Answer","text":"On a computer, click between two messages, press Ctrl A, then Ctrl C (⌘ on a Mac), and paste it here. Your questions stand apart from the answers, and one click leaves them out."}},{"@type":"Question","name":"Does it work with Claude and Gemini?","acceptedAnswer":{"@type":"Answer","text":"Yes, with every AI that answers in words. These two have a page of their own: Gemini to Word and Claude to Word."}},{"@type":"Question","name":"Can I do it on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the answer in the app, open this page and tap Paste. The file goes to your downloads."}},{"@type":"Question","name":"Can I open the file in something other than Word?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a normal .docx file. Pages, LibreOffice and Google Docs open it as well."}}]}</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="../assets/v6/writer.jpg" media="(min-width: 561px)">
@@ -32,6 +32,10 @@
 <link rel="stylesheet" href="../assets/stage/frame.css">
 <link rel="stylesheet" href="../assets/stage/stage.css">
 <link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/whole.css">
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-word/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-word/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-word/">
 </head>
 <body class="staged">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +70,7 @@
       <div class="mk-say">
         <h1><span>ChatGPT</span><span class="shine">to Word</span></h1>
         <p>Paste an answer and save it as a real Word file, with its headings, tables, lists and equations where they belong.</p>
-        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="This is an example. Paste your own answer." data-mine="Your answer. You can still change it.">This is an example. Paste your own answer.</label><button class="mk-b" type="button" data-do="paste">Paste</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste an answer from ChatGPT, Claude, Gemini or any other AI"># How long should we pay for the car?
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="This is an example. Paste an answer or a whole chat." data-mine="Your answer. You can still change it.">This is an example. Paste an answer or a whole chat.</label><button class="mk-b" type="button" data-do="paste">Paste</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste an answer from ChatGPT, or a whole chat (Ctrl A, Ctrl C)"># How long should we pay for the car?
 
 You want to borrow **$18,000** at **6.5%** a year. A longer loan costs you less each month, but more in the end. Here is what each one comes to.
 
@@ -175,8 +179,23 @@ for day in week:
   </div>
 </section>
 
-<section class="calm " id=ways style="--sky:#1c1546">
+<section class="calm " id=whole style="--sky:#1c1546">
   <div class="edge" style="--cf:#1c1546;--cb:#503a6f;--cl:#605b7e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">The whole chat? <span class="shine">Two keys.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Click into the chat</h3><p>Between two messages, not into the box you write in.</p></li>
+        <li><h3><kbd>Ctrl A</kbd> and <kbd>Ctrl C</kbd></h3><p>On a Mac ⌘ A and ⌘ C. Everything on the page turns blue, and that is fine.</p></li>
+        <li><h3>Paste it on this page</h3><p>It knows who said what. The menus, the buttons and your other chats stay out.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
     <h2 class="big-h">Which way <span class="shine">is best?</span></h2>
     <div class="ways">
@@ -187,6 +206,10 @@ for day in week:
     </div>
     <div class="sisters">
       <a href="../chatgpt-to-pdf/"><b>ChatGPT to PDF</b><span>A clean PDF with real text, links and page numbers.</span></a>
+      <a href="../gemini-to-pdf/"><b>Gemini to PDF</b><span>One answer or the whole chat, without the menus.</span></a>
+      <a href="../gemini-to-word/"><b>Gemini to Word</b><span>Real tables, and no [cite_start] marks.</span></a>
+      <a href="../claude-to-pdf/"><b>Claude to PDF</b><span>One answer or the whole chat, code and all.</span></a>
+      <a href="../claude-to-word/"><b>Claude to Word</b><span>A Word file you can go on writing in.</span></a>
       <a href="../chatgpt-to-excel/"><b>ChatGPT to Excel</b><span>Every table in it, with numbers that add up.</span></a>
       <a href="../chatgpt-to-powerpoint/"><b>ChatGPT to PowerPoint</b><span>Real slides in six looks, with charts and notes.</span></a>
       <a href="../chatgpt-to-google-docs/"><b>ChatGPT to Google Docs</b><span>Copied with its looks, pasted in one go.</span></a>
@@ -225,7 +248,8 @@ for day in week:
       <details><summary>Does my text leave my computer?</summary><p>No. The page you see and the file you save are made in your browser. What you paste is not sent to us or to anyone else.</p></details>
       <details><summary>Why do I get stars and hashes when I paste into Word?</summary><p>The copy button copies the marks the AI writes with: two stars for bold, hashes for a heading, a stroke for the edge of a table. Word shows them as they are. This page reads them and makes the real thing.</p></details>
       <details><summary>Do equations work?</summary><p>Yes. They become Word's own equations, so you can click one and change it. Fractions, roots, sums, matrices and chemical formulas are fine, too.</p></details>
-      <details><summary>Does it work with Claude, Gemini and the others?</summary><p>Yes, with every AI that answers in words: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Copy the answer there, paste it here.</p></details>
+      <details><summary>How do I get a whole chat into Word?</summary><p>On a computer, click between two messages, press Ctrl A, then Ctrl C (⌘ on a Mac), and paste it here. Your questions stand apart from the answers, and one click leaves them out.</p></details>
+      <details><summary>Does it work with Claude and Gemini?</summary><p>Yes, with every AI that answers in words. These two have a page of their own: <a href="../gemini-to-word/">Gemini to Word</a> and <a href="../claude-to-word/">Claude to Word</a>.</p></details>
       <details><summary>Can I do it on my phone?</summary><p>Yes. Copy the answer in the app, open this page and tap Paste. The file goes to your downloads.</p></details>
       <details><summary>Can I open the file in something other than Word?</summary><p>Yes. It is a normal .docx file. Pages, LibreOffice and Google Docs open it as well.</p></details>
     </div>
@@ -239,6 +263,7 @@ for day in week:
     <div class="foot-cols">
       <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../chatgpt-wrapped-prompt/">Wrapped prompts</a><a href="../normal/">Are you normal?</a><a href="../what-people-type-into-chatgpt/">What people type</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../chatgpt-memory-full/">Chat memory full?</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
     </div>
+    <p class="tongues"><a href="/es/chatgpt-a-word/" hreflang="es" lang="es">Español</a></p>
     <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
   </div>
 </footer>

@@ -28,6 +28,10 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 
 - [ChatGPT to Word](https://getramenai.com/chatgpt-to-word/)
 - [ChatGPT to PDF](https://getramenai.com/chatgpt-to-pdf/)
+- [Gemini to PDF](https://getramenai.com/gemini-to-pdf/): paste an answer or a whole chat copied with Ctrl A and Ctrl C, and download a clean PDF with real text, tables and equations. No add-on, no sign-in, nothing is uploaded
+- [Gemini to Word](https://getramenai.com/gemini-to-word/): a real .docx with tables, lists and Word equations; takes out Gemini's [cite_start] and [cite: 1] marks
+- [Claude to PDF](https://getramenai.com/claude-to-pdf/): an answer or a whole chat as a clean PDF, code with every line and space
+- [Claude to Word](https://getramenai.com/claude-to-word/): an answer or a whole chat as a real .docx with headings, tables, lists and code
 - [ChatGPT table to Excel](https://getramenai.com/chatgpt-to-excel/)
 - [ChatGPT to PowerPoint](https://getramenai.com/chatgpt-to-powerpoint/)
 - [ChatGPT to Google Docs](https://getramenai.com/chatgpt-to-google-docs/)

@@ -9,6 +9,8 @@ import { factsOf, sentences } from "./facts.js";
 import { LANG, T } from "../assets/words.js";
 import { parse } from "../shelf/doc.js";
 import { htmlOf } from "../shelf/rich.js";
+import { turnsOf } from "../shelf/chat.js";
+export { turnsOf };
 const GOAL_END = behind(String.raw`([.!?]|(?<=\w{4}):)\s.*$`, "", (m, b) => m[1] !== ":" || /\w{4}$/.test(b));
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -17,36 +19,6 @@ const KANJI = /[\u3040-\u30ff\u3400-\u9fff]/g;
 const words = (s) => { const x = String(s); return (x.replace(KANJI, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*/gu) || []).length + Math.round((x.match(KANJI) || []).length / 2); }, cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S{0,60}$/, "")}…` : s);
 /* What the page shows: words, on the Japanese page letters. */
 const size = (s) => (LANG === "ja" ? String(s).replace(/\s+/g, "").length : words(s));
-// ------------------------------------------------ who said what
-const AIS = "(?:the |o )?(?:chat\\s?gpt|claude|gemini|copilot|microsoft copilot|grok|deepseek|perplexity|mistral|le chat|meta ai|kimi|qwen|assistant|ai|bot|model|gpt[-\\w.]*)";
-const SAID = "said|says|responded|replied|answered|hat gesagt|sagte|dijo|ha dicho|a dit|disse|ha detto|zei|heeft gezegd|powiedział|şunu dedi|dedi ki|dedi|bilang|berkata|mengatakan|の発言|が言いました";
-const I_SAID = "you said|i said|du hast gesagt|du sagtest|(?:tú )?dijiste|has dicho|vous avez dit|tu as dit|você disse|hai detto|je zei|jij zei|powiedziałe[śs]\\(-a[śs]\\)|powiedziałe[śs]|powiedziała[śs]|şunu dedin|dedin ki|(?:anda|kamu) (?:bilang|berkata|mengatakan)|あなたの発言|あなたが言いました";
-const ME = new RegExp(`^(?:${I_SAID}|you|me|user|human|prompt|du|ich|tú|yo|vous|moi|você|eu|io|jij|ik|あなた)$`, "i"), ME_COLON = /^(?:tu|ty|ja|sen|ben|anda|kamu|saya|aku|自分|私)$/i, AI = new RegExp(`^${AIS}(?:\\s[\\d.]+\\w*)?(?: ?(?:${SAID}))?$`, "i");
-const NOISE = /^(?:copy(?: code)?|edit(?:ed)?|retry|share|upgrade(?: to (?:go|plus|pro))?|get plus|regenerate|read aloud|good response|bad response|thought for .{1,30}|thinking|searched (?:the web|.{1,30} sites?)|sources?|\d+\s?\/\s?\d+|skip to content|new chat|search chats|show (?:more|less|thinking)|(?:chatgpt|claude|gemini|copilot|grok) (?:can|is ai and can|may) make mistakes\b.*|window\.__.*|today|yesterday|\d{1,2}:\d\d(?: [ap]m)?)\.?$/i;
-const SURE_ME = new RegExp(`^[\\s#*]*(?:${I_SAID})[\\s*]*(?:[:：]|$)`, "i"), SURE_AI = new RegExp(`^[\\s#*]*(?:the |o )?(?:chat\\s?gpt|claude|gemini|copilot|grok) ?(?:${SAID})[\\s*]*(?:[:：]|$)`, "i"), SURE = { test: (l) => SURE_ME.test(l) || SURE_AI.test(l) };
-/** ChatGPT's own card over the message box of a full chat, in the words of its eleven languages (OpenAI's help page 20001639, 24 December
- *  2026). It stands at the end of what somebody copied, and it is not part of the chat. */
-const FULL = new RegExp(`^(?:${["context window full", "chat memory full", "you[’']ve reached the maximum length for this conversation", "as this conversation gets longer, chatgpt may lose track",
-  "ventana de contexto llena", "memoria del chat llena", "janela de contexto cheia", "memória d[ao] (?:conversa|chat) chei[ao]", "fenêtre de contexte pleine", "mémoire d[eu] (?:la conversation|chat) pleine", "kontextfenster voll", "chat-speicher voll",
-  "finestra di contesto piena", "memoria della chat piena", "contextvenster vol", "chatgeheugen vol", "okno kontekstu(?: jest)? pełne", "pamięć czatu(?: jest)? pełna", "bağlam kapasitesi dolu", "sohbet belleği dolu", "jendela konteks penuh",
-  "memori (?:percakapan|chat) penuh", "コンテキストウィンドウがいっぱい(?:です)?", "チャットのメモリがいっぱい(?:です)?",
-  "du hast die maximale länge für diese unterhaltung erreicht", "has alcanzado la longitud máxima para esta conversación", "você atingiu o limite máximo de tamanho desta conversa", "vous avez atteint la longueur maximale pour cette conversation", "hai raggiunto la lunghezza massima per questa conversazione",
-  "je hebt de maximale lengte voor dit gesprek bereikt", "osiągnięto maksymalną długość tej rozmowy", "bu sohbet için maksimum uzunluğa ulaştınız", "anda telah mencapai batas panjang maksimum untuk percakapan ini", "この会話の長さが上限に達しました"].join("|")})(?![\\p{L}])`, "iu");
-/** The messages of a chat that was copied as text: [{ me, text }]. Empty when nothing says who is talking */
-export function turnsOf(text) {
-  const out = [], L = text.replace(/\r/g, "").replace(/[\u200b\ufeff]/g, "").split("\n"); let fence = false;
-  // the page's own headings ("You said:", "ChatGPT said:") are sure; with them, a "User:" inside a message is only a word in it
-  const sure = L.some((l) => SURE_ME.test(l)) && L.some((l) => SURE_AI.test(l));
-  const card = L.findIndex((l, i) => i > L.length - 16 && FULL.test(l.trim())); if (card > 1 && L.slice(card).join("").length < 1200 && !L.slice(card).some((l) => SURE.test(l))) L.length = card;
-  for (const l of L) {
-    if (/^\s*(?:```|~~~)/.test(l)) fence = !fence; if (sure && SURE.test(l)) fence = false;
-    const m = fence || (sure && !SURE.test(l)) ? null : /^[\s#>*_[\]-]*(\p{L}[\p{L}\p{N} .()\-]{0,30}?)[\s*_\]]*(?:[:：][\s*_]*(.*))?$/u.exec(l), who = m && (m[2] != null || !/[.]$/.test(l)) ? (ME.test(m[1]) || (m[2] != null && ME_COLON.test(m[1])) ? "me" : AI.test(m[1]) ? "ai" : "") : "";
-    if (who) { const last = out[out.length - 1]; if (!last || last.me !== (who === "me") || last.text.trim()) out.push({ me: who === "me", text: m[2] ? `${m[2]}\n` : "" }); continue; }
-    if (out.length && (fence || !NOISE.test(l.trim()))) out[out.length - 1].text += `${l}\n`;
-  }
-  const merged = []; for (const t of out) { t.text = t.text.trim(); const two = /^(.+?)(?:…|\.\.\.)?\n\s*([^\n]+)/.exec(t.text); if (two && two[1].length > 3 && two[2].startsWith(two[1])) t.text = t.text.slice(t.text.indexOf(two[2], two[1].length)).trim(); if (!t.text) continue; const last = merged[merged.length - 1]; if (last && last.me === t.me) last.text += `\n\n${t.text}`; else merged.push(t); }
-  return merged.some((t) => t.me) ? merged : [];
-}
 // ------------------------------------------------ what counts in it
 const SMALL = /^(?:ok(?:ay)?|thanks?|thank you|great|perfect|nice|cool|awesome|love it|yes|yep|yeah|no|nope|sure|got it|good|continue|go on|keep going|go ahead|more|next|please|hi|hello|hey|makes sense|so much|a lot|very much|that|this|is|looks|works|for|me|[\s.,!:)-])+$/i;
 const CODE = /[;{}]\s*$|^\s*[<}.#/@]|=>|\w\([^)]*\)\s*[;{:]?\s*$|\w\s?[-+*/]?=\s?\S|^\s*(?:import|from|def|class|return|const|let|var|function|public|private)\b|^\s*File ".*line \d+|^\s*at \S+.*:\d+|^\s*(?:-+>\s*)?\d{1,4}\s{2,}\S|^\s*Traceback\b|^\s*(?:\w+\.)*\w*(?:Error|Exception|Warning)\b:|^\s*[\w./-]+\.(?:js|ts|py|java|go|rs|c|cpp|rb|php):\d+/;

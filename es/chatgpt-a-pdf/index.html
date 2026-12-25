@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT a PDF: guarda una respuesta o el chat entero, gratis</title>
+<meta name="description" content="Pega una respuesta de ChatGPT, Claude o Gemini y guárdala como PDF limpio, con texto de verdad, tablas, ecuaciones y enlaces. Gratis, sin registro, en tu navegador.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT a PDF">
+<meta property="og:description" content="Pega una respuesta de ChatGPT, Claude o Gemini y guárdala como PDF limpio, con texto de verdad, tablas, ecuaciones y enlaces. Gratis, sin registro, en tu navegador.">
+<meta property="og:url" content="https://getramenai.com/es/chatgpt-a-pdf/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-pdf-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una respuesta de ChatGPT que se convierte en una página limpia de PDF">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT a PDF">
+<meta name="twitter:description" content="Pega una respuesta de ChatGPT, Claude o Gemini y guárdala como PDF limpio, con texto de verdad, tablas, ecuaciones y enlaces. Gratis, sin registro, en tu navegador.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-pdf-es.jpg">
+<link rel="canonical" href="https://getramenai.com/es/chatgpt-a-pdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Herramientas gratis","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT a PDF","item":"https://getramenai.com/es/chatgpt-a-pdf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT a PDF","url":"https://getramenai.com/es/chatgpt-a-pdf/","description":"Pega una respuesta de ChatGPT, Claude o Gemini y guárdala como PDF limpio, con texto de verdad, tablas, ecuaciones y enlaces. Gratis, sin registro, en tu navegador.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Sin registro, sin límite y sin marca de agua."}},{"@type":"Question","name":"¿Mi texto sale de mi computadora?","acceptedAnswer":{"@type":"Answer","text":"No. Lo que ves y lo que guardas se hace en tu navegador. Lo que pegas no se envía ni a nosotros ni a nadie más."}},{"@type":"Question","name":"¿Es texto de verdad o una imagen?","acceptedAnswer":{"@type":"Answer","text":"Texto de verdad. Puedes buscar en el PDF, seleccionar una frase y copiarla, y los enlaces funcionan."}},{"@type":"Question","name":"¿Cómo guardo un chat entero?","acceptedAnswer":{"@type":"Answer","text":"En una computadora, haz clic entre dos mensajes, pulsa Ctrl A, luego Ctrl C (⌘ en Mac), y pégalo aquí. Si falta el principio, sube en el chat hasta que aparezca y cópialo otra vez."}},{"@type":"Question","name":"¿Carta o A4?","acceptedAnswer":{"@type":"Answer","text":"Las dos. La página elige el tamaño que se usa en tu país, y lo puedes cambiar debajo de los botones."}},{"@type":"Question","name":"¿Puedo cambiar algo antes?","acceptedAnswer":{"@type":"Answer","text":"Sí. Escribe en el cuadro y la página de al lado cambia contigo."}},{"@type":"Question","name":"¿Funciona con Claude y Gemini?","acceptedAnswer":{"@type":"Answer","text":"Sí, con cualquier IA que responda con palabras. Estas dos tienen su propia página: Gemini a PDF y Claude a PDF."}},{"@type":"Question","name":"¿Puedo hacerlo en el celular?","acceptedAnswer":{"@type":"Answer","text":"Sí. Copia la respuesta en la app, abre esta página y toca Pegar. El archivo va a tus descargas."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/press.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/press-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<link rel="stylesheet" href="/tools/whole.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} de {1}","Clear":"Vaciar","Paste":"Pegar","There were no words in it. Copy the answer again, then paste it here.":"No había palabras. Copia el texto otra vez y pégalo aquí.","Your clipboard is empty. Copy an answer first.":"Tu portapapeles está vacío. Copia primero el texto.","Hold your finger on the box, then tap Paste.":"Mantén el dedo sobre el cuadro y toca Pegar.","Press {0} to paste.":"Pulsa {0} para pegar.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Eso no es un archivo de texto. Pega el texto o suelta un archivo .txt o .md.","Answer":"Respuesta","Keep it on your shelf, too":"Guardarlo también en tu estante","Open your shelf":"Abre tu estante","It is on your shelf, in this browser.":"Está en tu estante, en este navegador.","This browser did not let us keep it. A private window often does not.":"Este navegador no nos dejó guardarlo. En una ventana privada suele pasar.","Paste an answer first.":"Pega algo primero.","Saved {0}.":"{0} guardado.","That did not work. Please try once more, or write to support@getramenai.com.":"No funcionó. Inténtalo otra vez o escribe a support@getramenai.com.","Copied. Click into your Word document and press {0}.":"Copiado. Haz clic en tu documento de Word y pulsa {0}.","Your browser did not allow it. Use the Word file instead.":"Tu navegador no lo permitió. Usa el archivo de Word.","Copied":"Copiado","Copy this formula for Word":"Copiar esta fórmula para Word","Your questions":"Tus preguntas","You said:":"Dijiste:","{0} said:":"{0} dijo:","You":"Tú","A whole chat with {0}: {1} answers.":"Un chat entero con {0}: {1} respuestas.","Page {0} of {1} of the file":"Página {0} de {1} del archivo","Choose “Save as PDF” in the window that opened.":"Elige “Guardar como PDF” en la ventana que se abrió.","Copied. Paste it into Google Docs, Word, an email or your notes.":"Copiado. Pégalo en Google Docs, Word, un correo o tus notas."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-pdf/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-pdf/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="Inicio de RAMen"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Menú principal">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Memoria</a>
+      <a href="/features.html#endless" hreflang="en">Chats largos</a>
+      <a href="/bowl.html" hreflang="en">Tu semana</a>
+      <a href="/chrome.html" hreflang="en">Para Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Precios</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Prueba gratis</a>
+      <button class="menu-b" type="button" aria-label="Menú" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menú">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="Inicio de RAMen" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Todas las páginas"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Memoria</a><a href="/features.html#endless" hreflang="en">Chats largos</a><a href="/bowl.html" hreflang="en">Tu semana</a><a href="/chrome.html" hreflang="en">Para Chrome</a><a href="/index.html#plans" hreflang="en">Precios</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Todo lo que hace</a><a href="/how-it-works.html" hreflang="en">Cómo funciona</a><a href="/support.html" hreflang="en">Ayuda</a><a href="/changelog.html" hreflang="en">Novedades</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Prueba gratis</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#4d1537;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/press" data-dive="0.26" data-eye=".8,.45" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/press-m.jpg"><img src="/assets/v6/press.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" style="--veil:66%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">a PDF</span></h1>
+        <p>Pega una respuesta y guárdala como PDF limpio. Puedes buscar en él, seleccionar sus palabras y abrir sus enlaces.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Esto es un ejemplo. Pega una respuesta o un chat entero." data-mine="Tu respuesta. Todavía puedes cambiarla.">Esto es un ejemplo. Pega una respuesta o un chat entero.</label><button class="mk-b" type="button" data-do="paste">Pegar</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Pega una respuesta de ChatGPT, o un chat entero (Ctrl A, Ctrl C)"># Caída libre en una página
+
+Una cosa que cae gana **9.81 m/s de velocidad cada segundo**, pese lo que pese. Vale mientras el aire no la frene.
+
+## Las dos fórmulas
+
+\[ s = \frac{1}{2}\, g\, t^2 \qquad v = g\, t \]
+
+Aquí \(s\) es lo que ha caído, \(v\) es su velocidad y \(t\) es el tiempo desde que la sueltas. En la Tierra, \(g = 9.81\ \text{m/s}^2\).
+
+## Lo que sale
+
+| Tiempo | Distancia | Velocidad |
+|---|---:|---:|
+| 1 s | 4.9 m | 9.8 m/s |
+| 2 s | 19.6 m | 19.6 m/s |
+| 3 s | 44.1 m | 29.4 m/s |
+| 4 s | 78.5 m | 39.2 m/s |
+
+&gt; El doble de tiempo es el doble de velocidad, pero cuatro veces la distancia.
+
+## ¿Qué tan hondo es el pozo?
+
+Sueltas una piedra y la oyes a los 2.5 segundos.
+
+1. Pon el tiempo en la primera fórmula: \(s = \frac{1}{2} \cdot 9.81 \cdot 2.5^2\)
+2. Calcula: \(s \approx 30.7\ \text{m}\)
+3. El sonido también tarda en subir, así que el pozo es un poco menos hondo.
+
+## Inténtalo tú
+
+- [ ] Una llave cae durante 1.5 segundos. ¿Cuánto baja?
+- [ ] ¿A qué velocidad llega al suelo?
+- [ ] En la Luna, \(g = 1.62\ \text{m/s}^2\). ¿Cuánto tarda allí?
+
+Más sobre esto: [Caída libre](https://es.wikipedia.org/wiki/Ca%C3%ADda_libre)</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="pdf">Guardar PDF</button><button class="btn line" type="button" data-do="word">Archivo de Word</button><button class="btn line" type="button" data-do="copy">Copiar con formato</button></div>
+        <div class="mk-set" role="group" aria-label="El archivo"><button type="button" data-set="letter" aria-pressed="false">Carta</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">Números de página</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="La página tal como se guardará" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true"># Caída libre en una página
+
+Una cosa que cae gana **9.81 m/s de velocidad cada segundo**, pese lo que pese. Vale mientras el aire no la frene.
+
+## Las dos fórmulas
+
+\[ s = \frac{1}{2}\, g\, t^2 \qquad v = g\, t \]
+
+Aquí \(s\) es lo que ha caído, \(v\) es su velocidad y \(t\) es el tiempo desde que la sueltas. En la Tierra, \(g = 9.81\ \text{m/s}^2\).
+
+## Lo que sale
+
+| Tiempo | Distancia | Velocidad |
+|---|---:|---:|
+| 1 s | 4.9 m | 9.8 m/s |
+| 2 s | 19.6 m | 19.6 m/s |
+| 3 s | 44.1 m | 29.4 m/s |
+| 4 s | 78.5 m | 39.2 m/s |
+
+&gt; El doble de tiempo es el doble de velocidad, pero cuatro veces la distancia.
+
+## ¿Qué tan hondo es el pozo?
+
+Sueltas una piedra y la oyes a los 2.5 segundos.
+
+1. Pon el tiempo en la primera fórmula: \(s = \frac{1}{2} \cdot 9.81 \cdot 2.5^2\)
+2. Calcula: \(s \approx 30.7\ \text{m}\)
+3. El sonido también tarda en subir, así que el pozo es un poco menos hondo.
+
+## Inténtalo tú
+
+- [ ] Una llave cae durante 1.5 segundos. ¿Cuánto baja?
+- [ ] ¿A qué velocidad llega al suelo?
+- [ ] En la Luna, \(g = 1.62\ \text{m/s}^2\). ¿Cuánto tarda allí?
+
+Más sobre esto: [Caída libre](https://es.wikipedia.org/wiki/Ca%C3%ADda_libre)</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 de 1</span><button type="button" data-turn="1" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=whole>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">¿El chat entero? <span class="shine">Dos teclas.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Haz clic en el chat</h3><p>Entre dos mensajes, no en el cuadro donde escribes.</p></li>
+        <li><h3><kbd>Ctrl A</kbd> y <kbd>Ctrl C</kbd></h3><p>En Mac, ⌘ A y ⌘ C. Toda la página se pone azul, y así está bien.</p></li>
+        <li><h3>Pégalo en esta página</h3><p>Sabe quién dijo qué. Los menús, los botones y tus otros chats se quedan fuera.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=what style="--sky:#2b0d2a">
+  <div class="edge" style="--cf:#2b0d2a;--cb:#5a345c;--cl:#6b566a" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">No es una captura. <span class="shine">Es una página bien puesta.</span></h2>
+    <p class="below">En la página está solo la respuesta. Sin menús, sin burbujas de chat, sin cuadros grises.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>\[</b> E = <b>\frac</b><b>{</b>1<b>}</b><b>{</b>2<b>}</b>\,m\,v<b>^</b>2 <b>\]</b></pre><div class="got"></div><h3>Ecuaciones</h3><p>Dibujadas como letras, no como imagen: se ven nítidas por mucho que acerques.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Planeta <b>|</b> Día <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Marte <b>|</b> 24.6 h <b>|</b>
+<b>|</b> Júpiter <b>|</b> 9.9 h <b>|</b></pre><div class="got"></div><h3>Tablas</h3><p>Los números quedan uno debajo del otro. En una página nueva se repite la primera fila.</p></div>
+      <div class="pin bit" data-bit><pre>Más en la [NASA](https://science.nasa.gov/solar-system/).</pre><div class="got"></div><h3>Enlaces</h3><p>Siguen siendo enlaces. Haz clic en uno dentro del PDF y se abre.</p></div>
+      <div class="pin bit" data-bit><pre>&gt; El doble de tiempo, cuatro veces la distancia.</pre><div class="got"></div><h3>Citas</h3><p>Separadas del resto, como en un libro.</p></div>
+      <div class="pin bit" data-bit><pre><b>- [x] </b>Leer el capítulo 3
+<b>- [ ] </b>Resolver cinco problemas
+<b>- [ ] </b>Preguntar por el número 4</pre><div class="got"></div><h3>Listas de pendientes</h3><p>Casillas que puedes marcar con un bolígrafo.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Bonjour<b>**</b>, Привет, Γειά σου, Cześć, Merhaba</pre><div class="got"></div><h3>Tu idioma</h3><p>Para árabe, hindi, chino y japonés, la página abre la ventana de PDF de tu navegador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">¿Qué camino <span class="shine">conviene más?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Esta página</h3><p><b>Para una respuesta o un chat que ya tienes.</b></p><p>Pega una respuesta, varias seguidas o el chat entero. Se vuelven un solo PDF. Sin registro.</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>RAMen para Chrome</h3><p><b>Si lo haces todos los días.</b></p><p>El botón de PDF está justo debajo de cada respuesta en ChatGPT, Claude y Gemini.</p></div>
+      <div class="way-r"><h3>Imprimir desde el navegador</h3><p><b>Cuando debe verse como el chat.</b></p><p>Pulsa Ctrl y P (⌘P en Mac) y elige “Guardar como PDF”. Sale la página tal como es, con lo que hay alrededor de la respuesta.</p></div>
+      <div class="way-r"><h3>Pedirle el archivo a la IA</h3><p><b>Para un documento que todavía no empiezas.</b></p><p>Claude, Gemini y el lienzo de ChatGPT te pueden dar un PDF (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>, <a href="https://help.openai.com/en/articles/9930697" rel="noopener">ChatGPT</a>). Si la respuesta es vieja, la escriben otra vez, así que léela entera.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/es/chatgpt-a-word/"><b>ChatGPT a Word</b><span>Un archivo de Word de verdad, con sus tablas y ecuaciones.</span></a>
+      <a href="/es/gemini-a-pdf/"><b>Gemini a PDF</b><span>Una respuesta o el chat entero, sin los menús.</span></a>
+      <a href="/es/gemini-a-word/"><b>Gemini a Word</b><span>Tablas de verdad, y sin las marcas [cite_start].</span></a>
+      <a href="/es/claude-a-pdf/"><b>Claude a PDF</b><span>Una respuesta o el chat entero, con su código.</span></a>
+      <a href="/es/claude-a-word/"><b>Claude a Word</b><span>Un archivo de Word en el que puedes seguir escribiendo.</span></a>
+      <a href="/chatgpt-to-excel/" hreflang="en"><b>ChatGPT a Excel</b><span>Cada tabla, con números que suman.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT a PowerPoint</b><span>Diapositivas de verdad en seis estilos, con gráficos y notas.</span></a>
+      <a href="/chatgpt-to-google-docs/" hreflang="en"><b>ChatGPT a Google Docs</b><span>Copiado con su formato, pegado de una vez.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT al calendario</b><span>Un viaje o un plan, en los días correctos.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT a Anki</b><span>Preguntas y respuestas como tarjetas.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Probar el código de ChatGPT</b><span>Las páginas y los juegos que escribió, aquí mismo.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>Limpiar texto de ChatGPT</b><span>Sin asteriscos, sin almohadillas, sin nada oculto. Solo las palabras.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>Ver tu exportación de ChatGPT</b><span>Encuentra, lee y guarda cada chat que hayas tenido.</span></a>
+      <a href="/es/memoria-de-chatgpt-llena/"><b>¿Memoria del chat llena?</b><span>Qué significa el aviso y cómo seguir.</span></a>
+      <a href="/es/no-puedo-descargar-archivos-chatgpt/"><b>¿El archivo no se descarga?</b><span>Recupera el texto y guárdalo tú.</span></a>
+      <a href="/es/formulas-de-chatgpt-a-word/"><b>Ecuaciones a Word</b><span>Haz clic en una fórmula y pégala en Word.</span></a>
+      <a href="/chatgpt-chat-too-long/" hreflang="en"><b>¿El chat es demasiado largo?</b><span>Una página con todo lo que cuenta, para un chat nuevo.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Llévate tu memoria</b><span>Lo que ChatGPT sabe de ti, para Claude o Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>PDF es un botón. <span class="shine">La estantería los tiene todos.</span></h2>
+      <p>RAMen Shelf encuentra todo lo que tus IA te han hecho y da a cada cosa su propio botón: las tablas se vuelven gráficos, los viajes van a tu calendario, los correos se abren en tu correo, los juegos funcionan. Es gratis y no necesitas cuenta.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Abrir la estantería</a><a class="btn line" href="/features.html" hreflang="en">Todo lo que hace RAMen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Buenas preguntas.</h2>
+    <div class="faq">
+      <details><summary>¿Es gratis?</summary><p>Sí. Sin registro, sin límite y sin marca de agua.</p></details>
+      <details><summary>¿Mi texto sale de mi computadora?</summary><p>No. Lo que ves y lo que guardas se hace en tu navegador. Lo que pegas no se envía ni a nosotros ni a nadie más.</p></details>
+      <details><summary>¿Es texto de verdad o una imagen?</summary><p>Texto de verdad. Puedes buscar en el PDF, seleccionar una frase y copiarla, y los enlaces funcionan.</p></details>
+      <details><summary>¿Cómo guardo un chat entero?</summary><p>En una computadora, haz clic entre dos mensajes, pulsa Ctrl A, luego Ctrl C (⌘ en Mac), y pégalo aquí. Si falta el principio, sube en el chat hasta que aparezca y cópialo otra vez.</p></details>
+      <details><summary>¿Carta o A4?</summary><p>Las dos. La página elige el tamaño que se usa en tu país, y lo puedes cambiar debajo de los botones.</p></details>
+      <details><summary>¿Puedo cambiar algo antes?</summary><p>Sí. Escribe en el cuadro y la página de al lado cambia contigo.</p></details>
+      <details><summary>¿Funciona con Claude y Gemini?</summary><p>Sí, con cualquier IA que responda con palabras. Estas dos tienen su propia página: <a href="/es/gemini-a-pdf/">Gemini a PDF</a> y <a href="/es/claude-a-pdf/">Claude a PDF</a>.</p></details>
+      <details><summary>¿Puedo hacerlo en el celular?</summary><p>Sí. Copia la respuesta en la app, abre esta página y toca Pegar. El archivo va a tus descargas.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:5.66;--foot-word:2.74"><span>Tu IA lo hizo.</span><span>Ahora úsalo.</span></p>
+    <div class="foot-cols">
+      <div><h2>Producto</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Todo lo que hace</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen para Chrome</a><a href="/tools/" hreflang="en">Herramientas gratis</a><a href="/best-ai-memory/" hreflang="en">Comparar memorias de IA</a><a href="/teams/" hreflang="en">Para equipos</a><a href="/es/chatgpt-wrapped/">Wrapped de ChatGPT 2026</a><a href="/es/prompt-wrapped-de-chatgpt/">Prompts para el Wrapped</a><a href="/normal/" hreflang="en">¿Eres normal?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">Qué escribe la gente</a><a href="/index.html#plans" hreflang="en">Precios</a></div><div><h2>Empezar</h2><a href="/claude/" hreflang="en">En Claude</a><a href="/chatgpt/" hreflang="en">En ChatGPT</a><a href="/es/memoria-de-chatgpt-llena/">¿Memoria del chat llena?</a><a href="/how-it-works.html" hreflang="en">Cómo funciona</a><a href="/developers.html" hreflang="en">Para desarrolladores</a><a href="/support.html" hreflang="en">Ayuda</a></div><div><h2>Empresa</h2><a href="/changelog.html" hreflang="en">Novedades</a><a href="/affiliates.html" hreflang="en">Afiliados</a><a href="/status.html" hreflang="en">Estado</a><a href="/security.html" hreflang="en">Seguridad</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="/privacy.html" hreflang="en">Privacidad</a><a href="/terms.html" hreflang="en">Condiciones</a><a href="/refunds.html" hreflang="en">Reembolsos</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-pdf/" hreflang="en" lang="en">English</a><span>El resto del sitio está en inglés.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop está hecho sobre <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (licencia MIT). ChatGPT, Claude y los demás nombres y logotipos que aparecen son de sus dueños; RAMen no está afiliado a ellos ni respaldado por ellos.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
