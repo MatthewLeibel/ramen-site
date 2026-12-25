@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT-Tabelle in Excel einfügen: als echte Datei, gratis</title>
+<meta name="description" content="Füg eine Antwort mit Tabelle von ChatGPT, Claude oder Gemini ein und speichere sie als echte Excel-Datei, mit Zahlen zum Rechnen. Auch für Google Tabellen und CSV.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT zu Excel">
+<meta property="og:description" content="Füg eine Antwort mit Tabelle von ChatGPT, Claude oder Gemini ein und speichere sie als echte Excel-Datei, mit Zahlen zum Rechnen. Auch für Google Tabellen und CSV.">
+<meta property="og:url" content="https://getramenai.com/de/chatgpt-in-excel/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine Tabelle von ChatGPT wird zu einem Tabellenblatt mit einer echten Summe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT zu Excel">
+<meta name="twitter:description" content="Füg eine Antwort mit Tabelle von ChatGPT, Claude oder Gemini ein und speichere sie als echte Excel-Datei, mit Zahlen zum Rechnen. Auch für Google Tabellen und CSV.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-de.jpg">
+<link rel="canonical" href="https://getramenai.com/de/chatgpt-in-excel/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Kostenlose Tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT zu Excel","item":"https://getramenai.com/de/chatgpt-in-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT zu Excel","url":"https://getramenai.com/de/chatgpt-in-excel/","description":"Füg eine Antwort mit Tabelle von ChatGPT, Claude oder Gemini ein und speichere sie als echte Excel-Datei, mit Zahlen zum Rechnen. Auch für Google Tabellen und CSV.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das gratis?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ohne Anmeldung, ohne Limit und ohne Wasserzeichen."}},{"@type":"Question","name":"Verlässt mein Text meinen Computer?","acceptedAnswer":{"@type":"Answer","text":"Nein. Was du siehst und was du sicherst, entsteht in deinem Browser. Was du einfügst, geht weder an uns noch an jemand anderen."}},{"@type":"Question","name":"Funktionieren Formeln?","acceptedAnswer":{"@type":"Answer","text":"Eine Gesamtzeile unter einer Spalte wird zu einer echten Summe, wenn die Zahlen aufgehen. Andere Formeln werden nicht geraten: Du bekommst die Werte, wie die KI sie geschrieben hat."}},{"@type":"Question","name":"Meine Antwort hat drei Tabellen. Bekomme ich alle?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Excel-Datei hat für jede ein Blatt. Ihre Namen siehst du unten am Blatt auf dieser Seite. In CSV passt nur eine Tabelle, also nimmt es die, die du gerade ansiehst."}},{"@type":"Question","name":"Wie bekomme ich sie in Google Tabellen?","acceptedAnswer":{"@type":"Answer","text":"Drück „Für Tabellen kopieren“, klick in deiner Tabelle in eine Zelle und füg ein. Oder lade die Excel-Datei in Google Drive hoch und öffne sie dort."}},{"@type":"Question","name":"Und Datumsangaben?","acceptedAnswer":{"@type":"Answer","text":"Sie bleiben, wie sie dastehen. Excel macht aus einer Spalte Datumswerte, unter Daten, Text in Spalten."}},{"@type":"Question","name":"Geht es auch mit Claude, Gemini und den anderen?","acceptedAnswer":{"@type":"Answer","text":"Ja, mit jeder KI, die in Worten antwortet: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Kopier dort die Antwort und füg sie hier ein."}},{"@type":"Question","name":"Geht das am Handy?","acceptedAnswer":{"@type":"Answer","text":"Ja. Kopiere die Antwort in der App, öffne diese Seite und tippe auf Einfügen. Die Datei landet in deinen Downloads."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/drawers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/drawers-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<script type="application/json" id="words">{"Ctrl+V":"Strg+V","{0} of {1}":"{0} von {1}","Clear":"Leeren","Paste":"Einfügen","There were no words in it. Copy the answer again, then paste it here.":"Da waren keine Wörter drin. Kopier den Text noch einmal und füge ihn hier ein.","Your clipboard is empty. Copy an answer first.":"Deine Zwischenablage ist leer. Kopier zuerst den Text.","Hold your finger on the box, then tap Paste.":"Halt den Finger auf das Feld und tipp dann auf Einfügen.","Press {0} to paste.":"Drück {0} zum Einfügen.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Das ist keine Textdatei. Füge den Text ein oder leg eine .txt- oder .md-Datei ab.","Answer":"Antwort","Keep it on your shelf, too":"Auch in dein Regal stellen","Open your shelf":"Öffne dein Regal","It is on your shelf, in this browser.":"Es steht in deinem Regal, in diesem Browser.","This browser did not let us keep it. A private window often does not.":"Dieser Browser ließ es uns nicht behalten. In privaten Fenstern geht das oft nicht.","Paste an answer first.":"Füge zuerst etwas ein.","Saved {0}.":"{0} gesichert.","That did not work. Please try once more, or write to support@getramenai.com.":"Das hat nicht geklappt. Versuch es noch einmal oder schreib an support@getramenai.com.","What":"Was","How much":"Wie viel","What it says":"Was da steht","Table {0}":"Tabelle {0}","Table":"Tabelle","I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.":"Ich habe keine Tabelle darin gefunden. Füg eine Antwort ein, die eine hat, oder eine Liste wie „Miete: 850 €“.","Copied “{0}”. Click a cell in Google Sheets and paste.":"„{0}“ ist kopiert. Klick in Google Sheets auf eine Zelle und füg ein.","Copied. Click a cell in Google Sheets and paste.":"Kopiert. Klick in Google Sheets auf eine Zelle und füg ein.","Your browser did not allow it. Use the Excel file instead.":"Dein Browser hat es nicht erlaubt. Nimm stattdessen die Excel-Datei."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-excel/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-excel/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-excel/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-excel/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-vers-excel/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-excel/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-excel/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-excela/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-excel/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-excel/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-excel/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-excel/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen Startseite"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Hauptmenü">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Gedächtnis</a>
+      <a href="/features.html#endless" hreflang="en">Lange Chats</a>
+      <a href="/bowl.html" hreflang="en">Deine Woche</a>
+      <a href="/chrome.html" hreflang="en">Für Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Preise</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Gratis testen</a>
+      <button class="menu-b" type="button" aria-label="Menü" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menü">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen Startseite" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Alle Seiten"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Gedächtnis</a><a href="/features.html#endless" hreflang="en">Lange Chats</a><a href="/bowl.html" hreflang="en">Deine Woche</a><a href="/chrome.html" hreflang="en">Für Chrome</a><a href="/index.html#plans" hreflang="en">Preise</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Alles, was es kann</a><a href="/how-it-works.html" hreflang="en">So funktioniert es</a><a href="/support.html" hreflang="en">Hilfe</a><a href="/changelog.html" hreflang="en">Neuigkeiten</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Gratis testen</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#2a4d46;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/drawers" data-dive="0.1" data-eye=".75,.4" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/drawers-m.jpg"><img src="/assets/v6/drawers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="grid" data-shelf="/shelf/" data-pager="off" style="--veil:72%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">in Excel</span></h1>
+        <p>Füg eine Antwort mit einer Tabelle ein und speichere sie als echte Excel-Datei. Die Zahlen sind Zahlen, und die Summe rechnet sich selbst aus.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Das ist ein Beispiel. Füg deine eigene Antwort ein." data-mine="Deine Antwort. Du kannst sie noch ändern.">Das ist ein Beispiel. Füg deine eigene Antwort ein.</label><button class="mk-b" type="button" data-do="paste">Einfügen</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Füg eine Antwort von ChatGPT, Claude, Gemini oder einer anderen KI ein"># Umzug in die neue Wohnung
+
+Das kostet der Umzug, und das ist schon bezahlt.
+
+| Was | Preis | Bezahlt | Noch offen |
+|---|---:|---:|---:|
+| Transporter für einen Tag | 140,00 € | 140,00 € | 0,00 € |
+| Kaution | 1.850,00 € | 925,00 € | 925,00 € |
+| Erste Monatsmiete | 1.850,00 € | 0,00 € | 1.850,00 € |
+| Kartons und Klebeband | 64,50 € | 64,50 € | 0,00 € |
+| Neue Schlüssel | 38,00 € | 0,00 € | 38,00 € |
+| **Summe** | **3.942,50 €** | **1.129,50 €** | **2.813,00 €** |
+
+## Wer macht was
+
+| Wochen vorher | Aufgabe | Wer |
+|---|---|---|
+| 4 | Transporter mieten | Mia |
+| 3 | Stromanbieter Bescheid geben | Leo |
+| 2 | Bücher einpacken | Beide |
+| 1 | Alte Schlüssel abgeben | Mia |</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="excel">Excel-Datei speichern</button><button class="btn line" type="button" data-do="sheets">Für Tabellen kopieren</button><button class="btn line" type="button" data-do="csv">CSV</button></div>
+        
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><div class="gr" hidden><div class="gr-bar"><b></b><span></span></div><div class="gr-view" tabindex="0" role="region" aria-label="Das Blatt, wie es gespeichert wird"></div><div class="gr-tabs" role="group" aria-label="Blätter"></div></div><pre class="mk-raw" aria-hidden="true"># Umzug in die neue Wohnung
+
+Das kostet der Umzug, und das ist schon bezahlt.
+
+| Was | Preis | Bezahlt | Noch offen |
+|---|---:|---:|---:|
+| Transporter für einen Tag | 140,00 € | 140,00 € | 0,00 € |
+| Kaution | 1.850,00 € | 925,00 € | 925,00 € |
+| Erste Monatsmiete | 1.850,00 € | 0,00 € | 1.850,00 € |
+| Kartons und Klebeband | 64,50 € | 64,50 € | 0,00 € |
+| Neue Schlüssel | 38,00 € | 0,00 € | 38,00 € |
+| **Summe** | **3.942,50 €** | **1.129,50 €** | **2.813,00 €** |
+
+## Wer macht was
+
+| Wochen vorher | Aufgabe | Wer |
+|---|---|---|
+| 4 | Transporter mieten | Mia |
+| 3 | Stromanbieter Bescheid geben | Leo |
+| 2 | Bücher einpacken | Beide |
+| 1 | Alte Schlüssel abgeben | Mia |</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Seite davor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 von 1</span><button type="button" data-turn="1" aria-label="Nächste Seite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Zahlen, <span class="shine">keine Wörter.</span></h2>
+    <p class="below">Ein kopiertes „1.250,50 €“ ist für eine Tabelle oft nur Text. Hier wird es zu 1250,5 und sieht trotzdem noch aus wie Geld.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>|</b> Artikel <b>|</b> Preis <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Zelt <b>|</b> 210 € <b>|</b>
+<b>|</b> Lampe <b>|</b> 35 € <b>|</b>
+<b>|</b> Summe <b>|</b> 245 € <b>|</b></pre><div class="got"></div><h3>Summen</h3><p>Die letzte Zeile ist eine echte Summe. Ändere einen Preis, und sie rechnet neu.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Tarif <b>|</b> Preis <b>|</b> Rabatt <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Basis <b>|</b> 1.250,50 € <b>|</b> 15 % <b>|</b>
+<b>|</b> Plus <b>|</b> 2.400,00 € <b>|</b> 7,5 % <b>|</b></pre><div class="got"></div><h3>Geld und Prozent</h3><p>Sie behalten ihr Aussehen, auch wenn das Komma da steht, wo andere den Punkt setzen.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Name <b>|</b> PLZ <b>|</b> Telefon <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Ana <b>|</b> 01067 <b>|</b> 0351 555 142 <b>|</b>
+<b>|</b> Ben <b>|</b> 04109 <b>|</b> 0341 555 177 <b>|</b></pre><div class="got"></div><h3>Postleitzahlen, Telefonnummern</h3><p>Sie bleiben, wie sie sind. Vorne geht keine Null verloren.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Kosten<b>**</b>
+<b>|</b> Was <b>|</b> € <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Tinte <b>|</b> 12 <b>|</b>
+
+<b>**</b>Stunden<b>**</b>
+<b>|</b> Tag <b>|</b> h <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Mo <b>|</b> 6 <b>|</b></pre><div class="got"></div><h3>Viele Tabellen</h3><p>Jede bekommt ihr eigenes Blatt, mit ihrem Namen darauf.</p></div>
+      <div class="pin bit" data-bit><pre>Jeden Monat:
+<b>
+- </b>Miete: 1.850 €
+<b>- </b>Strom: 92 €
+<b>- </b>Internet: 45 €</pre><div class="got"></div><h3>Listen</h3><p>Keine Tabelle in der Antwort? Aus solchen Zeilen wird eine.</p></div>
+      <div class="pin bit" data-bit><pre>Tag,Besuche,Verkäufe
+2027-01-04,120,3
+2027-01-05,164,5</pre><div class="got"></div><h3>CSV</h3><p>Text mit Kommas geht auch. Und eine Tabelle, die du von einer Webseite kopierst.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#12302b">
+  <div class="edge" style="--cf:#12302b;--cb:#494c5c;--cl:#596e6b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Welcher Weg <span class="shine">ist der beste?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Diese Seite</h3><p><b>Für eine Tabelle, die du schon hast.</b></p><p>Jede Tabelle der Antwort kommt mit, und nichts wird neu getippt. Ohne Anmeldung.</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>RAMen für Chrome</h3><p><b>Wenn du das jeden Tag machst.</b></p><p>Der Excel-Knopf sitzt direkt unter jeder Tabelle in ChatGPT, Claude und Gemini.</p></div>
+      <div class="way-r"><h3>Die KI um eine Datei bitten</h3><p><b>Für eine neue Arbeitsmappe mit vielen Formeln.</b></p><p>Claude und Gemini können dir eine Excel-Datei geben (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>). Bei einer älteren Antwort schreiben sie die Zahlen noch einmal ab, also vergleich ein paar.</p></div>
+      <div class="way-r"><h3>Kopieren und einfügen</h3><p><b>Für eine kleine Tabelle.</b></p><p>Markiere die Tabelle selbst mit der Maus. Der Kopierknopf brächte Striche und Trennzeichen mit.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/de/chatgpt-in-word/"><b>ChatGPT zu Word</b><span>Eine echte Word-Datei mit Tabellen und Formeln.</span></a>
+      <a href="/de/chatgpt-als-pdf-speichern/"><b>ChatGPT als PDF</b><span>Ein sauberes PDF mit echtem Text, Links und Seitenzahlen.</span></a>
+      <a href="/de/gemini-als-pdf-speichern/"><b>Gemini als PDF</b><span>Eine Antwort oder der ganze Chat, ohne die Menüs.</span></a>
+      <a href="/de/gemini-in-word/"><b>Gemini in Word</b><span>Echte Tabellen und keine [cite_start]-Zeichen.</span></a>
+      <a href="/de/claude-als-pdf-speichern/"><b>Claude als PDF</b><span>Eine Antwort oder der ganze Chat, mit allem Code.</span></a>
+      <a href="/de/claude-in-word/"><b>Claude in Word</b><span>Eine Word-Datei, in der du weiterschreiben kannst.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT zu PowerPoint</b><span>Echte Folien in sechs Looks, mit Diagrammen und Notizen.</span></a>
+      <a href="/de/chatgpt-in-google-docs/"><b>ChatGPT in Google Docs</b><span>Mit Aussehen kopiert, auf einmal eingefügt.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT in den Kalender</b><span>Eine Reise oder ein Plan, an den richtigen Tagen.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT zu Anki</b><span>Fragen und Antworten als Karteikarten.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Code von ChatGPT starten</b><span>Seiten und Spiele, die es geschrieben hat, laufen gleich hier.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPT-Text säubern</b><span>Keine Sterne, keine Rauten, nichts Verstecktes. Nur die Wörter.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPT-Export ansehen</b><span>Finde, lies und sichere jeden Chat, den du je hattest.</span></a>
+      <a href="/de/chatgpt-speicher-voll/"><b>Chat-Speicher voll?</b><span>Was die Meldung heißt und wie es weitergeht.</span></a>
+      <a href="/de/chatgpt-download-geht-nicht/"><b>Download geht nicht?</b><span>Hol die Wörter zurück und speichere sie selbst.</span></a>
+      <a href="/de/chatgpt-formeln-in-word/"><b>Formeln in Word</b><span>Klick eine Formel an, füge sie in Word ein.</span></a>
+      <a href="/de/chatgpt-langsam/"><b>Chat zu lang?</b><span>Eine Seite mit allem, was zählt, für einen neuen Chat.</span></a>
+      <a href="/de/claude-limit-erreicht/"><b>Claude-Limit erreicht?</b><span>Wann es wieder geht und wie du sofort weitermachst.</span></a>
+      <a href="/de/chatgpt-limit-erreicht/"><b>ChatGPT-Limit erreicht?</b><span>Nimm einen gesperrten Chat in einen neuen mit.</span></a>
+      <a href="/de/gemini-limit-erreicht/"><b>Gemini-Limit erreicht?</b><span>Was es aufbraucht und wie du jetzt weitermachst.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Nimm dein Gedächtnis mit</b><span>Was ChatGPT über dich weiß, für Claude oder Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Excel ist ein Knopf. <span class="shine">Auf dem Regal sind alle.</span></h2>
+      <p>RAMen Shelf findet alles, was deine KIs dir je gemacht haben, und gibt jedem Ding seinen eigenen Knopf: Tabellen werden Diagramme, Reisen kommen in den Kalender, E-Mails gehen in deinem Mailprogramm auf, Spiele laufen. Es ist kostenlos und braucht kein Konto.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Regal öffnen</a><a class="btn line" href="/features.html" hreflang="en">Alles, was RAMen kann</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Gute Fragen.</h2>
+    <div class="faq">
+      <details><summary>Ist das gratis?</summary><p>Ja. Ohne Anmeldung, ohne Limit und ohne Wasserzeichen.</p></details>
+      <details><summary>Verlässt mein Text meinen Computer?</summary><p>Nein. Was du siehst und was du sicherst, entsteht in deinem Browser. Was du einfügst, geht weder an uns noch an jemand anderen.</p></details>
+      <details><summary>Funktionieren Formeln?</summary><p>Eine Gesamtzeile unter einer Spalte wird zu einer echten Summe, wenn die Zahlen aufgehen. Andere Formeln werden nicht geraten: Du bekommst die Werte, wie die KI sie geschrieben hat.</p></details>
+      <details><summary>Meine Antwort hat drei Tabellen. Bekomme ich alle?</summary><p>Ja. Die Excel-Datei hat für jede ein Blatt. Ihre Namen siehst du unten am Blatt auf dieser Seite. In CSV passt nur eine Tabelle, also nimmt es die, die du gerade ansiehst.</p></details>
+      <details><summary>Wie bekomme ich sie in Google Tabellen?</summary><p>Drück „Für Tabellen kopieren“, klick in deiner Tabelle in eine Zelle und füg ein. Oder lade die Excel-Datei in Google Drive hoch und öffne sie dort.</p></details>
+      <details><summary>Und Datumsangaben?</summary><p>Sie bleiben, wie sie dastehen. Excel macht aus einer Spalte Datumswerte, unter Daten, Text in Spalten.</p></details>
+      <details><summary>Geht es auch mit Claude, Gemini und den anderen?</summary><p>Ja, mit jeder KI, die in Worten antwortet: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Kopier dort die Antwort und füg sie hier ein.</p></details>
+      <details><summary>Geht das am Handy?</summary><p>Ja. Kopiere die Antwort in der App, öffne diese Seite und tippe auf Einfügen. Die Datei landet in deinen Downloads.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:7.79;--foot-word:4.31"><span>KI hat’s gemacht.</span><span>Jetzt nutz es.</span></p>
+    <div class="foot-cols">
+      <div><h2>Produkt</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Alles, was es kann</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen für Chrome</a><a href="/de/">Kostenlose Tools</a><a href="/best-ai-memory/" hreflang="en">KI-Gedächtnisse im Vergleich</a><a href="/teams/" hreflang="en">Für Teams</a><a href="/de/chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="/de/chatgpt-wrapped-prompt/">Wrapped-Prompts</a><a href="/normal/" hreflang="en">Bist du normal?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">Was die Leute eintippen</a><a href="/index.html#plans" hreflang="en">Preise</a></div><div><h2>Loslegen</h2><a href="/claude/" hreflang="en">In Claude</a><a href="/chatgpt/" hreflang="en">In ChatGPT</a><a href="/de/chatgpt-speicher-voll/">Chat-Speicher voll?</a><a href="/how-it-works.html" hreflang="en">So funktioniert es</a><a href="/developers.html" hreflang="en">Für Entwickler</a><a href="/support.html" hreflang="en">Hilfe</a></div><div><h2>Firma</h2><a href="/changelog.html" hreflang="en">Neuigkeiten</a><a href="/affiliates.html" hreflang="en">Partnerprogramm</a><a href="/status.html" hreflang="en">Status</a><a href="/security.html" hreflang="en">Sicherheit</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Rechtliches</h2><a href="/privacy.html" hreflang="en">Datenschutz</a><a href="/terms.html" hreflang="en">Nutzungsbedingungen</a><a href="/refunds.html" hreflang="en">Rückerstattung</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-excel/" hreflang="en" lang="en">English</a><a href="/es/chatgpt-a-excel/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-excel/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-vers-excel/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-excel/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-excel/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-excela/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-excel/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-excel/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/chatgpt-to-excel/" hreflang="ja" lang="ja">日本語</a><span>Der Rest der Website ist auf Englisch.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop baut auf <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> auf (MIT-Lizenz). ChatGPT, Claude und die anderen gezeigten Namen und Logos gehören ihren Inhabern; RAMen ist mit ihnen nicht verbunden und wird nicht von ihnen empfohlen.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

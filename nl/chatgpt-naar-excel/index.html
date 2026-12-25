@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT-tabel naar Excel: een echt bestand, gratis</title>
+<meta name="description" content="Plak een antwoord met een tabel van ChatGPT, Claude of Gemini en bewaar het als echt Excel-bestand, met getallen die optellen. Ook voor Google Spreadsheets en CSV.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT naar Excel">
+<meta property="og:description" content="Plak een antwoord met een tabel van ChatGPT, Claude of Gemini en bewaar het als echt Excel-bestand, met getallen die optellen. Ook voor Google Spreadsheets en CSV.">
+<meta property="og:url" content="https://getramenai.com/nl/chatgpt-naar-excel/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-nl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Een tabel van ChatGPT wordt een spreadsheet met een echte som">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT naar Excel">
+<meta name="twitter:description" content="Plak een antwoord met een tabel van ChatGPT, Claude of Gemini en bewaar het als echt Excel-bestand, met getallen die optellen. Ook voor Google Spreadsheets en CSV.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-nl.jpg">
+<link rel="canonical" href="https://getramenai.com/nl/chatgpt-naar-excel/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Gratis tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT naar Excel","item":"https://getramenai.com/nl/chatgpt-naar-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT naar Excel","url":"https://getramenai.com/nl/chatgpt-naar-excel/","description":"Plak een antwoord met een tabel van ChatGPT, Claude of Gemini en bewaar het als echt Excel-bestand, met getallen die optellen. Ook voor Google Spreadsheets en CSV.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is het gratis?","acceptedAnswer":{"@type":"Answer","text":"Ja. Zonder account, zonder limiet en zonder watermerk."}},{"@type":"Question","name":"Verlaat mijn tekst mijn computer?","acceptedAnswer":{"@type":"Answer","text":"Nee. Wat je ziet en wat je bewaart, wordt in je browser gemaakt. Wat je plakt, gaat niet naar ons en niet naar iemand anders."}},{"@type":"Question","name":"Werken formules?","acceptedAnswer":{"@type":"Answer","text":"Een totaal onder een kolom wordt een echte som als de getallen kloppen. Andere formules worden niet geraden: je krijgt de waarden zoals de AI ze schreef."}},{"@type":"Question","name":"Mijn antwoord heeft drie tabellen. Krijg ik ze allemaal?","acceptedAnswer":{"@type":"Answer","text":"Ja. Het Excel-bestand heeft voor elke tabel een blad. Hun namen zie je onder aan het blad op deze pagina. In een CSV past maar één tabel, dus die neemt de tabel die je bekijkt."}},{"@type":"Question","name":"Hoe krijg ik het in Google Spreadsheets?","acceptedAnswer":{"@type":"Answer","text":"Druk op “Kopiëren voor Spreadsheets”, klik in een cel van je spreadsheet en plak. Of upload het Excel-bestand naar Google Drive en open het daar."}},{"@type":"Question","name":"En datums?","acceptedAnswer":{"@type":"Answer","text":"Die blijven zoals ze er staan. Excel kan van een kolom datums maken onder Gegevens, Tekst naar kolommen."}},{"@type":"Question","name":"Werkt het ook met Claude, Gemini en de andere?","acceptedAnswer":{"@type":"Answer","text":"Ja, met elke AI die in woorden antwoordt: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Kopieer het antwoord daar en plak het hier."}},{"@type":"Question","name":"Kan het op mijn telefoon?","acceptedAnswer":{"@type":"Answer","text":"Ja. Kopieer het antwoord in de app, open deze pagina en tik op Plakken. Het bestand komt in je downloads."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/drawers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/drawers-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} van {1}","Clear":"Leegmaken","Paste":"Plakken","There were no words in it. Copy the answer again, then paste it here.":"Er zaten geen woorden in. Kopieer de tekst nog een keer en plak hem hier.","Your clipboard is empty. Copy an answer first.":"Je klembord is leeg. Kopieer eerst de tekst.","Hold your finger on the box, then tap Paste.":"Houd je vinger op het vak en tik dan op Plakken.","Press {0} to paste.":"Druk op {0} om te plakken.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Dat is geen tekstbestand. Plak de tekst of sleep een .txt- of .md-bestand hierheen.","Answer":"Antwoord","Keep it on your shelf, too":"Bewaar het ook op je plank","Open your shelf":"Open je plank","It is on your shelf, in this browser.":"Het staat op je plank, in deze browser.","This browser did not let us keep it. A private window often does not.":"Deze browser liet het ons niet bewaren. In een privévenster gebeurt dat vaak.","Paste an answer first.":"Plak eerst iets.","Saved {0}.":"{0} bewaard.","That did not work. Please try once more, or write to support@getramenai.com.":"Dat is niet gelukt. Probeer het nog een keer of schrijf naar support@getramenai.com.","What":"Wat","How much":"Hoeveel","What it says":"Wat er staat","Table {0}":"Tabel {0}","Table":"Tabel","I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.":"Ik heb er geen tabel in gevonden. Plak een antwoord met een tabel, of een lijst zoals “Huur: € 850”.","Copied “{0}”. Click a cell in Google Sheets and paste.":"“{0}” is gekopieerd. Klik in Google Sheets op een cel en plak.","Copied. Click a cell in Google Sheets and paste.":"Gekopieerd. Klik in Google Sheets op een cel en plak.","Your browser did not allow it. Use the Excel file instead.":"Je browser stond het niet toe. Gebruik het Excel-bestand."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-excel/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-excel/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-excel/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-excel/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-vers-excel/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-excel/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-excel/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-excela/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-excel/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-excel/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-excel/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-excel/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Naar de inhoud</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen, startpagina"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Hoofdmenu">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Geheugen</a>
+      <a href="/features.html#endless" hreflang="en">Lange chats</a>
+      <a href="/bowl.html" hreflang="en">Jouw week</a>
+      <a href="/chrome.html" hreflang="en">Voor Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Prijzen</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Probeer gratis</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen, startpagina" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Alle pagina’s"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Geheugen</a><a href="/features.html#endless" hreflang="en">Lange chats</a><a href="/bowl.html" hreflang="en">Jouw week</a><a href="/chrome.html" hreflang="en">Voor Chrome</a><a href="/index.html#plans" hreflang="en">Prijzen</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Alles wat het doet</a><a href="/how-it-works.html" hreflang="en">Zo werkt het</a><a href="/support.html" hreflang="en">Hulp</a><a href="/changelog.html" hreflang="en">Wat is er nieuw</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Probeer gratis</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#2a4d46;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/drawers" data-dive="0.1" data-eye=".75,.4" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/drawers-m.jpg"><img src="/assets/v6/drawers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="grid" data-shelf="/shelf/" data-pager="off" style="--veil:72%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">naar Excel</span></h1>
+        <p>Plak een antwoord met een tabel en bewaar het als echt Excel-bestand. Getallen zijn getallen, en het totaal telt zichzelf op.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Dit is een voorbeeld. Plak je eigen antwoord." data-mine="Jouw antwoord. Je kunt het nog veranderen.">Dit is een voorbeeld. Plak je eigen antwoord.</label><button class="mk-b" type="button" data-do="paste">Plakken</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Plak een antwoord van ChatGPT, Claude, Gemini of een andere AI"># De verhuizing naar het nieuwe huis
+
+Dit kost de verhuizing, en dit is al betaald.
+
+| Wat | Prijs | Betaald | Nog te betalen |
+|---|---:|---:|---:|
+| Busje voor een dag | € 140,00 | € 140,00 | € 0,00 |
+| Borg | € 1.850,00 | € 925,00 | € 925,00 |
+| Eerste maand huur | € 1.850,00 | € 0,00 | € 1.850,00 |
+| Dozen en tape | € 64,50 | € 64,50 | € 0,00 |
+| Nieuwe sleutels | € 38,00 | € 0,00 | € 38,00 |
+| **Totaal** | **€ 3.942,50** | **€ 1.129,50** | **€ 2.813,00** |
+
+## Wie doet wat
+
+| Weken vooraf | Taak | Wie |
+|---|---|---|
+| 4 | Het busje huren | Mia |
+| 3 | De energieleverancier bellen | Leo |
+| 2 | De boeken inpakken | Allebei |
+| 1 | De oude sleutels inleveren | Mia |</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="excel">Excel-bestand bewaren</button><button class="btn line" type="button" data-do="sheets">Kopiëren voor Spreadsheets</button><button class="btn line" type="button" data-do="csv">CSV</button></div>
+        
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><div class="gr" hidden><div class="gr-bar"><b></b><span></span></div><div class="gr-view" tabindex="0" role="region" aria-label="Het blad zoals het wordt bewaard"></div><div class="gr-tabs" role="group" aria-label="Bladen"></div></div><pre class="mk-raw" aria-hidden="true"># De verhuizing naar het nieuwe huis
+
+Dit kost de verhuizing, en dit is al betaald.
+
+| Wat | Prijs | Betaald | Nog te betalen |
+|---|---:|---:|---:|
+| Busje voor een dag | € 140,00 | € 140,00 | € 0,00 |
+| Borg | € 1.850,00 | € 925,00 | € 925,00 |
+| Eerste maand huur | € 1.850,00 | € 0,00 | € 1.850,00 |
+| Dozen en tape | € 64,50 | € 64,50 | € 0,00 |
+| Nieuwe sleutels | € 38,00 | € 0,00 | € 38,00 |
+| **Totaal** | **€ 3.942,50** | **€ 1.129,50** | **€ 2.813,00** |
+
+## Wie doet wat
+
+| Weken vooraf | Taak | Wie |
+|---|---|---|
+| 4 | Het busje huren | Mia |
+| 3 | De energieleverancier bellen | Leo |
+| 2 | De boeken inpakken | Allebei |
+| 1 | De oude sleutels inleveren | Mia |</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Vorige pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 van 1</span><button type="button" data-turn="1" aria-label="Volgende pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Getallen, <span class="shine">geen woorden.</span></h2>
+    <p class="below">Een gekopieerde “€ 1.250,50” is voor een spreadsheet vaak gewoon tekst. Hier wordt het 1250,5 en ziet het er nog steeds uit als geld.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>|</b> Artikel <b>|</b> Prijs <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Tent <b>|</b> € 210 <b>|</b>
+<b>|</b> Lamp <b>|</b> € 35 <b>|</b>
+<b>|</b> Totaal <b>|</b> € 245 <b>|</b></pre><div class="got"></div><h3>Totalen</h3><p>De laatste regel is een echte som. Verander een prijs en hij telt opnieuw.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Pakket <b>|</b> Prijs <b>|</b> Korting <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Basis <b>|</b> € 1.250,50 <b>|</b> 15% <b>|</b>
+<b>|</b> Plus <b>|</b> € 2.400,00 <b>|</b> 7,5% <b>|</b></pre><div class="got"></div><h3>Geld en procenten</h3><p>Ze houden hun uiterlijk, ook als de komma staat waar anderen de punt zetten.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Naam <b>|</b> Klantnr. <b>|</b> Telefoon <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Ana <b>|</b> 02139 <b>|</b> 020 555 0142 <b>|</b>
+<b>|</b> Ben <b>|</b> 07030 <b>|</b> 010 555 0177 <b>|</b></pre><div class="got"></div><h3>Klantnummers, telefoonnummers</h3><p>Ze blijven zoals ze zijn. Vooraan gaat geen nul verloren.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Kosten<b>**</b>
+<b>|</b> Wat <b>|</b> € <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Inkt <b>|</b> 12 <b>|</b>
+
+<b>**</b>Uren<b>**</b>
+<b>|</b> Dag <b>|</b> u <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Ma <b>|</b> 6 <b>|</b></pre><div class="got"></div><h3>Veel tabellen</h3><p>Elke tabel krijgt een eigen blad, met de naam erop.</p></div>
+      <div class="pin bit" data-bit><pre>Elke maand:
+<b>
+- </b>Huur: € 1.850
+<b>- </b>Stroom: € 92
+<b>- </b>Internet: € 45</pre><div class="got"></div><h3>Lijsten</h3><p>Geen tabel in het antwoord? Van regels zoals deze wordt er een gemaakt.</p></div>
+      <div class="pin bit" data-bit><pre>dag,bezoeken,verkopen
+2027-01-04,120,3
+2027-01-05,164,5</pre><div class="got"></div><h3>CSV</h3><p>Tekst met komma’s werkt ook. En een tabel die je van een website kopieert.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#12302b">
+  <div class="edge" style="--cf:#12302b;--cb:#494c5c;--cl:#596e6b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Wat is <span class="shine">de beste manier?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Deze pagina</h3><p><b>Voor een tabel die je al hebt.</b></p><p>Elke tabel uit het antwoord gaat mee, en niets wordt overgetypt. Zonder account.</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>RAMen voor Chrome</h3><p><b>Als je dit elke dag doet.</b></p><p>De Excel-knop zit direct onder elke tabel in ChatGPT, Claude en Gemini.</p></div>
+      <div class="way-r"><h3>De AI om een bestand vragen</h3><p><b>Voor een nieuwe werkmap met veel formules.</b></p><p>Claude en Gemini kunnen je een Excel-bestand geven (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>). Bij een ouder antwoord schrijven ze de getallen opnieuw op, dus vergelijk er een paar.</p></div>
+      <div class="way-r"><h3>Kopiëren en plakken</h3><p><b>Voor één kleine tabel.</b></p><p>Selecteer de tabel zelf met je muis. De kopieerknop zou streepjes en strepen meenemen.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/nl/chatgpt-naar-word/"><b>ChatGPT naar Word</b><span>Een echt Word-bestand, met tabellen en formules.</span></a>
+      <a href="/nl/chatgpt-naar-pdf/"><b>ChatGPT naar PDF</b><span>Een nette PDF met echte tekst, links en paginanummers.</span></a>
+      <a href="/nl/gemini-naar-pdf/"><b>Gemini naar PDF</b><span>Eén antwoord of de hele chat, zonder de menu’s.</span></a>
+      <a href="/nl/gemini-naar-word/"><b>Gemini naar Word</b><span>Echte tabellen, en geen [cite_start].</span></a>
+      <a href="/nl/claude-naar-pdf/"><b>Claude naar PDF</b><span>Eén antwoord of de hele chat, met code en al.</span></a>
+      <a href="/nl/claude-naar-word/"><b>Claude naar Word</b><span>Een Word-bestand waarin je verder kunt schrijven.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT naar PowerPoint</b><span>Echte dia’s in zes stijlen, met grafieken en notities.</span></a>
+      <a href="/nl/chatgpt-naar-google-docs/"><b>ChatGPT naar Google Docs</b><span>Met opmaak gekopieerd, in één keer geplakt.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT naar je agenda</b><span>Een reis of een plan, op de juiste dagen.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT naar Anki</b><span>Vragen en antwoorden als kaartjes.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Code van ChatGPT uitvoeren</b><span>Pagina’s en spelletjes die hij schreef, draaien hier meteen.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPT-tekst opschonen</b><span>Geen sterretjes, geen hekjes, niets verborgens. Alleen de woorden.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>Je ChatGPT-export bekijken</b><span>Vind, lees en bewaar elke chat die je ooit had.</span></a>
+      <a href="/nl/chatgpt-geheugen-vol/"><b>Chatgeheugen vol?</b><span>Wat de melding betekent, en hoe je verdergaat.</span></a>
+      <a href="/nl/chatgpt-bestand-downloaden-lukt-niet/"><b>Lukt downloaden niet?</b><span>Haal de tekst terug en bewaar hem zelf.</span></a>
+      <a href="/nl/chatgpt-formules-in-word/"><b>Formules naar Word</b><span>Klik op een formule, plak hem in Word.</span></a>
+      <a href="/nl/chatgpt-traag/"><b>Chat te lang?</b><span>Eén pagina met alles wat telt, voor een nieuwe chat.</span></a>
+      <a href="/nl/claude-limiet-bereikt/"><b>Claude-limiet bereikt?</b><span>Wanneer het weer kan, en hoe je nu meteen verdergaat.</span></a>
+      <a href="/nl/chatgpt-limiet-bereikt/"><b>ChatGPT-limiet bereikt?</b><span>Neem een geblokkeerde chat mee naar een nieuwe.</span></a>
+      <a href="/nl/gemini-limiet-bereikt/"><b>Gemini-limiet bereikt?</b><span>Wat het opmaakt, en hoe je nu verdergaat.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Neem je geheugen mee</b><span>Wat ChatGPT over jou weet, voor Claude of Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Excel is één knop. <span class="shine">Op de plank staan ze allemaal.</span></h2>
+      <p>RAMen Shelf vindt alles wat je AI’s ooit voor je maakten en geeft elk ding een eigen knop: tabellen worden grafieken, reizen gaan in je agenda, e-mails openen in je mail, games werken. Het is gratis en je hebt geen account nodig.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Open de plank</a><a class="btn line" href="/features.html" hreflang="en">Alles wat RAMen doet</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Goede vragen.</h2>
+    <div class="faq">
+      <details><summary>Is het gratis?</summary><p>Ja. Zonder account, zonder limiet en zonder watermerk.</p></details>
+      <details><summary>Verlaat mijn tekst mijn computer?</summary><p>Nee. Wat je ziet en wat je bewaart, wordt in je browser gemaakt. Wat je plakt, gaat niet naar ons en niet naar iemand anders.</p></details>
+      <details><summary>Werken formules?</summary><p>Een totaal onder een kolom wordt een echte som als de getallen kloppen. Andere formules worden niet geraden: je krijgt de waarden zoals de AI ze schreef.</p></details>
+      <details><summary>Mijn antwoord heeft drie tabellen. Krijg ik ze allemaal?</summary><p>Ja. Het Excel-bestand heeft voor elke tabel een blad. Hun namen zie je onder aan het blad op deze pagina. In een CSV past maar één tabel, dus die neemt de tabel die je bekijkt.</p></details>
+      <details><summary>Hoe krijg ik het in Google Spreadsheets?</summary><p>Druk op “Kopiëren voor Spreadsheets”, klik in een cel van je spreadsheet en plak. Of upload het Excel-bestand naar Google Drive en open het daar.</p></details>
+      <details><summary>En datums?</summary><p>Die blijven zoals ze er staan. Excel kan van een kolom datums maken onder Gegevens, Tekst naar kolommen.</p></details>
+      <details><summary>Werkt het ook met Claude, Gemini en de andere?</summary><p>Ja, met elke AI die in woorden antwoordt: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Kopieer het antwoord daar en plak het hier.</p></details>
+      <details><summary>Kan het op mijn telefoon?</summary><p>Ja. Kopieer het antwoord in de app, open deze pagina en tik op Plakken. Het bestand komt in je downloads.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:10.85;--foot-word:4.28"><span>Je AI heeft het gemaakt.</span><span>Gebruik het nu.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Alles wat het doet</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen voor Chrome</a><a href="/nl/">Gratis tools</a><a href="/best-ai-memory/" hreflang="en">Vergelijk AI-geheugens</a><a href="/teams/" hreflang="en">Voor teams</a><a href="/chatgpt-wrapped/" hreflang="en">ChatGPT Wrapped 2026</a><a href="/nl/chatgpt-wrapped-prompt/">Wrapped-prompts</a><a href="/normal/" hreflang="en">Ben jij normaal?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">Wat mensen typen</a><a href="/index.html#plans" hreflang="en">Prijzen</a></div><div><h2>Aan de slag</h2><a href="/claude/" hreflang="en">In Claude</a><a href="/chatgpt/" hreflang="en">In ChatGPT</a><a href="/nl/chatgpt-geheugen-vol/">Chatgeheugen vol?</a><a href="/how-it-works.html" hreflang="en">Zo werkt het</a><a href="/developers.html" hreflang="en">Ontwikkelaars</a><a href="/support.html" hreflang="en">Hulp</a></div><div><h2>Bedrijf</h2><a href="/changelog.html" hreflang="en">Wat is er nieuw</a><a href="/affiliates.html" hreflang="en">Affiliates</a><a href="/status.html" hreflang="en">Status</a><a href="/security.html" hreflang="en">Beveiliging</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Juridisch</h2><a href="/privacy.html" hreflang="en">Privacy</a><a href="/terms.html" hreflang="en">Voorwaarden</a><a href="/refunds.html" hreflang="en">Terugbetaling</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-excel/" hreflang="en" lang="en">English</a><a href="/de/chatgpt-in-excel/" hreflang="de" lang="de">Deutsch</a><a href="/es/chatgpt-a-excel/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-excel/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-vers-excel/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-excel/" hreflang="it" lang="it">Italiano</a><a href="/pl/chatgpt-do-excela/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-excel/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-excel/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/chatgpt-to-excel/" hreflang="ja" lang="ja">日本語</a><span>De rest van de site is in het Engels.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is gebouwd op <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT-licentie). ChatGPT, Claude en de andere getoonde namen en logo’s zijn van hun eigenaars; RAMen is niet met hen verbonden en wordt niet door hen ondersteund.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

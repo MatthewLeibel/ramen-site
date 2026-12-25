@@ -212,14 +212,14 @@ export function dotsIn(text, lang = "en") {
 }
 /** A number as it is written: { v, dec, group, pre, post, times }, or null for words, dates, codes and phone numbers */
 export function written(c) {
-  const s = one(c).replace(/^\((.+)\)$/, "-$1"), m = WRITTEN.exec(s);
+  const as = one(c).replace(/^\((.+)\)$/, "-$1"), s = as.replace(/^([~≈<>±]?\s*[-+−]?)\s*%\s*(\d[\d.,]*|[.,]\d+)$/, "$1$2%"), m = WRITTEN.exec(s);          // %15 is how Turkish writes 15%
   if (!m || (/^\+/.test(m[2]) && /\s\d/.test(m[5]) && !m[7])) return null;          // +1 555 123 456
   let d = m[5].trim(); const way = WAYS.find(([re]) => re.test(d)), tail = m[7] || "", cash = new RegExp(`^(?:${CASH})$`, "i");
   if (!way) return null;
   // with a currency three figures after the one dot are thousands: 1.250 €
   d = /^[1-9]\d{0,2}\.\d{3}$/.test(d) && (dots || m[3] || cash.test(tail)) ? d.replace(".", "") : dots && /^[1-9]\d{0,2},\d{3}$/.test(d) ? d.replace(",", ".") : way[1](d);
   const times = TIMES[/^(?:k|bn)$/i.test(tail) ? tail.toLowerCase() : tail] || 1, n = parseFloat(d) * times;
-  return isFinite(n) ? { v: m[2] === "-" || m[2] === "−" || m[4] ? -n : n, dec: (d.split(".")[1] || "").length, group: /\d[,.\s'’]\d{3}(?!\d)/.test(m[5]) && !/^0?[.,]/.test(m[5]) && parseFloat(d) >= 1000, about: m[1], pre: m[3], post: (/\s$/.test(m[5]) && tail ? " " : "") + tail, times } : null;
+  return isFinite(n) ? { v: m[2] === "-" || m[2] === "−" || m[4] ? -n : n, dec: (d.split(".")[1] || "").length, group: /\d[,.\s'’]\d{3}(?!\d)/.test(m[5]) && !/^0?[.,]/.test(m[5]) && parseFloat(d) >= 1000, about: m[1], pre: m[3], post: (/\s$/.test(m[5]) && tail ? " " : "") + tail, times, front: s !== as, gap: !!m[3] && /^\s/.test(s.slice(s.indexOf(m[3]) + m[3].length)) } : null;
 }
 /** "$1,250.50" -> 1250.5, "45%" -> 45, "1.250,50 €" -> 1250.5; null for words */
 export const valueOf = (c) => { const n = written(c); return n ? n.v : null; };
@@ -279,13 +279,13 @@ export function xlsxOf(title, head, rows, more = []) {
   // a number keeps the look it was written with ($6,400, 3.7 kW, ~$1.2M, 45%) and is still a number to count with
   const looks = [], look = (n, cents) => {
     const q = (s) => (s ? `"${s.replace(/["\\]/g, "")}"` : ""), dec = Math.max(n.dec, cents && n.times === 1 ? 2 : 0), pct = /^\s*%$/.test(n.post), cash = n.pre || new RegExp(`^\\s?(?:${CASH})$`, "i").test(n.post);
-    const code = `${q(n.about + (n.pre && /[a-z]$/i.test(n.pre) ? `${n.pre} ` : n.pre))}${n.group || cash ? "#,##0" : "0"}${dec ? `.${"0".repeat(Math.min(dec, 8))}` : ""}${{ 1e3: ",", 1e6: ",,", 1e9: ",,," }[n.times] || ""}${pct ? "%" : q(n.post)}`;
-    if (code === "0") return 0;          // a plain number
+    const code = `${n.front ? "%" : ""}${q(n.about + (n.pre && (n.gap || /[a-z]$/i.test(n.pre)) ? `${n.pre} ` : n.pre))}${n.group || cash ? "#,##0" : "0"}${dec ? `.${"0".repeat(Math.min(dec, 8))}` : ""}${{ 1e3: ",", 1e6: ",,", 1e9: ",,," }[n.times] || ""}${pct ? (n.front ? "" : "%") : q(n.post)}`;
+    if (code === "0" && Math.abs(n.v) < 1e11) return 0;          // a plain number; a longer one would show as 1.2E+11
     if (!looks.includes(code)) looks.push(code);
     return looks.indexOf(code) + 3;
   };
-  const CODES = /\b(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version)\b/i;
-  const kinds = (t) => t.head.map((h, k) => { const c = t.rows.map((r) => written(r[k])).filter(Boolean); return { codes: CODES.test(one(h)), right: !CODES.test(one(h)) && c.length > t.rows.length / 2, cents: c.some((n) => n.dec === 2 && (n.pre || /[^\s\w%]/.test(n.post))) }; });
+  const CODES = /(?:^|[^\p{L}])(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version|tel[eé]f[oó]n[oe]?|t[ée]l[ée]phone|telefoon|telepon|handy|handynummer|m[oó]vil|celular|cellulare|kom[oó]rka|cep|postleitzahl|kod|kody|kodu|kode|c[oó]digo|codice|kontonummer)(?![\p{L}])|電話|郵便番号|口座番号/iu;
+  const kinds = (t) => t.head.map((h, k) => { const c = t.rows.map((r) => written(r[k])).filter(Boolean); const codes = CODES.test(one(h)) || (/^(?:CAP|CP|C\.\s?P\.?)$/.test(one(h)) && t.rows.every((r) => /^\d{5}$/.test(one(r[k])))); return { codes, right: !codes && c.length > t.rows.length / 2, cents: c.some((n) => n.dec === 2 && (n.pre || /[^\s\w%]/.test(n.post))) }; });
   const cell = (c, r, k, h, kind, sums) => { const n = h || kind.codes ? null : written(c), ref = `${col(k)}${r}`; if (n && !/[<>±]/.test(n.about)) { const s = look(n, kind.cents && (n.pre || /[^\s\w%]/.test(n.post))); return `<c r="${ref}"${s ? ` s="${s}"` : ""}>${sums ? `<f>SUM(${col(k)}2:${col(k)}${r - 1})</f>` : ""}<v>${/%$/.test(n.post) ? Number((n.v / 100).toPrecision(15)) : n.v}</v></c>`; } return `<c r="${ref}" t="inlineStr"${h ? ` s="${kind.right ? 2 : 1}"` : ""}><is><t xml:space="preserve">${xml(c ?? "")}</t></is></c>`; };
   const adds = (t, k) => addsUp(t.rows, k);
   const page = (t) => { const g = [t.head, ...t.rows], what = kinds(t), wide = t.head.map((_, k) => Math.min(60, Math.max(9, ...g.map((r) => String(r[k] ?? "").length + 2)))); return `${X}<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wide.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${g.map((r, i) => `<row r="${i + 1}">${t.head.map((_, k) => cell(r[k], i + 1, k, i === 0, what[k], i === g.length - 1 && adds(t, k))).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(t.head.length - 1)}${g.length}"/><pageSetup orientation="${wide.reduce((a, b) => a + b, 0) > 95 ? "landscape" : "portrait"}" fitToHeight="0"/></worksheet>`; };

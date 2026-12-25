@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPTをGoogle ドキュメントへ、表も書式もそのまま</title>
+<meta name="description" content="ChatGPT、ClaudeなどAIの回答を貼り付け、見た目ごとコピーして Google ドキュメントへ。見出し、表、リスト、リンクがそのまま入ります。無料、登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPTをGoogle Docsへ">
+<meta property="og:description" content="ChatGPT、ClaudeなどAIの回答を貼り付け、見た目ごとコピーして Google ドキュメントへ。見出し、表、リスト、リンクがそのまま入ります。無料、登録不要。">
+<meta property="og:url" content="https://getramenai.com/ja/chatgpt-to-google-docs/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-google-docs-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatGPTの回答が、Google ドキュメント用のきれいなページになる">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPTをGoogle Docsへ">
+<meta name="twitter:description" content="ChatGPT、ClaudeなどAIの回答を貼り付け、見た目ごとコピーして Google ドキュメントへ。見出し、表、リスト、リンクがそのまま入ります。無料、登録不要。">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-google-docs-ja.jpg">
+<link rel="canonical" href="https://getramenai.com/ja/chatgpt-to-google-docs/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPTをGoogle Docsへ","item":"https://getramenai.com/ja/chatgpt-to-google-docs/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPTをGoogle Docsへ","url":"https://getramenai.com/ja/chatgpt-to-google-docs/","description":"ChatGPT、ClaudeなどAIの回答を貼り付け、見た目ごとコピーして Google ドキュメントへ。見出し、表、リスト、リンクがそのまま入ります。無料、登録不要。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。登録なし、回数制限なし、透かしなしです。"}},{"@type":"Question","name":"文章はパソコンの外に出ますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。"}},{"@type":"Question","name":"Google ドキュメントに * や # が出るのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"ChatGPTのコピーボタンは、書くときの記号ごとコピーします。太字は * が2つ、見出しは # です。「マークダウンから貼り付け」を使わないかぎり、Google ドキュメントはそのまま表示します。このページは、先に本物の見出しや太字に直します。"}},{"@type":"Question","name":"Google アカウントをつなぐ必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。このページはクリップボードに入れるだけです。貼り付けるのはあなたです。"}},{"@type":"Question","name":"表の幅が広すぎる、または狭すぎるときは？","acceptedAnswer":{"@type":"Answer","text":"Google ドキュメントで列の間の線を引っぱってください。ほかの表と同じです。"}},{"@type":"Question","name":"ClaudeやGeminiなどでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。言葉で答えるAIならどれでも使えます。ChatGPT、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity。そこで答えをコピーして、ここに貼り付けてください。"}},{"@type":"Question","name":"スマホでもできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。アプリで回答をコピーし、このページを開いて「貼り付け」、次に「Google ドキュメント用にコピー」をタップして、ドキュメントのアプリに貼り付けます。"}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/cranes.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/cranes-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} / {1}","Clear":"クリア","Paste":"貼り付け","There were no words in it. Copy the answer again, then paste it here.":"文字が入っていませんでした。もう一度コピーして、ここに貼り付けてください。","Your clipboard is empty. Copy an answer first.":"クリップボードが空です。先に文章をコピーしてください。","Hold your finger on the box, then tap Paste.":"枠を長押しして、「ペースト」をタップしてください。","Press {0} to paste.":"{0}を押すと貼り付けられます。","That is not a text file. Paste the answer, or drop a .txt or .md file.":"テキストファイルではありません。文章を貼り付けるか、.txtか.mdのファイルを置いてください。","Answer":"回答","Keep it on your shelf, too":"棚にも置いておく","Open your shelf":"棚を開く","It is on your shelf, in this browser.":"このブラウザーの棚に入れました。","This browser did not let us keep it. A private window often does not.":"このブラウザーでは保存できませんでした。プライベートウィンドウではよくあることです。","Paste an answer first.":"先に何か貼り付けてください。","Saved {0}.":"{0}を保存しました。","That did not work. Please try once more, or write to support@getramenai.com.":"うまくいきませんでした。もう一度試すか、support@getramenai.com までご連絡ください。","Copied. Click into your Word document and press {0}.":"コピーしました。Wordの文書をクリックして{0}を押してください。","Your browser did not allow it. Use the Word file instead.":"ブラウザが許可しませんでした。代わりにWordファイルを使ってください。","Copied":"コピーしました","Copy this formula for Word":"この数式をWord用にコピー","Your questions":"あなたの質問","You said:":"あなたの発言:","{0} said:":"{0} の発言:","You":"あなた","A whole chat with {0}: {1} answers.":"{0} とのチャット全体：回答 {1} 件。","Page {0} of {1} of the file":"ファイルの{1}ページ中{0}ページ目","Choose “Save as PDF” in the window that opened.":"開いた画面で「PDFに保存」を選んでください。","Copied. Paste it into Google Docs, Word, an email or your notes.":"コピーしました。Googleドキュメント、Word、メール、メモに貼り付けてください。"}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-google-docs/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-google-docs/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-google-docs/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-google-docs/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-vers-google-docs/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-google-docs/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-google-docs/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-google-docs/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-google-docs/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-google-docs/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-google-docs/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-google-docs/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">メモリ</a>
+      <a href="/features.html#endless" hreflang="en">長いチャット</a>
+      <a href="/bowl.html" hreflang="en">あなたの1週間</a>
+      <a href="/chrome.html" hreflang="en">Chrome 用</a>
+      <a href="/index.html#plans" hreflang="en">料金</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+      <button class="menu-b" type="button" aria-label="メニュー" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="メニュー">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="すべてのページ"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">メモリ</a><a href="/features.html#endless" hreflang="en">長いチャット</a><a href="/bowl.html" hreflang="en">あなたの1週間</a><a href="/chrome.html" hreflang="en">Chrome 用</a><a href="/index.html#plans" hreflang="en">料金</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">できることの一覧</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/support.html" hreflang="en">サポート</a><a href="/changelog.html" hreflang="en">新着情報</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#0f1c3e;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/cranes" data-dive="0.2" data-eye=".74,.42" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/cranes-m.jpg"><img src="/assets/v6/cranes.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="cranes" aria-hidden="true"><svg viewBox="0 0 150 128" style="--w:118px;--t:36s;--d:-29s;--y:-26svh;top:52svh"><g stroke="#0b0d18" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f2ddba"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f2ddba"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f2ddba"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#fff1d8"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#fff1d8"/></g></svg><svg viewBox="0 0 150 128" style="--w:84px;--t:45s;--d:-39s;--y:-14svh;top:27svh"><g stroke="#0b0d18" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f4b9c4"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f4b9c4"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f4b9c4"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#ffd7dc"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#ffd7dc"/></g></svg><svg viewBox="0 0 150 128" style="--w:96px;--t:40s;--d:-9s;--y:-30svh;top:84svh"><g stroke="#0b0d18" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f2ddba"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f2ddba"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f2ddba"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#fff1d8"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#fff1d8"/></g></svg><svg viewBox="0 0 150 128" style="--w:132px;--t:38s;--d:-17s;--y:-22svh;top:112svh"><g stroke="#0b0d18" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f2ddba"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f2ddba"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f2ddba"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#fff1d8"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#fff1d8"/></g></svg><svg viewBox="0 0 150 128" style="--w:76px;--t:47s;--d:-30s;--y:-12svh;top:104svh"><g stroke="#0b0d18" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f4b9c4"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f4b9c4"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f4b9c4"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#ffd7dc"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#ffd7dc"/></g></svg><svg viewBox="0 0 150 128" style="--w:104px;--t:42s;--d:-4s;--y:-26svh;top:138svh"><g stroke="#0b0d18" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34 62 76 50 90Z" fill="#f2ddba"/><path d="M96 84 112 42 118 38 143 48 121 52 108 92 88 100Z" fill="#f2ddba"/><path class="wing" d="M58 74 74 4 98 82Z" fill="#f2ddba"/><path d="M50 90 62 74 98 82 108 92 80 104Z" fill="#fff1d8"/><path class="wing low" d="M58 84 30 126 96 90Z" fill="#fff1d8"/></g></svg></div>
+    <div class="dusk moon"></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" data-copied="コピーしました。Google ドキュメントをクリックして貼り付けてください。" style="--veil:20%;--big:100px">
+      <div class="mk-say">
+        <h1 style="--h1:1.000"><span>ChatGPTを</span><span class="shine">Google Docs</span></h1>
+        <p>回答を貼り付けて、見た目ごとコピーし、文書に入れましょう。見出し、表、リスト、リンクも一緒に入ります。</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="これは例です。あなたの答えを貼り付けてください。" data-mine="あなたの答えです。まだ直せます。">これは例です。あなたの答えを貼り付けてください。</label><button class="mk-b" type="button" data-do="paste">貼り付け</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ChatGPT、Claude、Geminiなど、AIの答えを貼り付けてください"># 読書会のご案内
+
+毎月**第1木曜日**の19時に集まります。その月の当番が質問を選びます。
+
+## 次の3冊
+
+| 月 | 本 | 当番 |
+|---|---|---|
+| 1月 | 『ピラネージ』スザンナ・クラーク | ニア |
+| 2月 | 『闇の左手』アーシュラ・K・ル＝グウィン | トム |
+| 3月 | 『ストーナー』ジョン・ウィリアムズ | アナ |
+
+## 決まりは4つ
+
+1. 読み終わっていなくても参加できます。
+2. 最初の30分は、だれも結末を話しません。
+3. 好きになれなかったら、理由を教えてください。
+4. 覚えておきたい一文を持ってきてください。
+
+## 『ピラネージ』の質問
+
+- 彼にとって「館」とは何でしょうか？
+- いつごろ「もうひとり」を疑い始めましたか？
+- あなたなら残りましたか？
+
+&gt; はじめての方へ。最初の50ページを読んで、気軽に来てください。
+
+3冊とも、たいていの図書館にあります。[WorldCat](https://search.worldcat.org)で探せます。</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="copy">Google ドキュメント用にコピー</button><button class="btn line" type="button" data-do="word">Wordファイル</button><button class="btn line" type="button" data-do="pdf">PDF</button></div>
+        <div class="mk-set" role="group" aria-label="ファイル"><button type="button" data-set="letter" aria-pressed="false">レター</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">ページ番号</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="保存されるページの見本" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true"># 読書会のご案内
+
+毎月**第1木曜日**の19時に集まります。その月の当番が質問を選びます。
+
+## 次の3冊
+
+| 月 | 本 | 当番 |
+|---|---|---|
+| 1月 | 『ピラネージ』スザンナ・クラーク | ニア |
+| 2月 | 『闇の左手』アーシュラ・K・ル＝グウィン | トム |
+| 3月 | 『ストーナー』ジョン・ウィリアムズ | アナ |
+
+## 決まりは4つ
+
+1. 読み終わっていなくても参加できます。
+2. 最初の30分は、だれも結末を話しません。
+3. 好きになれなかったら、理由を教えてください。
+4. 覚えておきたい一文を持ってきてください。
+
+## 『ピラネージ』の質問
+
+- 彼にとって「館」とは何でしょうか？
+- いつごろ「もうひとり」を疑い始めましたか？
+- あなたなら残りましたか？
+
+&gt; はじめての方へ。最初の50ページを読んで、気軽に来てください。
+
+3冊とも、たいていの図書館にあります。[WorldCat](https://search.worldcat.org)で探せます。</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="前のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 / 1</span><button type="button" data-turn="1" aria-label="次のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">一度貼れば<span class="shine">そのまま使える</span></h2>
+    <p class="below">クリップボードに入るのは、AIが書くときの記号ではなく、見出しや表そのものです。</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>## </b>次の3冊
+
+集合は<b>**</b>19時<b>**</b>です。</pre><div class="got"></div><h3>見出し</h3><p>本物の見出しなので、文書のアウトラインにも出ます。</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> 月 <b>|</b> 当番 <b>|</b>
+<b>|---|---|</b>
+<b>|</b> 1月 <b>|</b> ニア <b>|</b>
+<b>|</b> 2月 <b>|</b> トム <b>|</b></pre><div class="got"></div><h3>表</h3><p>線が付き、列の幅も広げられます。</p></div>
+      <div class="pin bit" data-bit><pre><b>1. </b>本を選ぶ
+<b>2. </b>当番を決める
+<b>   - </b>代わりの人も</pre><div class="got"></div><h3>リスト</h3><p>番号が付き、小さい項目は字下げされます。</p></div>
+      <div class="pin bit" data-bit><pre>[WorldCat](https://search.worldcat.org)で探す。</pre><div class="got"></div><h3>リンク</h3><p>言葉は短いまま、リンクはその裏に入ります。</p></div>
+      <div class="pin bit" data-bit><pre><b>```js</b>
+let seats = 12;
+seats -= 1;
+<b>```</b></pre><div class="got"></div><h3>コード</h3><p>専用の書体で、空白もそのままです。</p></div>
+      <div class="pin bit" data-bit><pre><b>\(</b>a<b>^</b>2 + b<b>^</b>2 = c<b>^</b>2<b>\)</b></pre><div class="got"></div><h3>数式</h3><p>普通の文字としてコピーされます。あとで直したいときは、Wordファイルを使ってください。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#0c1534">
+  <div class="edge" style="--cf:#0c1534;--cb:#453a63;--cl:#555b71" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">いちばん<span class="shine">いい方法は？</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>このページ</h3><p><b>どのAIの回答にも。</b></p><p>クリック2回、登録不要。回答をどうコピーしたかは関係ありません。</p></div>
+      <div class="way-r"><h3>ドキュメントにエクスポート</h3><p><b>Geminiの回答なら。</b></p><p>Geminiには専用のボタンがあります。回答の下の「共有とエクスポート」から<a href="https://support.google.com/gemini/answer/14184041" rel="noopener">ドキュメントにエクスポート</a>を選びます。</p></div>
+      <div class="way-r"><h3>マークダウンから貼り付け</h3><p><b>Google ドキュメントで毎日使うなら。</b></p><p>「ツール」の「設定」でマークダウンをオンにします。文書を右クリックして<a href="https://support.google.com/docs/answer/12014036" rel="noopener">マークダウンから貼り付け</a>を選びます。</p></div>
+      <div class="way-r"><h3>Wordファイル</h3><p><b>長い回答や、数式のある回答に。</b></p><p>ここでWordファイルとして保存し、Google ドライブにアップロードして、Google ドキュメントで開きます。</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/ja/chatgpt-to-word/"><b>ChatGPTからWordへ</b><span>表も数式も入った本物のWordファイル。</span></a>
+      <a href="/ja/chatgpt-to-pdf/"><b>ChatGPTをPDFに</b><span>本物のテキスト、リンク、ページ番号が入ったきれいなPDF。</span></a>
+      <a href="/ja/gemini-to-pdf/"><b>GeminiをPDFへ</b><span>回答1つでも、チャット全体でも。メニューは入りません。</span></a>
+      <a href="/ja/gemini-to-word/"><b>GeminiをWordへ</b><span>本物の表。[cite_start]の印は残りません。</span></a>
+      <a href="/ja/claude-to-pdf/"><b>ClaudeをPDFへ</b><span>回答1つでも、チャット全体でも。コードもそのまま。</span></a>
+      <a href="/ja/claude-to-word/"><b>ClaudeをWordへ</b><span>続きを書けるWordファイルになります。</span></a>
+      <a href="/ja/chatgpt-to-excel/"><b>ChatGPTからExcelへ</b><span>中の表をすべて、計算できる数字で。</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPTからPowerPointへ</b><span>6つのデザインの本物のスライド。グラフとノート付き。</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPTをカレンダーへ</b><span>旅行も計画も、正しい日付に。</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPTからAnkiへ</b><span>質問と答えを暗記カードに。</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>ChatGPTのコードを実行</b><span>ChatGPTが書いたページやゲームが、ここですぐ動きます。</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPTの文章を整える</b><span>星印も#も、隠れた文字もなし。言葉だけ。</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPTエクスポートを見る</b><span>これまでのチャットを探して、読んで、保存。</span></a>
+      <a href="/ja/chatgpt-memory-full/"><b>チャットのメモリがいっぱい？</b><span>表示の意味と、続け方。</span></a>
+      <a href="/ja/chatgpt-download-not-working/"><b>ダウンロードできない？</b><span>文章を取り戻して、自分で保存。</span></a>
+      <a href="/ja/chatgpt-equations-to-word/"><b>数式をWordへ</b><span>数式をクリックして、Wordに貼り付け。</span></a>
+      <a href="/ja/chatgpt-slow/"><b>チャットが長すぎる？</b><span>大事なことを1ページに。新しいチャットへ。</span></a>
+      <a href="/ja/claude-limit-reached/"><b>Claudeの上限に達した？</b><span>いつ戻るか、今すぐ続ける方法。</span></a>
+      <a href="/ja/chatgpt-limit-reached/"><b>ChatGPTの上限に達した？</b><span>ロックされたチャットを新しいチャットへ。</span></a>
+      <a href="/ja/gemini-limit-reached/"><b>Geminiの上限に達した？</b><span>何が上限を使うのか、今すぐ続ける方法。</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>メモリを引っ越す</b><span>ChatGPTがあなたについて知っていることを、ClaudeやGeminiへ。</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>コピーはボタンの1つ。<span class="shine">棚なら全部。</span></h2>
+      <p>RAMen Shelfは、AIが今まで作ってくれたものを全部見つけて、それぞれにボタンを付けます。表はグラフに、旅行はカレンダーに、メールはメールソフトで開き、ゲームは動きます。無料で、アカウントもいりません。</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">棚を開く</a><a class="btn line" href="/features.html" hreflang="en">RAMenでできること</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">よくある質問</h2>
+    <div class="faq">
+      <details><summary>無料ですか？</summary><p>はい。登録なし、回数制限なし、透かしなしです。</p></details>
+      <details><summary>文章はパソコンの外に出ますか？</summary><p>いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。</p></details>
+      <details><summary>Google ドキュメントに * や # が出るのはなぜですか？</summary><p>ChatGPTのコピーボタンは、書くときの記号ごとコピーします。太字は * が2つ、見出しは # です。「マークダウンから貼り付け」を使わないかぎり、Google ドキュメントはそのまま表示します。このページは、先に本物の見出しや太字に直します。</p></details>
+      <details><summary>Google アカウントをつなぐ必要がありますか？</summary><p>いいえ。このページはクリップボードに入れるだけです。貼り付けるのはあなたです。</p></details>
+      <details><summary>表の幅が広すぎる、または狭すぎるときは？</summary><p>Google ドキュメントで列の間の線を引っぱってください。ほかの表と同じです。</p></details>
+      <details><summary>ClaudeやGeminiなどでも使えますか？</summary><p>はい。言葉で答えるAIならどれでも使えます。ChatGPT、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity。そこで答えをコピーして、ここに貼り付けてください。</p></details>
+      <details><summary>スマホでもできますか？</summary><p>はい。アプリで回答をコピーし、このページを開いて「貼り付け」、次に「Google ドキュメント用にコピー」をタップして、ドキュメントのアプリに貼り付けます。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:8.50;--foot-word:0.92"><span>AI が作りました。</span><span>次は使う番です。</span></p>
+    <div class="foot-cols">
+      <div><h2>製品</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">できることの一覧</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">Chrome 用 RAMen</a><a href="/ja/">無料ツール</a><a href="/best-ai-memory/" hreflang="en">AI メモリの比較</a><a href="/teams/" hreflang="en">チーム向け</a><a href="/chatgpt-wrapped/" hreflang="en">ChatGPT Wrapped 2026</a><a href="/ja/chatgpt-wrapped-prompt/">Wrapped プロンプト</a><a href="/normal/" hreflang="en">あなたは普通？</a><a href="/what-people-type-into-chatgpt/" hreflang="en">みんなが入力する言葉</a><a href="/index.html#plans" hreflang="en">料金</a></div><div><h2>はじめる</h2><a href="/claude/" hreflang="en">Claude で使う</a><a href="/chatgpt/" hreflang="en">ChatGPT で使う</a><a href="/ja/chatgpt-memory-full/">チャットのメモリがいっぱい？</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/developers.html" hreflang="en">開発者向け</a><a href="/support.html" hreflang="en">サポート</a></div><div><h2>会社</h2><a href="/changelog.html" hreflang="en">新着情報</a><a href="/affiliates.html" hreflang="en">アフィリエイト</a><a href="/status.html" hreflang="en">稼働状況</a><a href="/security.html" hreflang="en">セキュリティ</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>法的情報</h2><a href="/privacy.html" hreflang="en">プライバシー</a><a href="/terms.html" hreflang="en">利用規約</a><a href="/refunds.html" hreflang="en">返金</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-google-docs/" hreflang="en" lang="en">English</a><a href="/de/chatgpt-in-google-docs/" hreflang="de" lang="de">Deutsch</a><a href="/es/chatgpt-a-google-docs/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-google-docs/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-vers-google-docs/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-google-docs/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-google-docs/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-google-docs/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-google-docs/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-google-docs/" hreflang="id" lang="id">Bahasa Indonesia</a><span>サイトのほかのページは英語です。</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop は <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>（MIT ライセンス）をもとに作られています。ChatGPT、Claude、その他の名称とロゴはそれぞれの所有者のものです。RAMen はこれらの会社と提携しておらず、承認も受けていません。</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

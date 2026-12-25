@@ -28,7 +28,7 @@ export function tablesIn(text, doc = parse(text)) {
   }
   if (!out.length) { const r = csv(text.trim()); if (r) out.push({ title: "", head: r[0], rows: r.slice(1) }); }
   if (!out.length) {
-    let set = [], name = ""; const put = () => { if (set.length > 2) out.push({ title: name, head: [T("What"), set.filter((r) => valueOf(r[1]) != null).length > set.length / 2 ? T("How much") : T("What it says")], rows: set }); set = []; };
+    let set = [], name = ""; const put = () => { if (set.length > 2) { const sums = set.filter((r) => valueOf(r[1]) != null).length > set.length / 2; out.push({ title: name, head: [T("What"), sums ? T("How much") : T("What it says")], rows: set, loose: !sums }); } set = []; };          // loose: lines of words, made into a table only here
     for (const b of doc.blocks) { const m = (b.k === "li" || b.k === "p") && /^([^:：]{1,60}?)\s*[:：]\s+(\S.*)$/.exec(one(textOf(b.r))); if (m) set.push([m[1], m[2]]); else { put(); if (b.k === "h") name = one(textOf(b.r)); else if (b.k === "p") { const t = one(textOf(b.r)); if (t.length < 60 && !/[.!?]$/.test(t)) name = named(t) || name; } } } put();
   }
   // 1.450 in it: a thousand and more, or less than two?

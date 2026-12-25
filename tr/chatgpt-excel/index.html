@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT tablosunu Excel’e aktar: gerçek dosya, ücretsiz</title>
+<meta name="description" content="ChatGPT, Claude veya Gemini yanıtındaki tabloyu yapıştır, toplanabilen sayılarla gerçek bir Excel dosyası olarak kaydet. Google E-Tablolar ve CSV için de. Ücretsiz.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT’den Excel’e">
+<meta property="og:description" content="ChatGPT, Claude veya Gemini yanıtındaki tabloyu yapıştır, toplanabilen sayılarla gerçek bir Excel dosyası olarak kaydet. Google E-Tablolar ve CSV için de. Ücretsiz.">
+<meta property="og:url" content="https://getramenai.com/tr/chatgpt-excel/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-tr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatGPT’den bir tablo, gerçek toplamı olan bir hesap tablosuna dönüşüyor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT’den Excel’e">
+<meta name="twitter:description" content="ChatGPT, Claude veya Gemini yanıtındaki tabloyu yapıştır, toplanabilen sayılarla gerçek bir Excel dosyası olarak kaydet. Google E-Tablolar ve CSV için de. Ücretsiz.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-tr.jpg">
+<link rel="canonical" href="https://getramenai.com/tr/chatgpt-excel/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Ücretsiz araçlar","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT’den Excel’e","item":"https://getramenai.com/tr/chatgpt-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT’den Excel’e","url":"https://getramenai.com/tr/chatgpt-excel/","description":"ChatGPT, Claude veya Gemini yanıtındaki tabloyu yapıştır, toplanabilen sayılarla gerçek bir Excel dosyası olarak kaydet. Google E-Tablolar ve CSV için de. Ücretsiz.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Üyelik yok, sınır yok, filigran yok."}},{"@type":"Question","name":"Metnim bilgisayarımdan çıkıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Gördüğün ve kaydettiğin şey tarayıcında hazırlanır. Yapıştırdığın metin ne bize ne de başkasına gönderilir."}},{"@type":"Question","name":"Formüller çalışıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Bir sütunun altındaki toplam, sayılar tutuyorsa gerçek bir toplama dönüşür. Diğer formüller tahmin edilmez: değerleri yapay zekânın yazdığı gibi alırsın."}},{"@type":"Question","name":"Yanıtımda üç tablo var. Hepsini alır mıyım?","acceptedAnswer":{"@type":"Answer","text":"Evet. Excel dosyasında her biri için bir sayfa olur. Adlarını bu sayfadaki tablonun altında görürsün. CSV’ye tek tablo sığar, bu yüzden baktığını alır."}},{"@type":"Question","name":"Google E-Tablolar’a nasıl aktarırım?","acceptedAnswer":{"@type":"Answer","text":"“E-Tablolar için kopyala”ya bas, tablonda bir hücreye tıkla ve yapıştır. Ya da Excel dosyasını Google Drive’a yükle ve orada aç."}},{"@type":"Question","name":"Ya tarihler?","acceptedAnswer":{"@type":"Answer","text":"Yazıldıkları gibi kalırlar. Excel bir sütunu tarihe çevirebilir: Veri, Metni Sütunlara Dönüştür."}},{"@type":"Question","name":"Claude, Gemini ve diğerleriyle de çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Evet, sözcüklerle cevap veren her yapay zekâyla: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Cevabı orada kopyala, buraya yapıştır."}},{"@type":"Question","name":"Telefonumda yapabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Yanıtı uygulamada kopyala, bu sayfayı aç ve Yapıştır’a dokun. Dosya indirilenler klasörüne gider."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/drawers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/drawers-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} / {1}","Clear":"Temizle","Paste":"Yapıştır","There were no words in it. Copy the answer again, then paste it here.":"İçinde hiç kelime yoktu. Metni yeniden kopyala ve buraya yapıştır.","Your clipboard is empty. Copy an answer first.":"Panon boş. Önce metni kopyala.","Hold your finger on the box, then tap Paste.":"Parmağını kutunun üstünde tut, sonra Yapıştır’a dokun.","Press {0} to paste.":"Yapıştırmak için {0} tuşlarına bas.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Bu bir metin dosyası değil. Metni yapıştır ya da bir .txt veya .md dosyası bırak.","Answer":"Yanıt","Keep it on your shelf, too":"Rafına da koy","Open your shelf":"Rafını aç","It is on your shelf, in this browser.":"Rafında duruyor, bu tarayıcıda.","This browser did not let us keep it. A private window often does not.":"Bu tarayıcı saklamamıza izin vermedi. Gizli pencerelerde bu sık olur.","Paste an answer first.":"Önce bir şey yapıştır.","Saved {0}.":"{0} kaydedildi.","That did not work. Please try once more, or write to support@getramenai.com.":"Bu olmadı. Bir kez daha dene ya da support@getramenai.com adresine yaz.","What":"Ne","How much":"Ne kadar","What it says":"Ne yazıyor","Table {0}":"Tablo {0}","Table":"Tablo","I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.":"İçinde tablo bulamadım. Tablosu olan bir cevap ya da “Kira: 18.500 TL” gibi bir liste yapıştır.","Copied “{0}”. Click a cell in Google Sheets and paste.":"“{0}” kopyalandı. Google Sheets’te bir hücreye tıkla ve yapıştır.","Copied. Click a cell in Google Sheets and paste.":"Kopyalandı. Google Sheets’te bir hücreye tıkla ve yapıştır.","Your browser did not allow it. Use the Excel file instead.":"Tarayıcın buna izin vermedi. Bunun yerine Excel dosyasını al."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-excel/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-excel/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-excel/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-excel/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-vers-excel/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-excel/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-excel/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-excela/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-excel/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-excel/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-excel/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-excel/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ana sayfası"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Ana menü">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Bellek</a>
+      <a href="/features.html#endless" hreflang="en">Uzun sohbetler</a>
+      <a href="/bowl.html" hreflang="en">Haftan</a>
+      <a href="/chrome.html" hreflang="en">Chrome için</a>
+      <a href="/index.html#plans" hreflang="en">Fiyatlar</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Ücretsiz dene</a>
+      <button class="menu-b" type="button" aria-label="Menü" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menü">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ana sayfası" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Tüm sayfalar"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Bellek</a><a href="/features.html#endless" hreflang="en">Uzun sohbetler</a><a href="/bowl.html" hreflang="en">Haftan</a><a href="/chrome.html" hreflang="en">Chrome için</a><a href="/index.html#plans" hreflang="en">Fiyatlar</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Yapabildiği her şey</a><a href="/how-it-works.html" hreflang="en">Nasıl çalışır</a><a href="/support.html" hreflang="en">Destek</a><a href="/changelog.html" hreflang="en">Yenilikler</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Ücretsiz dene</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#2a4d46;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/drawers" data-dive="0.1" data-eye=".75,.4" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/drawers-m.jpg"><img src="/assets/v6/drawers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="grid" data-shelf="/shelf/" data-pager="off" style="--veil:72%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">Excel’e</span></h1>
+        <p>İçinde tablo olan bir yanıtı yapıştır ve gerçek bir Excel dosyası olarak kaydet. Sayılar sayıdır, toplam kendini toplar.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Bu bir örnek. Kendi cevabını yapıştır." data-mine="Senin cevabın. Hâlâ değiştirebilirsin.">Bu bir örnek. Kendi cevabını yapıştır.</label><button class="mk-b" type="button" data-do="paste">Yapıştır</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ChatGPT, Claude, Gemini ya da başka bir yapay zekânın cevabını yapıştır"># Yeni eve taşınma
+
+Taşınmanın maliyeti ve şimdiye kadar ödenenler.
+
+| Ne | Fiyat | Ödenen | Kalan |
+|---|---:|---:|---:|
+| Bir günlük kamyonet | 1.400,00 TL | 1.400,00 TL | 0,00 TL |
+| Depozito | 18.500,00 TL | 9.250,00 TL | 9.250,00 TL |
+| İlk ayın kirası | 18.500,00 TL | 0,00 TL | 18.500,00 TL |
+| Koli ve bant | 645,00 TL | 645,00 TL | 0,00 TL |
+| Yeni anahtarlar | 380,00 TL | 0,00 TL | 380,00 TL |
+| **Toplam** | **39.425,00 TL** | **11.295,00 TL** | **28.130,00 TL** |
+
+## Kim ne yapıyor
+
+| Kaç hafta önce | İş | Kim |
+|---|---|---|
+| 4 | Kamyoneti ayırt | Mia |
+| 3 | Elektrik şirketine haber ver | Leo |
+| 2 | Kitapları kolile | İkisi de |
+| 1 | Eski anahtarları teslim et | Mia |</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="excel">Excel dosyasını kaydet</button><button class="btn line" type="button" data-do="sheets">E-Tablolar için kopyala</button><button class="btn line" type="button" data-do="csv">CSV</button></div>
+        
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><div class="gr" hidden><div class="gr-bar"><b></b><span></span></div><div class="gr-view" tabindex="0" role="region" aria-label="Tablo, kaydedileceği hâliyle"></div><div class="gr-tabs" role="group" aria-label="Sayfalar"></div></div><pre class="mk-raw" aria-hidden="true"># Yeni eve taşınma
+
+Taşınmanın maliyeti ve şimdiye kadar ödenenler.
+
+| Ne | Fiyat | Ödenen | Kalan |
+|---|---:|---:|---:|
+| Bir günlük kamyonet | 1.400,00 TL | 1.400,00 TL | 0,00 TL |
+| Depozito | 18.500,00 TL | 9.250,00 TL | 9.250,00 TL |
+| İlk ayın kirası | 18.500,00 TL | 0,00 TL | 18.500,00 TL |
+| Koli ve bant | 645,00 TL | 645,00 TL | 0,00 TL |
+| Yeni anahtarlar | 380,00 TL | 0,00 TL | 380,00 TL |
+| **Toplam** | **39.425,00 TL** | **11.295,00 TL** | **28.130,00 TL** |
+
+## Kim ne yapıyor
+
+| Kaç hafta önce | İş | Kim |
+|---|---|---|
+| 4 | Kamyoneti ayırt | Mia |
+| 3 | Elektrik şirketine haber ver | Leo |
+| 2 | Kitapları kolile | İkisi de |
+| 1 | Eski anahtarları teslim et | Mia |</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 / 1</span><button type="button" data-turn="1" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Sayılar, <span class="shine">kelimeler değil.</span></h2>
+    <p class="below">Kopyalanan bir “1.250,50 TL” hesap tablosu için çoğu zaman sadece metindir. Burada 1250,5 olur ve yine para gibi görünür.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>|</b> Ürün <b>|</b> Fiyat <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Çadır <b>|</b> 210 TL <b>|</b>
+<b>|</b> Lamba <b>|</b> 35 TL <b>|</b>
+<b>|</b> Toplam <b>|</b> 245 TL <b>|</b></pre><div class="got"></div><h3>Toplamlar</h3><p>Son satır gerçek bir toplamdır. Bir fiyatı değiştir, yeniden hesaplar.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Plan <b>|</b> Fiyat <b>|</b> İndirim <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Temel <b>|</b> 1.250,50 TL <b>|</b> %15 <b>|</b>
+<b>|</b> Plus <b>|</b> 2.400,00 TL <b>|</b> %7,5 <b>|</b></pre><div class="got"></div><h3>Para ve yüzde</h3><p>Görünüşlerini korurlar, virgül başkalarının nokta koyduğu yerde olsa bile.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Ad <b>|</b> Posta kodu <b>|</b> Telefon <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> Ana <b>|</b> 06420 <b>|</b> 0312 555 01 42 <b>|</b>
+<b>|</b> Ben <b>|</b> 07100 <b>|</b> 0242 555 01 77 <b>|</b></pre><div class="got"></div><h3>Posta kodları, telefonlar</h3><p>Oldukları gibi kalırlar. Baştaki hiçbir sıfır kaybolmaz.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Giderler<b>**</b>
+<b>|</b> Ne <b>|</b> TL <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Mürekkep <b>|</b> 12 <b>|</b>
+
+<b>**</b>Saatler<b>**</b>
+<b>|</b> Gün <b>|</b> sa <b>|</b>
+<b>|---|---|</b>
+<b>|</b> Pzt <b>|</b> 6 <b>|</b></pre><div class="got"></div><h3>Birçok tablo</h3><p>Her biri, üstünde adıyla kendi sayfasını alır.</p></div>
+      <div class="pin bit" data-bit><pre>Her ay:
+<b>
+- </b>Kira: 18.500 TL
+<b>- </b>Elektrik: 920 TL
+<b>- </b>İnternet: 450 TL</pre><div class="got"></div><h3>Listeler</h3><p>Yanıtta tablo yok mu? Böyle satırlar tabloya dönüşür.</p></div>
+      <div class="pin bit" data-bit><pre>gun,ziyaret,satis
+2027-01-04,120,3
+2027-01-05,164,5</pre><div class="got"></div><h3>CSV</h3><p>Virgüllü metin de olur. Bir web sitesinden kopyalanan tablo da.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#12302b">
+  <div class="edge" style="--cf:#12302b;--cb:#494c5c;--cl:#596e6b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Hangisi <span class="shine">en iyi yol?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Bu sayfa</h3><p><b>Elinde zaten olan bir tablo için.</b></p><p>Yanıttaki her tablo gelir, hiçbir şey yeniden yazılmaz. Üyelik yok.</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>Chrome için RAMen</h3><p><b>Bunu her gün yapıyorsan.</b></p><p>Excel düğmesi ChatGPT, Claude ve Gemini’de her tablonun hemen altında.</p></div>
+      <div class="way-r"><h3>Yapay zekâdan dosya istemek</h3><p><b>Bol formüllü yeni bir çalışma kitabı için.</b></p><p>Claude ve Gemini sana bir Excel dosyası verebilir (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>). Eski bir yanıtta sayıları yeniden yazarlar, bu yüzden birkaçını karşılaştır.</p></div>
+      <div class="way-r"><h3>Kopyala ve yapıştır</h3><p><b>Tek bir küçük tablo için.</b></p><p>Tablonun kendisini fareyle seç. Kopyala düğmesi çizgileri ve tireleri de getirir.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/tr/chatgpt-word-dosyasi/"><b>ChatGPT’den Word’e</b><span>Tabloları ve denklemleriyle gerçek bir Word dosyası.</span></a>
+      <a href="/tr/chatgpt-pdf/"><b>ChatGPT’den PDF’e</b><span>Gerçek metin, bağlantılar ve sayfa numaralarıyla temiz bir PDF.</span></a>
+      <a href="/tr/gemini-pdf/"><b>Gemini’den PDF’e</b><span>Tek yanıt ya da bütün sohbet, menüler olmadan.</span></a>
+      <a href="/tr/gemini-word-dosyasi/"><b>Gemini’den Word’e</b><span>Gerçek tablolar, [cite_start] işareti yok.</span></a>
+      <a href="/tr/claude-pdf/"><b>Claude’dan PDF’e</b><span>Tek yanıt ya da bütün sohbet, koduyla birlikte.</span></a>
+      <a href="/tr/claude-word-dosyasi/"><b>Claude’dan Word’e</b><span>Üzerinde yazmaya devam edebileceğin bir Word dosyası.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT’den PowerPoint’e</b><span>Altı farklı görünümde gerçek slaytlar, grafikler ve notlarla.</span></a>
+      <a href="/tr/chatgpt-google-docs/"><b>ChatGPT’den Google Docs’a</b><span>Biçimiyle kopyalanır, tek seferde yapıştırılır.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT’den takvime</b><span>Bir gezi ya da plan, doğru günlerde.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT’den Anki’ye</b><span>Sorular ve cevaplar kart olarak.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>ChatGPT kodunu çalıştır</b><span>Yazdığı sayfalar ve oyunlar, tam burada çalışır.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPT metnini temizle</b><span>Yıldız yok, kare işareti yok, gizli bir şey yok. Yalnızca kelimeler.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPT dışa aktarım görüntüleyici</b><span>Bugüne kadarki her sohbetini bul, oku ve kaydet.</span></a>
+      <a href="/tr/chatgpt-hafizasi-dolu/"><b>Sohbet belleği dolu mu?</b><span>Uyarı ne demek, nasıl devam edilir.</span></a>
+      <a href="/tr/chatgpt-dosya-indiremiyorum/"><b>İndirme çalışmıyor mu?</b><span>Metni geri al ve kendin kaydet.</span></a>
+      <a href="/tr/chatgpt-formulleri-word/"><b>Formüller Word’e</b><span>Bir formüle tıkla, Word’e yapıştır.</span></a>
+      <a href="/tr/chatgpt-kasiyor/"><b>Sohbet çok mu uzadı?</b><span>Önemli olan her şey tek sayfada, yeni bir sohbet için.</span></a>
+      <a href="/tr/claude-limiti-doldu/"><b>Claude sınırı doldu mu?</b><span>Ne zaman açılır ve hemen nasıl devam edilir.</span></a>
+      <a href="/tr/chatgpt-limiti-doldu/"><b>ChatGPT sınırı doldu mu?</b><span>Kilitli bir sohbeti yenisine taşı.</span></a>
+      <a href="/tr/gemini-limiti-doldu/"><b>Gemini sınırı doldu mu?</b><span>Onu ne tüketir ve şimdi nasıl devam edilir.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Belleğini taşı</b><span>ChatGPT’nin senin hakkında bildikleri, Claude ya da Gemini için.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Excel tek düğme. <span class="shine">Rafta hepsi var.</span></h2>
+      <p>RAMen Shelf, yapay zekâlarının sana yaptığı her şeyi bulur ve her birine kendi düğmesini verir: tablolar grafiğe dönüşür, geziler takvimine girer, e-postalar posta uygulamanda açılır, oyunlar çalışır. Ücretsizdir ve hesap gerekmez.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Rafı aç</a><a class="btn line" href="/features.html" hreflang="en">RAMen’in yaptığı her şey</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Güzel sorular.</h2>
+    <div class="faq">
+      <details><summary>Ücretsiz mi?</summary><p>Evet. Üyelik yok, sınır yok, filigran yok.</p></details>
+      <details><summary>Metnim bilgisayarımdan çıkıyor mu?</summary><p>Hayır. Gördüğün ve kaydettiğin şey tarayıcında hazırlanır. Yapıştırdığın metin ne bize ne de başkasına gönderilir.</p></details>
+      <details><summary>Formüller çalışıyor mu?</summary><p>Bir sütunun altındaki toplam, sayılar tutuyorsa gerçek bir toplama dönüşür. Diğer formüller tahmin edilmez: değerleri yapay zekânın yazdığı gibi alırsın.</p></details>
+      <details><summary>Yanıtımda üç tablo var. Hepsini alır mıyım?</summary><p>Evet. Excel dosyasında her biri için bir sayfa olur. Adlarını bu sayfadaki tablonun altında görürsün. CSV’ye tek tablo sığar, bu yüzden baktığını alır.</p></details>
+      <details><summary>Google E-Tablolar’a nasıl aktarırım?</summary><p>“E-Tablolar için kopyala”ya bas, tablonda bir hücreye tıkla ve yapıştır. Ya da Excel dosyasını Google Drive’a yükle ve orada aç.</p></details>
+      <details><summary>Ya tarihler?</summary><p>Yazıldıkları gibi kalırlar. Excel bir sütunu tarihe çevirebilir: Veri, Metni Sütunlara Dönüştür.</p></details>
+      <details><summary>Claude, Gemini ve diğerleriyle de çalışır mı?</summary><p>Evet, sözcüklerle cevap veren her yapay zekâyla: ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity. Cevabı orada kopyala, buraya yapıştır.</p></details>
+      <details><summary>Telefonumda yapabilir miyim?</summary><p>Evet. Yanıtı uygulamada kopyala, bu sayfayı aç ve Yapıştır’a dokun. Dosya indirilenler klasörüne gider.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:8.48;--foot-word:2.96"><span>Yapay zekân yaptı.</span><span>Şimdi kullan.</span></p>
+    <div class="foot-cols">
+      <div><h2>Ürün</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Yapabildiği her şey</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">Chrome için RAMen</a><a href="/tr/">Ücretsiz araçlar</a><a href="/best-ai-memory/" hreflang="en">Yapay zekâ belleklerini karşılaştır</a><a href="/teams/" hreflang="en">Ekipler için</a><a href="/chatgpt-wrapped/" hreflang="en">ChatGPT Wrapped 2026</a><a href="/tr/chatgpt-wrapped-prompt/">Wrapped promptları</a><a href="/normal/" hreflang="en">Normal misin?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">İnsanlar ne yazıyor</a><a href="/index.html#plans" hreflang="en">Fiyatlar</a></div><div><h2>Başla</h2><a href="/claude/" hreflang="en">Claude’da</a><a href="/chatgpt/" hreflang="en">ChatGPT’de</a><a href="/tr/chatgpt-hafizasi-dolu/">Sohbet belleği dolu mu?</a><a href="/how-it-works.html" hreflang="en">Nasıl çalışır</a><a href="/developers.html" hreflang="en">Geliştiriciler</a><a href="/support.html" hreflang="en">Destek</a></div><div><h2>Şirket</h2><a href="/changelog.html" hreflang="en">Yenilikler</a><a href="/affiliates.html" hreflang="en">Satış ortakları</a><a href="/status.html" hreflang="en">Durum</a><a href="/security.html" hreflang="en">Güvenlik</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Yasal</h2><a href="/privacy.html" hreflang="en">Gizlilik</a><a href="/terms.html" hreflang="en">Koşullar</a><a href="/refunds.html" hreflang="en">İadeler</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-excel/" hreflang="en" lang="en">English</a><a href="/de/chatgpt-in-excel/" hreflang="de" lang="de">Deutsch</a><a href="/es/chatgpt-a-excel/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-excel/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-vers-excel/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-excel/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-excel/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-excela/" hreflang="pl" lang="pl">Polski</a><a href="/id/chatgpt-ke-excel/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/chatgpt-to-excel/" hreflang="ja" lang="ja">日本語</a><span>Sitenin geri kalanı İngilizcedir.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop, <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT lisansı) üzerine kuruludur. ChatGPT, Claude ve gösterilen diğer adlar ile logolar sahiplerine aittir; RAMen’in onlarla bir bağlantısı yoktur ve onlar tarafından desteklenmez.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

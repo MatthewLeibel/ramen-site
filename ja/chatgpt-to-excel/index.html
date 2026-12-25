@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPTの表をExcelにする方法：本物のファイルを無料で</title>
+<meta name="description" content="ChatGPT、Claude、Geminiの表が入った回答を貼り付けて、計算できる数字のまま本物のExcelファイルとして保存。Google スプレッドシートやCSVにも。無料です。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPTからExcelへ">
+<meta property="og:description" content="ChatGPT、Claude、Geminiの表が入った回答を貼り付けて、計算できる数字のまま本物のExcelファイルとして保存。Google スプレッドシートやCSVにも。無料です。">
+<meta property="og:url" content="https://getramenai.com/ja/chatgpt-to-excel/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatGPTの表が、本物の合計付きのスプレッドシートになる">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPTからExcelへ">
+<meta name="twitter:description" content="ChatGPT、Claude、Geminiの表が入った回答を貼り付けて、計算できる数字のまま本物のExcelファイルとして保存。Google スプレッドシートやCSVにも。無料です。">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-excel-ja.jpg">
+<link rel="canonical" href="https://getramenai.com/ja/chatgpt-to-excel/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPTからExcelへ","item":"https://getramenai.com/ja/chatgpt-to-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPTからExcelへ","url":"https://getramenai.com/ja/chatgpt-to-excel/","description":"ChatGPT、Claude、Geminiの表が入った回答を貼り付けて、計算できる数字のまま本物のExcelファイルとして保存。Google スプレッドシートやCSVにも。無料です。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。登録なし、回数制限なし、透かしなしです。"}},{"@type":"Question","name":"文章はパソコンの外に出ますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。"}},{"@type":"Question","name":"数式は使えますか？","acceptedAnswer":{"@type":"Answer","text":"列の下の合計は、数字が合っていれば本物の合計になります。ほかの数式は推測しません。AIが書いた値がそのまま入ります。"}},{"@type":"Question","name":"回答に表が3つあります。全部入りますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Excelファイルでは、表ごとに1枚のシートになります。名前はこのページの表の下に出ています。CSVには表が1つしか入らないので、いま見ている表が保存されます。"}},{"@type":"Question","name":"Google スプレッドシートに入れるには？","acceptedAnswer":{"@type":"Answer","text":"「スプレッドシート用にコピー」を押し、シートのセルをクリックして貼り付けます。Excelファイルを Google ドライブにアップロードして開くこともできます。"}},{"@type":"Question","name":"日付はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"書かれたまま残ります。Excelの「データ」にある「区切り位置」で、列を日付に変えられます。"}},{"@type":"Question","name":"ClaudeやGeminiなどでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。言葉で答えるAIならどれでも使えます。ChatGPT、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity。そこで答えをコピーして、ここに貼り付けてください。"}},{"@type":"Question","name":"スマホでもできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。アプリで回答をコピーし、このページを開いて「貼り付け」をタップします。ファイルはダウンロードに入ります。"}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/drawers.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/drawers-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} / {1}","Clear":"クリア","Paste":"貼り付け","There were no words in it. Copy the answer again, then paste it here.":"文字が入っていませんでした。もう一度コピーして、ここに貼り付けてください。","Your clipboard is empty. Copy an answer first.":"クリップボードが空です。先に文章をコピーしてください。","Hold your finger on the box, then tap Paste.":"枠を長押しして、「ペースト」をタップしてください。","Press {0} to paste.":"{0}を押すと貼り付けられます。","That is not a text file. Paste the answer, or drop a .txt or .md file.":"テキストファイルではありません。文章を貼り付けるか、.txtか.mdのファイルを置いてください。","Answer":"回答","Keep it on your shelf, too":"棚にも置いておく","Open your shelf":"棚を開く","It is on your shelf, in this browser.":"このブラウザーの棚に入れました。","This browser did not let us keep it. A private window often does not.":"このブラウザーでは保存できませんでした。プライベートウィンドウではよくあることです。","Paste an answer first.":"先に何か貼り付けてください。","Saved {0}.":"{0}を保存しました。","That did not work. Please try once more, or write to support@getramenai.com.":"うまくいきませんでした。もう一度試すか、support@getramenai.com までご連絡ください。","What":"項目","How much":"数値","What it says":"内容","Table {0}":"表{0}","Table":"表","I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.":"表が見つかりませんでした。表のある答えか、「家賃：85,000円」のようなリストを貼り付けてください。","Copied “{0}”. Click a cell in Google Sheets and paste.":"「{0}」をコピーしました。Googleスプレッドシートのセルをクリックして貼り付けてください。","Copied. Click a cell in Google Sheets and paste.":"コピーしました。Googleスプレッドシートのセルをクリックして貼り付けてください。","Your browser did not allow it. Use the Excel file instead.":"ブラウザが許可しませんでした。代わりにExcelファイルを使ってください。"}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-excel/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-excel/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-excel/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-excel/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-vers-excel/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-excel/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-excel/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-excela/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-excel/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-excel/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-excel/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-excel/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">メモリ</a>
+      <a href="/features.html#endless" hreflang="en">長いチャット</a>
+      <a href="/bowl.html" hreflang="en">あなたの1週間</a>
+      <a href="/chrome.html" hreflang="en">Chrome 用</a>
+      <a href="/index.html#plans" hreflang="en">料金</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+      <button class="menu-b" type="button" aria-label="メニュー" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="メニュー">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="すべてのページ"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">メモリ</a><a href="/features.html#endless" hreflang="en">長いチャット</a><a href="/bowl.html" hreflang="en">あなたの1週間</a><a href="/chrome.html" hreflang="en">Chrome 用</a><a href="/index.html#plans" hreflang="en">料金</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">できることの一覧</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/support.html" hreflang="en">サポート</a><a href="/changelog.html" hreflang="en">新着情報</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#2a4d46;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/drawers" data-dive="0.1" data-eye=".75,.4" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/drawers-m.jpg"><img src="/assets/v6/drawers.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="grid" data-shelf="/shelf/" data-pager="off" style="--veil:72%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">Excelへ</span></h1>
+        <p>表のある回答を貼り付けて、本物のExcelファイルとして保存しましょう。数字は数字のまま、合計は自動で計算されます。</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="これは例です。あなたの答えを貼り付けてください。" data-mine="あなたの答えです。まだ直せます。">これは例です。あなたの答えを貼り付けてください。</label><button class="mk-b" type="button" data-do="paste">貼り付け</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ChatGPT、Claude、Geminiなど、AIの答えを貼り付けてください"># 新居への引っ越し
+
+引っ越しにかかるお金と、支払い済みの金額です。
+
+| 項目 | 金額 | 支払い済み | 残り |
+|---|---:|---:|---:|
+| トラック1日 | 14,000円 | 14,000円 | 0円 |
+| 敷金 | 85,000円 | 42,500円 | 42,500円 |
+| 最初の家賃 | 85,000円 | 0円 | 85,000円 |
+| 段ボールとテープ | 6,450円 | 6,450円 | 0円 |
+| 新しい鍵 | 3,800円 | 0円 | 3,800円 |
+| **合計** | **194,250円** | **62,950円** | **131,300円** |
+
+## だれが何をする
+
+| 何週間前 | やること | 担当 |
+|---|---|---|
+| 4 | トラックを予約する | ミア |
+| 3 | 電力会社に連絡する | レオ |
+| 2 | 本を箱に詰める | 二人で |
+| 1 | 古い鍵を返す | ミア |</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="excel">Excelファイルを保存</button><button class="btn line" type="button" data-do="sheets">スプレッドシート用にコピー</button><button class="btn line" type="button" data-do="csv">CSV</button></div>
+        
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><div class="gr" hidden><div class="gr-bar"><b></b><span></span></div><div class="gr-view" tabindex="0" role="region" aria-label="保存されるとおりのシート"></div><div class="gr-tabs" role="group" aria-label="シート"></div></div><pre class="mk-raw" aria-hidden="true"># 新居への引っ越し
+
+引っ越しにかかるお金と、支払い済みの金額です。
+
+| 項目 | 金額 | 支払い済み | 残り |
+|---|---:|---:|---:|
+| トラック1日 | 14,000円 | 14,000円 | 0円 |
+| 敷金 | 85,000円 | 42,500円 | 42,500円 |
+| 最初の家賃 | 85,000円 | 0円 | 85,000円 |
+| 段ボールとテープ | 6,450円 | 6,450円 | 0円 |
+| 新しい鍵 | 3,800円 | 0円 | 3,800円 |
+| **合計** | **194,250円** | **62,950円** | **131,300円** |
+
+## だれが何をする
+
+| 何週間前 | やること | 担当 |
+|---|---|---|
+| 4 | トラックを予約する | ミア |
+| 3 | 電力会社に連絡する | レオ |
+| 2 | 本を箱に詰める | 二人で |
+| 1 | 古い鍵を返す | ミア |</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="前のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 / 1</span><button type="button" data-turn="1" aria-label="次のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">文字ではなく<span class="shine">本物の数字</span></h2>
+    <p class="below">コピーした「1,250円」は、表計算ではただの文字になりがちです。ここでは1250という数字になり、見た目はお金のままです。</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>|</b> 品物 <b>|</b> 値段 <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> テント <b>|</b> 21,000円 <b>|</b>
+<b>|</b> ランプ <b>|</b> 3,500円 <b>|</b>
+<b>|</b> 合計 <b>|</b> 24,500円 <b>|</b></pre><div class="got"></div><h3>合計</h3><p>最後の行は本物の合計です。値段を変えると、計算し直します。</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> プラン <b>|</b> 値段 <b>|</b> 割引 <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> 基本 <b>|</b> €1.250,50 <b>|</b> 15% <b>|</b>
+<b>|</b> プラス <b>|</b> €2.400,00 <b>|</b> 7.5% <b>|</b></pre><div class="got"></div><h3>お金とパーセント</h3><p>見た目はそのままです。点の位置にカンマを使う国の書き方でも大丈夫。</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> 名前 <b>|</b> 郵便番号 <b>|</b> 電話 <b>|</b>
+<b>|---|---|---|</b>
+<b>|</b> アナ <b>|</b> 060-0001 <b>|</b> 011-555-0142 <b>|</b>
+<b>|</b> ベン <b>|</b> 030-0801 <b>|</b> 017-555-0177 <b>|</b></pre><div class="got"></div><h3>郵便番号、電話番号</h3><p>そのまま残ります。先頭の0が消えることはありません。</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>費用<b>**</b>
+<b>|</b> 項目 <b>|</b> 円 <b>|</b>
+<b>|---|---|</b>
+<b>|</b> インク <b>|</b> 1200 <b>|</b>
+
+<b>**</b>時間<b>**</b>
+<b>|</b> 曜日 <b>|</b> 時間 <b>|</b>
+<b>|---|---|</b>
+<b>|</b> 月 <b>|</b> 6 <b>|</b></pre><div class="got"></div><h3>たくさんの表</h3><p>1つずつ、名前の付いた自分のシートに入ります。</p></div>
+      <div class="pin bit" data-bit><pre>毎月：
+<b>
+- </b>家賃: 85,000円
+<b>- </b>電気: 9,200円
+<b>- </b>ネット: 4,500円</pre><div class="got"></div><h3>リスト</h3><p>回答に表がない？こういう行なら表になります。</p></div>
+      <div class="pin bit" data-bit><pre>日付,訪問,販売
+2027-01-04,120,3
+2027-01-05,164,5</pre><div class="got"></div><h3>CSV</h3><p>カンマ区切りの文章も使えます。ウェブサイトからコピーした表も。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=ways style="--sky:#12302b">
+  <div class="edge" style="--cf:#12302b;--cb:#494c5c;--cl:#596e6b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">いちばん<span class="shine">いい方法は？</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>このページ</h3><p><b>もう手元にある表に。</b></p><p>回答の表が全部入り、打ち直しはありません。登録も不要です。</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>Chrome 用 RAMen</h3><p><b>毎日使うなら。</b></p><p>ChatGPT、Claude、Geminiのどの表にも、すぐ下にExcelボタンが付きます。</p></div>
+      <div class="way-r"><h3>AIにファイルを頼む</h3><p><b>数式の多い新しいブックに。</b></p><p>ClaudeとGeminiはExcelファイルを作れます（<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>、<a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>）。前の回答の場合は数字を書き直すので、いくつか見比べてください。</p></div>
+      <div class="way-r"><h3>コピーして貼り付け</h3><p><b>小さな表1つに。</b></p><p>マウスで表そのものを選んでください。コピーボタンだと、縦線や横線まで付いてきます。</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/ja/chatgpt-to-word/"><b>ChatGPTからWordへ</b><span>表も数式も入った本物のWordファイル。</span></a>
+      <a href="/ja/chatgpt-to-pdf/"><b>ChatGPTをPDFに</b><span>本物のテキスト、リンク、ページ番号が入ったきれいなPDF。</span></a>
+      <a href="/ja/gemini-to-pdf/"><b>GeminiをPDFへ</b><span>回答1つでも、チャット全体でも。メニューは入りません。</span></a>
+      <a href="/ja/gemini-to-word/"><b>GeminiをWordへ</b><span>本物の表。[cite_start]の印は残りません。</span></a>
+      <a href="/ja/claude-to-pdf/"><b>ClaudeをPDFへ</b><span>回答1つでも、チャット全体でも。コードもそのまま。</span></a>
+      <a href="/ja/claude-to-word/"><b>ClaudeをWordへ</b><span>続きを書けるWordファイルになります。</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPTからPowerPointへ</b><span>6つのデザインの本物のスライド。グラフとノート付き。</span></a>
+      <a href="/ja/chatgpt-to-google-docs/"><b>ChatGPTをGoogle Docsへ</b><span>書式ごとコピーして、一度で貼り付け。</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPTをカレンダーへ</b><span>旅行も計画も、正しい日付に。</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPTからAnkiへ</b><span>質問と答えを暗記カードに。</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>ChatGPTのコードを実行</b><span>ChatGPTが書いたページやゲームが、ここですぐ動きます。</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPTの文章を整える</b><span>星印も#も、隠れた文字もなし。言葉だけ。</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPTエクスポートを見る</b><span>これまでのチャットを探して、読んで、保存。</span></a>
+      <a href="/ja/chatgpt-memory-full/"><b>チャットのメモリがいっぱい？</b><span>表示の意味と、続け方。</span></a>
+      <a href="/ja/chatgpt-download-not-working/"><b>ダウンロードできない？</b><span>文章を取り戻して、自分で保存。</span></a>
+      <a href="/ja/chatgpt-equations-to-word/"><b>数式をWordへ</b><span>数式をクリックして、Wordに貼り付け。</span></a>
+      <a href="/ja/chatgpt-slow/"><b>チャットが長すぎる？</b><span>大事なことを1ページに。新しいチャットへ。</span></a>
+      <a href="/ja/claude-limit-reached/"><b>Claudeの上限に達した？</b><span>いつ戻るか、今すぐ続ける方法。</span></a>
+      <a href="/ja/chatgpt-limit-reached/"><b>ChatGPTの上限に達した？</b><span>ロックされたチャットを新しいチャットへ。</span></a>
+      <a href="/ja/gemini-limit-reached/"><b>Geminiの上限に達した？</b><span>何が上限を使うのか、今すぐ続ける方法。</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>メモリを引っ越す</b><span>ChatGPTがあなたについて知っていることを、ClaudeやGeminiへ。</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Excelはボタンの1つ。<span class="shine">棚なら全部。</span></h2>
+      <p>RAMen Shelfは、AIが今まで作ってくれたものを全部見つけて、それぞれにボタンを付けます。表はグラフに、旅行はカレンダーに、メールはメールソフトで開き、ゲームは動きます。無料で、アカウントもいりません。</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">棚を開く</a><a class="btn line" href="/features.html" hreflang="en">RAMenでできること</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">よくある質問</h2>
+    <div class="faq">
+      <details><summary>無料ですか？</summary><p>はい。登録なし、回数制限なし、透かしなしです。</p></details>
+      <details><summary>文章はパソコンの外に出ますか？</summary><p>いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。</p></details>
+      <details><summary>数式は使えますか？</summary><p>列の下の合計は、数字が合っていれば本物の合計になります。ほかの数式は推測しません。AIが書いた値がそのまま入ります。</p></details>
+      <details><summary>回答に表が3つあります。全部入りますか？</summary><p>はい。Excelファイルでは、表ごとに1枚のシートになります。名前はこのページの表の下に出ています。CSVには表が1つしか入らないので、いま見ている表が保存されます。</p></details>
+      <details><summary>Google スプレッドシートに入れるには？</summary><p>「スプレッドシート用にコピー」を押し、シートのセルをクリックして貼り付けます。Excelファイルを Google ドライブにアップロードして開くこともできます。</p></details>
+      <details><summary>日付はどうなりますか？</summary><p>書かれたまま残ります。Excelの「データ」にある「区切り位置」で、列を日付に変えられます。</p></details>
+      <details><summary>ClaudeやGeminiなどでも使えますか？</summary><p>はい。言葉で答えるAIならどれでも使えます。ChatGPT、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity。そこで答えをコピーして、ここに貼り付けてください。</p></details>
+      <details><summary>スマホでもできますか？</summary><p>はい。アプリで回答をコピーし、このページを開いて「貼り付け」をタップします。ファイルはダウンロードに入ります。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:8.50;--foot-word:0.92"><span>AI が作りました。</span><span>次は使う番です。</span></p>
+    <div class="foot-cols">
+      <div><h2>製品</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">できることの一覧</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">Chrome 用 RAMen</a><a href="/ja/">無料ツール</a><a href="/best-ai-memory/" hreflang="en">AI メモリの比較</a><a href="/teams/" hreflang="en">チーム向け</a><a href="/chatgpt-wrapped/" hreflang="en">ChatGPT Wrapped 2026</a><a href="/ja/chatgpt-wrapped-prompt/">Wrapped プロンプト</a><a href="/normal/" hreflang="en">あなたは普通？</a><a href="/what-people-type-into-chatgpt/" hreflang="en">みんなが入力する言葉</a><a href="/index.html#plans" hreflang="en">料金</a></div><div><h2>はじめる</h2><a href="/claude/" hreflang="en">Claude で使う</a><a href="/chatgpt/" hreflang="en">ChatGPT で使う</a><a href="/ja/chatgpt-memory-full/">チャットのメモリがいっぱい？</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/developers.html" hreflang="en">開発者向け</a><a href="/support.html" hreflang="en">サポート</a></div><div><h2>会社</h2><a href="/changelog.html" hreflang="en">新着情報</a><a href="/affiliates.html" hreflang="en">アフィリエイト</a><a href="/status.html" hreflang="en">稼働状況</a><a href="/security.html" hreflang="en">セキュリティ</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>法的情報</h2><a href="/privacy.html" hreflang="en">プライバシー</a><a href="/terms.html" hreflang="en">利用規約</a><a href="/refunds.html" hreflang="en">返金</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-excel/" hreflang="en" lang="en">English</a><a href="/de/chatgpt-in-excel/" hreflang="de" lang="de">Deutsch</a><a href="/es/chatgpt-a-excel/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-excel/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-vers-excel/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-excel/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-excel/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-excela/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-excel/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-excel/" hreflang="id" lang="id">Bahasa Indonesia</a><span>サイトのほかのページは英語です。</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop は <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>（MIT ライセンス）をもとに作られています。ChatGPT、Claude、その他の名称とロゴはそれぞれの所有者のものです。RAMen はこれらの会社と提携しておらず、承認も受けていません。</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
