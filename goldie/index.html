@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function (d, c) { d.className += ' js'; try { c = navigator.connection; if (matchMedia('(prefers-reduced-motion: reduce)').matches || c && c.saveData || !window.WebGL2RenderingContext) d.className += ' no-stage'; } catch (e) {} })(document.documentElement);</script>
+<title>Goldie, the AI with a Three-Second Memory</title>
+<meta name="description" content="Talk to a goldfish that forgets you every three seconds. No sign-up, and no real AI inside. Then stick a note on her bowl and see what happens.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Goldie, the AI with a three-second memory">
+<meta property="og:description" content="Talk to a goldfish that forgets you every three seconds. No sign-up, and no real AI inside. Then stick a note on her bowl and see what happens.">
+<meta property="og:url" content="https://getramenai.com/goldie/">
+<meta property="og:image" content="https://getramenai.com/tools/og/goldie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A goldfish in a round bowl on a wooden counter. A sign in the bowl says: You live here.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Goldie, the AI with a three-second memory">
+<meta name="twitter:description" content="Talk to a goldfish that forgets you every three seconds. No sign-up, and no real AI inside. Then stick a note on her bowl and see what happens.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/goldie.jpg">
+<link rel="canonical" href="https://getramenai.com/goldie/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Goldie","item":"https://getramenai.com/goldie/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Goldie, the AI with a three-second memory","url":"https://getramenai.com/goldie/","description":"Talk to a goldfish that forgets you every three seconds. No sign-up, and no real AI inside. Then stick a note on her bowl and see what happens.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"},"datePublished":"2026-12-25"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Goldie a real AI?","acceptedAnswer":{"@type":"Answer","text":"No. She is a drawing with a few simple rules and a lot of jokes. There’s no AI behind her, so she can’t learn anything. Except what you write on a note."}},{"@type":"Question","name":"Can I make her remember me?","acceptedAnswer":{"@type":"Answer","text":"Yes, in two ways. Be quick: tell her your name and ask for it before the three lamps are out. Or stick a note on her bowl. The pad appears when you have met three times."}},{"@type":"Question","name":"Does anybody see what I type?","acceptedAnswer":{"@type":"Answer","text":"No. All of it happens in your browser, and nothing is sent to us. Your notes stay in this browser too, so she’ll know you tomorrow. Take a note off the glass, and it’s gone."}},{"@type":"Question","name":"Why does ChatGPT forget things?","acceptedAnswer":{"@type":"Answer","text":"An AI only sees the text in front of it: this chat, and a few notes it keeps about you. A very long chat no longer fits, the notes can fill up, and another AI has none of them. We wrote down what helps when the memory is full and when a chat gets too long."}},{"@type":"Question","name":"Do goldfish really have a three-second memory?","acceptedAnswer":{"@type":"Answer","text":"No. Goldfish can remember things for at least three months, and they can be trained. Nobody knows for sure where the three seconds come from."}},{"@type":"Question","name":"Who made Goldie?","acceptedAnswer":{"@type":"Answer","text":"RAMen. We make one memory for ChatGPT, Claude and Gemini and free tools for what they write. You may film Goldie and show her to anybody. Please name getramenai.com/goldie."}}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v6/drawers.jpg" media="(min-width: 761px) and (min-aspect-ratio: 1001/1000)">
+<link rel="preload" as="image" href="../tools/goldie-m.jpg" media="(max-width: 760px), (max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../assets/stage/demos.css">
+<link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/goldie.css">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
+      <a href="../index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="gd" data-goldie id="goldie">
+  <picture class="gd-room"><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="../tools/goldie-m.jpg"><img src="../assets/v6/drawers.jpg" alt="" width="2400" height="1340" fetchpriority="high"></picture>
+  <div class="gd-plate" aria-hidden="true"><b>Goldie</b><small>Aquatic Intelligence</small></div>
+  <div class="gd-tank">
+    <canvas data-tank role="img" aria-label="A goldfish in a round glass bowl. A sign in the gravel says: You live here."></canvas>
+    <img class="gd-cat" src="../assets/v6/cat-back.webp" alt="" width="292" height="400" loading="lazy">
+    <div class="gd-notes" data-notes></div>
+  </div>
+  <button class="gd-pad" type="button" data-pad><span data-pad-t>Stick a note on her bowl</span></button>
+  <form class="gd-pen" data-pen hidden><label class="gd-sr" for="gd-note">What the note says</label><textarea id="gd-note" maxlength="60" spellcheck="false" autocomplete="off"></textarea><button class="btn primary" type="submit">Stick it on</button><button class="gd-pen-x" type="button" data-pen-x aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
+  <div class="gd-talk">
+    <h1>Goldie, the AI with a <span class="shine">three-second memory.</span></h1>
+    <div class="gd-card" data-card aria-hidden="true"><span data-say>Oh! Hello! I’m Goldie. What’s your name?</span><span class="gd-mem">Memory <em data-lamps><i></i><i></i><i></i></em></span></div>
+    <p class="gd-sr" data-live aria-live="polite"></p>
+    <p class="gd-you" data-you hidden></p>
+    <div class="gd-low">
+      <form class="gd-form" data-form><label class="gd-sr" for="gd-in">Talk to Goldie</label><input id="gd-in" data-in type="text" maxlength="600" placeholder="Talk to Goldie" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"><button class="btn primary" type="submit">Say it</button></form>
+      <div class="gd-quick"><div data-quick></div><button type="button" data-feed>Feed her</button></div>
+      <div class="gd-foot"><p data-met></p><div><button type="button" data-sound aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="on" d="M16 8.6a5 5 0 010 6.8M18.7 6a8.6 8.6 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" data-share>Share</button></div></div>
+      <div class="gd-idea" data-idea hidden><p>RAMen is that note for your real AIs. ChatGPT, Claude and Gemini all read it, so a new chat already knows you.</p><div><a class="btn primary" href="../index.html">See RAMen</a><button class="btn line" type="button" data-share>Share Goldie</button><button class="btn line gd-on" type="button" data-on>Keep talking</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="leg has-try " id=memory style="--sky:#46367e;--long:86">
+  <div class="edge" style="--cf:#46367e;--cb:#6d5197;--cl:#7e72a5" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/market" data-dive="0.11" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v2/market-m.jpg"><img src="../assets/v2/market.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>Your AI is a goldfish, <span class="shine">too.</span></h2>
+      <p>What you told ChatGPT, Claude has never heard. Open another AI, and you introduce yourself again. RAMen is the note on the glass: you save something once, and all of them can read it.</p>
+      <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="../index.html">What RAMen does</a></div>
+    </div>
+    <div class="try" style=--wide:1080px><div class="paper" data-demo="memory"></div></div>
+  </div>
+</section>
+
+<section class="calm " id=facts style="--sky:#12303a">
+  <div class="edge" style="--cf:#12303a;--cb:#494c67;--cl:#596e75" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Real goldfish remember <span class="shine">for months.</span></h2>
+    <p class="below">The three seconds are a myth. Sorry, Goldie.</p>
+    <div class="pins four">
+      <div class="pin"><h3>At least three months</h3><p>In one experiment, goldfish learned to tell smells apart. Tested again three months later, <a href="https://scienceblog.com/goldfish-memory-myth-months-levers-colours/" rel="noopener">they still knew</a>.</p></div>
+      <div class="pin"><h3>They can tell the time</h3><p>At Plymouth University, goldfish pushed a lever for food. When it worked for only one hour a day, <a href="https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory" rel="noopener">they learned to come at that hour</a>.</p></div>
+      <div class="pin"><h3>They know how far they swam</h3><p>At Oxford, goldfish learned to swim a set distance. <a href="https://www.discovermagazine.com/goldfish-may-have-longer-memories-than-just-three-seconds-46062" rel="noopener">They can measure it</a> by what passes under them.</p></div>
+      <div class="pin"><h3>They don’t belong in a bowl</h3><p>Goldie is a drawing, so a bowl will do. A real goldfish needs a big tank with a filter, and company.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good questions.</h2>
+    <div class="faq">
+      <details><summary>Is Goldie a real AI?</summary><p>No. She is a drawing with a few simple rules and a lot of jokes. There’s no AI behind her, so she can’t learn anything. Except what you write on a note.</p></details>
+      <details><summary>Can I make her remember me?</summary><p>Yes, in two ways. Be quick: tell her your name and ask for it before the three lamps are out. Or stick a note on her bowl. The pad appears when you have met three times.</p></details>
+      <details><summary>Does anybody see what I type?</summary><p>No. All of it happens in your browser, and nothing is sent to us. Your notes stay in this browser too, so she’ll know you tomorrow. Take a note off the glass, and it’s gone.</p></details>
+      <details><summary>Why does ChatGPT forget things?</summary><p>An AI only sees the text in front of it: this chat, and a few notes it keeps about you. A very long chat no longer fits, the notes can fill up, and another AI has none of them. We wrote down what helps when <a href="../chatgpt-memory-full/" rel="noopener">the memory is full</a> and when <a href="../chatgpt-chat-too-long/" rel="noopener">a chat gets too long</a>.</p></details>
+      <details><summary>Do goldfish really have a three-second memory?</summary><p>No. Goldfish can remember things for <a href="https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory" rel="noopener">at least three months</a>, and they can be trained. Nobody knows for sure where the three seconds come from.</p></details>
+      <details><summary>Who made Goldie?</summary><p>RAMen. We make <a href="../index.html" rel="noopener">one memory for ChatGPT, Claude and Gemini</a> and <a href="../tools/" rel="noopener">free tools</a> for what they write. You may film Goldie and show her to anybody. Please name getramenai.com/goldie.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../chatgpt-wrapped-prompt/">Wrapped prompts</a><a href="../normal/">Are you normal?</a><a href="../goldie/">Goldie</a><a href="../what-people-type-into-chatgpt/">What people type</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../chatgpt-memory-full/">Chat memory full?</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <p class="tongues"><span>Free tools in</span><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script type="module" src="../tools/goldie.js"></script>
+
+<script type="module" src="../assets/stage/stage.js"></script>
+<script src="../assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
