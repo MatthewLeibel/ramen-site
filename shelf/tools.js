@@ -195,12 +195,21 @@ export function planTasks(x, start, left = new Set()) {
 }
 
 // ------------------------------------------------------------ a table as numbers
-const CASH = "[$€£¥₹₽₩₺₪₫฿₴₦]|usd|eur|gbp|cad|aud|chf|inr|r\\$|kr|zł", TIMES = { k: 1e3, bn: 1e9, M: 1e6, B: 1e9 };
+const CASH = "[$€£¥₹₽₩₺₪₫฿₴₦円元원]|usd|eur|gbp|cad|aud|chf|inr|[a-z]{1,3}\\$|kr|zł|pln|tl|rp\\.?|idr|brl|mxn|jpy", TIMES = { k: 1e3, bn: 1e9, M: 1e6, B: 1e9 };
 const WRITTEN = new RegExp(`^([~≈<>±]?)\\s*([-+−]?)\\s*((?:${CASH})?)\\s*([-−]?)\\s*(\\d[\\d.,\\s'’]*|[.,]\\d+)(\\s*)(k|m|bn|b|%|${CASH}|(?:[a-zµ°]{1,7}(?:\\/[a-z]{1,6})?))?\\.?$`, "i");
 // the ways to write a number: 1250, 1,250.50, 12,50,000 (India), 1.250,50, 1 250,50, 3.5, 3,5. Anything else with digits and
 // dots (24.12.2026, 1.2.3, a phone number, 02139) is not a number
 const WAYS = [[/^(?:0|[1-9]\d{0,14})$/, (d) => d], [/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/, (d) => d.replace(/,/g, "")], [/^[1-9]\d?(?:,\d{2})+,\d{3}(?:\.\d+)?$/, (d) => d.replace(/,/g, "")],
   [/^[1-9]\d{0,2}(?:(?:\.\d{3})+,\d+|(?:\.\d{3}){2,})$/, (d) => d.replace(/\./g, "").replace(",", ".")], [/^[1-9]\d{0,2}(?:[\s'’]\d{3})+(?:[.,]\d+)?$/, (d) => d.replace(/[\s'’]/g, "").replace(",", ".")], [/^(?:0|[1-9]\d{0,14})?[.,]\d{1,14}$/, (d) => d.replace(",", ".")]];
+let dots = false;
+/** 1.450 is a thousand and more in German, Spanish or Italian, and less than two in English. on: read it the first way */
+export const readDots = (on) => { dots = !!on; };
+/** Which of the two a table means: its other numbers say it (12,50 or 12.50), else the language it is written in */
+export function dotsIn(text, lang = "en") {
+  const n = (re) => (text.match(re) || []).length, half = (c) => n(new RegExp(`(?:^|[^\\d.,])\\d+${c}\\d{1,2}(?![\\d.,])(?!\\s*(?:uhr|h\\b|[ap]\\.?m))`, "gim"));
+  const comma = n(/\d\.\d{3},\d/g) + half(","), point = n(/\d,\d{3}\.\d/g) + half("\\.");
+  return comma !== point ? comma > point : /^(?:de|es(?!-(?:MX|US|GT|HN|NI|SV|DO|PR|PA))|pt|fr|it|nl|pl|tr|id|da|nb|no|sv|fi|cs|sk|ro|hu|el|hr|sl|bg|uk|ru|vi)\b/i.test(lang);
+}
 /** A number as it is written: { v, dec, group, pre, post, times }, or null for words, dates, codes and phone numbers */
 export function written(c) {
   const s = one(c).replace(/^\((.+)\)$/, "-$1"), m = WRITTEN.exec(s);
@@ -208,7 +217,7 @@ export function written(c) {
   let d = m[5].trim(); const way = WAYS.find(([re]) => re.test(d)), tail = m[7] || "", cash = new RegExp(`^(?:${CASH})$`, "i");
   if (!way) return null;
   // with a currency three figures after the one dot are thousands: 1.250 €
-  d = /^[1-9]\d{0,2}\.\d{3}$/.test(d) && (m[3] || cash.test(tail)) ? d.replace(".", "") : way[1](d);
+  d = /^[1-9]\d{0,2}\.\d{3}$/.test(d) && (dots || m[3] || cash.test(tail)) ? d.replace(".", "") : dots && /^[1-9]\d{0,2},\d{3}$/.test(d) ? d.replace(",", ".") : way[1](d);
   const times = TIMES[/^(?:k|bn)$/i.test(tail) ? tail.toLowerCase() : tail] || 1, n = parseFloat(d) * times;
   return isFinite(n) ? { v: m[2] === "-" || m[2] === "−" || m[4] ? -n : n, dec: (d.split(".")[1] || "").length, group: /\d[,.\s'’]\d{3}(?!\d)/.test(m[5]) && !/^0?[.,]/.test(m[5]) && parseFloat(d) >= 1000, about: m[1], pre: m[3], post: (/\s$/.test(m[5]) && tail ? " " : "") + tail, times } : null;
 }
@@ -225,7 +234,7 @@ export function columnsOf(head, rows) {
   });
 }
 export const money = (n, c = {}) => { const a = Math.abs(n), s = a.toLocaleString("en-US", { maximumFractionDigits: a >= 1000 && a % 1 === 0 ? 0 : 2, minimumFractionDigits: c.sign && a % 1 ? 2 : 0 }); return `${n < 0 ? "-" : ""}${c.sign || ""}${s}${c.pct ? "%" : ""}`; };
-export const isTotal = (r) => /^\W*(?:grand |sub)?totals?\b|^\W*(?:sum|average|avg)\b/i.test(one(r[0]));
+export const isTotal = (r) => /^\W*(?:grand |sub)?totals?\b|^\W*(?:sum|average|avg)\b|^[^\p{L}\d]*(?:(?:zwischen|gesamt)?summe|gesamt(?:kosten|betrag|preis)?|insgesamt|durchschnitt|promedio|soma|somme|sous-total|(?:sub)?totale|somma|(?:sub)?totaal|gemiddelde|razem|suma|łącznie|ogółem|(?:ara |genel )?toplam|ortalama|jumlah|rata-rata)(?![\p{L}\d])|^[^\p{L}\d]*(?:合計|総計|小計|平均|計$)/iu.test(one(r[0]));
 export const csvOf = (head, rows) => [head, ...rows].map((r) => r.map((c) => (/[",\n\r]/.test(c ?? "") ? `"${String(c).replace(/"/g, '""')}"` : String(c ?? ""))).join(",")).join("\r\n");
 
 /** A quiz or flashcards as a file that Anki reads (File, Import): a deck with the thing's name, a card for each question

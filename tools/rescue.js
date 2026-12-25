@@ -4,7 +4,7 @@
 
 import paper from "./paper.js";
 import { tablesIn } from "./grid.js";
-import { T } from "../assets/words.js";
+import { LANG, T } from "../assets/words.js";
 
 /** ChatGPT's links to files on a computer of its own, sandbox:/mnt/data/plan.pdf: no browser can go there */
 const DEAD = /(?:sandbox:)?\/mnt\/data\/[^\s()<>"'\]|]+/g;
@@ -14,7 +14,7 @@ export const onlyLink = (text, doc) => filesIn(text).length > 0 && !doc.blocks.s
 /** What to ask the AI for */
 export const askFor = (files) => (files.length ? T("Please write everything that’s in {0} here in the chat, word for word: all headings, lists and tables as normal text. No link, no file, no summary.", files.join(", ")) : T("Please write everything that’s in that file here in the chat, word for word: all headings, lists and tables as normal text. No link, no file, no summary."));
 
-const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", SPOKEN = { en: "en-US", pt: "pt-BR", ja: "ja-JP" };
 export default (kit) => {
   const own = paper(kit), { say, save, copy, nameOf } = kit;
   return {
@@ -31,7 +31,7 @@ export default (kit) => {
         const [{ slidesOf }, { deck, pagesOf, W, H }, { pptx, PPTX }, { letters }, { draw, needs, missing, webFonts }] = await Promise.all([import("../shelf/slides.js"), import("../shelf/deck.js"), import("../shelf/pptx.js"), import("../shelf/letters.js"), import("../shelf/paper.js")]);
         const f = await letters([...new Set([...needs(h.doc), "r", "b", "s"])]), F = missing(h.doc, f) ? { ...f, ...webFonts() } : f, talk = slidesOf(h.doc), d = deck(talk, F, "office"), set = pagesOf(d, F); if (!set.pages.length) { say(T("There is nothing in it for a slide. Take the PDF or the Word file.")); return null; }
         const c = document.createElement("canvas"); draw(set.pages[0], W, H, c, 256 / W); const small = await new Promise((r) => c.toBlob(r, "image/jpeg", .82));
-        return save(nameOf(talk.title || h.doc.title || T("Slides"), "pptx"), pptx(d, { lang: document.documentElement.lang || "en-US", thumb: small ? new Uint8Array(await small.arrayBuffer()) : null }), PPTX);
+        return save(nameOf(talk.title || h.doc.title || T("Slides"), "pptx"), pptx(d, { lang: SPOKEN[LANG] || `${LANG}-${LANG.toUpperCase()}`, thumb: small ? new Uint8Array(await small.arrayBuffer()) : null }), PPTX);
       },
     },
   };

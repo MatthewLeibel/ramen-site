@@ -60,7 +60,7 @@ function chem(s) {
 
 /** LaTeX -> the tree. show: it stands on a line of its own. odd (optional array) collects commands it does not know */
 export function read(tex, show = false, odd = null) {
-  let s = String(tex || "").replace(COMMENT, "\n").replace(/\\(?:label|tag\*?|ref|eqref|cite)\{([^{}]*)\}/g, (m, t) => (m.startsWith("\\tag") ? `\\qquad\\text{(${t})}` : "")).trim(), i = 0;
+  let s = String(tex || "").replace(COMMENT, "\n").replace(/\\(?:label|tag\*?|ref|eqref|cite)\{([^{}]*)\}/g, (m, t) => (m.startsWith("\\tag") ? `\\qquad\\text{(${t})}` : "")).replace(/(\d)\{,\}(?=\d)/g, "$1,").trim(), i = 0;       // 9{,}81: the decimal comma, one number
   const ws = () => { while (i < s.length && /\s/.test(s[i])) i++; };
   const raw = () => { ws(); if (s[i] !== "{") { const m = /^(?:\\[a-zA-Z]+|\\.|[\s\S])/.exec(s.slice(i)); if (!m) return ""; i += m[0].length; return m[0]; } let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; else if (s[j] === "}" && !--d) break; } const t = s.slice(i + 1, j); i = j + 1; return t; };
   const opt = () => { ws(); if (s[i] !== "[") return null; let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "\\") { j++; continue; } if (s[j] === "{") d++; else if (s[j] === "}") d--; else if (s[j] === "]" && !d) break; } if (j >= s.length) return null; const t = s.slice(i + 1, j); i = j + 1; return t; };

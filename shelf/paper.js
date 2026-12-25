@@ -265,10 +265,11 @@ export function columns(b, wide, z, F, pad = 6) {
 }
 
 /** The share of the letters that the page's own fonts cannot write (Japanese, Arabic, Hindi): then the browser has to print it */
+const LATIN = /[\0-\u03ff\u1f00-\u2fff\u{1d400}-\u{1d7ff}]+/gu;      // what the maths font has: Latin, Greek, signs
 export function missing(doc, F) {
   let all = 0, no = 0;
-  const count = (rs) => { for (const r of rs || []) for (const c of r.t || "") if (/\p{L}/u.test(c)) { all++; if (!F.r.gid(c)) no++; } };
-  for (const b of doc.blocks) { if (b.r) count(b.r); if (b.k === "code") count([{ t: b.t }]); if (b.k === "table") [b.head, ...b.rows].forEach((r) => r.forEach(count)); }
+  const count = (rs) => { for (const r of rs || []) for (const c of r.t || (r.m && r.m.replace(LATIN, "")) || "") if (/\p{L}/u.test(c)) { all++; if (!F.r.gid(c)) no++; } };       // words inside a formula count, too
+  for (const b of doc.blocks) { if (b.r) count(b.r); if (b.k === "math") count([{ m: b.t }]); if (b.k === "code") count([{ t: b.t }]); if (b.k === "table") [b.head, ...b.rows].forEach((r) => r.forEach(count)); }
   return all ? no / all : 0;
 }
 /** Has it equations, or signs only the maths font has? Then that font is loaded, too */

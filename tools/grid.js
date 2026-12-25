@@ -2,11 +2,12 @@
 // and a total that adds up stays one (../shelf/tools.js writes the file).
 
 import { parse, textOf } from "../shelf/doc.js";
-import { xlsxOf, csvOf, written, addsUp, isTotal, valueOf } from "../shelf/tools.js";
+import { xlsxOf, csvOf, written, addsUp, isTotal, valueOf, readDots, dotsIn } from "../shelf/tools.js";
+import { LANG, T } from "../assets/words.js";
 
 const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const letter = (k) => { let s = ""; for (k++; k; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(65 + ((k - 1) % 26)) + s; return s; };
-const CODES = /\b(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version)\b/i;
+const CODES = /\b(?:phone|tel|telephone|mobile|zip|postal|postcode|plz|codes?|ids?|isbn|sku|ean|serial|account|iban|version)\b|telefon|t[ée]l[ée][fp]h?on|postleitzahl|c[óo]digo|codice|電話|番号/i;
 /** Lines of a CSV file: commas or semicolons, with quotes where they are needed */
 function csv(text) {
   const rows = (sep) => { const out = [[]]; let c = "", q = false; for (let i = 0; i < text.length; i++) { const x = text[i]; if (q) { if (x === '"') { if (text[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; } else if (x === '"' && !c) q = true; else if (x === sep) { out[out.length - 1].push(c); c = ""; } else if (x === "\n") { out[out.length - 1].push(c); c = ""; out.push([]); } else if (x !== "\r") c += x; } out[out.length - 1].push(c); return out.filter((r) => r.some((v) => v.trim())); };
@@ -15,6 +16,8 @@ function csv(text) {
 }
 /** A line above a table as its name: "Here is the budget for the move:" is "Budget for the move", and "Here is your file:" is no name */
 const named = (t) => { const n = t.replace(/[:：]$/, "").replace(/^(?:sure|of course|certainly|absolutely|okay|ok|great|got it)\b[!,.:\s–—-]*/i, "").replace(/^(?:here(?:['’]s| is| are)?|below(?: is| are)?|this is|these are)\b\s*(?:the |your |an? |some )?\s*/i, "").trim(); return /^(?:the |your |a |new |full |updated |simple |same )*(?:file|table|csv|data|spreadsheet|sheet|list|overview|breakdown|summary|answer|result|it|one)?s?$/i.test(n) || n.length < 3 ? "" : n[0].toUpperCase() + n.slice(1); };
+/** The language of the text, as far as numbers need it: the page's own, or on an English page the one its small words and letters show */
+const speaks = (t) => (LANG !== "en" ? LANG : /[ßäöü]|\b(?:und|der|die|das|für)\b/i.test(t) ? "de" : /[ñ¿¡]|\b(?:el|los|las|para|por)\b/i.test(t) ? "es" : /[ãõ]|\b(?:não|para|com)\b/i.test(t) ? "pt" : /\b(?:il|gli|della|per)\b/i.test(t) ? "it" : /\b(?:het|een|voor|van)\b/i.test(t) ? "nl" : /[ğışİ]/.test(t) ? "tr" : /\b(?:yang|dan|untuk)\b/i.test(t) ? "id" : "en");
 /** Every table in it: [{ title, head, rows }]. Without one, lines like "Rent: $1,850" make one of two columns */
 export function tablesIn(text, doc = parse(text)) {
   const out = []; let over = "";
@@ -25,10 +28,12 @@ export function tablesIn(text, doc = parse(text)) {
   }
   if (!out.length) { const r = csv(text.trim()); if (r) out.push({ title: "", head: r[0], rows: r.slice(1) }); }
   if (!out.length) {
-    let set = [], name = ""; const put = () => { if (set.length > 2) out.push({ title: name, head: ["What", set.filter((r) => valueOf(r[1]) != null).length > set.length / 2 ? "How much" : "What it says"], rows: set }); set = []; };
+    let set = [], name = ""; const put = () => { if (set.length > 2) out.push({ title: name, head: [T("What"), set.filter((r) => valueOf(r[1]) != null).length > set.length / 2 ? T("How much") : T("What it says")], rows: set }); set = []; };
     for (const b of doc.blocks) { const m = (b.k === "li" || b.k === "p") && /^([^:：]{1,60}?)\s*[:：]\s+(\S.*)$/.exec(one(textOf(b.r))); if (m) set.push([m[1], m[2]]); else { put(); if (b.k === "h") name = one(textOf(b.r)); else if (b.k === "p") { const t = one(textOf(b.r)); if (t.length < 60 && !/[.!?]$/.test(t)) name = named(t) || name; } } } put();
   }
-  const used = new Set(); out.forEach((t, i) => { let s = t.title.slice(0, 60) || (out.length > 1 ? `Table ${i + 1}` : "Table"); while (used.has(s.toLowerCase())) s = `${t.title.slice(0, 50) || "Table"} ${i + 1}`; used.add(s.toLowerCase()); t.title = s; });
+  // 1.450 in it: a thousand and more, or less than two?
+  const cells = out.flatMap((t) => t.rows.flat()).join("\n"); readDots(/(?:^|[^\d.,])[1-9]\d{0,2}[.,]\d{3}(?![\d.,])/m.test(cells) && dotsIn(cells, speaks(text)));
+  const used = new Set(); out.forEach((t, i) => { let s = t.title.slice(0, 60) || (out.length > 1 ? T("Table {0}", i + 1) : T("Table")); while (used.has(s.toLowerCase())) s = `${t.title.slice(0, 50) || T("Table")} ${i + 1}`; used.add(s.toLowerCase()); t.title = s; });
   return out;
 }
 /** What Excel makes of each cell: { kind: "n" | "", formula } */
@@ -50,20 +55,20 @@ export default ({ $, $$, inside, save, copy, say, nameOf, turn }) => {
   view.addEventListener("click", (e) => { const td = e.target.closest("td[data-c]"); if (td) pick(td); });
   const MD = /[*_`]{1,3}/g;
   return {
-    async read(text, next) { const tables = tablesIn(text, next ? next.doc : undefined); return { tables, title: (tables[0] || {}).title, pages: tables.length || 1, none: tables.length ? "" : "I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”." }; },
+    async read(text, next) { const tables = tablesIn(text, next ? next.doc : undefined); return { tables, title: (tables[0] || {}).title, pages: tables.length || 1, none: tables.length ? "" : T("I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.") }; },
     async draw({ tables }, i) {
-      at = i; const t = tables[i] || { title: "Table", head: [], rows: [] }, high = Math.ceil(inside.clientHeight / 27); el.hidden = false; view.innerHTML = grid(t, 5, high); view.scrollTop = view.scrollLeft = 0;
+      at = i; const t = tables[i] || { title: T("Table"), head: [], rows: [] }, high = Math.ceil(inside.clientHeight / 27); el.hidden = false; view.innerHTML = grid(t, 5, high); view.scrollTop = view.scrollLeft = 0;
       tabs.replaceChildren(...(tables.length ? tables : [t]).map((x, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = x.title; b.setAttribute("aria-pressed", String(k === i)); b.addEventListener("click", () => turn(k - at)); return b; }));
       const s = sumOf(t); pick($$("td[data-c]", view).find((td) => td.dataset.c === (s || "A1")));
     },
     press() {},
     thing: (h) => ({ kind: "table", ...h.tables[0] }),
     DO: {
-      excel(h) { const [t, ...more] = h.tables; return save(nameOf(h.title === "Table" ? "" : h.title, "xlsx"), xlsxOf(t.title, t.head, t.rows, more), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); },
-      csv(h, i) { const t = h.tables[i]; return save(nameOf(t.title === "Table" ? "" : t.title, "csv"), `\ufeff${csvOf(t.head, t.rows)}`, "text/csv"); },
+      excel(h) { const [t, ...more] = h.tables; return save(nameOf(h.title === T("Table") ? "" : h.title, "xlsx"), xlsxOf(t.title, t.head, t.rows, more), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); },
+      csv(h, i) { const t = h.tables[i]; return save(nameOf(t.title === T("Table") ? "" : t.title, "csv"), `\ufeff${csvOf(t.head, t.rows)}`, "text/csv"); },
       async sheets(h, i) {
         const t = h.tables[i], g = [t.head, ...t.rows], plain = (c) => String(c ?? "").replace(/[\t\n]+/g, " ").replace(MD, "");
-        say((await copy(g.map((r) => r.map(plain).join("\t")).join("\n"), `<table>${g.map((r, k) => `<tr>${r.map((c) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("")}</table>`)) ? `Copied${h.tables.length > 1 ? ` “${t.title}”` : ""}. Click a cell in Google Sheets and paste.` : "Your browser did not allow it. Use the Excel file instead."); return null;
+        say((await copy(g.map((r) => r.map(plain).join("\t")).join("\n"), `<table>${g.map((r, k) => `<tr>${r.map((c) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("")}</table>`)) ? (h.tables.length > 1 ? T("Copied “{0}”. Click a cell in Google Sheets and paste.", t.title) : T("Copied. Click a cell in Google Sheets and paste.")) : T("Your browser did not allow it. Use the Excel file instead.")); return null;
       },
     },
     async piece(got, text) {
