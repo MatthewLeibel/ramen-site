@@ -11,7 +11,7 @@ const box = $("textarea"), label = $(".mk-top label"), sheet = $(".sheet"), insi
 const example = box.value, code = root.dataset.make === "run", once = (f) => { let p; return () => (p ||= f()); };
 let mine = false, held = null, next = null, at = 0, run = 0;                  // held: what was read from the box; next: what was pasted, already read; at: the page, card or month in view
 /** The tool's own part: read(text, next, held) -> { title, pages, none }, draw(held, at), DO: what its buttons do, piece(el, text), press(button) */
-const tool = once(async () => (await import(`./${root.dataset.make}.js`)).default({ root, $, $$, inside, calm, touch, say, save, copy, nameOf, again: () => make(false), turn, keep, take, mine: () => mine, text: () => box.value }));
+const tool = once(async () => (await import(`./${root.dataset.make}.js`)).default({ root, $, $$, inside, calm, touch, say, save, copy, nameOf, again: () => make(false), turn, keep, take, paste: mac ? "⌘V" : T("Ctrl+V"), mine: () => mine, text: () => box.value }));
 
 // ------------------------------------------------------------ the page
 /** Reads the box and shows it anew. sweep: the light passes over it */

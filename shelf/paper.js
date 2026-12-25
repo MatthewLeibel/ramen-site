@@ -172,7 +172,7 @@ function atoms(runs, z, F, on = {}) {
   for (const r of runs) {
     if (r.br) { out.push({ br: 1 }); continue; }
     const c = on.c || (r.href ? LOOK.link : LOOK.ink), k = fontOf(on.b ? { ...r, b: 1 } : r), size = z * (r.c ? 0.9 : 1) * (r.up || r.dn ? 0.68 : 1), dy = r.up ? -0.36 * z : r.dn ? 0.14 * z : 0;
-    if (r.m != null) { for (const b of broken(r.m, z, F, c)) out.push({ ...b, tex: 1, join: b.join }); continue; }
+    if (r.m != null) { for (const b of broken(r.m, z, F, c)) out.push({ ...b, tex: 1, join: b.join, eq: r.m, of: r }); continue; }
     for (const part of r.t.split(/( +|\n)/)) {
       if (!part) continue;
       if (part === "\n") { out.push({ br: 1 }); continue; }
@@ -215,6 +215,7 @@ function flow(list, wide, z, first = 0) {
     for (const t of row) {
       const same = deco && deco.href === t.href && !deco.under === !t.under && !deco.bg === !t.bg && !deco.s === !t.s && deco.c === t.c;
       if (!same) { end(); if (t.href || t.under || t.bg || t.s) deco = { x: at, href: t.href, under: t.under, bg: t.bg, s: t.s, c: t.c }; }
+      if (t.eq != null) links.push({ x: at, y: -t.a, w: t.w, h: t.a + t.d, eq: t.eq, of: t.of });                // where a formula stands: it can be clicked there
       o.push(...move(t, at, 0)); a = Math.max(a, t.a); d = Math.max(d, t.d); at += t.w;
     }
     end();
@@ -281,7 +282,7 @@ export function needs(doc) {
 }
 
 // ------------------------------------------------------------ the pages
-/** -> { w, h, end, pages: [{ marks, links }], heads: [{ t, n, page, y }] }. size: letter, a4 or [wide, high]; end: where the last page's words stop */
+/** -> { w, h, end, pages: [{ marks, links }], heads: [{ t, n, page, y }] }. links: { x, y, w, h } with href, or with eq (a formula in LaTeX), of (which one) and show. size: letter, a4 or [wide, high]; end: where the last page's words stop */
 export function paper(doc, F, { size = pageFor(), numbers = true, margin = LOOK.margin } = {}) {
   const [W, H] = PAGES[size] || size, M = margin, wide = W - 2 * M, bars = [], heads = []; for (const k of Object.keys(F)) WIDTH[k] = F[k].width;
   /** A strip of the page: h high, drawn from its own top left; before: air above it, but not at the top of a page */
@@ -321,7 +322,7 @@ export function paper(doc, F, { size = pageFor(), numbers = true, margin = LOOK.
         all.push(part);
       }
       const ls = all.length > 1 ? all.map((p) => e.lay({ k: "row", a: p })) : [e];
-      ls.forEach((l, i) => { const k = Math.min(1, w / l.w), m = k < 1 ? shrink(l, k) : l; bar({ h: m.a + m.d + 6, before: i ? 0 : space + 1, o: move(m, all.length > 1 ? x0 + (i ? 24 : 0) : x0 + (w - m.w) / 2, m.a + 3), keep: i < ls.length - 1 }); });
+      ls.forEach((l, i) => { const k = Math.min(1, w / l.w), m = k < 1 ? shrink(l, k) : l, x = all.length > 1 ? x0 + (i ? 24 : 0) : x0 + (w - m.w) / 2; bar({ h: m.a + m.d + 6, before: i ? 0 : space + 1, o: move(m, x, m.a + 3), links: [{ x, y: 3, w: m.w, h: m.a + m.d, eq: b.t, of: b, show: true }], keep: i < ls.length - 1 }); });
       space = LOOK.after + 2;
     } else if (b.k === "table") {
       const tz = LOOK.cell, fit = columns(b, w, tz, F), s = tz * Math.max(0.72, Math.min(1, fit.tight)), cw = fit.w, pad = 6, tl = s * 1.3, all = [b.head, ...b.rows], id = at, headed = b.head.some((c) => c.length);

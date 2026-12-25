@@ -36,6 +36,8 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 - [ChatGPT HTML preview](https://getramenai.com/chatgpt-html-preview/)
 - [ChatGPT text cleaner](https://getramenai.com/chatgpt-text-cleaner/): takes out the stars, hashes, hidden characters and leftovers, for email, documents or WhatsApp
 - [ChatGPT export viewer](https://getramenai.com/chatgpt-export-viewer/): opens the ZIP from ChatGPT, Claude or Gemini in the browser, searches every chat and saves one or all as PDF, Word or Markdown
+- [ChatGPT download not working, "File not found", "File expired"](https://getramenai.com/chatgpt-download-not-working/): what each message means, OpenAI's own tips (the Library, a new file), and a free tool: one sentence gets the words of the lost file back into the chat, and the page saves them as PDF, Word, Excel or PowerPoint in the browser.
+- [ChatGPT equations to Word](https://getramenai.com/chatgpt-equations-to-word/): paste an answer with LaTeX formulas, click one and paste it into Word as an equation that can be changed, copy the whole answer with its equations, or download a Word file. Free, no add-on.
 - [ChatGPT says "Chat memory full" or "Context window full"](https://getramenai.com/chatgpt-memory-full/): what each of ChatGPT's four "full" notices means, five ways to go on, and a free tool: paste the full chat and get one page with every detail, to-do and the last answer for a new chat. Runs in the browser, no sign-in, nothing is uploaded
 - [ChatGPT says the chat is too long](https://getramenai.com/chatgpt-chat-too-long/)
 - [Move your ChatGPT memory to Claude or Gemini](https://getramenai.com/transfer-chatgpt-memory/)

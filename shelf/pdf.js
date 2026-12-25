@@ -69,7 +69,7 @@ export async function pdfOf(set, F, { title = set.title || "Document", made = ne
   const extra = `${see.size ? ` /ExtGState << ${[...see].map(([a, k]) => `/G${k} << /ca ${a} /CA ${a} >>`).join(" ")} >>` : ""}${shades.length ? ` /Shading << ${shades.map((id, k) => `/S${k} ${id} 0 R`).join(" ")} >>` : ""}`;
   const res = add(`<< /Font << ${Object.entries(fontIds).map(([k, id]) => `/F${k} ${id} 0 R`).join(" ")} >>${pics.size ? ` /XObject << ${[...pics.values()].map((p) => `/P${p.n} ${p.id} 0 R`).join(" ")} >>` : ""}${extra} >>`);
   for (let i = 0; i < set.pages.length; i++) {
-    const body = add(await stream(bodies[i])), links = set.pages[i].links.map((l) => add(`<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${n2(l.x)} ${n2(H - l.y - l.h)} ${n2(l.x + l.w)} ${n2(H - l.y)}] /A << /S /URI /URI (${encodeURI(decodeSafe(l.href)).replace(/[\\()]/g, "\\$&").replace(/[^\x20-\x7e]/g, "")}) >> >>`));
+    const body = add(await stream(bodies[i])), links = set.pages[i].links.filter((l) => l.href).map((l) => add(`<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${n2(l.x)} ${n2(H - l.y - l.h)} ${n2(l.x + l.w)} ${n2(H - l.y)}] /A << /S /URI /URI (${encodeURI(decodeSafe(l.href)).replace(/[\\()]/g, "\\$&").replace(/[^\x20-\x7e]/g, "")}) >> >>`));
     objs[pageIds[i]] = `<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${n2(set.w)} ${n2(H)}] /Resources ${res} 0 R /Contents ${body} 0 R${links.length ? ` /Annots [${links.map((k) => `${k} 0 R`).join(" ")}]` : ""} >>`;
   }
   objs[tree] = `<< /Type /Pages /Kids [${pageIds.map((k) => `${k} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
