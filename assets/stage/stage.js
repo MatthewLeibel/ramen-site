@@ -8,8 +8,9 @@ const root = document.documentElement, body = document.body, $$ = (s, el = docum
 const ask = (q) => matchMedia(q).matches, calm = ask("(prefers-reduced-motion: reduce)"), spare = !!(navigator.connection && navigator.connection.saveData);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { const k = clamp((v - a) / (b - a || 1e-6)); return k * k * (3 - 2 * k); };
 const here = (p) => new URL(p, import.meta.url).href, assets = here("../");
-let still = calm || spare;
-if (!still && document.querySelector("[data-scene], [data-art]")) try { still = !warm(); } catch (e) { console.warn(e); still = true; }
+const still = calm || spare || root.classList.contains("no-stage"); let flat = false;       // the page's head has looked already, before anything was drawn
+// no 3D here after all (an old graphics card, a computer without one): the pictures stand still, all the rest goes on and nothing changes its place
+if (!still && document.querySelector("[data-scene], [data-art]")) try { flat = !warm(); } catch (e) { console.warn(e); flat = true; }
 root.classList.toggle("no-stage", still); body.classList.toggle("calmed", calm);
 
 // ------------------------------------------------------------ the scenes
@@ -25,7 +26,7 @@ function scene(box, name, leg) {
 for (const v of $$(".view[data-scene]")) scene(v, v.dataset.scene, v.closest(".leg"));
 for (const v of $$(".scene[data-art]")) { const m = /assets\/(v\d\/[\w-]+)\.jpg/.exec(v.dataset.art); if (m) scene(v, m[1], null); }
 function wake(s) {
-  if (s.api || still) return;
+  if (s.api || still || flat) return;
   const m = innerWidth < 561 ? "-m" : "", name = s.name.split("/")[1], c = s.canvas = canvas(); c.setAttribute("aria-hidden", "true"); c.className = s.leg ? "" : "band-view"; s.box.append(c);
   // the still picture below is not even unpacked, unless the network is slow or something fails (the opening's is there from the start)
   const bare = () => { clearTimeout(s.wait); s.box.classList.remove("lit"); }; if (s.leg && s !== scenes[0]) { s.box.classList.add("lit"); clearTimeout(s.wait); s.wait = setTimeout(bare, 1300); }
@@ -34,7 +35,7 @@ function wake(s) {
   s.api.dive = s.now || 0; s.api.on(s.seen === true);
 }
 function sleep(s) { if (!s.api) return; s.api.end(); s.canvas.remove(); s.api = s.canvas = null; }
-if (!still) {
+if (!still && !flat) {
   const near = new IntersectionObserver((es) => { for (const e of es) { const s = scenes.find((x) => x.box === e.target); s.near = e.isIntersecting; if (s.near) { clearTimeout(s.far); wake(s); } else s.far = setTimeout(() => { if (!s.near) sleep(s); }, 1500); } }, { rootMargin: "70% 0px" });
   const seen = new IntersectionObserver((es) => { for (const e of es) { const s = scenes.find((x) => x.box === e.target); s.seen = e.isIntersecting; if (s.api) s.api.on(s.seen && !document.hidden); } });
   for (const s of scenes) { near.observe(s.box); seen.observe(s.box); }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className += ' js';</script>
+<script>(function (d, c) { d.className += ' js'; try { c = navigator.connection; if (matchMedia('(prefers-reduced-motion: reduce)').matches || c && c.saveData || !window.WebGL2RenderingContext) d.className += ' no-stage'; } catch (e) {} })(document.documentElement);</script>
 <title>How to make llama.cpp remember chats after a restart</title>
 <meta name="description" content="Keep the llama.cpp working memory across restarts: slot save and restore by hand, small proxies that automate it, or RAMen.">
 <meta property="og:type" content="website">
