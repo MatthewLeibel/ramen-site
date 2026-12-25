@@ -3,6 +3,9 @@
 //   b.mood(name)     happy love proud confused shock sad read blank          b.talk(true|false)      the mouth moves
 //   b.round()        she swims once round the bowl, seconds until she is back    b.look(x, y)   -1..1, where her eyes go
 //   b.feed()  b.blub(n)  b.hearts()  b.nod()                                 b.at()   where her mouth is, as parts of the canvas
+// The New Year's bowl has paper in it (origami.js, handed in as { fold }, so the other pages don't load it):
+//   b.paper([[kind, colour], …])   that much floats in the water     b.hold(kind, colour)   one waits above the rim, hold(null) takes it away
+//   b.drop()   it falls in, with a splash                            b.lift(i)   one comes up and out     b.which(x, y)   the paper under a finger, or -1
 const INK = "#170d15", TAU = Math.PI * 2;
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (k) => k * k * (3 - 2 * k);
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -81,11 +84,19 @@ function fish(c, f, t, line) {
 const MOODS = { happy: { smile: .7, pupil: .64, lift: .3, brow: 0, eye: 1, arms: 0 }, love: { smile: 1, pupil: .78, lift: .7, brow: 0, eye: 1.05, arms: .35 }, proud: { smile: .9, pupil: .6, lift: .55, brow: -.35, eye: .98, arms: .12 }, confused: { smile: .1, pupil: .5, lift: .5, brow: .8, eye: 1, arms: .1 }, shock: { smile: -1, pupil: .36, lift: 1.4, brow: 0, eye: 1.16, arms: .75 },
   sad: { smile: -1, pupil: .7, lift: .2, brow: 1.1, eye: .97, arms: 0 }, read: { smile: .3, pupil: .56, lift: .5, brow: 0, eye: 1, arms: 0 }, blank: { smile: .15, pupil: .3, lift: 1, brow: 0, eye: 1.08, arms: 0, drift: 1 } };
 
-export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", "HERE"] } = {}) {
+/** forty places in the water, one after the other as far from the rest as can be; the first ones leave her face free */
+const PLACES = (() => {
+  const all = [], out = [[-.4, -.27], [.68, -.2]]; for (let y = -.33; y <= .56; y += .045) for (let x = -.8; x <= .8; x += .045) if (Math.hypot(x, y) < .82) all.push([x, y]);
+  const face = ([x, y]) => ((x - .16) / .5) ** 2 + ((y - .02) / .4) ** 2 < 1, post = ([x, y]) => x < -.13 && x > -.84 && y > -.1 && y < .5;          // where she swims, where the sign stands
+  while (out.length < 40) { let best = null, far = -1; for (const p of all) { if (post(p) || (out.length < 13 && face(p))) continue; let d = 9; for (const q of out) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1])); if (d > far) { far = d; best = p; } } out.push(best); }
+  return out.map((p) => ({ x: p[0], y: p[1], back: face(p) }));
+})();
+
+export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", "HERE"], fold = null, small = 1 } = {}) {
   const c = canvas.getContext("2d"); let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, on = true, raf = 0, last = 0, T = 0;
   const f = { x: 0, y: 0, yaw: 1.12, tilt: 0, size: 1, beat: 3.2, blink: 0, open: 0, lx: .3, ly: 0, drift: 0, ...MOODS.happy }, want = { ...MOODS.happy, drift: 0, lx: .3, ly: 0 };
   let talk = false, trip = null, next = 2.4, hop = 0, eat = 0, shown = "happy";
-  const bubbles = [], flakes = [], hearts = [];
+  const bubbles = [], flakes = [], hearts = []; let sheets = [], held = null, ring = null;
   const stones = Array.from({ length: 74 }, () => { const y = rnd(); return { x: (rnd() * 2 - 1), y, r: .042 + rnd() * .034, c: ["#ffd9a0", "#ff9fbd", "#f29a43", "#fff3e2", "#a9e6d8", "#c98bdc", "#8f6bd1"][Math.floor(rnd() * 7)], a: rnd() }; }).sort((a, b) => a.y - b.y);
 
   function size() {
@@ -108,6 +119,9 @@ export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", 
     for (const s of stones) { const y = gy + s.y * .27 * R, half = Math.sqrt(Math.max(0, 1 - ((y - cy) / R) ** 2)); c.beginPath(); c.ellipse(cx + s.x * half * R * .98, y, s.r * R, s.r * R * .74, s.a, 0, TAU); c.fillStyle = s.c; c.fill(); c.stroke(); }
     c.restore();
   }
+  // paper: how large it is depends on how much there is
+  const big = () => R * (sheets.length < 7 ? .165 : sheets.length < 15 ? .142 : sheets.length < 27 ? .12 : .1);
+  function sheet(p, s) { c.save(); c.translate(cx + p.x * R, cy + p.y * R); c.rotate(p.a); fold(c, p.k, p.c, s * p.s); c.restore(); }
   /** the glass: a ball, cut open above and flat below */
   function shape() { const a = Math.asin(.8), b = Math.asin(.9); c.beginPath(); c.arc(cx, cy, R, -a, b); c.lineTo(cx - Math.cos(b) * R, cy + .9 * R); c.arc(cx, cy, R, Math.PI - b, Math.PI + a); c.closePath(); }
   const drop = (b) => { c.beginPath(); c.arc(b.x, b.y, b.r, 0, TAU); c.fillStyle = "rgba(255,255,255,.24)"; c.fill(); c.lineWidth = Math.max(1.4, R * .008); c.strokeStyle = "rgba(15,40,52,.75)"; c.stroke(); c.beginPath(); c.arc(b.x - b.r * .3, b.y - b.r * .3, b.r * .22, 0, TAU); c.fillStyle = "#fff"; c.fill(); };
@@ -122,7 +136,8 @@ export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", 
     water();
     c.save(); shape(); c.clip(); for (const b of bubbles) if (b.back) drop(b);
     const top = cy - .47 * R; c.beginPath(); c.ellipse(cx, top, .883 * R, .085 * R, 0, 0, TAU); g = c.createLinearGradient(0, top - .09 * R, 0, top + .09 * R); g.addColorStop(0, "rgba(120,205,205,.75)"); g.addColorStop(1, "rgba(214,250,242,.9)"); c.fillStyle = g; c.fill(); c.lineWidth = ink * .55; c.strokeStyle = "rgba(20,60,72,.8)"; c.stroke(); c.restore();
-    c.save(); shape(); c.clip(); fish(c, { ...f, x: cx + f.x * R, y: cy + f.y * R, size: R * .385, open: f.open }, T, .05); for (const b of bubbles) if (!b.back) drop(b);
+    c.save(); shape(); c.clip(); if (sheets.length) { const s = big(); for (const p of sheets) if (p.wet && p.back) sheet(p, s); } fish(c, { ...f, x: cx + f.x * R, y: cy + f.y * R, size: R * .385 * small, open: f.open }, T, .05); if (sheets.length) { const s = big(); for (const p of sheets) if (p.wet && !p.back) sheet(p, s); } for (const b of bubbles) if (!b.back) drop(b);
+    if (ring) { const k = ring.t; c.beginPath(); c.ellipse(cx + ring.x * R, top, (.1 + .5 * k) * R, (.012 + .05 * k) * R, 0, 0, TAU); c.globalAlpha = 1 - k; c.lineWidth = R * .02; c.strokeStyle = "#fff"; c.stroke(); c.globalAlpha = 1; }
     c.restore();
     for (const p of flakes) { c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.c; c.strokeStyle = INK; c.lineWidth = ink * .5; c.beginPath(); c.rect(-p.r, -p.r * .6, p.r * 2, p.r * 1.2); c.fill(); c.stroke(); c.restore(); }
     for (const h of hearts) { if (h.age <= 0) continue; const s = h.r * (h.age < .2 ? h.age / .2 : 1); c.save(); c.globalAlpha = clamp((h.life - h.age) * 2); c.translate(h.x, h.y); c.scale(s, s); c.beginPath(); c.moveTo(0, .9); c.bezierCurveTo(-1.5, -.1, -.9, -1.2, 0, -.45); c.bezierCurveTo(.9, -1.2, 1.5, -.1, 0, .9); c.fillStyle = "#ff6f91"; c.fill(); c.lineWidth = .24; c.strokeStyle = INK; c.lineJoin = "round"; c.stroke(); c.restore(); }
@@ -131,6 +146,7 @@ export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", 
     c.fillStyle = "rgba(255,255,255,.26)"; c.save(); c.translate(cx + .56 * R, cy - .34 * R); c.rotate(.5); for (const [x, y] of [[0, 0], [.125, 0], [0, .16], [.125, .16]]) { c.beginPath(); c.moveTo(x * R, y * R + .02 * R); c.quadraticCurveTo((x + .05) * R, y * R - .005 * R, (x + .105) * R, y * R + .02 * R); c.lineTo((x + .105) * R, (y + .135) * R); c.lineTo(x * R, (y + .135) * R); c.fill(); } c.restore();
     const a = Math.asin(.8), b = Math.asin(.9); c.beginPath(); c.arc(cx, cy, R, -a, b); c.lineTo(cx - Math.cos(b) * R, cy + .9 * R); c.arc(cx, cy, R, Math.PI - b, Math.PI + a); c.lineWidth = ink * 1.25; c.strokeStyle = INK; c.stroke();
     c.beginPath(); c.ellipse(cx, cy + ry, .665 * R, .14 * R, 0, 0, TAU); c.ellipse(cx, cy + ry, .6 * R, .1 * R, 0, 0, TAU, true); c.fillStyle = "rgba(225,250,246,.5)"; c.fill("evenodd"); rim(.6, .1, 0, TAU); c.lineWidth = ink * .7; c.stroke(); rim(.665, .14, 0, TAU); c.lineWidth = ink * 1.1; c.stroke(); rim(.635, .12, Math.PI * .62, Math.PI * .86); c.strokeStyle = "#fff"; c.lineWidth = ink * .9; c.stroke();
+    if (fold) { for (const p of sheets) if (!p.wet) sheet(p, big()); if (held) sheet(held, R * .2); }
   }
 
   const go = (o, k, to, sp, dt) => { o[k] += (to - o[k]) * (1 - Math.exp(-sp * dt)); };
@@ -148,6 +164,12 @@ export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", 
     if (!calm && Math.random() < dt * .55) puff(1, cx + (Math.random() * 1.3 - .65) * R, cy + .66 * R, true);
     const top = cy - .47 * R; for (let i = bubbles.length; i--;) { const b = bubbles[i]; b.age += dt; b.y -= b.v * R * dt; b.x += Math.sin(b.age * 4 + b.p) * R * .0016; if (b.y < top + b.r * .4) bubbles.splice(i, 1); }
     for (let i = flakes.length; i--;) { const p = flakes[i]; p.age += dt; if (p.y < top) { p.v += 1.6 * dt; p.y += p.v * R * dt; } else { p.v = .13; p.y += p.v * R * dt; p.x += Math.sin(p.age * 3 + p.a) * R * .002; } p.a += dt; const mouth = m(); if (p.y > top && (Math.hypot(p.x - mouth.x, p.y - mouth.y) < .2 * R || p.age > 3.2)) { flakes.splice(i, 1); eat = .5; } else if (p.y > top + .05 * R) { p.x = lerp(p.x, mouth.x, 1 - Math.exp(-2.4 * dt)); p.y = lerp(p.y, mouth.y, 1 - Math.exp(-1.6 * dt)); } }
+    for (let i = sheets.length; i--;) {
+      const p = sheets[i]; if (p.up) { p.v -= 1.5 * dt; p.y += p.v * dt; p.a += dt * 2.2; if (p.y < -.6) p.wet = false; if (p.y < -1.3) sheets.splice(i, 1); continue; }
+      if (!p.wet) { p.v += 4.2 * dt; p.y += p.v * dt; p.a += dt * 3; if (p.y > -.47) { p.wet = true; p.v = .55; ring = { x: p.x, t: 0 }; puff(9, cx + p.x * R, cy - .4 * R); f.arms = .6; } continue; }
+      const h = PLACES[p.at], go2 = 1 - Math.exp(-(p.v > .05 ? 1.6 : 3) * dt); p.v *= Math.exp(-2 * dt); p.x += (h.x + (calm ? 0 : .026 * Math.sin(T * .55 + p.p)) - p.x) * go2; p.y += (h.y + (calm ? 0 : .03 * Math.sin(T * .8 + p.p * 1.7)) - p.y) * go2; p.a += ((calm ? .1 * Math.sin(p.p) : .2 * Math.sin(T * .6 + p.p)) - p.a) * go2; p.s += (1 - p.s) * go2 * 2;
+    }
+    if (held) { go(held, "s", 1, 9, dt); held.y = -1.02 + (calm ? 0 : .018 * Math.sin(T * 2.6)); held.a = calm ? 0 : .09 * Math.sin(T * 1.7); } if (ring && (ring.t += dt * 1.5) >= 1) ring = null;
     for (let i = hearts.length; i--;) { const h2 = hearts[i]; h2.age += dt; if (h2.age <= 0) continue; h2.y -= .34 * R * dt; h2.x += Math.sin(h2.age * 5 + h2.p) * R * .003; if (h2.age > h2.life) hearts.splice(i, 1); }
   }
   const m = () => { const co = Math.cos(f.yaw); return { x: cx + (f.x + .93 * co * .385) * R, y: cy + (f.y + .27 * .385) * R }; };
@@ -166,5 +188,11 @@ export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", 
     look(x, y) { want.lx = clamp(x, -1, 1); want.ly = clamp(y, -1, 1); }, round(s = 1.25) { if (calm || still) return .25; trip = { t: 0, s }; return s; },
     blub(n = 5) { puff(n, m().x, m().y); }, hearts(n = 6) { if (!still) for (let i = 0; i < n; i++) hearts.push({ x: cx + (f.x + (Math.random() * .9 - .45)) * R, y: cy + (f.y - .3 - Math.random() * .2) * R, r: R * (.04 + Math.random() * .035), p: Math.random() * 6, age: -i * .12, life: 1.5 + Math.random() * .6 }); hop = 1; }, nod() { hop = 1; },
     feed() { for (let i = 0; i < 7; i++) flakes.push({ x: cx + (Math.random() * .7 - .3) * R, y: cy - (1.05 + Math.random() * .16) * R, r: R * (.018 + Math.random() * .014), a: Math.random() * 3, v: .1, age: -i * .05, c: ["#ff9fbd", "#ffc872", "#a9e6d8", "#f07a22"][i % 4] }); }, at() { const p = m(); return { x: p.x / W, y: p.y / H }; }, wake, time: () => T,
+    paper(list) { sheets = list.slice(-40).map(([k, col], i) => ({ k, c: col, at: i % 40, x: PLACES[i % 40].x, y: PLACES[i % 40].y, back: PLACES[i % 40].back, a: .2 * Math.sin(i * 2.1), p: i * 1.9, v: 0, s: 1, wet: true })); if (still || calm) draw(); },
+    write(two) { sign = two; if (still || calm) draw(); },          // what stands on the wooden sign: two short lines
+    hold(k, col) { held = k === null ? null : { k, c: col, x: .04, y: -1.02, a: 0, s: held ? .55 : .1 }; if (still) draw(); },
+    drop() { if (!held) return 0; const used = new Set(sheets.map((p) => p.at)); let at = 0; while (used.has(at) && at < 39) at++; sheets.push({ ...held, at, back: PLACES[at].back, p: Math.random() * 6, v: -1.1, s: 1.3, wet: false }); held = null; return calm ? .2 : 1; },
+    lift(i = 0) { const p = sheets[i]; if (!p) return 0; if (calm || still) { sheets.splice(i, 1); draw(); return .1; } p.up = true; p.v = 0; p.back = false; puff(6, cx + p.x * R, cy + p.y * R); return 1.1; },
+    which(x, y) { const X = (x * W - cx) / R, Y = (y * H - cy) / R; let best = -1, near = .17; sheets.forEach((p, i) => { const d = Math.hypot(p.x - X, p.y - Y); if (p.wet && d < near) { near = d; best = i; } }); return best; },
   };
 }
