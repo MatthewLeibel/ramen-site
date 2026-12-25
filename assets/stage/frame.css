@@ -14,7 +14,7 @@
 .foot-h span { display: block; white-space: nowrap; }
 /* Japanese: no squeeze, and lines break between phrases where the browser knows them */
 :lang(ja) :is(h1, h2, h3, h4, p, b, li, dt, dd, td, th, summary, small, button, .btn) { letter-spacing: 0 !important; word-break: auto-phrase; }
-.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; margin: clamp(34px, 5vw, 66px) 0 0; }
+.foot-cols { display: grid; grid-template-columns: 1.1fr 1.15fr 1.1fr repeat(2, minmax(0, .85fr)); gap: 34px 28px; margin: clamp(34px, 5vw, 66px) 0 0; }
 .foot-cols h2 { margin: 0 0 8px; font: 850 21px/1.2 var(--font); letter-spacing: -.035em; color: #2b1406; text-shadow: none; }
 .foot-cols a { display: block; width: fit-content; padding: 7px 0; color: #43210a; font-weight: 640; text-decoration: none; } .foot-cols a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .tongues { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; margin: clamp(26px, 3.4vw, 46px) 0 -12px; font-size: 16px; line-height: 1.5; color: #5a2f10; } .tongues a { padding: 7px 0; color: #43210a; font-weight: 640; text-decoration: none; } .tongues a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 2px; } .tongues span { font-size: 13.5px; }
@@ -30,6 +30,7 @@
 .menu-b { display: none; }
 
 @media (max-width: 900px) { .menu-b { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -9px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; } .menu-b svg { width: 27px; height: 27px; } }
+@media (max-width: 1000px) { .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; } .foot-cols a { padding: 9px 0; font-size: 15.5px; } .foot-h { font-size: min(17.2vw, (100vw - 40px) / var(--foot-word, 1)); } .foot-h span { white-space: normal; } }
 /* the colours in the headlines wander on in small steps, and rest while the page is moving */
 .shine { animation-timing-function: steps(180); }

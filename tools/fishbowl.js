@@ -157,7 +157,7 @@ async function mine(id, k, fresh) {
   await talk(T("Oh! Hello! Look at all this paper! Is it your birthday?"), "happy", now);
 }
 function tick() {
-  clearInterval(clock); const el = $("[data-clock]"), show = () => { const s = Math.max(0, Math.round((at.o - net.now()) / 1000)), d = Math.floor(s / 86400), p = (n) => String(n).padStart(2, "0"); el.textContent = (d ? `${d === 1 ? T("1 day") : T("{0} days", d)} ` : "") + `${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; if (!s) { clearInterval(clock); setTimeout(() => mine(at.id, key), Math.random() * 1500); } }; show(); clock = setInterval(() => { if (root.classList.contains("mine")) show(); else clearInterval(clock); }, 1000);
+  clearInterval(clock); const el = $("[data-clock]"), show = () => { const s = Math.max(0, Math.round((at.o - net.now()) / 1000)), d = Math.floor(s / 86400), p = (n) => String(n).padStart(2, "0"); el.textContent = (d ? `${d === 1 ? T("1 day,") : T("{0} days,", d)} ` : "") + `${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; if (!s) { clearInterval(clock); setTimeout(() => mine(at.id, key), Math.random() * 1500); } }; show(); clock = setInterval(() => { if (root.classList.contains("mine")) show(); else clearInterval(clock); }, 1000);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && root.classList.contains("mine") && Date.now() - looked > 30000) mine(at.id, key); });
 const told = (x, t, was = x.dataset.was ||= x.textContent) => { x.textContent = t; clearTimeout(x.later); x.later = setTimeout(() => { x.textContent = was; }, 2400); };
