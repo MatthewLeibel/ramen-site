@@ -1,0 +1,21 @@
+name: speed
+on:
+  push:
+    branches: [speed]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          npm i --silent --no-audit --no-fund lighthouse@12 > /dev/null 2>&1
+          export CHROME_PATH="$(which google-chrome || which chromium)"
+          for u in $(cat pages.txt); do
+            npx lighthouse "https://getramenai.com$u" --quiet --output=json --output-path=r.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices $(cat how.txt) || true
+            node show.cjs "$u"
+          done

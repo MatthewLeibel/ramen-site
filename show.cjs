@@ -1,0 +1,6 @@
+const u = process.argv[2]; let L; try { L = JSON.parse(require("fs").readFileSync("r.json", "utf8")); } catch (e) { console.log("LH", u, "nothing"); process.exit(); }
+const A = L.audits, c = Object.entries(L.categories).map(([k, v]) => `${k} ${Math.round(v.score * 100)}`).join(" · ");
+console.log("LH", u, "|", c, "|", ["first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "speed-index", "total-byte-weight"].map((k) => `${k.split("-").map((w) => w[0]).join("").toUpperCase()} ${A[k] && A[k].displayValue}`).join(" · "));
+for (const [k, a] of Object.entries(A)) if (a.score !== null && a.score < 0.9 && !["informative", "notApplicable", "manual"].includes(a.scoreDisplayMode) && !/paint|blocking|speed-index|interactive|layout-shift$|max-potential/.test(k)) {
+  const it = ((a.details || {}).items || []).slice(0, 3).map((x) => (x.node ? x.node.selector + " " + (x.node.explanation || "") : x.url || x.source || JSON.stringify(x)).slice(0, 170)); console.log("   -", k, a.score, a.displayValue || "", "::", it.join(" ;; ")); }
+const lcp = A["largest-contentful-paint-element"] || A["lcp-breakdown-insight"]; if (lcp && lcp.details) console.log("   lcp:", JSON.stringify(lcp.details).slice(0, 420));
