@@ -1,8 +1,9 @@
-// Counts this visit for RAMen: which page was opened, from which site, on a phone or a computer, and which button was pressed.
+// Counts this visit for RAMen: which page was opened, from which site, on a phone or a computer, whether anything was done on it at all
+// (programs open pages, too), and which button was pressed.
 // No cookies, nothing kept in your browser, nothing about you, and never a word of what you paste. A browser that asks not to be
 // counted (Do Not Track, Global Privacy Control) is not counted. What arrives is added up by day: https://getramenai.com/privacy.html#our-website
 (function () {
-  var n = navigator, at = "https://ramen-visits.matthewsleibel.workers.dev/", me = document.currentScript, page = (me && me.dataset.page) || location.pathname, from = "", mark = "";
+  var n = navigator, at = "https://ramen-visits.matthewsleibel.workers.dev/", me = document.currentScript, page = (me && me.dataset.page) || location.pathname, from = "", mark = "", did = false;
   if (!/^(www\.)?getramenai\.com$/.test(location.hostname) || n.webdriver || n.doNotTrack === "1" || n.globalPrivacyControl || !n.sendBeacon) return;
   function tell(x) { x.p = page; try { n.sendBeacon(at, JSON.stringify(x)); } catch (e) { /* then this one is not counted */ } }
   function open() {
@@ -10,6 +11,8 @@
     tell({ f: from, u: mark, w: window.innerWidth < 760 ? 1 : 0 });
   }
   if (document.prerendering) document.addEventListener("prerenderingchange", open, { once: true }); else open();
+  function real(e) { if (!did && e.isTrusted) { did = true; tell({ r: 1, f: from, u: mark }); } }
+  ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"].forEach(function (k) { addEventListener(k, real, { passive: true, capture: true }); });
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("a[href], button") : null, to = b ? b.getAttribute("href") || "" : "", act = "";
     if (!b) return;
