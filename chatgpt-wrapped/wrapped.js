@@ -2,9 +2,10 @@
 // browser; a file of chats is opened by plain code and never sent anywhere.
 
 import { $, h, note, copy, save, calm, plural } from "/shelf/ui.js";
+import { T, LANG } from "/assets/words.js";
 import { TOPPINGS, BROTHS, FALL, B, topping, arrange, serve, time, dish, steam, toppings, jolted, draw, ready } from "./bowl.js";
 
-const YEAR = 2026, HOME = "https://getramenai.com/chatgpt-wrapped/", MOST = 5;
+const YEAR = 2026, HOME = document.querySelector("link[rel=canonical]").href, MOST = 5;
 const bar = $("#make"), canvas = $("#bowl"), layers = [...canvas.children].map((c) => c.getContext("2d")), dishes = [...document.querySelectorAll(".dish")], now = () => performance.now() / 1000;
 const brothNow = () => { const t = new Date().getHours(); return BROTHS.find((b) => (b.from < b.to ? t >= b.from && t < b.to : t >= b.from || t < b.to)); };
 const SAM = { made: [["code", 5], ["emails", 4], ["tables", 3], ["recipes", 3], ["lists", 2], ["writing", 2], ["trips", 1]], broth: "night" };
@@ -21,9 +22,9 @@ function look(b) {
 function call(b, made) {
   const s = serve({ made, broth: b.id }), name = $("#name"), text = `${s.name}|${s.extra}`;
   if (name.dataset.is === text) return s;
-  name.dataset.is = text; name.replaceChildren(h("b", s.name), h("span", made.length ? s.extra : "pick your toppings"));
+  name.dataset.is = text; name.replaceChildren(h("b", s.name), h("span", made.length ? s.extra : T("pick your toppings")));
   name.classList.remove("pop"); void name.offsetWidth; name.classList.add("pop");
-  canvas.setAttribute("aria-label", `A bowl of ramen: ${s.name}, ${s.extra}`);
+  canvas.setAttribute("aria-label", T("A bowl of ramen: {0}, {1}", s.name, s.extra));
   return s;
 }
 /** Bring the bowl to what st says; from: the dish a topping comes from */
@@ -84,7 +85,7 @@ function mine() {                   // the first tap takes the shown bowl away
   look(st.broth); fill();
 }
 const made = () => st.order.filter((id) => st.n[id]).map((id) => [id, st.n[id]]);
-function count(d) { const n = st.mine ? st.n[d.dataset.id] || 0 : 0; d.dataset.n = n; d.setAttribute("aria-label", `${$("b", d).textContent}: ${n ? `${n} of ${MOST}` : "none yet"}`); }
+function count(d) { const n = st.mine ? st.n[d.dataset.id] || 0 : 0; d.dataset.n = n; d.setAttribute("aria-label", `${$("b", d).textContent}: ${n ? T("{0} of {1}", n, MOST) : T("none yet")}`); }
 for (const d of dishes) d.addEventListener("click", () => {
   mine(); const id = d.dataset.id;
   st.n[id] = ((st.n[id] || 0) + 1) % (MOST + 1); if (!st.order.includes(id)) st.order.push(id);
@@ -97,25 +98,25 @@ const hop = (id) => { const t = now(); st.items.forEach((i) => { if (i.id === id
 document.addEventListener("click", (e) => {
   const w = e.target.closest("[data-when]"), s = e.target.closest("[data-serve]");
   if (w) { mine(); st.broth = BROTHS.find((b) => b.id === w.dataset.when); look(st.broth); call(st.broth, made()); since = now() + .6; go(); }
-  if (s) { const list = made(); if (list.length || !st.mine) return st.mine ? table({ made: list, broth: st.broth.id, order: list }) : table({ ...SAM, sam: true }); const el = $("#dishes"); el.classList.remove("look"); void el.offsetWidth; el.classList.add("look"); note("Tap a topping or two first."); el.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); }
+  if (s) { const list = made(); if (list.length || !st.mine) return st.mine ? table({ made: list, broth: st.broth.id, order: list }) : table({ ...SAM, sam: true }); const el = $("#dishes"); el.classList.remove("look"); void el.offsetWidth; el.classList.add("look"); note(T("Tap a topping or two first.")); el.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); }
 });
 
 // ------------------------------------------------------------ the picture
-const box = $("#poster"), pic = $("#picture"), AIS = ["ChatGPT", "Claude", "Gemini", "AI"];
+const box = $("#poster"), pic = $("#picture"), AIS = ["ChatGPT", "Claude", "Gemini", "AI"], WITH = { ChatGPT: T("with ChatGPT"), Claude: T("with Claude"), Gemini: T("with Gemini"), AI: T("with AI") };
 let on = null;                       // what is on the table
 /** d: { made, broth or hours, order, facts, exact, nick, whose, keep, sam } */
 function table(d) {
   const b = serve({ ...d, order: d.order && d.order.length ? d.order : undefined }); if (!d.exact) b.items = arrange(d.order || b.made, MOST); time(b);
   on = { ...d, bowl: b, whose: d.whose || (d.sam ? "AI" : (on && on.whose) || "ChatGPT") };
-  $("#p-name").textContent = `${b.name}, ${b.extra}`; $("#p-line").textContent = d.sam ? "This one is Sam's, a baker who asks for everything. Close it and tap in your own." : b.line;
-  pic.setAttribute("aria-label", `${title(on)}: ${b.name}, ${b.extra}. ${b.made.map(([id, n]) => `${topping(id).what} ${d.exact ? n : `${n} of ${MOST}`}`).join(", ")}`);
-  $("#whose").replaceChildren(...(d.exact || d.sam ? [] : AIS.map((a) => h("button", { type: "button", "aria-pressed": String(on.whose === a), onclick: (e) => { on.whose = a; began = Math.min(began, now() - on.bowl.done - 2); play(began); [...e.target.parentNode.children].forEach((x) => x.setAttribute("aria-pressed", String(x === e.target))); } }, a === "AI" ? "All of them" : a))));
+  $("#p-name").textContent = `${b.name}, ${b.extra}`; $("#p-line").textContent = d.sam ? T("This one is Sam's, a baker who asks for everything. Close it and tap in your own.") : b.line;
+  pic.setAttribute("aria-label", `${title(on)}: ${b.name}, ${b.extra}. ${b.made.map(([id, n]) => `${topping(id).what} ${d.exact ? n : T("{0} of {1}", n, MOST)}`).join(", ")}`);
+  $("#whose").replaceChildren(...(d.exact || d.sam ? [] : AIS.map((a) => h("button", { type: "button", "aria-pressed": String(on.whose === a), onclick: (e) => { on.whose = a; began = Math.min(began, now() - on.bowl.done - 2); play(began); [...e.target.parentNode.children].forEach((x) => x.setAttribute("aria-pressed", String(x === e.target))); } }, a === "AI" ? T("All of them") : a))));
   $("#whose").hidden = !!(d.exact || d.sam);
-  $("#keep").replaceChildren(...(d.keep ? d.keep() : [h("b", "Everything in this bowl still exists."), "The tables, trips and recipes are somewhere in your old chats. RAMen finds them and makes them work. ", h("a.btn.line.sm", { href: "/shelf/" }, "Open my shelf")]));
+  $("#keep").replaceChildren(...(d.keep ? d.keep() : [h("b", T("Everything in this bowl still exists.")), T("The tables, trips and recipes are somewhere in your old chats. RAMen finds them and makes them work."), " ", h("a.btn.line.sm", { href: "/shelf/" }, T("Open my shelf"))]));
   if (!box.open) { box.showModal(); box.focus(); }
   box.scrollTop = 0; play();
 }
-const title = (d) => (d.sam ? `Sam's ${YEAR} with AI` : `${d.nick ? `${d.nick}'s` : "My"} ${d.year || YEAR} with ${d.whose}`);
+const title = (d) => { const who = WITH[d.whose] || T("with {0}", d.whose); return d.sam ? T("Sam's {0} {1}", YEAR, WITH.AI) : d.nick ? T("{0}'s {1} {2}", d.nick, d.year || YEAR, who) : T("My {0} {1}", d.year || YEAR, who); };
 const scene = (d) => ({ title: title(d), bowl: d.bowl, facts: d.facts, exact: d.exact });
 let began = 0, playing = 0;
 function play(from = now()) {
@@ -127,9 +128,9 @@ const paint = async (w = 1080, hh = 1350) => { const c = h("canvas", { width: w,
 const name = (ext) => `${title(on)}.${ext}`;
 const link = () => `${HOME}#b=${TOPPINGS.map((t) => { const m = on.bowl.made.find((x) => x[0] === t.id), top = on.exact ? on.bowl.made[0][1] : MOST; return m ? Math.max(1, Math.round((m[1] / top) * MOST)) : 0; }).join("")}${BROTHS.indexOf(on.bowl.broth)}`;
 $("#save").addEventListener("click", async () => save(name("png"), await paint(), "image/png"));
-$("#link").addEventListener("click", () => copy(link(), "", "Link copied. It shows your bowl, nothing else."));
+$("#link").addEventListener("click", () => copy(link(), "", T("Link copied. It shows your bowl, nothing else.")));
 $("#share").addEventListener("click", async () => {
-  const files = [new File([await paint()], name("png"), { type: "image/png" })], text = `${title(on)}: ${on.bowl.name}, ${on.bowl.extra}. Make yours: ${HOME}`;
+  const files = [new File([await paint()], name("png"), { type: "image/png" })], text = T("{0}: {1}, {2}. Make yours: {3}", title(on), on.bowl.name, on.bowl.extra, HOME);
   try { await navigator.share(navigator.canShare && navigator.canShare({ files }) ? { files, text } : { text }); } catch { /* they closed the share window */ }
 });
 $("#share").hidden = !navigator.share;
@@ -145,26 +146,26 @@ $("#film").addEventListener("click", async (e) => {
   const rec = new MediaRecorder(c.captureStream(30), { mimeType: FILM, videoBitsPerSecond: 7e6 }), t0 = now();
   rec.ondataavailable = (x) => { if (x.data.size) parts.push(x.data); };
   const done = new Promise((ok) => { rec.onstop = ok; }); rec.start(500);
-  let drawn = -1; const step = () => { const t = now() - t0; if (t - drawn > PACE || t >= long) { drawn = t; draw(g, 720, 1280, d, Math.min(t, long)); } b.textContent = `Filming, ${Math.max(0, Math.ceil(long - t))} s`; if (t < long && box.open) requestAnimationFrame(step); else rec.stop(); };
+  let drawn = -1; const step = () => { const t = now() - t0; if (t - drawn > PACE || t >= long) { drawn = t; draw(g, 720, 1280, d, Math.min(t, long)); } b.textContent = T("Filming, {0} s", Math.max(0, Math.ceil(long - t))); if (t < long && box.open) requestAnimationFrame(step); else rec.stop(); };
   step(); await done; b.disabled = false; b.textContent = was;
   if (parts.length && box.open) save(name("mp4"), new Blob(parts, { type: "video/mp4" }), "video/mp4");
 });
 
 // ------------------------------------------------------------ the prompt and its answer
-$("#copy").addEventListener("click", () => copy($("#ask").textContent, "", "Copied. Now paste it into ChatGPT."));
+$("#copy").addEventListener("click", () => copy($("#ask").textContent, "", T("Copied. Now paste it into ChatGPT.")));
 /** Reads the list back, whatever the AI put round it. -> { made, broth, nick } or null */
 export function heard(text) {
   const flat = text.replace(/[*_`#>|]/g, " "), got = [];
-  for (const t of TOPPINGS) { const w = t.what.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ and /g, "\\s*(?:and|&)\\s*"), m = new RegExp(`(?:^|\\n)[^\\n\\p{L}]*${w}[^\\n\\d]{0,14}([0-5])(?!\\d)`, "iu").exec(flat); if (m) got.push([t.id, +m[1]]); }
-  const when = /when i ask most[^\n]*?[:?)]\s*([^\n]+)/i.exec(flat), nick = /nickname[^\n]*?:\s*([^\n]+)/i.exec(flat), w = when ? when[1].toLowerCase() : "";
-  const b = /night|midnight/.test(w) ? "night" : /evening/.test(w) ? "evening" : /afternoon|midday|noon/.test(w) ? "midday" : /morning/.test(w) ? "morning" : "";
+  for (const t of TOPPINGS) { const w = t.what.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(new RegExp(` ${T("and")} `, "g"), `\\s*(?:${T("and")}|&)\\s*`), m = new RegExp(`(?:^|\\n)[^\\n\\p{L}]*${w}[^\\n\\d]{0,14}([0-5])(?!\\d)`, "iu").exec(flat); if (m) got.push([t.id, +m[1]]); }
+  const says = (label) => new RegExp(`${label}(?:[^\\n(:]*\\([^)\\n]*\\))?[^\\n:?)]*[:?)]\\s*([^\\n]+)`, "i").exec(flat), when = says(T("When I ask most")), nick = says(T("nickname")), w = when ? when[1].toLowerCase() : "", is = (words) => new RegExp(words).test(w);
+  const b = is(T("night|midnight")) ? "night" : is(T("evening")) ? "evening" : is(T("afternoon|midday|noon")) ? "midday" : is(T("morning")) ? "morning" : "";
   return got.some((g) => g[1]) ? { made: got.filter((g) => g[1]).sort((a, c) => c[1] - a[1]), broth: b || brothNow().id, nick: nick ? nick[1].replace(/["“”.\[\]]/g, "").replace(/\s+/g, " ").trim().slice(0, 28) : "" } : null;
 }
 let typed = 0;
 $("#answer").addEventListener("input", (e) => {
   clearTimeout(typed); typed = setTimeout(() => {
     const text = e.target.value.trim(), got = text && heard(text); $("#heard").textContent = "";
-    if (got) { pour(got); table({ ...got, order: got.made }); } else if (text.length > 60) $("#heard").textContent = "There are no numbers in this one. Send the prompt again and paste the whole list.";
+    if (got) { pour(got); table({ ...got, order: got.made }); } else if (text.length > 60) $("#heard").textContent = T("There are no numbers in this one. Send the prompt again and paste the whole list.");
   }, 350);
 });
 /** Puts a ready bowl on the page too */
@@ -178,27 +179,27 @@ const drop = $("#drop"), file = $("#file"), reading = $("#reading");
 let stop = null;
 const looks = (href) => document.querySelector(`link[href="${href}"]`) || new Promise((r) => { const l = h("link", { rel: "stylesheet", href }); l.onload = l.onerror = r; document.head.append(l); });
 async function read(files) {
-  const [{ yearOf }, { madeIn, recap }, { put, get, set }] = await Promise.all([...["count", "recap", "store"].map((n) => import(`/shelf/${n}.js`)), looks("year.css")]);
+  const [{ yearOf }, { madeIn, recap }, { put, get, set }] = await Promise.all([...["count", "recap", "store"].map((n) => import(`/shelf/${n}.js`)), looks(new URL("year.css", import.meta.url).href)]);
   const things = new Map(), kill = new AbortController(); let worker = null;
-  document.querySelectorAll(".trouble").forEach((x) => x.remove()); drop.hidden = true; reading.hidden = false; $(".big", reading).textContent = "0"; $("p", reading).textContent = "Reading"; $("i", reading).style.width = "0";
-  const tell = (m) => { for (const x of m.things) things.set(x.id, x); $(".big", reading).textContent = m.chats.toLocaleString(); $("p", reading).textContent = `${m.chats === 1 ? "chat" : "chats"} counted, ${plural(things.size, "thing")} found in them`; $("i", reading).style.width = `${m.total ? (100 * m.done) / m.total : 0}%`; };
+  document.querySelectorAll(".trouble").forEach((x) => x.remove()); drop.hidden = true; reading.hidden = false; $(".big", reading).textContent = "0"; $("p", reading).textContent = T("Reading"); $("i", reading).style.width = "0";
+  const tell = (m) => { for (const x of m.things) things.set(x.id, x); $(".big", reading).textContent = m.chats.toLocaleString(); $("p", reading).textContent = T("{0} counted, {1} found in them", m.chats === 1 ? T("chat") : T("chats"), plural(things.size, T("thing"), T("things"))); $("i", reading).style.width = `${m.total ? (100 * m.done) / m.total : 0}%`; };
   const over = (why) => { if (worker) worker.terminate(); stop = null; drop.hidden = false; reading.hidden = true; file.value = ""; if (why) reading.after(h("p.trouble", { role: "alert" }, why)); };
   const end = async (r) => {
-    over(); if (!r.chats) return over(r.problems[0] || "There are no chats in this file. It is the .zip the app emailed you, as it is.");
-    const y = yearOf(r.year), list = [...things.values()]; if (!y) return over("The chats in this file have no dates, so there is no year to count.");
+    over(); if (!r.chats) return over((LANG === "en" && r.problems[0]) || T("There are no chats in this file. It is the .zip the app emailed you, as it is."));
+    const y = yearOf(r.year), list = [...things.values()]; if (!y) return over(T("The chats in this file have no dates, so there is no year to count."));
     const kinds = madeIn(list, y.year).map((s) => [s.id, s.n]), apps = Object.keys(y.apps);
     if (!kinds.length) kinds.push(["writing", 1]);
-    table({ made: kinds, hours: y.hours, exact: true, year: y.year, whose: apps.length === 1 ? apps[0] : "AI", facts: [[y.asks, "questions"], [y.days, y.days === 1 ? "day" : "days"], [y.streak, "days in a row"]],
-      keep: () => [h("b", `${plural(list.length, "thing")} your AI made you ${list.length === 1 ? "is" : "are"} in this file.`), "Put them on your shelf: cook them, open them in Excel, put them in your calendar. They stay in this browser. ",
-        h("button.btn.line.sm", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; b.textContent = "Sorting"; try { await put(list); await Promise.all([set("raw", { ...(await get("raw")), ...r.year }), set("chats", ((await get("chats")) || 0) + r.chats)]); location.href = "/shelf/#shelf"; } catch { b.disabled = false; b.textContent = "Put them on my shelf"; note("This browser would not keep them. A private window cannot."); } } }, "Put them on my shelf"), " ",
-        h("button.btn.line.sm", { type: "button", onclick: () => recap(y, madeIn(list, y.year), "Your") }, "More numbers")] });
+    table({ made: kinds, hours: y.hours, exact: true, year: y.year, whose: apps.length === 1 ? apps[0] : "AI", facts: [[y.asks, T("questions")], [y.days, y.days === 1 ? T("day") : T("days")], [y.streak, T("days in a row")]],
+      keep: () => [h("b", list.length === 1 ? T("1 thing your AI made you is in this file.") : T("{0} things your AI made you are in this file.", list.length.toLocaleString())), T("Put them on your shelf: cook them, open them in Excel, put them in your calendar. They stay in this browser."), " ",
+        h("button.btn.line.sm", { type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; b.textContent = T("Sorting"); try { await put(list); await Promise.all([set("raw", { ...(await get("raw")), ...r.year }), set("chats", ((await get("chats")) || 0) + r.chats)]); location.href = "/shelf/#shelf"; } catch { b.disabled = false; b.textContent = T("Put them on my shelf"); note(T("This browser would not keep them. A private window cannot.")); } } }, T("Put them on my shelf")), " ",
+        ...(LANG === "en" ? [h("button.btn.line.sm", { type: "button", onclick: () => recap(y, madeIn(list, y.year), "Your") }, "More numbers")] : [])] });       // those slides speak English only
   };
-  const here = async () => { try { const m = await import("/shelf/reader.js"); await end(await m.read(files, tell, kill.signal)); } catch (e) { over(e.name === "AbortError" ? "" : "This file could not be read."); } };
+  const here = async () => { try { const m = await import("/shelf/reader.js"); await end(await m.read(files, tell, kill.signal)); } catch (e) { over(e.name === "AbortError" ? "" : T("This file could not be read.")); } };
   stop = () => { kill.abort(); over(); };
   try {
     worker = new Worker("/shelf/reader.js", { type: "module" }); let spoke = false;
-    worker.onmessage = ({ data }) => { spoke = true; if (data.end) end(data.end); else if (data.failed) over(data.failed === "stopped" ? "" : data.failed); else tell(data); };
-    worker.onerror = () => { if (spoke) return over("Something went wrong while reading it."); worker.terminate(); worker = null; here(); };
+    worker.onmessage = ({ data }) => { spoke = true; if (data.end) end(data.end); else if (data.failed) over(data.failed === "stopped" ? "" : LANG === "en" ? data.failed : T("This file could not be read.")); else tell(data); };
+    worker.onerror = () => { if (spoke) return over(T("Something went wrong while reading it.")); worker.terminate(); worker = null; here(); };
     worker.postMessage({ files });
   } catch { worker = null; here(); }
 }
@@ -213,7 +214,7 @@ const sent = /^#b=([0-5]{12})([0-3])$/.exec(location.hash), friend = sent && TOP
 {
   const first = friend && friend.length ? { made: friend, broth: BROTHS[sent[2]].id } : SAM;
   Object.assign(st, { n: Object.fromEntries(first.made), order: first.made.map((m) => m[0]), broth: BROTHS.find((b) => b.id === first.broth) });
-  look(st.broth); dishes.forEach(count); call(st.broth, first.made); if (first !== SAM) $("#hint").replaceChildren("A friend sent you this bowl. ", h("span", "Tap a topping to make yours."));
+  look(st.broth); dishes.forEach(count); call(st.broth, first.made); if (first !== SAM) $("#hint").replaceChildren(T("A friend sent you this bowl."), " ", h("span", T("Tap a topping to make yours.")));
   await ready(); fit(); fill(null, calm() ? 0 : .32); if (calm()) st.items.forEach((i) => { i.at = -9; });
 }
 addEventListener("resize", fit);

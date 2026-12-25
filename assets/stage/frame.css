@@ -14,6 +14,7 @@
 .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; margin: clamp(34px, 5vw, 66px) 0 0; }
 .foot-cols h2 { margin: 0 0 8px; font: 850 21px/1.2 var(--font); letter-spacing: -.035em; color: #2b1406; text-shadow: none; }
 .foot-cols a { display: block; width: fit-content; padding: 7px 0; color: #43210a; font-weight: 640; text-decoration: none; } .foot-cols a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tongues { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; margin: clamp(26px, 3.4vw, 46px) 0 -12px; font-size: 16px; line-height: 1.5; color: #5a2f10; } .tongues a { padding: 7px 0; color: #43210a; font-weight: 640; text-decoration: none; } .tongues a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 2px; } .tongues span { font-size: 13.5px; }
 .foot-fine { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: clamp(30px, 4vw, 54px) 0 0; padding-top: 20px; border-top: 2px solid rgba(43, 20, 6, .28); color: #5a2f10; font-size: 13.5px; line-height: 1.5; } .foot-fine span:first-child { flex: 1 1 560px; } .foot-fine a { padding: 0; color: #43210a; font-weight: 650; }
 
 /* ------------------------------------------------ the whole menu, on phones and small windows */

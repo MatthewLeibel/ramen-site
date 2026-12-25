@@ -1,29 +1,31 @@
 // A year with AI, served as a bowl of ramen. draw() paints the whole picture for any moment, so the bowl on the page, the
 // picture people keep and the short video are one and the same drawing. Nothing in this file sends anything anywhere.
 
+import { T, LANG } from "/assets/words.js";
+
 /** What people ask their AI for, and what it is in the bowl. id = the shelf's own name for it (shelf/faces.js) */
 export const TOPPINGS = [
-  { id: "recipes", art: "egg", name: "egg", what: "Recipes", one: "recipe", line: "Never cooks without a second opinion." },
-  { id: "trips", art: "naruto", name: "fish cake", what: "Trips and plans", one: "plan", line: "Always planning the next one." },
-  { id: "tables", art: "corn", name: "corn", what: "Tables", one: "table", line: "Everything fits in a table." },
-  { id: "pages", art: "tempura", name: "tempura", what: "Games and pages", one: "page", line: "Builds it first, reads the manual later." },
-  { id: "lists", art: "scallion", name: "scallions", what: "Lists and how-to", one: "list", line: "One more thing to tick off." },
-  { id: "workouts", art: "chili", name: "chili", what: "Workouts", one: "workout", line: "Sweats on schedule." },
-  { id: "emails", art: "nori", name: "nori", what: "Emails and messages", one: "email", line: "Never sends the first draft." },
-  { id: "quizzes", art: "mushroom", name: "mushrooms", what: "Study and quizzes", one: "quiz", many: "quizzes", line: "Gold star, every time." },
-  { id: "writing", art: "chashu", name: "pork", what: "Writing", one: "piece of writing", many: "pieces of writing", line: "Just one more version, please." },
-  { id: "ideas", art: "ginger", name: "ginger", what: "Ideas and posts", one: "idea", line: "Never out of ideas." },
-  { id: "pictures", art: "greens", name: "greens", what: "Pictures", one: "picture", line: "Sees it before it exists." },
-  { id: "code", art: "menma", name: "bamboo", what: "Code", one: "piece of code", many: "pieces of code", line: "It works. Nobody touch it." },
+  { id: "recipes", art: "egg", name: T("egg"), what: T("Recipes"), one: "recipe", line: T("Never cooks without a second opinion.") },
+  { id: "trips", art: "naruto", name: T("fish cake"), what: T("Trips and plans"), one: "plan", line: T("Always planning the next one.") },
+  { id: "tables", art: "corn", name: T("corn"), what: T("Tables"), one: "table", line: T("Everything fits in a table.") },
+  { id: "pages", art: "tempura", name: T("tempura"), what: T("Games and pages"), one: "page", line: T("Builds it first, reads the manual later.") },
+  { id: "lists", art: "scallion", name: T("scallions"), what: T("Lists and how-to"), one: "list", line: T("One more thing to tick off.") },
+  { id: "workouts", art: "chili", name: T("chili"), what: T("Workouts"), one: "workout", line: T("Sweats on schedule.") },
+  { id: "emails", art: "nori", name: T("nori"), what: T("Emails and messages"), one: "email", line: T("Never sends the first draft.") },
+  { id: "quizzes", art: "mushroom", name: T("mushrooms"), what: T("Study and quizzes"), one: "quiz", many: "quizzes", line: T("Gold star, every time.") },
+  { id: "writing", art: "chashu", name: T("pork"), what: T("Writing"), one: "piece of writing", many: "pieces of writing", line: T("Just one more version, please.") },
+  { id: "ideas", art: "ginger", name: T("ginger"), what: T("Ideas and posts"), one: "idea", line: T("Never out of ideas.") },
+  { id: "pictures", art: "greens", name: T("greens"), what: T("Pictures"), one: "picture", line: T("Sees it before it exists.") },
+  { id: "code", art: "menma", name: T("bamboo"), what: T("Code"), one: "piece of code", many: "pieces of code", line: T("It works. Nobody touch it.") },
 ];
 export const topping = (id) => TOPPINGS.find((t) => t.id === id);
 
 /** The broth is the time of day somebody asks most; every one of them has its own sky */
 export const BROTHS = [
-  { id: "morning", from: 5, to: 11, name: "Sunrise Shio", when: "In the morning", line: "Up before the coffee.", sky: ["#e8648a", "#ffb98a"], disc: "#fff3d6", tint: ["screen", "rgba(120,110,60,.55)"], broth: "#ffd873" },
-  { id: "midday", from: 11, to: 17, name: "Midday Shoyu", when: "In the afternoon", line: "Busy at noon.", sky: ["#0f6f86", "#7fd0c4"], disc: "#ffe08a", tint: null, broth: "#ffad10" },
-  { id: "evening", from: 17, to: 22, name: "Sunset Tonkotsu", when: "In the evening", line: "Better after dinner.", sky: ["#43164f", "#f0693f"], disc: "#ffb347", tint: ["soft-light", "rgba(255,244,214,.75)"], broth: "#ffcf7d" },
-  { id: "night", from: 22, to: 5, name: "Midnight Miso", when: "At night", line: "Best ideas after dark.", sky: ["#0a1030", "#4a2a78"], disc: "#fff3e2", tint: ["multiply", "rgba(255,120,70,.42)"], broth: "#f2762b" },
+  { id: "morning", from: 5, to: 11, name: T("Sunrise Shio"), when: "In the morning", line: T("Up before the coffee."), sky: ["#e8648a", "#ffb98a"], disc: "#fff3d6", tint: ["screen", "rgba(120,110,60,.55)"], broth: "#ffd873" },
+  { id: "midday", from: 11, to: 17, name: T("Midday Shoyu"), when: "In the afternoon", line: T("Busy at noon."), sky: ["#0f6f86", "#7fd0c4"], disc: "#ffe08a", tint: null, broth: "#ffad10" },
+  { id: "evening", from: 17, to: 22, name: T("Sunset Tonkotsu"), when: "In the evening", line: T("Better after dinner."), sky: ["#43164f", "#f0693f"], disc: "#ffb347", tint: ["soft-light", "rgba(255,244,214,.75)"], broth: "#ffcf7d" },
+  { id: "night", from: 22, to: 5, name: T("Midnight Miso"), when: "At night", line: T("Best ideas after dark."), sky: ["#0a1030", "#4a2a78"], disc: "#fff3e2", tint: ["multiply", "rgba(255,120,70,.42)"], broth: "#f2762b" },
 ];
 // how the questions of most people fall over the day; the broth is where somebody stands out, not simply where most are
 const USUAL = { morning: .2, midday: .38, evening: .28, night: .14 };
@@ -161,7 +163,7 @@ export const STEP = .5;
 /** What a bowl says about somebody. made: [[id, amount]]; hours: 24 counts, or broth: its id */
 export function serve({ made, hours, broth, order }) {
   const b = broth ? BROTHS.find((x) => x.id === broth) : brothOf(hours), sorted = [...made].filter((m) => m[1] > 0).sort((a, c) => c[1] - a[1]), top = sorted.length ? topping(sorted[0][0]) : null;
-  return { broth: b, made: sorted, name: b.name, extra: top ? `extra ${top.name}` : "plain", line: `${b.line}${top ? ` ${top.line}` : ""}`, items: arrange(order || sorted) };
+  return { broth: b, made: sorted, name: b.name, extra: top ? T("extra {0}", top.name) : T("plain"), line: `${b.line}${top ? ` ${top.line}` : ""}`, items: arrange(order || sorted) };
 }
 /** Lets the toppings go one after the other, the smallest amount first; -> when the last one lies */
 export function time(bowlful, from = .9) {
@@ -170,7 +172,7 @@ export function time(bowlful, from = .9) {
   bowlful.steam = .2; bowlful.done = end + .25;
   return bowlful.done;
 }
-const N = (n) => Math.round(n).toLocaleString("en-US");
+const N = (n) => Math.round(n).toLocaleString(LANG === "en" ? "en-US" : LANG);
 /** The whole picture. d: { title, bowl: serve(), facts: [[number, words]], exact: numbers instead of dots, nick }, t: seconds (Infinity = finished) */
 export function draw(g, W, H, d, t) {
   const s = d.bowl, u = W / 1080, tall = H / W > 1.5, end = !Number.isFinite(t), at = end ? s.done + 30 : t, clock = end ? 1.4 : t;
@@ -205,7 +207,7 @@ export function draw(g, W, H, d, t) {
     g.restore();
   }
   const fy = tall ? sy + slip.h + 84 * u : H - 26 * u;
-  words(g, "getramenai.com/chatgpt-wrapped", W / 2, fy, 32 * u, { stroke: 9 * u, weight: 800 });
+  words(g, T("getramenai.com/chatgpt-wrapped"), W / 2, fy, 32 * u, { stroke: 9 * u, weight: 800 });
   g.restore();
   if (end) s.items.forEach((i) => { i.at = i.was; });
 }
