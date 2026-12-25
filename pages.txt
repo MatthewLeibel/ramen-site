@@ -1,3 +1,6 @@
-/shelf/
-/chatgpt-to-pdf/
-/
+/fishbowl/
+/es/pecera/
+/wish/
+/es/pececito/
+/goldie/
+/open-html-file-on-iphone/
