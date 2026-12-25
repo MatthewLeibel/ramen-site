@@ -1,1 +1,2 @@
-8 /shelf/
+http://localhost:8123 2 flat /shelf/ /features.html /chatgpt-to-pdf/
+http://localhost:8123 2 still /shelf/ /features.html /how-it-works.html

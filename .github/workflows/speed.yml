@@ -10,13 +10,20 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: hashFiles('local.txt') != ''
+        with: { ref: look, path: built }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: |
           npm i --silent --no-audit --no-fund lighthouse@12 > /dev/null 2>&1
           export CHROME_PATH="$(which google-chrome || which chromium)"
-          if [ -f shift.txt ]; then node shift.cjs $(cat shift.txt); fi
+          if [ -f local.txt ]; then (cd built && python3 -m http.server 8123 > /dev/null 2>&1 &) ; sleep 2; fi
+          if [ -f shift.txt ]; then while read -r line; do node shift.cjs $line < /dev/null; done < shift.txt; fi
           for u in $(cat pages.txt); do
-            npx lighthouse "https://getramenai.com$u" --quiet --output=json --output-path=r.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices $(cat how.txt) || true
+            npx lighthouse "$(cat base.txt)$u" --quiet --output=json --output-path=r.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices $(cat how.txt) || true
             node show.cjs "$u"
           done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: speed, path: out, retention-days: 3 }
