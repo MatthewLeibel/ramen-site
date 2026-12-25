@@ -1,0 +1,50 @@
+/* "Limit reached?" (research/stage/pages_limit.py, site/tools/limit.js): a station clock whose bell can be moved, a tower of paper with a cat on
+   top, and what a request takes out of the limit. */
+.ck, .tw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 5vw, 84px); align-items: center; max-width: 1080px; margin: clamp(26px, 3.4vw, 48px) auto 0; text-align: left; }
+.ck { color-scheme: light; } .ck-face { display: block; width: min(100%, 430px); margin: 0 auto; overflow: visible; touch-action: pan-y; }
+.ck-face text { font: 860 25px/1 var(--font); letter-spacing: -.05em; fill: #2b1406; text-anchor: middle; }
+.ck-face .go { fill: none; stroke: url(#ck-go); stroke-width: 27; } .ck-face .was { fill: none; stroke: #f2cf9c; stroke-width: 27; }
+.ck-face .sec { transform-origin: 200px 238px; } .ck-face .grip { cursor: grab; touch-action: none; } .ck.held .grip { cursor: grabbing; } .ck-face .bellp { transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 50%; } .grip:hover .bellp, .ck.held .bellp { transform: scale(1.16); }
+.ck.over .grip { opacity: 0; pointer-events: none; }
+.ck-big { margin: 0; color: #2b1406; font: 890 clamp(46px, 6vw, 84px)/.98 var(--font); letter-spacing: -.066em; font-variant-numeric: tabular-nums; text-wrap: balance; } .noon p.ck-big { color: #2b1406; }
+.ck-when { margin: 10px 0 0; min-height: 1.4em; color: #6b4020; font-weight: 660; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -.02em; text-wrap: pretty; }
+.ck-how { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 24px 0 0; } .ck-how button { padding: 5px 0; border: 0; background: none; color: #6b4020; font: 720 17px/1.3 var(--font); letter-spacing: -.02em; cursor: pointer; }
+.ck-how button::before { content: ""; display: inline-block; width: 17px; height: 17px; margin-right: 9px; vertical-align: -3px; border: 2.5px solid #2b1406; border-radius: 50%; background: #fff; } .ck-how button[aria-pressed="true"] { color: #2b1406; } .ck-how button[aria-pressed="true"]::before { background: #f0862a; box-shadow: inset 0 0 0 3px #fff; }
+.ck-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 18px 0 0; } .ck-row label { display: flex; align-items: center; gap: 12px; color: #2b1406; font-weight: 740; font-size: 18px; letter-spacing: -.02em; }
+.ck-row :is(input, select) { height: 52px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: #2b1406; font: 800 20px/1 var(--font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .ck-row select { padding-right: 10px; font-size: 18px; } .ck :is(input, select, button):focus-visible, .tw input:focus-visible { outline: 3px solid #ff9a3d; outline-offset: 3px; }
+.ck .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; justify-content: flex-start; } .ck [data-ring][aria-pressed="true"] { background: #2b1406; color: #fff; }
+.ck-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 15px 0 0; color: #6b4020; font-size: 16px; font-weight: 620; } .ck-more label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } .ck-more input { width: 18px; height: 18px; margin: 0; accent-color: #d9771f; }
+.ck-note { min-height: 1.5em; margin: 10px 0 0; color: #a84908; font-weight: 680; font-size: 16px; } .noon p.ck-note { color: #a84908; }
+@media (prefers-reduced-motion: no-preference) { .ck.runs .bellp { animation: ck-ding 5.4s ease-in-out infinite; } .ck.held .bellp, .grip:hover .bellp { animation: none; } @keyframes ck-ding { 0%, 88%, 100% { transform: none; } 90% { transform: rotate(-13deg); } 92.500% { transform: rotate(11deg); } 95% { transform: rotate(-7deg); } 97.500% { transform: rotate(4deg); } } }
+section:not(.at-hand) .ck .bellp { animation-play-state: paused; }
+
+/* the tower: every question with its answer is a sheet of paper */
+.tw { --h: 6px; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.tw-say h3 { margin: 0; font-size: clamp(23px, 2.3vw, 34px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; } .tw-say h3 b { display: inline-block; min-width: 1.35em; color: #ffc163; font-weight: inherit; font-variant-numeric: tabular-nums; }
+.tw-say p { margin: 16px 0 0; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.5; text-wrap: pretty; } .tw-say .btns { margin-top: 24px; justify-content: flex-start; } .tw-say small { display: block; margin-top: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.tw input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 16px 0 0; background: none; cursor: grab; border-radius: 20px; } .tw input:active { cursor: grabbing; }
+.tw input::-webkit-slider-runnable-track { height: 16px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(90deg, #ff9d45, #ffc163) 0 0 / var(--at, 60%) 100% no-repeat, #efdcc0; }
+.tw input::-moz-range-track { height: 10px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(90deg, #ff9d45, #ffc163) 0 0 / var(--at, 60%) 100% no-repeat, #efdcc0; }
+.tw input::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; margin-top: -14px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
+.tw input::-moz-range-thumb { width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
+.tw-pic { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; align-items: end; }
+.tw-pic figure { margin: 0; } .tw-a, .tw-b { position: relative; height: calc(59 * var(--h) + 132px); border-bottom: 5px solid var(--ink); } .tw-b { height: calc(59 * var(--h) + 132px); }
+.tw .sh { position: absolute; left: 50%; bottom: calc(var(--i) * var(--h)); width: var(--w, 74%); height: 15px; margin-left: calc(var(--w, 74%) / -2); border: 2.5px solid var(--ink); border-radius: 4px 5px 3px 6px; background: linear-gradient(180deg, #fffaf0 0 46%, #ecdcc0); transform: translate(var(--x, 0), 0) rotate(var(--r, 0deg)); }
+.tw .sh:nth-child(5n + 2) { background: linear-gradient(180deg, #ffe3bd 0 46%, #eebd86); } .tw-b .sh:last-child { background: linear-gradient(180deg, #ffb865 0 46%, #e8802a); }
+.runs-tw .tw-a .sh, .tw-a .sh { transition: transform .34s cubic-bezier(.3, 1.35, .5, 1), opacity .12s linear; } .js .tw-a .sh:not(.on) { opacity: 0; transform: translate(var(--x, 0), -64px) rotate(var(--r, 0deg)); }
+.tw-cat { position: absolute; left: 50%; bottom: calc(var(--n, 39) * var(--h) + 7px); width: 78px; margin-left: -39px; transition: bottom .34s cubic-bezier(.3, 1.2, .5, 1); } .tw-cat img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+.tw figcaption { margin-top: 14px; color: var(--muted); font-size: 16px; font-weight: 620; line-height: 1.35; text-align: center; text-wrap: balance; } .tw figcaption b { display: block; color: #fff; font: 880 clamp(30px, 3.2vw, 46px)/1.05 var(--font); letter-spacing: -.06em; font-variant-numeric: tabular-nums; } .tw figure + figure figcaption b { color: #ffc163; }
+@media (prefers-reduced-motion: no-preference) { .tw-cat img { animation: tw-cat 2.3s ease-in-out infinite alternate; } @keyframes tw-cat { to { transform: scaleY(1.025) rotate(1.2deg); } } }
+section:not(.at-hand) .tw-cat img { animation-play-state: paused; } @media (prefers-reduced-motion: reduce) { .tw .sh, .tw-cat { transition: none !important; } }
+
+.noon .tw-say h3 b, .noon .tw figure + figure figcaption b { color: #c2410c; } .noon .tw :is(small, figcaption) { color: #6b4020; } .noon .tw figcaption b { color: #2b1406; }
+
+/* what one request takes: the bar is an order, not a number */
+.eats .nt i { transform-origin: 0 50%; right: auto; width: calc((100% - 36px) * var(--k, 1)); }
+.eats .nt b { font-weight: 640; }
+
+@media (max-width: 860px) {
+  .ck, .tw { grid-template-columns: minmax(0, 1fr); gap: 26px; } .ck-face { width: min(82%, 330px); } .ck-say { text-align: center; } .ck-how, .ck-row, .ck .btns, .ck-more { justify-content: center; } .ck-how { margin-top: 18px; } .ck .btns .btn { flex: 1 1 auto; }
+  .tw { --h: 4.6px; } .tw-say { text-align: center; } .tw-say .btns { justify-content: center; } .tw-pic { max-width: 440px; width: 100%; margin: 0 auto; } .tw-cat { width: 64px; margin-left: -32px; }
+}
+@media (max-width: 420px) { .ck-row { gap: 9px; } .ck-row :is(input, select) { height: 50px; padding: 0 10px; font-size: 18px; } .ck-row label { font-size: 17px; gap: 9px; } .ck-row select { font-size: 16.5px; } }

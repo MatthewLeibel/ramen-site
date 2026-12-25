@@ -50,17 +50,19 @@ export function handOver(turns, title = "") {
   return { title: title || cut((en ? goal.replace(GOAL_END, "") : (sentences(goal)[0] || goal)).replace(/[.!:。]$/, ""), 70), goal: cut(goal, 600), en, items, open: found.open, said, work, draft, next, before: turns.reduce((k, t) => k + size(t.text), 0), messages: turns.length };
 }
 /** The page as the text for the new chat; off: what the person crossed out */
-export function textFor(h, { off = new Set(), draft = true, said = true } = {}) {
-  const parts = [T("I'm continuing a chat that got too long. Here is everything that matters from it, in one place.")], left = (list, k) => list.filter((_, i) => !off.has(`${k}${i}`)), items = left(h.items, "d"), open = left(h.open, "o"), mine = said ? left(h.said, "m") : [], long = (t) => (t.length > 12000 ? `${t.slice(0, 12000).replace(/\s+\S*$/, "")}\n[…]` : t);
+export function textFor(h, { off = new Set(), draft = true, said = true, from = "" } = {}) {
+  const parts = [from ? T("I'm continuing an earlier chat. Here is everything that matters from it, in one place.") : T("I'm continuing a chat that got too long. Here is everything that matters from it, in one place.")], left = (list, k) => list.filter((_, i) => !off.has(`${k}${i}`)), items = left(h.items, "d"), open = left(h.open, "o"), mine = said ? left(h.said, "m") : [], long = (t) => (t.length > 12000 ? `${t.slice(0, 12000).replace(/\s+\S*$/, "")}\n[…]` : t);
   if (h.goal) parts.push(`${T("How it started:")} ${h.goal}`); if (items.length) parts.push(`${h.en === false ? T("Every detail to keep, oldest first (where two disagree, the later one holds):") : T("Every detail to keep (if something else here says otherwise, these hold):")}\n${items.map((x, i) => `${i + 1}. ${x.text}`).join("\n")}`); if (open.length) parts.push(`${T("Still to do:")}\n${open.map((x) => `- ${x}`).join("\n")}`);
-  if (mine.length) parts.push(`${T("What else I said along the way, oldest first:")}\n${mine.map((x) => `- ${x}`).join("\n")}`); if (draft && h.work) parts.push(`${T("The last big piece of work in the old chat:")}\n"""\n${long(h.work)}\n"""`); if (draft && h.draft) parts.push(`${T("Your last answer in the old chat:")}\n"""\n${long(h.draft)}\n"""`);
+  if (mine.length) parts.push(`${T("What else I said along the way, oldest first:")}\n${mine.map((x) => `- ${x}`).join("\n")}`); if (draft && h.work) parts.push(`${T("The last big piece of work in the old chat:")}\n"""\n${long(h.work)}\n"""`); if (draft && h.draft) parts.push(`${from ? T("The last answer in the old chat:") : T("Your last answer in the old chat:")}\n"""\n${long(h.draft)}\n"""`);
   parts.push(h.next ? `${T("Now:")} ${h.next}\n\n${T("Follow every detail above in your answer.")}` : T("Follow every detail above in your answers. What I need next:")); return parts.join("\n\n");
 }
+/* Where it goes on: on the page of an AI that has to pause (data-from), the others come first */
+const NEXT = { ChatGPT: "https://chatgpt.com/", Claude: "https://claude.ai/new", Gemini: "https://gemini.google.com/app", Copilot: "https://copilot.microsoft.com/" }, onward = (from) => Object.entries(NEXT).filter(([n]) => (from && from !== "ChatGPT" ? n !== from : n !== "Copilot"));
 const transcript = (c) => c.messages.map((m) => `${m.who === "you" ? "You said:" : "ChatGPT said:"}\n${m.text}`).join("\n\n"), nice = (n) => n.toLocaleString(LANG);
 
 export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
-  const page = $(".cy"), many = $("[data-set=export]"), on = { draft: true, said: true }; let off = new Set(), held = null, title = "", shown = null;
-  const text = () => textFor(held, { off, ...on }), count = () => { const b = $(".cy-n", page); const n = size(text()); if (b) b.innerHTML = n < held.before ? `<b>${nice(held.before)}</b> ${T("words")} <i></i> <b>${nice(n)}</b>` : `<b>${nice(n)}</b> ${T("words")}`; };
+  const page = $(".cy"), many = $("[data-set=export]"), on = { draft: true, said: true }; let off = new Set(), held = null, title = "", shown = null; const from = root.dataset.from || "";
+  const text = () => textFor(held, { off, ...on, from }), count = () => { const b = $(".cy-n", page); const n = size(text()); if (b) b.innerHTML = n < held.before ? `<b>${nice(held.before)}</b> ${T("words")} <i></i> <b>${nice(n)}</b>` : `<b>${nice(n)}</b> ${T("words")}`; };
   const flag = () => { for (const k in on) { $(`[data-set=${k}]`).setAttribute("aria-pressed", String(on[k])); page.classList.toggle(`no-${k}`, !on[k]); } }; flag();
   page.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k, was = off.has(k); if (was) off.delete(k); else off.add(k); b.setAttribute("aria-pressed", String(was)); count(); });
   // ---------------------------------------- a chat out of the export
@@ -96,7 +98,7 @@ export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
     DO: {
       async copy() {
         if (!(await copy(text()))) return say(T("Your browser did not allow it. Save it as a file instead.")); const go = document.createElement("span"); go.className = "mk-go";
-        for (const [n, to] of [["ChatGPT", "https://chatgpt.com/"], ["Claude", "https://claude.ai/new"], ["Gemini", "https://gemini.google.com/app"]]) { const a = document.createElement("a"); a.href = to; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; go.append(a, " "); } say(T("Copied. Paste it into a new chat in"), go);
+        for (const [n, to] of onward(from)) { const a = document.createElement("a"); a.href = to; a.target = "_blank"; a.rel = "noopener"; a.textContent = n; go.append(a, " "); } say(T("Copied. Paste it into a new chat in"), go);
       },
       file(h) { return save(nameOf(h.title, "md"), text(), "text/markdown;charset=utf-8"); },
     },
