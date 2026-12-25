@@ -86,7 +86,7 @@ box.addEventListener("focus", () => { tool(); if (!mine) requestAnimationFrame((
 for (const n of ["dragover", "dragleave", "drop"]) root.addEventListener(n, async (e) => {
   if (n === "dragover" && ![...e.dataTransfer.types].some((t) => /Files|text/.test(t))) return; e.preventDefault(); root.classList.toggle("over", n === "dragover"); if (n !== "drop") return;
   const all = [...e.dataTransfer.files], f = all[0]; if (!f) return take(e.dataTransfer.getData("text/plain"), e.dataTransfer.getData("text/html"));
-  if (/\.(?:zip|json|html?)$/i.test(f.name)) { const t = await tool(); if (t.files) return t.files(all); }
+  if (code || /\.(?:zip|json|html?)$/i.test(f.name)) { const t = await tool(); if (t.files) return t.files(all); }
   if ((!/\.(?:md|markdown|txt|html?|text|csv|tsv|svg)$/i.test(f.name) && !/^text\//.test(f.type)) || f.size > 4e6) return say(T("That is not a text file. Paste the answer, or drop a .txt or .md file.")); const t = await f.text(), web = !code && /\.html?$/i.test(f.name); take(web ? "" : t, web ? t : "");
 });
 
