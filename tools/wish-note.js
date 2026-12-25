@@ -56,8 +56,10 @@ export function unpack(hash) {
 
 /** For whom a wish is meant, and one that fits. Tapped, it goes on the bowl. */
 export const BORROW = (y = yearOf()) => [
-  [T("Friends"), [T("Happy New Year! I forget a lot of things, but never you."), T("Happy New Year! In {0} we finally do what we wanted to do in {1}.", y, y - 1), T("Happy New Year! May your battery always be full.")]],
-  [T("Family"), [T("Happy New Year! I don’t say it often enough: I’m glad we’re family."), T("Happy New Year! Thank you for everything, all year long."), T("Happy New Year! I miss you. See you soon in {0}.", y)]],
-  [T("Colleagues"), [T("Happy New Year! May {0} have fewer meetings.", y), T("Happy New Year! It’s good to work with you."), T("Happy New Year! I have already forgotten my password.")]],
-  [T("Customers"), [T("Happy New Year! Thank you for your trust. We’re glad you’re with us."), T("Thank you for a good year together. We look forward to {0}.", y), T("Happy New Year from all of us! It’s a pleasure to work for you.")]],
+  [T("Funny"), [T("Happy New Year! My resolutions for {0} are the ones from {1}. They’re as good as new.", y, y - 1), T("Happy New Year! I don’t make resolutions any more. I kept that one for three seconds."), T("Happy New Year! It’s {0}, and I’ll keep writing {1} until March.", y, y - 1), T("Happy New Year! May your coffee be strong and your Mondays short.")]],
+  [T("Friends"), [T("Happy New Year! I forget a lot of things, but never you."), T("Happy New Year! In {0} we finally do what we wanted to do in {1}.", y, y - 1), T("Happy New Year! May your battery always be full."), T("Happy New Year! Let’s see each other more in {0}, and our phones less.", y)]],
+  [T("Family"), [T("Happy New Year! I don’t say it often enough: I’m glad we’re family."), T("Happy New Year! Thank you for everything, all year long."), T("Happy New Year! I miss you. See you soon in {0}.", y), T("Happy New Year! Save me a chair and something good to eat.")]],
+  [T("Colleagues"), [T("Happy New Year! May {0} have fewer meetings.", y), T("Happy New Year! It’s good to work with you."), T("Happy New Year! I have already forgotten my password."), T("Happy New Year! I’ll answer your email from {0} very soon.", y - 1)]],
+  [T("Customers"), [T("Happy New Year! Thank you for your trust. We’re glad you’re with us."), T("Thank you for a good year together. We look forward to {0}.", y), T("Happy New Year from all of us! It’s a pleasure to work for you."), T("Happy New Year! We wish you good health, good ideas and good luck in {0}.", y)]],
+  [T("Short"), [T("Happy New Year! Stay just the way you are."), T("All the best for {0}!", y), T("Happy New Year! I’m glad you exist."), T("To {0}, and to us!", y)]],
 ];

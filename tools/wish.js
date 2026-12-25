@@ -161,12 +161,13 @@ async function send(w) {
 async function ready(w, url, line, how) {
   const me = ++turn, to = w.to; got = w; trying = false; stage("ready"); still(); fill(note, w); note.classList.remove("shut"); note.disabled = true; light(3);
   $("[data-r-h]").textContent = how === "gone" ? (to ? T("Goldie is on her way to {0}.", to) : T("Goldie is on her way.")) : how ? (to ? T("Copied. Now paste it into a message to {0}.", to) : T("Copied. Now paste it into a message.")) : to ? T("This link takes Goldie to {0}.", to) : T("This link takes Goldie to your friend.");
-  $("[data-link]").value = url; $("[data-wa]").href = `https://wa.me/?text=${encodeURIComponent(`${line} ${url}`)}`; $("[data-mail]").href = `mailto:?subject=${encodeURIComponent(line)}&body=${encodeURIComponent(`${line}\n\n${url}`)}`;
+  $("[data-link]").value = url; $("[data-wa]").href = `${LANG === "ja" ? "https://line.me/R/share" : "https://wa.me/"}?text=${encodeURIComponent(`${line} ${url}`)}`; $("[data-mail]").href = `mailto:?subject=${encodeURIComponent(line)}&body=${encodeURIComponent(`${line}\n\n${url}`)}`;
   if (!(await talk(T("I’m on my way!"), "proud", me)) || !(await wait(300, me)) || !(await fade(me, 3, 800)) || !(await gone(me))) return; await talk(T("Oh! Hello! Where was I going?"), "confused", me);
 }
 $("[data-form]").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(later); send(written()); });
 $("[data-try]").onclick = () => { const w = written(); if (LINK.test(`${w.to} ${w.from} ${w.text}`)) return refuse(); clearTimeout(later); trying = true; deliver(w); up(); };
 $("[data-copy]").onclick = async (e) => { const x = e.currentTarget, l = $("[data-link]"), w = got; try { await navigator.clipboard.writeText(`${tell(w.to)} ${l.value}`); x.textContent = T("Copied"); } catch { l.focus(); l.select(); x.textContent = T("Press copy"); } setTimeout(() => { x.textContent = T("Copy the link"); }, 2200); };
+if (LANG === "ja") { $("[data-wa]").textContent = "LINE"; $("[data-wa]").dataset.do = "line"; }          // in Japan people write to each other with LINE
 $("[data-link]").onfocus = (e) => e.currentTarget.select(); $("[data-more]").onclick = () => write({ o: got.o, to: "", from: got.from, text: got.text });
 
 // ------------------------------------------------------------------ ten seconds are a lot for somebody who has three
@@ -199,6 +200,7 @@ const up = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
 $("[data-sound]").onclick = (e) => { sound = !sound; e.currentTarget.setAttribute("aria-pressed", String(sound)); if (sound) SOUND.blub(); };
 $("[data-tank]").addEventListener("click", () => { b.blub(6); SOUND.blub(); b.nod(); });
 if (!touch) root.addEventListener("pointermove", (e) => { if (root.classList.contains("write") && document.activeElement?.closest?.("[data-form]")) return; const r = $("[data-tank]").getBoundingClientRect(); b.look((e.clientX - r.left - r.width * .55) / (r.width * .7), (e.clientY - r.top - r.height * .5) / (r.height * .7)); }, { passive: true });
+const tabs = [...document.querySelectorAll("[data-tab]")], groups = [...document.querySelectorAll(".wi-notes > div")]; tabs.forEach((x, i) => { x.onclick = () => { tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i))); groups.forEach((g, k) => g.classList.toggle("on", k === i)); }; });
 for (const x of document.querySelectorAll("[data-borrow]")) x.onclick = () => { const back = { to: F.to.value, from: F.from.value }; counted(); if (!root.classList.contains("write")) write({ o: 0, ...back }); F.text.value = x.textContent.trim(); pick(0, true); up(); b.nod(); setTimeout(() => (F.to.value ? F.from : F.to).focus({ preventScroll: true }), calm ? 0 : 600); };
 for (const x of document.querySelectorAll("[data-count]")) x.onclick = () => { counted(); countdown(); up(); };
 
