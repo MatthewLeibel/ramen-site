@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>Claude Wrapped 2026: the hidden year view, and prompts</title>
+<meta name="description" content="Claude has a look back at your whole year: Settings, Wellbeing, Reflect, then “past year”. The way there, six prompts for the rest, and one for Claude Code. Free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Claude Wrapped 2026 hides in Settings">
+<meta property="og:description" content="Claude has a look back at your whole year: Settings, Wellbeing, Reflect, then “past year”. The way there, six prompts for the rest, and one for Claude Code. Free.">
+<meta property="og:url" content="https://getramenai.com/claude-wrapped/">
+<meta property="og:image" content="https://getramenai.com/tools/og/claude-wrapped.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sheet of paper with the way to Claude’s own look back at the year">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Claude Wrapped 2026 hides in Settings">
+<meta name="twitter:description" content="Claude has a look back at your whole year: Settings, Wellbeing, Reflect, then “past year”. The way there, six prompts for the rest, and one for Claude Code. Free.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/claude-wrapped.jpg">
+<link rel="canonical" href="https://getramenai.com/claude-wrapped/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"ChatGPT Wrapped 2026","item":"https://getramenai.com/chatgpt-wrapped/"},{"@type":"ListItem","position":3,"name":"Claude Wrapped","item":"https://getramenai.com/claude-wrapped/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude Wrapped 2026","url":"https://getramenai.com/claude-wrapped/","description":"Claude has a look back at your whole year: Settings, Wellbeing, Reflect, then “past year”. The way there, six prompts for the rest, and one for Claude Code. Free.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there an official Claude Wrapped for 2026?","acceptedAnswer":{"@type":"Answer","text":"Not under that name. Claude has Reflect: your most active day, your peak hour, how many conversations you had and what they were about. It came in July 2026 as a monthly recap, and its menu also has the past 3 months, 6 months and year. We looked on 24 December 2026."}},{"@type":"Question","name":"Why does my year stop in November?","acceptedAnswer":{"@type":"Answer","text":"Every range ends with the last full month. In December, the past year runs from December 2025 to November 2026. In January it runs from January to December 2026."}},{"@type":"Question","name":"I can’t find Reflect. Where is it?","acceptedAnswer":{"@type":"Answer","text":"It needs Claude’s memory, and Team and Enterprise plans don’t have it. Anthropic also says that it comes to people step by step. On a phone, tap the menu, then your picture or initials, then Wellbeing, then Reflect."}},{"@type":"Question","name":"Is it there on the free plan?","acceptedAnswer":{"@type":"Answer","text":"Yes, Reflect is on Free, Pro, Max and Ultra. Looking through old chats from inside a chat needs a paid plan."}},{"@type":"Question","name":"How do I get a Claude Code Wrapped?","acceptedAnswer":{"@type":"Answer","text":"Paste the words above into Claude Code. It counts the prompts you typed, which stay on your computer. Two commands help, too: /stats shows your activity, and /insights writes a report on your recent sessions."}},{"@type":"Question","name":"Can Claude count my messages?","acceptedAnswer":{"@type":"Answer","text":"Not in a chat: ask it and it guesses. Reflect counts your conversations, and your export has every message."}},{"@type":"Question","name":"Who sees my answers?","acceptedAnswer":{"@type":"Answer","text":"Claude, which has your chats already. This page sends nothing to us. Read your cards before you share them: they can hold names, places and worries."}},{"@type":"Question","name":"Is this page made by Anthropic?","acceptedAnswer":{"@type":"Answer","text":"No. We make RAMen, one memory for Claude, ChatGPT and Gemini."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-in, no limit, and no watermark."}}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v6/writer.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="../assets/v6/writer-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../assets/stage/demos.css">
+<link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/prompts.css">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
+      <a href="../index.html#plans">Plans</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool prompts" id="tool" data-ai="claude" style="--sky:#13163d;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/writer" data-dive="0.1" data-eye=".5,.45" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v6/writer-m.jpg"><img src="../assets/v6/writer.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="pr">
+      <div class="pr-say">
+        <h1><span>Claude</span> <span>Wrapped 2026</span> <span class="shine">hides in Settings.</span></h1>
+        <p>Claude can show you your whole year. The view sits behind a small drop-down. Here is the way, and seven prompts for what it leaves out.</p>
+        <div class="btns"><a class="btn line" href="#prompts">See the prompts</a><a class="btn line" href="#code">For Claude Code</a></div>
+      </div>
+      <article class="slip way" id="reflect" style="--c:#ffb46a">
+  <h2><i aria-hidden="true">1</i>The one from Claude</h2>
+  <p>It’s called Reflect, and Anthropic made it.</p>
+  <ol><li>Open <b>Settings</b>, then <b>Wellbeing</b>.</li><li>Under Reflect, press <b>View</b>.</li><li>Tap the month on top and choose <b>past year</b>.</li></ol>
+  <div class="yr" aria-hidden="true"><span>November</span><span>past 3 months</span><span>past 6 months</span><span>past year</span></div>
+  <p class="then"><b>Best in January</b> Every range ends with the last full month. So in January it covers all of 2026, and in February it moves on. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Claude’s guide</a></p>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=prompts style="--sky:#2a1740">
+  <div class="edge" style="--cf:#2a1740;--cb:#5a3b6b;--cl:#6a5d79" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Six prompts <span class="shine">for Claude.</span></h2>
+    <div class="slips">
+<article class="slip" id="cards" style="--c:#ffb46a">
+  <h3><i aria-hidden="true">2</i>The cards</h3>
+  <p>Eight cards to tap through, built right in the chat.</p>
+  <div class="words-of"><pre>Build my Claude Wrapped 2026 as an artifact: one page with eight full-screen cards. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026.
+
+1. The title of my year
+2. The three things I came back to most
+3. The project of the year
+4. Something that got easier for me
+5. The strangest thing I asked
+6. How I talk to you, honestly
+7. My year in three words
+8. One thing to try in 2027
+
+A tap, a swipe or an arrow key brings the next card. Huge type, one strong colour for each card, a small animation when it appears. Real details only. Do not write how many chats or messages there were, you cannot count them.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Build%20my%20Claude%20Wrapped%202026%20as%20an%20artifact%3A%20one%20page%20with%20eight%20full-screen%20cards.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%0A%0A1.%20The%20title%20of%20my%20year%0A2.%20The%20three%20things%20I%20came%20back%20to%20most%0A3.%20The%20project%20of%20the%20year%0A4.%20Something%20that%20got%20easier%20for%20me%0A5.%20The%20strangest%20thing%20I%20asked%0A6.%20How%20I%20talk%20to%20you%2C%20honestly%0A7.%20My%20year%20in%20three%20words%0A8.%20One%20thing%20to%20try%20in%202027%0A%0AA%20tap%2C%20a%20swipe%20or%20an%20arrow%20key%20brings%20the%20next%20card.%20Huge%20type%2C%20one%20strong%20colour%20for%20each%20card%2C%20a%20small%20animation%20when%20it%20appears.%20Real%20details%20only.%20Do%20not%20write%20how%20many%20chats%20or%20messages%20there%20were%2C%20you%20cannot%20count%20them." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> share it from the artifact itself</p>
+</article>
+<article class="slip" id="letter" style="--c:#ff9478">
+  <h3><i aria-hidden="true">3</i>The letter</h3>
+  <p>From somebody who read all of it.</p>
+  <div class="words-of"><pre>Write me a letter at the end of 2026, from you to me. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026. One page. What did you see me work on, what got easier for me, what did I keep putting off, and what would you like me to do in January? Warm and honest, no flattery, no lists. Use real details. Leave out health, money and other people's secrets.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Write%20me%20a%20letter%20at%20the%20end%20of%202026%2C%20from%20you%20to%20me.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%20One%20page.%20What%20did%20you%20see%20me%20work%20on%2C%20what%20got%20easier%20for%20me%2C%20what%20did%20I%20keep%20putting%20off%2C%20and%20what%20would%20you%20like%20me%20to%20do%20in%20January%3F%20Warm%20and%20honest%2C%20no%20flattery%2C%20no%20lists.%20Use%20real%20details.%20Leave%20out%20health%2C%20money%20and%20other%20people%27s%20secrets." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> <a href="../chatgpt-to-pdf/">save it as a PDF</a></p>
+</article>
+<article class="slip" id="map" style="--c:#6ed4dd">
+  <h3><i aria-hidden="true">4</i>The underground map</h3>
+  <p>Every project is a line, every station something you did.</p>
+  <div class="words-of"><pre>Draw my 2026 as an underground map: an SVG in an artifact. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026. Every project or theme of my year is a line in its own colour, every station is something I asked, made or finished, and lines cross where two themes met. Give the stations short, real names. January is on the left and December on the right. One line stays open at the end, with a last station called 2027. No made-up stations.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Draw%20my%202026%20as%20an%20underground%20map%3A%20an%20SVG%20in%20an%20artifact.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%20Every%20project%20or%20theme%20of%20my%20year%20is%20a%20line%20in%20its%20own%20colour%2C%20every%20station%20is%20something%20I%20asked%2C%20made%20or%20finished%2C%20and%20lines%20cross%20where%20two%20themes%20met.%20Give%20the%20stations%20short%2C%20real%20names.%20January%20is%20on%20the%20left%20and%20December%20on%20the%20right.%20One%20line%20stays%20open%20at%20the%20end%2C%20with%20a%20last%20station%20called%202027.%20No%20made-up%20stations." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> hang it on your wall</p>
+</article>
+<article class="slip" id="roast" style="--c:#ff8f9c">
+  <h3><i aria-hidden="true">5</i>The roast</h3>
+  <p>Ten jokes. It was there.</p>
+  <div class="words-of"><pre>Roast my 2026. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026. Be specific: my habits, my half-finished plans, the things I asked you five times. Ten jokes of at most two sentences each. Funny, not cruel, and nothing about my body, my health, my family or my money. End with one thing you honestly admire.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Roast%20my%202026.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%20Be%20specific%3A%20my%20habits%2C%20my%20half-finished%20plans%2C%20the%20things%20I%20asked%20you%20five%20times.%20Ten%20jokes%20of%20at%20most%20two%20sentences%20each.%20Funny%2C%20not%20cruel%2C%20and%20nothing%20about%20my%20body%2C%20my%20health%2C%20my%20family%20or%20my%20money.%20End%20with%20one%20thing%20you%20honestly%20admire." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> <a href="../chatgpt-text-cleaner/">take out the stars and send it</a></p>
+</article>
+<article class="slip" id="slides" style="--c:#c9a2f5">
+  <h3><i aria-hidden="true">6</i>The slide show</h3>
+  <p>For the family, on the big screen.</p>
+  <div class="words-of"><pre>Make a slide show about my 2026 with you. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026. Write it as an outline of eight slides, each in exactly this form:
+
+Slide 1: a short headline
+- a point of at most ten words
+- a second point
+- a third point
+Speaker notes: one or two sentences to say out loud
+
+The eight slides: my year in one line, what I asked about most, the project of the year, the best moment, the biggest mistake, what I learned, three words that fit, what comes in 2027. Use real details from our chats and no made-up numbers.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Make%20a%20slide%20show%20about%20my%202026%20with%20you.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%20Write%20it%20as%20an%20outline%20of%20eight%20slides%2C%20each%20in%20exactly%20this%20form%3A%0A%0ASlide%201%3A%20a%20short%20headline%0A-%20a%20point%20of%20at%20most%20ten%20words%0A-%20a%20second%20point%0A-%20a%20third%20point%0ASpeaker%20notes%3A%20one%20or%20two%20sentences%20to%20say%20out%20loud%0A%0AThe%20eight%20slides%3A%20my%20year%20in%20one%20line%2C%20what%20I%20asked%20about%20most%2C%20the%20project%20of%20the%20year%2C%20the%20best%20moment%2C%20the%20biggest%20mistake%2C%20what%20I%20learned%2C%20three%20words%20that%20fit%2C%20what%20comes%20in%202027.%20Use%20real%20details%20from%20our%20chats%20and%20no%20made-up%20numbers." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> <a href="../chatgpt-to-powerpoint/">make it real slides</a></p>
+</article>
+<article class="slip" id="next" style="--c:#6fd6a6">
+  <h3><i aria-hidden="true">7</i>Your 2027</h3>
+  <p>Small steps, on real days.</p>
+  <div class="words-of"><pre>Look at my 2026 with you and plan my 2027. Use what you remember about me, and if you can search our past chats, search them season by season, January to December 2026. Choose three goals that follow from what I really worked on or kept putting off. For each goal give me one small step a week for the first ten weeks of the year. Put all of it into one table with the columns Date, What and How long, with real dates in 2027 and at most 45 minutes for a step.</pre></div>
+  <div class="ask"><a class="btn primary" data-ask href="https://claude.ai/new?q=Look%20at%20my%202026%20with%20you%20and%20plan%20my%202027.%20Use%20what%20you%20remember%20about%20me%2C%20and%20if%20you%20can%20search%20our%20past%20chats%2C%20search%20them%20season%20by%20season%2C%20January%20to%20December%202026.%20Choose%20three%20goals%20that%20follow%20from%20what%20I%20really%20worked%20on%20or%20kept%20putting%20off.%20For%20each%20goal%20give%20me%20one%20small%20step%20a%20week%20for%20the%20first%20ten%20weeks%20of%20the%20year.%20Put%20all%20of%20it%20into%20one%20table%20with%20the%20columns%20Date%2C%20What%20and%20How%20long%2C%20with%20real%20dates%20in%202027%20and%20at%20most%2045%20minutes%20for%20a%20step." target="_blank" rel="noopener">Ask Claude</a><button type="button" class="pr-copy" hidden>Copy</button></div>
+  <p class="pr-said" role="status" hidden></p>
+  <p class="then"><b>Then</b> <a href="../chatgpt-to-calendar/">put it in your calendar</a></p>
+</article>
+    </div>
+    <p class="pr-more-of">Ten more for every AI, like the poster and the award show: <a href="../chatgpt-wrapped-prompt/" rel="noopener">all the prompts</a>.</p>
+  </div>
+</section>
+
+<section class="calm " id=code style="--sky:#10243f">
+  <div class="edge" style="--cf:#10243f;--cb:#48446a;--cl:#586679" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <div class="pr-code">
+      <div>
+        <h2 class="big-h">Claude Code <span class="shine">kept the receipts.</span></h2>
+        <p>It deletes full sessions <a href="https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically" rel="noopener">after 30 days</a>, unless you changed that. But every prompt you typed is still on your computer, with its time and its project. So this look back has real numbers: your longest streak, your latest night, your biggest project.</p>
+        <p>Paste the words into Claude Code. It writes a small script that you can read first, and nothing leaves your computer.</p>
+        <p>Rather have it ready-made? Nate Herk’s <a href="https://github.com/nateherkai/claude-wrapped" rel="noopener">Claude Wrapped</a> is a popular skill on GitHub.</p>
+      </div>
+      <article class="slip" id="claude-code" style="--c:#ffd766">
+        <h3><i aria-hidden="true">8</i>Claude Code Wrapped</h3>
+        <p>Counted on your computer, not guessed.</p>
+        <div class="words-of"><pre>Make my Claude Code Wrapped 2026 from the records on this computer. Only read them, and send nothing anywhere.
+
+1. ~/.claude/history.jsonl has one line for every prompt I typed, with "timestamp" (in milliseconds), "project" and "display". Write a small script that counts for 2026, in my own time zone: my prompts, the days with at least one, my longest row of days, my busiest day, prompts by hour and by weekday, my latest night (before 5 in the morning), my five biggest projects by their folder name, and how often I typed please, thanks and why.
+2. ~/.claude/projects has the full sessions. Old ones are deleted, after 30 days unless I changed that. Count the tools you used most there, and say from which day these files begin.
+3. If the first line in history.jsonl is later than January, write "since" and that day on the cards, not "2026".
+
+Show me the numbers here first. Then build one file, claude-code-wrapped.html: ten full-screen cards, a click or an arrow key for the next one, huge type, strong colours, no libraries, nothing loaded from the web. Put none of my prompts on it, no file names, no keys. Then open it.</pre></div>
+        <div class="ask"><button type="button" class="btn primary" data-copy="Claude Code">Copy the words</button></div>
+        <p class="pr-said" role="status" hidden></p>
+        <p class="then"><b>For next year</b> Set cleanupPeriodDays to 400 in Claude Code’s settings, and it keeps the sessions, too.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=know>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Three switches <span class="shine">to check first.</span></h2>
+    <div class="pins ">
+      <div class="pin"><h3>Turn its memory on</h3><a href="https://claude.ai/settings/personalization" rel="noopener">Open Settings, then Your Claude</a>, and turn on Generate memory from chats. Reflect needs it, too. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" rel="noopener">Claude’s guide</a>.</div>
+      <div class="pin"><h3>Let it look into old chats</h3><p>In the same place: Search and reference chats. It comes with the paid plans. Without it, Claude answers from its memory.</p></div>
+      <div class="pin"><h3>Count it for real</h3><p>Claude can’t count in a chat. Your export can: <a href="https://claude.ai/settings/data-privacy-controls" rel="noopener">Settings, Privacy</a>, Export data. <a href="../chatgpt-wrapped/#exact" rel="noopener">Drop the ZIP here</a> and your browser counts every question.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="leg has-try " id=memory style="--sky:#32203e;--long:86">
+  <div class="edge" style="--cf:#32203e;--cb:#5f416a;--cl:#706378" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v6/orbit" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v6/orbit-m.jpg"><img src="../assets/v6/orbit.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>Your year is spread over <span class="shine">three AIs.</span></h2>
+      <p>Claude knows only its own part. With RAMen, Claude, ChatGPT and Gemini share one memory, and next year’s look back has all of it.</p>
+      <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="../claude/">RAMen for Claude</a></div>
+    </div>
+    <div class="try" style=--wide:1080px><div class="paper" data-demo="memory"></div></div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good questions.</h2>
+    <div class="faq">
+      <details><summary>Is there an official Claude Wrapped for 2026?</summary><p>Not under that name. Claude has <a href="https://www.anthropic.com/news/reflect-with-claude" rel="noopener">Reflect</a>: your most active day, your peak hour, how many conversations you had and what they were about. It came in July 2026 as a monthly recap, and <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">its menu</a> also has the past 3 months, 6 months and year. We looked on 24 December 2026.</p></details>
+      <details><summary>Why does my year stop in November?</summary><p>Every range ends with the last full month. In December, the past year runs from December 2025 to November 2026. In January it runs from January to December 2026.</p></details>
+      <details><summary>I can’t find Reflect. Where is it?</summary><p>It needs Claude’s memory, and Team and Enterprise plans don’t have it. Anthropic also says that it comes to people step by step. On a phone, tap the menu, then your picture or initials, then Wellbeing, then Reflect.</p></details>
+      <details><summary>Is it there on the free plan?</summary><p>Yes, Reflect is on Free, Pro, Max and Ultra. Looking through old chats from inside a chat needs a paid plan.</p></details>
+      <details><summary>How do I get a Claude Code Wrapped?</summary><p>Paste <a href="#claude-code" rel="noopener">the words above</a> into Claude Code. It counts the prompts you typed, which stay on your computer. Two commands help, too: /stats shows your activity, and /insights writes a report on your recent sessions.</p></details>
+      <details><summary>Can Claude count my messages?</summary><p>Not in a chat: ask it and it guesses. Reflect counts your conversations, and <a href="../chatgpt-wrapped/#exact" rel="noopener">your export</a> has every message.</p></details>
+      <details><summary>Who sees my answers?</summary><p>Claude, which has your chats already. This page sends nothing to us. Read your cards before you share them: they can hold names, places and worries.</p></details>
+      <details><summary>Is this page made by Anthropic?</summary><p>No. We make RAMen, one memory for Claude, ChatGPT and Gemini.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. No sign-in, no limit, and no watermark.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../chatgpt-wrapped-prompt/">Wrapped prompts</a><a href="../normal/">Are you normal?</a><a href="../what-people-type-into-chatgpt/">What people type</a><a href="../index.html#plans">Plans</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="../assets/links.js"></script><script type="module" src="../tools/prompts.js"></script>
+
+<script type="module" src="../assets/stage/stage.js"></script>
+<script src="../assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
