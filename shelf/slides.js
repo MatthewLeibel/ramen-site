@@ -12,14 +12,14 @@ import { read, say } from "./tex.js";
 
 export const said = (tex) => { try { return say(read(tex)); } catch { return tex; } };
 export const str = (r) => textOf(r, said).replace(/\s+/g, " ").trim();
-const RANK = "slides?|diapositivas?|diapositives?|folien?|l[aá]minas?|slajd|слайд|スライド|幻灯片|投影片|슬라이드";
+const RANK = "slides?|diapositivas?|diapositives?|diapos?|folien?|l[aá]minas?|slajd|слайд|スライド|幻灯片|投影片|슬라이드";
 const SLIDE = new RegExp(`^[\\s\\p{Extended_Pictographic}\\ufe0f*#•(\\[]*(?:${RANK})\\s*(?:#|n[ºo°.]\\s*)?\\s*(\\d{1,3})(?:\\s*(?:[-–—&]|to|and|a|y|bis)\\s*\\d{1,3})?(?:\\s*(?:of|/|de|von|sur)\\s*\\d+)?[)\\]]?\\s*(?:[:：.|]|[-–—]+|\\s|$)\\s*`, "iu");
 
 // ------------------------------------------------------------ the words in front of a colon that say what a line is for
 const L = {
   sub: "sub-? ?(?:title|heading|headline)|tagline|subt[ií]tulo|sous-titre|untertitel|sottotitolo|podtytu[lł]|подзаголовок|副标题|サブタイトル",
   title: "(?:slide |main )?(?:title|headline|heading|header)|t[ií]tulo|titre|titel|[uü]berschrift|titolo|tytu[lł]|заголовок|название|标题|タイトル",
-  notes: "(?:speaker'?s?|speaking|presenter'?s?|presentation|slide)?[ -]*(?:notes?|script|narration)|talking points?|voice-?over|what to say|to say|(?:estimated |suggested )?(?:time|timing|duration)|transitions?(?: to next slide)?|notas?(?: del? (?:orador|presentador|apresentador))?|notes? (?:de l'orateur|du pr[eé]sentateur|pour l'orateur)|(?:sprecher|redner|vortrags)?notizen|note (?:per|del) (?:il )?relatore|заметки(?: докладчика| спикера)?|备注|演讲者备注",
+  notes: "(?:speaker['’]?s?|speaking|presenter['’]?s?|presentation|slide)?[ -]*(?:notes?|script|narration)|talking points?|voice-?over|what to say|to say|(?:estimated |suggested )?(?:time|timing|duration)|transitions?(?: to next slide)?|(?:notas?|anota[cç][oõ]es)(?: d(?:el?|o|a) (?:orador|oradora|presentador|presentadora|apresentador|apresentadora|palestrante|ponente))?|notes? (?:de l['’]orateur|du pr[eé]sentateur|pour l['’]orateur)|(?:sprecher|redner|vortrags)?notizen|note (?:per|del) (?:il )?relatore|заметки(?: докладчика| спикера)?|备注|演讲者备注",
   visual: "(?:suggested |recommended |possible )?(?:visuals?|images?|pictures?|photos?|graphics?|illustrations?|infographics?|imagery)(?:[ /]+(?:and |& )?(?:visuals?|images?|graphics?|aids?|ideas?|suggestions?|elements?|cues?|descriptions?|prompts?|notes?|concepts?))*|(?:design|layout|background|icons?|animations?)(?: (?:suggestions?|ideas?|notes?|tips?|elements?|image|cues?))|animations?|im[aá]gen(?:es|s)?|imagem|elementos? visual(?:es)?|visuel|immagin[ei]|bild(?:er|idee|vorschlag)?|visualisierung|изображени[ея]|визуал[\\p{L}]*|配图",
   body: "(?:slide |on-?(?:slide|screen) |body |main )?(?:contents?|text|copy|body)|(?:key |main |bullet |talking )?(?:points?|bullets?)(?: to (?:cover|include))?|contenido|conte[uú]do|contenuto|puntos? (?:clave|principales?)|punt[oi] principal[ei]|contenu|points? cl[eé]s?|inhalte?|stichpunkte|содержание|текст|основные (?:пункты|моменты)|内容",
   key: "key (?:message|takeaway|insight|idea|line)s?|(?:main )?take-?aways?|(?:main|core|central) (?:message|idea)|bottom line|mensaje clave|idea clave|kernaussage|message cl[eé]",

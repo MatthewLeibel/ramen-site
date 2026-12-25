@@ -130,3 +130,4 @@ body:has(#poster[open]) main > section :is(.shine, b, span, i) { animation-play-
   .when { margin-top: 0; } .when button { flex-direction: column; justify-content: center; gap: 5px; height: 58px; padding: 0 11px; font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) { #name b, #name span, #dishes.look { animation: none !important; } }
+.also { margin: 20px 0 0; font-size: 17px; font-weight: 640; letter-spacing: -.02em; } .also a { color: #ffb46a; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; } .also a:hover { color: #fff; }
