@@ -4,6 +4,7 @@
 // move.js (what an AI remembers about you), clean.js (the words without the marks). Everything happens in this browser; nothing that is pasted
 // is sent anywhere.
 
+import { T } from "../assets/words.js";
 const root = document.querySelector("[data-make]"), $ = (s, el = root) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), touch = matchMedia("(hover: none)").matches;
 const box = $("textarea"), label = $(".mk-top label"), sheet = $(".sheet"), inside = $(".mk-in"), raw = $(".mk-raw"), beam = $(".beam"), still = $(".mk-still"), note = $(".mk-note"), pager = $(".mk-pager");
@@ -21,7 +22,7 @@ async function make(sweep) {
   still.hidden = true; root.classList.toggle("none", !!h.none); pages(); if (mine) say(text.trim() && h.none ? h.none : ""); if (sweep) light(); return held;
 }
 function pages() {
-  const n = (held && held.pages) || 1; sheet.dataset.pages = Math.min(3, n); pager.hidden = n < 2 || root.dataset.pager === "off"; $("[data-at]").textContent = `${at + 1} of ${n}`; $("[data-turn='-1']").disabled = !at; $("[data-turn='1']").disabled = at === n - 1;
+  const n = (held && held.pages) || 1; sheet.dataset.pages = Math.min(3, n); pager.hidden = n < 2 || root.dataset.pager === "off"; $("[data-at]").textContent = T("{0} of {1}", at + 1, n); $("[data-turn='-1']").disabled = !at; $("[data-turn='1']").disabled = at === n - 1;
 }
 /** The same thing once more, with what is painted on it: for turning a page and for the file on its way */
 function twin(el) { const c = el.cloneNode(true), b = $$("canvas", c); $$("canvas", el).forEach((x, i) => { b[i].width = x.width; b[i].height = x.height; if (x.width && x.height) b[i].getContext("2d").drawImage(x, 0, 0); }); $$("iframe, .mk-raw", c).forEach((x) => x.remove()); c.setAttribute("aria-hidden", "true"); c.inert = true; return c; }
@@ -56,9 +57,9 @@ function light() {
 // ------------------------------------------------------------ what comes in
 /** Marked text wins over the clipboard's HTML; without marks the HTML is read and becomes marked text */
 async function clip(text, html) { const e = await import("../shelf/doc.js"), plain = e.better(text, html) === "text", doc = plain ? e.parse(text) : e.fromHtml(html); return doc.blocks.length ? { text: plain ? text.trim() : e.toMd(doc).trim(), doc } : null; }
-function own(on) { mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? "Clear" : "Paste"; b.dataset.now = on ? "clear" : "paste"; }
+function own(on) { mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? T("Clear") : T("Paste"); b.dataset.now = on ? "clear" : "paste"; }
 async function take(text, html) {
-  const t = await tool(), got = await (t.clip || clip)(text, html); if (!got) return say("There were no words in it. Copy the answer again, then paste it here.");
+  const t = await tool(), got = await (t.clip || clip)(text, html); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
   box.value = got.text; next = got; own(true); box.scrollTop = 0; say(""); await make(true); next = null;
 }
 async function fromClipboard() {
@@ -66,9 +67,9 @@ async function fromClipboard() {
     let text = "", html = "";
     if (navigator.clipboard.read) for (const it of await navigator.clipboard.read()) { if (it.types.includes("text/plain")) text = await (await it.getType("text/plain")).text(); if (it.types.includes("text/html")) html = await (await it.getType("text/html")).text(); }
     else text = await navigator.clipboard.readText();
-    if (!text.trim() && !html.trim()) return say("Your clipboard is empty. Copy an answer first.");
+    if (!text.trim() && !html.trim()) return say(T("Your clipboard is empty. Copy an answer first."));
     await take(text, html);
-  } catch { box.focus(); box.select(); say(touch ? "Hold your finger on the box, then tap Paste." : `Press ${mac ? "⌘" : "Ctrl+"}V to paste.`); }
+  } catch { box.focus(); box.select(); say(touch ? T("Hold your finger on the box, then tap Paste.") : T("Press {0} to paste.", mac ? "⌘V" : "Ctrl+V")); }
 }
 document.addEventListener("paste", (e) => {
   const t = e.target; if (t !== box && t.closest && t.closest("input, textarea, [contenteditable]")) return;
@@ -82,11 +83,11 @@ for (const n of ["dragover", "dragleave", "drop"]) root.addEventListener(n, asyn
   if (n === "dragover" && ![...e.dataTransfer.types].some((t) => /Files|text/.test(t))) return; e.preventDefault(); root.classList.toggle("over", n === "dragover"); if (n !== "drop") return;
   const all = [...e.dataTransfer.files], f = all[0]; if (!f) return take(e.dataTransfer.getData("text/plain"), e.dataTransfer.getData("text/html"));
   if (/\.(?:zip|json|html?)$/i.test(f.name)) { const t = await tool(); if (t.files) return t.files(all); }
-  if ((!/\.(?:md|markdown|txt|html?|text|csv|tsv|svg)$/i.test(f.name) && !/^text\//.test(f.type)) || f.size > 4e6) return say("That is not a text file. Paste the answer, or drop a .txt or .md file."); const t = await f.text(), web = !code && /\.html?$/i.test(f.name); take(web ? "" : t, web ? t : "");
+  if ((!/\.(?:md|markdown|txt|html?|text|csv|tsv|svg)$/i.test(f.name) && !/^text\//.test(f.type)) || f.size > 4e6) return say(T("That is not a text file. Paste the answer, or drop a .txt or .md file.")); const t = await f.text(), web = !code && /\.html?$/i.test(f.name); take(web ? "" : t, web ? t : "");
 });
 
 // ------------------------------------------------------------ what goes out
-function nameOf(title, ext) { return `${[...(title || "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim()].slice(0, 70).join("").replace(/^[.\s]+|[.\s]+$/g, "") || "Answer"}.${ext}`; }
+function nameOf(title, ext) { return `${[...(title || "").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim()].slice(0, 70).join("").replace(/^[.\s]+|[.\s]+$/g, "") || T("Answer")}.${ext}`; }
 function say(text, more) { note.replaceChildren(text); if (more) note.append(" ", more); note.classList.toggle("on", !!text); }
 function save(name, data, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }
 /** Safari lets a page fill the clipboard only in the very moment of the click. So the place is taken then, and the words may follow. */
@@ -112,26 +113,26 @@ function off() {
   const to = touch ? [innerWidth / 2 - r.left - r.width / 2, innerHeight - r.top - r.height / 2] : [innerWidth - 90 - r.left - r.width / 2, 10 - r.top - r.height / 2];
   c.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${to[0] * .45}px, ${to[1] * .45 - 40}px) rotate(5deg) scale(.42)`, opacity: 1, offset: .55 }, { transform: `translate(${to[0]}px, ${to[1]}px) rotate(12deg) scale(.05)`, opacity: .2 }], { duration: 760, easing: "cubic-bezier(.5, 0, .5, 1)" }).finished.finally(() => c.remove());
 }
-const shelf = () => { const b = document.createElement("button"); b.type = "button"; b.className = "mk-link"; b.textContent = "Keep it on your shelf, too"; b.addEventListener("click", () => { b.disabled = true; keep(); }); return b; };
+const shelf = () => { const b = document.createElement("button"); b.type = "button"; b.className = "mk-link"; b.textContent = T("Keep it on your shelf, too"); b.addEventListener("click", () => { b.disabled = true; keep(); }); return b; };
 /** On the person's shelf, in this browser */
 async function keep() {
     try {
       const [{ fromPaste }, store, t] = await Promise.all([import("../shelf/paste.js"), import("../shelf/store.js"), tool()]), now = Math.floor(Date.now() / 1000), found = fromPaste(box.value, "");
       // too little for the shelf to know what it is: then it is what this page made of it
-      const things = found.length ? found : [{ app: "Pasted", chat: "", t: now, ask: "", id: `Pasted|${now}-${Math.random().toString(36).slice(2, 7)}|0`, title: (held && held.title) || "Pasted", ...((t.thing && t.thing(held)) || { kind: "essay", text: box.value.trim() }) }]; await store.put(things); const a = document.createElement("a"); a.href = root.dataset.shelf; a.textContent = "Open your shelf"; say("It is on your shelf, in this browser.", a); }
-    catch (x) { console.warn(x); say("This browser did not let us keep it. A private window often does not."); }
+      const things = found.length ? found : [{ app: "Pasted", chat: "", t: now, ask: "", id: `Pasted|${now}-${Math.random().toString(36).slice(2, 7)}|0`, title: (held && held.title) || "Pasted", ...((t.thing && t.thing(held)) || { kind: "essay", text: box.value.trim() }) }]; await store.put(things); const a = document.createElement("a"); a.href = root.dataset.shelf; a.textContent = T("Open your shelf"); say(T("It is on your shelf, in this browser."), a); }
+    catch (x) { console.warn(x); say(T("This browser did not let us keep it. A private window often does not.")); }
 }
 const FREE = ["ask"];                                                 // these buttons need nothing in the box
 async function go(b, kind) {
-  const free = FREE.includes(kind); if (b.classList.contains("busy")) return; if (!free && !box.value.trim()) { box.focus(); return say("Paste an answer first."); }
+  const free = FREE.includes(kind); if (b.classList.contains("busy")) return; if (!free && !box.value.trim()) { box.focus(); return say(T("Paste an answer first.")); }
   b.classList.add("busy");
-  try { clearTimeout(wait); const t = await tool(), h = free || (held && held.text === box.value) ? held : await make(false); if (!free && h.none) return say(h.none); const name = await t.DO[kind](h, at); if (name) { off(); say(`Saved ${name}.`, mine ? shelf() : null); } }
-  catch (x) { console.error(x); say("That did not work. Please try once more, or write to support@getramenai.com."); } finally { b.classList.remove("busy"); leave(); }
+  try { clearTimeout(wait); const t = await tool(), h = free || (held && held.text === box.value) ? held : await make(false); if (!free && h.none) return say(h.none); const name = await t.DO[kind](h, at); if (name) { off(); say(T("Saved {0}.", name), mine ? shelf() : null); } }
+  catch (x) { console.error(x); say(T("That did not work. Please try once more, or write to support@getramenai.com.")); } finally { b.classList.remove("busy"); leave(); }
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do], [data-turn], [data-set]"); if (!b) return;
   if (b.dataset.turn) return turn(+b.dataset.turn);
-  if (b.dataset.do === "paste") { if (b.dataset.now !== "clear") return fromClipboard(); box.value = ""; own(true); box.focus(); say(""); b.textContent = "Paste"; b.dataset.now = "paste"; return make(false); }
+  if (b.dataset.do === "paste") { if (b.dataset.now !== "clear") return fromClipboard(); box.value = ""; own(true); box.focus(); say(""); b.textContent = T("Paste"); b.dataset.now = "paste"; return make(false); }
   if (box.value.trim() || FREE.includes(b.dataset.do)) reserve((b.dataset.do === "copy" && root.dataset.copy) || COPIES[b.dataset.do]);
   const t = await tool(); if ("set" in b.dataset) return t.press(b); if (t.DO[b.dataset.do]) go(b, b.dataset.do);
 });
