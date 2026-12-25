@@ -69,7 +69,7 @@ async function fromClipboard() {
     else text = await navigator.clipboard.readText();
     if (!text.trim() && !html.trim()) return say(T("Your clipboard is empty. Copy an answer first."));
     await take(text, html);
-  } catch { box.focus(); box.select(); say(touch ? T("Hold your finger on the box, then tap Paste.") : T("Press {0} to paste.", mac ? "⌘V" : "Ctrl+V")); }
+  } catch { box.focus(); box.select(); say(touch ? T("Hold your finger on the box, then tap Paste.") : T("Press {0} to paste.", mac ? "⌘V" : T("Ctrl+V"))); }
 }
 document.addEventListener("paste", (e) => {
   const t = e.target; if (t !== box && t.closest && t.closest("input, textarea, [contenteditable]")) return;

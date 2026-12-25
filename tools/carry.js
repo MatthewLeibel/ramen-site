@@ -5,19 +5,23 @@
 import { behind } from "../shelf/older.js";
 import { clauses, ownWords } from "../assets/stage/real/heuristics.js";
 import { detailsOf, covered, split, one } from "./details.js";
-import { factsOf } from "./facts.js";
+import { factsOf, sentences } from "./facts.js";
 import { LANG, T } from "../assets/words.js";
 import { parse } from "../shelf/doc.js";
 import { htmlOf } from "../shelf/rich.js";
 const GOAL_END = behind(String.raw`([.!?]|(?<=\w{4}):)\s.*$`, "", (m, b) => m[1] !== ":" || /\w{4}$/.test(b));
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const words = (s) => (String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*|[\u3040-\u30ff\u4e00-\u9fff]/gu) || []).length, cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, "")}…` : s);
+// Japanese and Chinese have no spaces between words: two letters count as one word there
+const KANJI = /[\u3040-\u30ff\u3400-\u9fff]/g;
+const words = (s) => { const x = String(s); return (x.replace(KANJI, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*/gu) || []).length + Math.round((x.match(KANJI) || []).length / 2); }, cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S{0,60}$/, "")}…` : s);
+/* What the page shows: words, on the Japanese page letters. */
+const size = (s) => (LANG === "ja" ? String(s).replace(/\s+/g, "").length : words(s));
 // ------------------------------------------------ who said what
 const AIS = "(?:the |o )?(?:chat\\s?gpt|claude|gemini|copilot|microsoft copilot|grok|deepseek|perplexity|mistral|le chat|meta ai|kimi|qwen|assistant|ai|bot|model|gpt[-\\w.]*)";
 const SAID = "said|says|responded|replied|answered|hat gesagt|sagte|dijo|ha dicho|a dit|disse|ha detto|zei|heeft gezegd|powiedział|şunu dedi|dedi ki|dedi|bilang|berkata|mengatakan|の発言|が言いました";
 const I_SAID = "you said|i said|du hast gesagt|du sagtest|(?:tú )?dijiste|has dicho|vous avez dit|tu as dit|você disse|hai detto|je zei|jij zei|powiedziałe[śs]\\(-a[śs]\\)|powiedziałe[śs]|powiedziała[śs]|şunu dedin|dedin ki|(?:anda|kamu) (?:bilang|berkata|mengatakan)|あなたの発言|あなたが言いました";
-const ME = new RegExp(`^(?:${I_SAID}|you|me|user|human|prompt|du|ich|tú|yo|vous|moi|você|eu|io|jij|ik|あなた)$`, "i"), ME_COLON = /^(?:ty|ja|sen|ben|anda|kamu|saya|aku|自分|私)$/i, AI = new RegExp(`^${AIS}(?:\\s[\\d.]+\\w*)?(?: ?(?:${SAID}))?$`, "i");
+const ME = new RegExp(`^(?:${I_SAID}|you|me|user|human|prompt|du|ich|tú|yo|vous|moi|você|eu|io|jij|ik|あなた)$`, "i"), ME_COLON = /^(?:tu|ty|ja|sen|ben|anda|kamu|saya|aku|自分|私)$/i, AI = new RegExp(`^${AIS}(?:\\s[\\d.]+\\w*)?(?: ?(?:${SAID}))?$`, "i");
 const NOISE = /^(?:copy(?: code)?|edit(?:ed)?|retry|share|upgrade(?: to (?:go|plus|pro))?|get plus|regenerate|read aloud|good response|bad response|thought for .{1,30}|thinking|searched (?:the web|.{1,30} sites?)|sources?|\d+\s?\/\s?\d+|skip to content|new chat|search chats|show (?:more|less|thinking)|(?:chatgpt|claude|gemini|copilot|grok) (?:can|is ai and can|may) make mistakes\b.*|window\.__.*|today|yesterday|\d{1,2}:\d\d(?: [ap]m)?)\.?$/i;
 const SURE_ME = new RegExp(`^[\\s#*]*(?:${I_SAID})[\\s*]*(?:[:：]|$)`, "i"), SURE_AI = new RegExp(`^[\\s#*]*(?:the |o )?(?:chat\\s?gpt|claude|gemini|copilot|grok) ?(?:${SAID})[\\s*]*(?:[:：]|$)`, "i"), SURE = { test: (l) => SURE_ME.test(l) || SURE_AI.test(l) };
 /** ChatGPT's own card over the message box of a full chat, in the words of its eleven languages (OpenAI's help page 20001639, 24 December
@@ -25,7 +29,9 @@ const SURE_ME = new RegExp(`^[\\s#*]*(?:${I_SAID})[\\s*]*(?:[:：]|$)`, "i"), SU
 const FULL = new RegExp(`^(?:${["context window full", "chat memory full", "you[’']ve reached the maximum length for this conversation", "as this conversation gets longer, chatgpt may lose track",
   "ventana de contexto llena", "memoria del chat llena", "janela de contexto cheia", "memória d[ao] (?:conversa|chat) chei[ao]", "fenêtre de contexte pleine", "mémoire d[eu] (?:la conversation|chat) pleine", "kontextfenster voll", "chat-speicher voll",
   "finestra di contesto piena", "memoria della chat piena", "contextvenster vol", "chatgeheugen vol", "okno kontekstu(?: jest)? pełne", "pamięć czatu(?: jest)? pełna", "bağlam kapasitesi dolu", "sohbet belleği dolu", "jendela konteks penuh",
-  "memori (?:percakapan|chat) penuh", "コンテキストウィンドウがいっぱい(?:です)?", "チャットのメモリがいっぱい(?:です)?"].join("|")})(?![\\p{L}])`, "iu");
+  "memori (?:percakapan|chat) penuh", "コンテキストウィンドウがいっぱい(?:です)?", "チャットのメモリがいっぱい(?:です)?",
+  "du hast die maximale länge für diese unterhaltung erreicht", "has alcanzado la longitud máxima para esta conversación", "você atingiu o limite máximo de tamanho desta conversa", "vous avez atteint la longueur maximale pour cette conversation", "hai raggiunto la lunghezza massima per questa conversazione",
+  "je hebt de maximale lengte voor dit gesprek bereikt", "osiągnięto maksymalną długość tej rozmowy", "bu sohbet için maksimum uzunluğa ulaştınız", "anda telah mencapai batas panjang maksimum untuk percakapan ini", "この会話の長さが上限に達しました"].join("|")})(?![\\p{L}])`, "iu");
 /** The messages of a chat that was copied as text: [{ me, text }]. Empty when nothing says who is talking */
 export function turnsOf(text) {
   const out = [], L = text.replace(/\r/g, "").replace(/[\u200b\ufeff]/g, "").split("\n"); let fence = false;
@@ -69,7 +75,7 @@ export function handOver(turns, title = "") {
   const goal = one((en ? own : ownAny)(start ? start.text : "")) || one(start ? start.text : ""), next = last && last.me && last !== start ? cut(one(last.text), 1500) : "", draft = (ai.slice(0, 4).find((t) => words(t.text) > 40) || ai[0] || {}).text || "", work = isWork(draft) ? "" : (ai.slice(0, 14).find((t) => t.text !== draft && isWork(t.text)) || {}).text || "";
   // the person's own words, in order: they are few beside the AI's, and nothing is lost with them
   const said = []; let room = 9000; if (!en) { for (const x of [...found.rest].reverse()) { if ((room -= x.length) < 0) break; if (!goal.includes(x)) said.unshift(cut(x, 420)); } } else for (const t of [...mine].reverse()) { if (t === start || (next && t === last)) continue; const x = cut(clauses(split(own(t.text))).filter((c) => !covered(plain(c), found) && !SMALL.test(one(c))).map(one).join(" "), 420); if (words(x) < 2) continue; if ((room -= x.length) < 0) break; said.unshift(x); }
-  return { title: title || cut((en ? goal : goal.replace(/([.!?…])\s.*$/, "").replace(/([。！？]).*$/, "")).replace(GOAL_END, "").replace(/[.!:。]$/, ""), 70), goal: cut(goal, 600), en, items, open: found.open, said, work, draft, next, before: turns.reduce((k, t) => k + words(t.text), 0), messages: turns.length };
+  return { title: title || cut((en ? goal.replace(GOAL_END, "") : (sentences(goal)[0] || goal)).replace(/[.!:。]$/, ""), 70), goal: cut(goal, 600), en, items, open: found.open, said, work, draft, next, before: turns.reduce((k, t) => k + size(t.text), 0), messages: turns.length };
 }
 /** The page as the text for the new chat; off: what the person crossed out */
 export function textFor(h, { off = new Set(), draft = true, said = true } = {}) {
@@ -82,7 +88,7 @@ const transcript = (c) => c.messages.map((m) => `${m.who === "you" ? "You said:"
 
 export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
   const page = $(".cy"), many = $("[data-set=export]"), on = { draft: true, said: true }; let off = new Set(), held = null, title = "", shown = null;
-  const text = () => textFor(held, { off, ...on }), count = () => { const b = $(".cy-n", page); const n = words(text()); if (b) b.innerHTML = n < held.before ? `<b>${nice(held.before)}</b> ${T("words")} <i></i> <b>${nice(n)}</b>` : `<b>${nice(n)}</b> ${T("words")}`; };
+  const text = () => textFor(held, { off, ...on }), count = () => { const b = $(".cy-n", page); const n = size(text()); if (b) b.innerHTML = n < held.before ? `<b>${nice(held.before)}</b> ${T("words")} <i></i> <b>${nice(n)}</b>` : `<b>${nice(n)}</b> ${T("words")}`; };
   const flag = () => { for (const k in on) { $(`[data-set=${k}]`).setAttribute("aria-pressed", String(on[k])); page.classList.toggle(`no-${k}`, !on[k]); } }; flag();
   page.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k, was = off.has(k); if (was) off.delete(k); else off.add(k); b.setAttribute("aria-pressed", String(was)); count(); });
   // ---------------------------------------- a chat out of the export
@@ -94,7 +100,7 @@ export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
     if (!chats.length) return say((LANG === "en" && res && res.problems && res.problems[0]) || T("I found no chats in it. Drop the ZIP file as you got it from ChatGPT, Claude or Gemini.")); say("");
     chats.sort((a, b) => b.updated - a.updated); const rows = chats.map((c) => ({ c, n: c.messages.reduce((n, m) => n + m.text.length, 0) })); page.hidden = false;
     page.innerHTML = `<div class="cy-pick"><label for="cy-find">${T("Which chat?")}</label><input id="cy-find" type="search" placeholder="${esc(T("Search {0} chats", nice(chats.length)))}" autocomplete="off"><div class="cy-list" tabindex="0"></div></div>`; const list$ = $(".cy-list", page), find = $("#cy-find", page);
-    const draw = () => { const q = find.value.trim().toLowerCase(), some = rows.filter(({ c }) => !q || c.title.toLowerCase().includes(q) || c.messages.some((m) => m.who === "you" && m.text.toLowerCase().includes(q))).slice(0, 80); list$.replaceChildren(...some.map(({ c, n }) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<b>${esc(c.title)}</b><span>${new Date(c.updated * 1000).toLocaleDateString(LANG, { month: "short", day: "numeric", year: "numeric" })} · ${T("about {0} words", nice(Math.max(10, Math.round(n / 5.6 / 10) * 10)))}</span>`; b.addEventListener("click", () => { title = c.title; shown = null; take(transcript(c), ""); }); return b; })); if (!some.length) list$.textContent = T("No chat with these words."); };
+    const draw = () => { const q = find.value.trim().toLowerCase(), some = rows.filter(({ c }) => !q || c.title.toLowerCase().includes(q) || c.messages.some((m) => m.who === "you" && m.text.toLowerCase().includes(q))).slice(0, 80); list$.replaceChildren(...some.map(({ c, n }) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<b>${esc(c.title)}</b><span>${new Date(c.updated * 1000).toLocaleDateString(LANG, { month: "short", day: "numeric", year: "numeric" })} · ${T("about {0} words", nice(Math.max(10, Math.round(n / (LANG === "ja" ? 1 : 5.6) / 10) * 10)))}</span>`; b.addEventListener("click", () => { title = c.title; shown = null; take(transcript(c), ""); }); return b; })); if (!some.length) list$.textContent = T("No chat with these words."); };
     find.addEventListener("input", draw); draw(); shown = "pick"; if (touch) page.scrollIntoView({ block: "center", behavior: "smooth" }); else find.focus({ preventScroll: true });
   }
   return {
@@ -106,9 +112,10 @@ export default ({ root, $, touch, save, copy, say, nameOf, take }) => {
     },
     draw(h) {
       if (h.none || !h.goal) { if (shown !== "pick") page.hidden = true; return; } if (shown === h) return; shown = held = h; off = new Set(); page.hidden = false;
-      const li = (k, x) => `<li><button type="button" data-k="${k}" aria-pressed="true"><i></i><span>${esc(x.text || x)}${x.was ? ` <s>${esc(cut(x.was, 60))}</s>` : ""}</span></button></li>`;
-      const about = h.goal.startsWith(h.title) ? h.goal.slice(h.title.length).replace(/^[.!?…\s]+/, "") : h.goal;                          // the title is often the first sentence itself
-      page.innerHTML = `<div class="cy-in"><h3>${esc(h.title)}</h3>${about ? `<p>${esc(cut(about, 260))}</p>` : ""}${h.items.length ? `<h4>${T("Every detail that counts")}</h4><ul>${h.items.map((x, i) => li(`d${i}`, x)).join("")}</ul>` : ""}${h.open.length ? `<h4>${T("Still to do")}</h4><ul class="todo">${h.open.map((x, i) => li(`o${i}`, x)).join("")}</ul>` : ""}${h.said.length ? `<div class="cy-m"><h4>${T("What else you said")}</h4><ul>${h.said.map((x, i) => li(`m${i}`, cut(x, 170))).join("")}</ul></div>` : ""}${[[T("The last piece of work"), h.work], [T("The last answer"), h.draft]].map(([n, t]) => (t ? `<div class="cy-d"><h4>${n}</h4><div class="mk-html">${htmlOf(parse(cut(t, 2400)))}</div></div>` : "")).join("")}</div><div class="cy-n" aria-live="polite"></div>`;
+      const whole = (s) => esc(s).replace(/(\d) (?=\d{3}(?!\d)|€|zł|TL\b|h\b)|([€$]|Rp) (?=\d)/g, "$1$2\u00a0");                          // "15 000 €" stays on one line
+      const li = (k, x) => `<li><button type="button" data-k="${k}" aria-pressed="true"><i></i><span>${whole(x.text || x)}${x.was ? ` <s>${esc(cut(x.was, 60))}</s>` : ""}</span></button></li>`;
+      const about = h.goal.startsWith(h.title) ? h.goal.slice(h.title.length).replace(/^[.!?…。！？、\s]+/, "") : h.goal;                          // the title is often the first sentence itself
+      page.innerHTML = `<div class="cy-in"><h3>${whole(h.title)}</h3>${about ? `<p>${whole(cut(about, 260))}</p>` : ""}${h.items.length ? `<h4>${T("Every detail that counts")}</h4><ul>${h.items.map((x, i) => li(`d${i}`, x)).join("")}</ul>` : ""}${h.open.length ? `<h4>${T("Still to do")}</h4><ul class="todo">${h.open.map((x, i) => li(`o${i}`, x)).join("")}</ul>` : ""}${h.said.length ? `<div class="cy-m"><h4>${T("What else you said")}</h4><ul>${h.said.map((x, i) => li(`m${i}`, cut(x, 170))).join("")}</ul></div>` : ""}${[[T("The last piece of work"), h.work], [T("The last answer"), h.draft]].map(([n, t]) => (t ? `<div class="cy-d"><h4>${n}</h4><div class="mk-html">${htmlOf(parse(cut(t, 2400)))}</div></div>` : "")).join("")}</div><div class="cy-n" aria-live="polite"></div>`;
       count();
     },
     piece(el, t) { const h = handOver([{ me: true, text: "x" }, ...t.split("\n").filter(Boolean).map((l) => ({ me: true, text: l }))]); el.innerHTML = `<div class="cy bit-cy"><ul>${h.items.slice(0, 4).map((x) => `<li><i></i><span>${esc(x.text)}${x.was ? ` <s>${esc(cut(x.was, 46))}</s>` : ""}</span></li>`).join("")}${h.open.slice(0, 3).map((x) => `<li class="t"><i></i><span>${esc(x)}</span></li>`).join("")}</ul></div>`; },

@@ -28,6 +28,8 @@ const TODO = word([
   "(?:hâlâ|hala|daha) (?:\\p{L}+ ){0,6}?(?:lazım|gerek|gerekiyor|var)",
   "masih (?:harus|perlu|belum)|belum (?:\\p{L}+ ?){1,3}",
 ].join("|")), TODO_JA = /(?:まだ.{0,24}(?:ない|ません|必要|残)|しなければ|しないと|残ってい)/;
+// "Die Floristin heißt Ana": somebody has a name
+const CALLED = /(?:^|[^\p{L}])(?:heißt|heißen|namens|se llaman?|me llamo|s['’]appelle(?:nt)?|m['’]appelle|si chiama(?:no)?|mi chiamo|se chamam?|me chamo|chama-se|heet|heten|nazywa się|na imię|bernama|(?:adı|ismi) \p{Lu})|という名前|の名前は|と申します/u;
 const SMALL = /^(?:ja|nein|ok(?:ay|e|é|ej)?|danke\p{L}*|vielen dank|super|toll|klasse|genau|weiter|mehr|bitte|sí|si|no|gracias|genial|perfecto|vale|sigue|continúa|más|sim|não|obrigad[oa]|ótimo|perfeito|continua|continue|mais|oui|non|merci(?: beaucoup)?|parfait|génial|encore|plus|sì|grazie(?: mille)?|perfetto|ottimo|avanti|ancora|bedankt|dank je(?: wel)?|top|prima|mooi|verder|meer|nog een|tak|nie|dzięki|dziękuję|świetnie|dalej|więcej|evet|hayır|teşekkürler|teşekkür ederim|sağ ol|harika|devam(?: et)?|daha fazla|ya|iya|tidak|terima kasih|makasih|bagus|lanjut(?:kan)?|lagi|はい|いいえ|ありがとう(?:ございます)?|続けて(?:ください)?|もっと|お願いします|いいね|[\s.,!?。！？、:)-])+$/iu;
 const SHORT = /(?:^|[^\p{L}\d])(?:\d{1,2}|\p{L}{1,2}|bzw|usw|etc|max|min|tel|nr|sra?|dra?|mme|mlle|sig|ecc|bijv|evt|incl|excl|tzn|np|ul|dll|dsb|yani|vb)$/iu;
 /** Sentences, but "12. Juni", "z. B." and "15.000" stay whole */
@@ -40,7 +42,7 @@ export function factsOf(texts) {
   for (const t of texts) for (const s of sentences(t)) {
     const key = s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); if (key.length < 3 || SMALL.test(s) || seen.has(key)) continue; seen.add(key);
     if (/[?？]\s*$/.test(s)) { out.rest.push(s); continue; }                       // a question is not a detail
-    out[TODO.test(s) || TODO_JA.test(s) ? "open" : /[\d０-９]/.test(s) || WISH.test(s) || WISH_JA.test(s) || named(s) ? "items" : "rest"].push(s);
+    out[TODO.test(s) || TODO_JA.test(s) ? "open" : /[\d０-９]/.test(s) || WISH.test(s) || WISH_JA.test(s) || CALLED.test(s) || named(s) ? "items" : "rest"].push(s);
   }
   return out;
 }

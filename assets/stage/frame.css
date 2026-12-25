@@ -12,6 +12,8 @@
 /* --foot-line, --foot-word: how wide the longest line and word are in ems, set where another language makes them longer (research/stage/tongue.py) */
 .foot-h { margin: 0; font: 900 min(12.1vw, 170px, min(1240px, 100vw - 40px) / var(--foot-line, 1))/.88 var(--font); letter-spacing: -.065em; color: #fff3e2; text-shadow: .014em 0 0 var(--ink), -.014em 0 0 var(--ink), 0 .014em 0 var(--ink), 0 -.014em 0 var(--ink), .011em .011em 0 var(--ink), -.011em .011em 0 var(--ink), 0 .045em 0 var(--ink); }
 .foot-h span { display: block; white-space: nowrap; }
+/* Japanese: no squeeze, and lines break between phrases where the browser knows them */
+:lang(ja) :is(h1, h2, h3, h4, p, b, li, dt, dd, td, th, summary, small, button, .btn) { letter-spacing: 0 !important; word-break: auto-phrase; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; margin: clamp(34px, 5vw, 66px) 0 0; }
 .foot-cols h2 { margin: 0 0 8px; font: 850 21px/1.2 var(--font); letter-spacing: -.035em; color: #2b1406; text-shadow: none; }
 .foot-cols a { display: block; width: fit-content; padding: 7px 0; color: #43210a; font-weight: 640; text-decoration: none; } .foot-cols a:hover { color: #000; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
