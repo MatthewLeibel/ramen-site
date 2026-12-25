@@ -21,12 +21,16 @@ const FULL = new RegExp(`^(?:${["context window full", "chat memory full", "you[
   "je hebt de maximale lengte voor dit gesprek bereikt", "osiągnięto maksymalną długość tej rozmowy", "bu sohbet için maksimum uzunluğa ulaştınız", "anda telah mencapai batas panjang maksimum untuk percakapan ini", "この会話の長さが上限に達しました"].join("|")})(?![\\p{L}])`, "iu");
 /** The notice of a used-up limit (Claude's in the words of its help page 12466728, ChatGPT's as people quote it), at the end of a chat, too */
 const LIMIT = /^\W*(?:you[’']ve (?:hit|reached) (?:your|our|the) (?:[\p{L}\d'’-]+ ){0,5}limit\b|(?:5|five)-hour limit (?:reached|resets)\b|approaching (?:session|weekly|usage) limit\b|you[’']ve used \d{1,3}% of your\b|(?:usage |weekly |daily |message |(?:file )?upload )?limit reached\b|capabilities reduced until\b).{0,150}$/iu;
+const LIMIT_X = new RegExp("^[^\\p{L}\\d]*(?:" + ["(?:du hast|sie haben) .{0,70}(?:limit|höchstgrenze)\\b.{0,60}(?:erreicht|aufgebraucht)", "(?:[\\p{L}\\d]+-)*\\p{L}*limit (?:wurde )?erreicht", "has (?:alcanzado|llegado a).{0,60}l[ií]mite", "l[ií]mite .{0,50}alcanzado",
+  "você (?:atingiu|chegou ao).{0,60}limite", "limite .{0,50}atingido", "(?:vous avez|tu as) atteint .{0,60}limite", "limite .{0,50}atteinte", "hai raggiunto .{0,60}limite", "limite .{0,50}raggiunto", "je hebt .{0,60}limiet\\b.{0,50}bereikt", "(?:[\\p{L}\\d]+-)*\\p{L}*limiet (?:is )?bereikt",
+  "osiągni[eę]to .{0,60}limit", "osiągn[ąę]ł[ea][śs] .{0,60}limit", "limit .{0,50}(?:osiągnięty|wyczerpany|wykorzystany)", ".{0,60}(?:limit|sınır)\\p{L}* (?:ulaştı|ulaşıldı|doldu)", "(?:anda|kamu) (?:telah |sudah )?mencapai .{0,50}(?:batas|limit)", "(?:batas|limit) .{0,50}(?:tercapai|habis)", ".{0,60}(?:上限|制限)に達しました"].join("|") + ").{0,150}$", "iu");
+const LIMITED = { test: (l) => LIMIT.test(l) || LIMIT_X.test(l) };
 /** The messages of a chat that was copied as text: [{ me, text }]. Empty when nothing says who is talking */
 export function turnsOf(text) {
   const out = [], L = text.replace(/\r/g, "").replace(/[\u200b\ufeff]/g, "").split("\n"); let fence = false;
   // the page's own headings ("You said:", "ChatGPT said:") are sure; with them, a "User:" inside a message is only a word in it
   const sure = L.some((l) => SURE_ME.test(l)) && L.some((l) => SURE_AI.test(l));
-  const card = L.findIndex((l, i) => i > L.length - 16 && (FULL.test(l.trim()) || LIMIT.test(l.trim()))); if (card > 1 && L.slice(card).join("").length < 1200 && !L.slice(card).some((l) => SURE.test(l))) L.length = card;
+  const card = L.findIndex((l, i) => i > L.length - 16 && (FULL.test(l.trim()) || LIMITED.test(l.trim()))); if (card > 1 && L.slice(card).join("").length < 1200 && !L.slice(card).some((l) => SURE.test(l))) L.length = card;
   for (const l of L) {
     if (/^\s*(?:```|~~~)/.test(l)) fence = !fence; if (sure && SURE.test(l)) fence = false;
     const m = fence || (sure && !SURE.test(l)) ? null : /^[\s#>*_[\]-]*(\p{L}[\p{L}\p{N} .()\-]{0,30}?)[\s*_\]]*(?:[:：][\s*_]*(.*))?$/u.exec(l), who = m && (m[2] != null || !/[.]$/.test(l)) ? (ME.test(m[1]) || (m[2] != null && ME_COLON.test(m[1])) ? "me" : AI.test(m[1]) ? "ai" : "") : "";

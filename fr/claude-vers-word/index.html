@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>Claude vers Word : convertisseur gratuit, réponses et chats</title>
+<meta name="description" content="Colle une réponse de Claude ou toute une conversation et enregistre-la en vrai fichier Word : titres, tableaux, listes et code en place. Gratuit, sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Claude vers Word">
+<meta property="og:description" content="Colle une réponse de Claude ou toute une conversation et enregistre-la en vrai fichier Word : titres, tableaux, listes et code en place. Gratuit, sans inscription.">
+<meta property="og:url" content="https://getramenai.com/fr/claude-vers-word/">
+<meta property="og:image" content="https://getramenai.com/tools/og/claude-to-word-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une réponse de Claude devient une page Word toute propre">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Claude vers Word">
+<meta name="twitter:description" content="Colle une réponse de Claude ou toute une conversation et enregistre-la en vrai fichier Word : titres, tableaux, listes et code en place. Gratuit, sans inscription.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/claude-to-word-fr.jpg">
+<link rel="canonical" href="https://getramenai.com/fr/claude-vers-word/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Outils gratuits","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"Claude vers Word","item":"https://getramenai.com/fr/claude-vers-word/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude vers Word","url":"https://getramenai.com/fr/claude-vers-word/","description":"Colle une réponse de Claude ou toute une conversation et enregistre-la en vrai fichier Word : titres, tableaux, listes et code en place. Gratuit, sans inscription.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Est-ce gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Sans compte, sans limite et sans filigrane."}},{"@type":"Question","name":"Claude peut-il créer lui-même un fichier Word ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec tous les forfaits, même le gratuit. Demande un .docx. Il réécrit le texte à chaque fois. Si la réponse est déjà bonne, prends-la ici telle quelle."}},{"@type":"Question","name":"Comment mettre toute une conversation dans Word ?","acceptedAnswer":{"@type":"Answer","text":"Sur un ordinateur, clique entre deux messages, fais Ctrl A, puis Ctrl C (⌘ sur un Mac), et colle-la ici. Tes questions sont séparées des réponses, et un clic les enlève."}},{"@type":"Question","name":"Les titres marchent-ils dans Word ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Ce sont des titres de Word : la navigation et la table des matières les connaissent, et si tu changes le style, ils changent tous."}},{"@type":"Question","name":"Puis-je ouvrir le fichier sans avoir Word ?","acceptedAnswer":{"@type":"Answer","text":"Oui. C’est un fichier .docx normal. Google Docs, LibreOffice et Pages l’ouvrent aussi."}},{"@type":"Question","name":"Puis-je modifier quelque chose avant d’enregistrer ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Écris dans la zone de texte, et la page à côté change avec toi."}},{"@type":"Question","name":"Mon texte quitte-t-il mon ordinateur ?","acceptedAnswer":{"@type":"Answer","text":"Non. Ce que tu vois et ce que tu enregistres est fait dans ton navigateur. Ce que tu colles n’est envoyé ni à nous ni à personne d’autre."}},{"@type":"Question","name":"Je peux le faire sur mon téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Une réponse, oui. Copie-la dans l’appli, ouvre cette page et touche Coller. Toute une conversation se copie plus facilement sur un ordinateur."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v3/article.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v3/article-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<link rel="stylesheet" href="/tools/whole.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} sur {1}","Clear":"Vider","Paste":"Coller","There were no words in it. Copy the answer again, then paste it here.":"Il n’y avait pas de mots dedans. Copie le texte encore une fois, puis colle-le ici.","Your clipboard is empty. Copy an answer first.":"Ton presse-papiers est vide. Copie d’abord le texte.","Hold your finger on the box, then tap Paste.":"Garde le doigt sur le cadre, puis touche Coller.","Press {0} to paste.":"Fais {0} pour coller.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Ce n’est pas un fichier texte. Colle le texte ou dépose un fichier .txt ou .md.","Answer":"Réponse","Keep it on your shelf, too":"Le garder aussi sur ton étagère","Open your shelf":"Ouvre ton étagère","It is on your shelf, in this browser.":"C’est sur ton étagère, dans ce navigateur.","This browser did not let us keep it. A private window often does not.":"Ce navigateur ne nous a pas laissés le garder. C’est souvent le cas en fenêtre privée.","Paste an answer first.":"Colle d’abord quelque chose.","Saved {0}.":"{0} enregistré.","That did not work. Please try once more, or write to support@getramenai.com.":"Ça n’a pas marché. Essaie encore une fois, ou écris à support@getramenai.com.","Copied. Click into your Word document and press {0}.":"Copié. Clique dans ton document Word et appuie sur {0}.","Your browser did not allow it. Use the Word file instead.":"Ton navigateur ne l’a pas permis. Prends plutôt le fichier Word.","Copied":"Copié","Copy this formula for Word":"Copier cette formule pour Word","Your questions":"Tes questions","You said:":"Tu as dit :","{0} said:":"{0} a dit :","You":"Toi","A whole chat with {0}: {1} answers.":"Une conversation entière avec {0} : {1} réponses.","Page {0} of {1} of the file":"Page {0} sur {1} du fichier","Choose “Save as PDF” in the window that opened.":"Choisis « Enregistrer au format PDF » dans la fenêtre qui s’est ouverte.","Copied. Paste it into Google Docs, Word, an email or your notes.":"Copié. Colle-le dans Google Docs, Word, un e-mail ou tes notes."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/claude-to-word/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/claude-in-word/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/claude-a-word/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/claude-para-word/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/claude-vers-word/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/claude-in-word/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/claude-naar-word/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/claude-do-worda/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/claude-word-dosyasi/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/claude-ke-word/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/claude-to-word/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/claude-to-word/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Aller au contenu</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="Accueil de RAMen"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Menu principal">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Mémoire</a>
+      <a href="/features.html#endless" hreflang="en">Longs chats</a>
+      <a href="/bowl.html" hreflang="en">Ta semaine</a>
+      <a href="/chrome.html" hreflang="en">Pour Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Tarifs</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Essai gratuit</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="Accueil de RAMen" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Toutes les pages"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Mémoire</a><a href="/features.html#endless" hreflang="en">Longs chats</a><a href="/bowl.html" hreflang="en">Ta semaine</a><a href="/chrome.html" hreflang="en">Pour Chrome</a><a href="/index.html#plans" hreflang="en">Tarifs</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Tout ce qu'il fait</a><a href="/how-it-works.html" hreflang="en">Comment ça marche</a><a href="/support.html" hreflang="en">Aide</a><a href="/changelog.html" hreflang="en">Nouveautés</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Essai gratuit</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#683053;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v3/article" data-dive="0.2" data-eye=".5,.6" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/article-m.jpg"><img src="/assets/v3/article.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" data-copied="Copié, équations comprises. Clique dans ton document Word et colle." data-eqs style="--veil:62%">
+      <div class="mk-say">
+        <h1><span>Claude</span><span class="shine">dans Word</span></h1>
+        <p>Colle une réponse ou toute une conversation et enregistre-la en vrai fichier Word, prêt pour la suite.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Ceci est un exemple. Colle une réponse ou toute une conversation." data-mine="Ta réponse. Tu peux encore la modifier.">Ceci est un exemple. Colle une réponse ou toute une conversation.</label><button class="mk-b" type="button" data-do="paste">Coller</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Colle une réponse de Claude, ou toute la conversation (Ctrl A, Ctrl C)"># Deux semaines sans moi
+
+Je ne suis pas là du **11 au 22 janvier**. Dana s’occupe des commandes, Sam de la newsletter. Tout le reste peut attendre.
+
+| Quoi | Qui | Quand |
+|---|---|---|
+| Commandes de la boutique | Dana | chaque matin |
+| Newsletter | Sam | 14 janvier, 10 h |
+| Factures | Dana | 20 janvier |
+| Téléphone | Sam | de 9 h à 13 h |
+
+## Si quelque chose ne va pas
+
+1. **La boutique ne répond plus.** Appelle d’abord l’hébergeur. Le numéro est dans le classeur bleu.
+2. **Un colis est perdu.** Renvoie-en un le jour même, et pose les questions après.
+3. **Quelqu’un est fâché.** Présente des excuses, note ce qui s’est passé et promets une réponse :
+   - sous un jour pour une petite chose
+   - avant le 25 janvier s’il faut mon avis
+
+&gt; Rien de tout ça n’est assez urgent pour rester tard.
+
+## Avant de partir
+
+- [x] Régler la réponse automatique
+- [x] Montrer l’outil de newsletter à Sam
+- [ ] Donner à Dana la clé de la réserve
+- [ ] Éloigner les plantes de la fenêtre
+
+Merci à vous deux. Je rapporterai quelque chose.</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="word">Enregistrer en Word</button><button class="btn line" type="button" data-do="copy">Copier pour Word</button><button class="btn line" type="button" data-do="pdf">PDF</button></div>
+        <div class="mk-set" role="group" aria-label="Le fichier"><button type="button" data-set="letter" aria-pressed="false">Lettre</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">Numéros de page</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="La page telle qu’elle sera enregistrée" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true"># Deux semaines sans moi
+
+Je ne suis pas là du **11 au 22 janvier**. Dana s’occupe des commandes, Sam de la newsletter. Tout le reste peut attendre.
+
+| Quoi | Qui | Quand |
+|---|---|---|
+| Commandes de la boutique | Dana | chaque matin |
+| Newsletter | Sam | 14 janvier, 10 h |
+| Factures | Dana | 20 janvier |
+| Téléphone | Sam | de 9 h à 13 h |
+
+## Si quelque chose ne va pas
+
+1. **La boutique ne répond plus.** Appelle d’abord l’hébergeur. Le numéro est dans le classeur bleu.
+2. **Un colis est perdu.** Renvoie-en un le jour même, et pose les questions après.
+3. **Quelqu’un est fâché.** Présente des excuses, note ce qui s’est passé et promets une réponse :
+   - sous un jour pour une petite chose
+   - avant le 25 janvier s’il faut mon avis
+
+&gt; Rien de tout ça n’est assez urgent pour rester tard.
+
+## Avant de partir
+
+- [x] Régler la réponse automatique
+- [x] Montrer l’outil de newsletter à Sam
+- [ ] Donner à Dana la clé de la réserve
+- [ ] Éloigner les plantes de la fenêtre
+
+Merci à vous deux. Je rapporterai quelque chose.</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 sur 1</span><button type="button" data-turn="1" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Claude l’écrit. <span class="shine">Word sait s’en servir.</span></h2>
+    <p class="below">Le bouton Copier te donne des étoiles, des dièses et des traits. Cette page en fait ce que Word connaît.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b># </b>Devis
+
+<b>## </b>Ce que tu reçois
+
+<b>## </b>Ce que ça coûte</pre><div class="got"></div><h3>Titres</h3><p>Ils apparaissent dans la navigation de Word, et Word peut en faire une table des matières.</p></div>
+      <div class="pin bit" data-bit><pre><b>- [x] </b>Réserver la salle
+<b>- [ ] </b>Envoyer le plan
+<b>- [ ] </b>Demander pour le parking</pre><div class="got"></div><h3>Cases à cocher</h3><p>Elles se cochent dans Word.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Tâche <b>|</b> Jours <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Brouillon <b>|</b> 4 <b>|</b>
+<b>|</b> Relecture <b>|</b> 2,5 <b>|</b></pre><div class="got"></div><h3>Tableaux</h3><p>De vrais tableaux. La première ligne revient sur chaque nouvelle page.</p></div>
+      <div class="pin bit" data-bit><pre><b>1. </b>Mesurer deux fois
+<b>   - </b>le mur
+<b>   - </b>l’étagère
+<b>2. </b>Percer une fois</pre><div class="got"></div><h3>Étapes</h3><p>Word continue de compter quand tu en ajoutes une.</p></div>
+      <div class="pin bit" data-bit><pre><b>```bash</b>
+git switch -c offer
+git push
+<b>```</b></pre><div class="got"></div><h3>Code</h3><p>En lettres de même largeur, à part du texte.</p></div>
+      <div class="pin bit" data-bit><pre><b>\[</b> \bar<b>{</b>x<b>}</b> = <b>\frac</b><b>{</b>1<b>}</b><b>{</b>n<b>}</b> \sum<b>_</b><b>{</b>i=1<b>}</b><b>^</b><b>{</b>n<b>}</b> x<b>_</b>i <b>\]</b></pre><div class="got"></div><h3>Équations</h3><p>Celles de Word. Clique sur l’une d’elles, et tu peux la modifier.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=whole style="--sky:#1c1546">
+  <div class="edge" style="--cf:#1c1546;--cb:#503a6f;--cl:#605b7e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Toute la conversation ? <span class="shine">Deux raccourcis.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Clique dans la conversation</h3><p>Entre deux messages, pas dans la zone où tu écris.</p></li>
+        <li><h3><kbd>Ctrl A</kbd> et <kbd>Ctrl C</kbd></h3><p>Sur un Mac, ⌘ A et ⌘ C. Toute la page devient bleue, et c’est normal.</p></li>
+        <li><h3>Colle-la sur cette page</h3><p>Elle sait qui a dit quoi. Les menus, les boutons et tes autres conversations restent dehors.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Quelle est <span class="shine">la meilleure façon ?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Cette page</h3><p><b>Pour une réponse que tu as déjà.</b></p><p>Mot pour mot, comme Claude l’a écrit. Sans inscription, et sans toucher à ta limite.</p></div>
+      <div class="way-r"><h3>Demander un fichier Word à Claude</h3><p><b>Pour un texte pas encore commencé.</b></p><p>Claude <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">crée des fichiers Word</a> avec tous les forfaits. Regarde dans Paramètres, Capacités : « Exécution de code et création de fichiers » doit être activé. Pour une réponse plus ancienne, il réécrit le texte, alors relis-le.</p></div>
+      <div class="way-r"><h3>Claude pour Word</h3><p><b>Si tu veux Claude dans Word.</b></p><p><a href="https://claude.com/docs/office-agents/word" rel="noopener">Un complément d’Anthropic</a> qui lit et modifie ton document, pour ceux qui ont un forfait payant.</p></div>
+      <div class="way-r"><h3>Copier et coller</h3><p><b>Pour une réponse courte, sans tableaux ni code.</b></p><p>Sélectionne le texte à la souris. Le bouton Copier amènerait les étoiles et les dièses.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/fr/chatgpt-en-word/"><b>ChatGPT vers Word</b><span>Un vrai fichier Word, avec ses tableaux et ses équations.</span></a>
+      <a href="/fr/chatgpt-en-pdf/"><b>ChatGPT en PDF</b><span>Un PDF propre avec du vrai texte, des liens et des numéros de page.</span></a>
+      <a href="/fr/gemini-en-pdf/"><b>Gemini en PDF</b><span>Une réponse ou toute la conversation, sans les menus.</span></a>
+      <a href="/fr/gemini-vers-word/"><b>Gemini vers Word</b><span>De vrais tableaux, et aucune marque [cite_start].</span></a>
+      <a href="/fr/claude-en-pdf/"><b>Claude en PDF</b><span>Une réponse ou toute la conversation, code compris.</span></a>
+      <a href="/chatgpt-to-excel/" hreflang="en"><b>ChatGPT vers Excel</b><span>Chaque tableau, avec des nombres qui s’additionnent.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT vers PowerPoint</b><span>De vraies diapos en six styles, avec graphiques et notes.</span></a>
+      <a href="/chatgpt-to-google-docs/" hreflang="en"><b>ChatGPT vers Google Docs</b><span>Copié avec sa mise en forme, collé d’un coup.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT vers l’agenda</b><span>Un voyage ou un plan, aux bons jours.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT vers Anki</b><span>Questions et réponses en cartes.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Lancer le code de ChatGPT</b><span>Les pages et les jeux qu’il a écrits tournent ici même.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>Nettoyer un texte de ChatGPT</b><span>Ni étoiles, ni dièses, rien de caché. Juste les mots.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>Lire son export ChatGPT</b><span>Trouve, lis et enregistre chaque chat que tu as eu.</span></a>
+      <a href="/fr/memoire-chatgpt-pleine/"><b>Mémoire du chat pleine ?</b><span>Ce que dit le message, et comment continuer.</span></a>
+      <a href="/fr/impossible-telecharger-fichier-chatgpt/"><b>Impossible de télécharger ?</b><span>Récupère le texte et enregistre-le toi-même.</span></a>
+      <a href="/fr/equations-chatgpt-word/"><b>Équations vers Word</b><span>Clique sur une formule, colle-la dans Word.</span></a>
+      <a href="/chatgpt-chat-too-long/" hreflang="en"><b>Chat trop long ?</b><span>Une page avec tout ce qui compte, pour un nouveau chat.</span></a>
+      <a href="/fr/limite-claude-atteinte/"><b>Limite de Claude atteinte ?</b><span>Quand ça revient, et comment continuer tout de suite.</span></a>
+      <a href="/fr/limite-chatgpt-atteinte/"><b>Limite de ChatGPT atteinte ?</b><span>Emporte un chat bloqué dans un nouveau.</span></a>
+      <a href="/fr/limite-gemini-atteinte/"><b>Limite de Gemini atteinte ?</b><span>Ce qui la consomme, et comment continuer.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Emporte ta mémoire</b><span>Ce que ChatGPT sait de toi, pour Claude ou Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Word, c’est un bouton. <span class="shine">L’étagère les a tous.</span></h2>
+      <p>RAMen Shelf trouve tout ce que tes IA ont fait pour toi et donne à chaque chose son propre bouton : les tableaux deviennent des graphiques, les voyages vont dans ton agenda, les e-mails s’ouvrent dans ta messagerie, les jeux marchent. C’est gratuit, sans compte.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Ouvrir l’étagère</a><a class="btn line" href="/features.html" hreflang="en">Tout ce que fait RAMen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Bonnes questions.</h2>
+    <div class="faq">
+      <details><summary>Est-ce gratuit ?</summary><p>Oui. Sans compte, sans limite et sans filigrane.</p></details>
+      <details><summary>Claude peut-il créer lui-même un fichier Word ?</summary><p>Oui, <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">avec tous les forfaits</a>, même le gratuit. Demande un .docx. Il réécrit le texte à chaque fois. Si la réponse est déjà bonne, prends-la ici telle quelle.</p></details>
+      <details><summary>Comment mettre toute une conversation dans Word ?</summary><p>Sur un ordinateur, clique entre deux messages, fais Ctrl A, puis Ctrl C (⌘ sur un Mac), et colle-la ici. Tes questions sont séparées des réponses, et un clic les enlève.</p></details>
+      <details><summary>Les titres marchent-ils dans Word ?</summary><p>Oui. Ce sont des titres de Word : la navigation et la table des matières les connaissent, et si tu changes le style, ils changent tous.</p></details>
+      <details><summary>Puis-je ouvrir le fichier sans avoir Word ?</summary><p>Oui. C’est un fichier .docx normal. Google Docs, LibreOffice et Pages l’ouvrent aussi.</p></details>
+      <details><summary>Puis-je modifier quelque chose avant d’enregistrer ?</summary><p>Oui. Écris dans la zone de texte, et la page à côté change avec toi.</p></details>
+      <details><summary>Mon texte quitte-t-il mon ordinateur ?</summary><p>Non. Ce que tu vois et ce que tu enregistres est fait dans ton navigateur. Ce que tu colles n’est envoyé ni à nous ni à personne d’autre.</p></details>
+      <details><summary>Je peux le faire sur mon téléphone ?</summary><p>Une réponse, oui. Copie-la dans l’appli, ouvre cette page et touche Coller. Toute une conversation se copie plus facilement sur un ordinateur.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:6.07;--foot-word:2.58"><span>Ton IA l'a fait.</span><span>À toi de jouer.</span></p>
+    <div class="foot-cols">
+      <div><h2>Produit</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Tout ce qu'il fait</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen pour Chrome</a><a href="/tools/" hreflang="en">Outils gratuits</a><a href="/best-ai-memory/" hreflang="en">Comparer les mémoires d'IA</a><a href="/teams/" hreflang="en">Pour les équipes</a><a href="/fr/chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="/fr/prompt-chatgpt-wrapped/">Prompts Wrapped</a><a href="/normal/" hreflang="en">Dans la norme ?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">Ce que les gens tapent</a><a href="/index.html#plans" hreflang="en">Tarifs</a></div><div><h2>Commencer</h2><a href="/claude/" hreflang="en">Dans Claude</a><a href="/chatgpt/" hreflang="en">Dans ChatGPT</a><a href="/fr/memoire-chatgpt-pleine/">Mémoire du chat pleine ?</a><a href="/how-it-works.html" hreflang="en">Comment ça marche</a><a href="/developers.html" hreflang="en">Pour les développeurs</a><a href="/support.html" hreflang="en">Aide</a></div><div><h2>Entreprise</h2><a href="/changelog.html" hreflang="en">Nouveautés</a><a href="/affiliates.html" hreflang="en">Affiliation</a><a href="/status.html" hreflang="en">État du service</a><a href="/security.html" hreflang="en">Sécurité</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Légal</h2><a href="/privacy.html" hreflang="en">Confidentialité</a><a href="/terms.html" hreflang="en">Conditions</a><a href="/refunds.html" hreflang="en">Remboursements</a></div>
+    </div>
+    <p class="tongues"><a href="/claude-to-word/" hreflang="en" lang="en">English</a><a href="/de/claude-in-word/" hreflang="de" lang="de">Deutsch</a><a href="/es/claude-a-word/" hreflang="es" lang="es">Español</a><a href="/pt/claude-para-word/" hreflang="pt" lang="pt">Português</a><a href="/it/claude-in-word/" hreflang="it" lang="it">Italiano</a><a href="/nl/claude-naar-word/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/claude-do-worda/" hreflang="pl" lang="pl">Polski</a><a href="/tr/claude-word-dosyasi/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/claude-ke-word/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/claude-to-word/" hreflang="ja" lang="ja">日本語</a><span>Le reste du site est en anglais.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop repose sur <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (licence MIT). ChatGPT, Claude et les autres noms et logos affichés appartiennent à leurs propriétaires ; RAMen n'est ni affilié à eux ni approuvé par eux.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

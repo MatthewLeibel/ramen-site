@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPT in Word umwandeln: kostenlos, mit Tabellen und Formeln</title>
+<meta name="description" content="Füge eine Antwort von ChatGPT, Claude oder Gemini ein und speichere sie als echte Word-Datei, mit Tabellen, Listen und Formeln. Kostenlos, ohne Anmeldung, im Browser.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPT zu Word">
+<meta property="og:description" content="Füge eine Antwort von ChatGPT, Claude oder Gemini ein und speichere sie als echte Word-Datei, mit Tabellen, Listen und Formeln. Kostenlos, ohne Anmeldung, im Browser.">
+<meta property="og:url" content="https://getramenai.com/de/chatgpt-in-word/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-word-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine Antwort von ChatGPT wird zu einer sauberen Word-Seite">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPT zu Word">
+<meta name="twitter:description" content="Füge eine Antwort von ChatGPT, Claude oder Gemini ein und speichere sie als echte Word-Datei, mit Tabellen, Listen und Formeln. Kostenlos, ohne Anmeldung, im Browser.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-word-de.jpg">
+<link rel="canonical" href="https://getramenai.com/de/chatgpt-in-word/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Kostenlose Tools","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPT zu Word","item":"https://getramenai.com/de/chatgpt-in-word/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPT zu Word","url":"https://getramenai.com/de/chatgpt-in-word/","description":"Füge eine Antwort von ChatGPT, Claude oder Gemini ein und speichere sie als echte Word-Datei, mit Tabellen, Listen und Formeln. Kostenlos, ohne Anmeldung, im Browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das gratis?","acceptedAnswer":{"@type":"Answer","text":"Ja. Ohne Anmeldung, ohne Limit und ohne Wasserzeichen."}},{"@type":"Question","name":"Verlässt mein Text meinen Computer?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die Seite, die du siehst, und die Datei, die du speicherst, entstehen in deinem Browser. Was du einfügst, geht weder an uns noch an sonst jemanden."}},{"@type":"Question","name":"Warum bekomme ich Sterne und Rauten, wenn ich in Word einfüge?","acceptedAnswer":{"@type":"Answer","text":"Der Kopierknopf kopiert die Zeichen mit, mit denen die KI schreibt: zwei Sterne für fett, Rauten für eine Überschrift, einen Strich für den Rand einer Tabelle. Word zeigt sie, wie sie sind. Diese Seite liest sie und macht das Echte daraus."}},{"@type":"Question","name":"Funktionieren Formeln?","acceptedAnswer":{"@type":"Answer","text":"Ja. Sie werden zu Formeln von Word, du kannst also eine anklicken und ändern. Brüche, Wurzeln, Summen, Matrizen und chemische Formeln gehen auch."}},{"@type":"Question","name":"Wie bekomme ich einen ganzen Chat in Word?","acceptedAnswer":{"@type":"Answer","text":"Klick am Computer zwischen zwei Nachrichten, drück Strg A, dann Strg C (⌘ am Mac), und füge ihn hier ein. Deine Fragen stehen getrennt von den Antworten, und ein Klick lässt sie weg."}},{"@type":"Question","name":"Geht das auch mit Claude und Gemini?","acceptedAnswer":{"@type":"Answer","text":"Ja, mit jeder KI, die in Worten antwortet. Diese beiden haben eine eigene Seite: Gemini in Word und Claude in Word."}},{"@type":"Question","name":"Geht das am Handy?","acceptedAnswer":{"@type":"Answer","text":"Ja. Kopiere die Antwort in der App, öffne diese Seite und tippe auf Einfügen. Die Datei landet in deinen Downloads."}},{"@type":"Question","name":"Kann ich die Datei auch ohne Word öffnen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Es ist eine normale .docx-Datei. Auch Pages, LibreOffice und Google Docs öffnen sie."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/writer.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/writer-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<link rel="stylesheet" href="/tools/whole.css">
+<script type="application/json" id="words">{"Ctrl+V":"Strg+V","{0} of {1}":"{0} von {1}","Clear":"Leeren","Paste":"Einfügen","There were no words in it. Copy the answer again, then paste it here.":"Da waren keine Wörter drin. Kopier den Text noch einmal und füge ihn hier ein.","Your clipboard is empty. Copy an answer first.":"Deine Zwischenablage ist leer. Kopier zuerst den Text.","Hold your finger on the box, then tap Paste.":"Halt den Finger auf das Feld und tipp dann auf Einfügen.","Press {0} to paste.":"Drück {0} zum Einfügen.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Das ist keine Textdatei. Füge den Text ein oder leg eine .txt- oder .md-Datei ab.","Answer":"Antwort","Keep it on your shelf, too":"Auch in dein Regal stellen","Open your shelf":"Öffne dein Regal","It is on your shelf, in this browser.":"Es steht in deinem Regal, in diesem Browser.","This browser did not let us keep it. A private window often does not.":"Dieser Browser ließ es uns nicht behalten. In privaten Fenstern geht das oft nicht.","Paste an answer first.":"Füge zuerst etwas ein.","Saved {0}.":"{0} gesichert.","That did not work. Please try once more, or write to support@getramenai.com.":"Das hat nicht geklappt. Versuch es noch einmal oder schreib an support@getramenai.com.","Copied. Click into your Word document and press {0}.":"Kopiert. Klick in dein Word-Dokument und drück {0}.","Your browser did not allow it. Use the Word file instead.":"Dein Browser hat es nicht erlaubt. Nimm stattdessen die Word-Datei.","Copied":"Kopiert","Copy this formula for Word":"Diese Formel für Word kopieren","Your questions":"Deine Fragen","You said:":"Du hast gesagt:","{0} said:":"{0} hat gesagt:","You":"Du","A whole chat with {0}: {1} answers.":"Ein ganzer Chat mit {0}: {1} Antworten.","Page {0} of {1} of the file":"Seite {0} von {1} der Datei","Choose “Save as PDF” in the window that opened.":"Wähl im neuen Fenster „Als PDF speichern“.","Copied. Paste it into Google Docs, Word, an email or your notes.":"Kopiert. Füg es in Google Docs, Word, eine E-Mail oder deine Notizen ein."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-word/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-in-word/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-word/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-word/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-en-word/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-word/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-word/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-worda/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-word-dosyasi/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-word/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-word/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-word/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen Startseite"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Hauptmenü">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Gedächtnis</a>
+      <a href="/features.html#endless" hreflang="en">Lange Chats</a>
+      <a href="/bowl.html" hreflang="en">Deine Woche</a>
+      <a href="/chrome.html" hreflang="en">Für Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Preise</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Gratis testen</a>
+      <button class="menu-b" type="button" aria-label="Menü" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menü">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen Startseite" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Alle Seiten"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Gedächtnis</a><a href="/features.html#endless" hreflang="en">Lange Chats</a><a href="/bowl.html" hreflang="en">Deine Woche</a><a href="/chrome.html" hreflang="en">Für Chrome</a><a href="/index.html#plans" hreflang="en">Preise</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Alles, was es kann</a><a href="/how-it-works.html" hreflang="en">So funktioniert es</a><a href="/support.html" hreflang="en">Hilfe</a><a href="/changelog.html" hreflang="en">Neuigkeiten</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Gratis testen</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#13163d;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/writer" data-dive="0.34" data-eye=".74,.42" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/writer-m.jpg"><img src="/assets/v6/writer.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" data-copied="Kopiert, samt Formeln. Klick in dein Word-Dokument und füg es ein." data-eqs>
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">in Word</span></h1>
+        <p>Füge eine Antwort ein und speichere sie als echte Word-Datei. Überschriften, Tabellen, Listen und Formeln stehen da, wo sie hingehören.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Das ist ein Beispiel. Füge eine Antwort oder einen ganzen Chat ein." data-mine="Deine Antwort. Du kannst sie noch ändern.">Das ist ein Beispiel. Füge eine Antwort oder einen ganzen Chat ein.</label><button class="mk-b" type="button" data-do="paste">Einfügen</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Füge eine Antwort von ChatGPT ein, oder einen ganzen Chat (Strg A, Strg C)"># Wie lange zahlen wir das Auto ab?
+
+Du willst dir **18.000 €** leihen, zu **6,5 %** im Jahr. Ein längerer Kredit kostet dich jeden Monat weniger, am Ende aber mehr. So sieht es jeweils aus.
+
+| Laufzeit | Im Monat | Zinsen | Insgesamt |
+|---|---:|---:|---:|
+| 3 Jahre | 551,68 € | 1.860,48 € | 19.860,48 € |
+| 4 Jahre | 426,87 € | 2.489,76 € | 20.489,76 € |
+| 5 Jahre | 352,19 € | 3.131,40 € | 21.131,40 € |
+| 6 Jahre | 302,58 € | 3.785,76 € | 21.785,76 € |
+
+&gt; Die kleinste Rate ist nicht der billigste Kredit. Schau zuerst auf die letzte Spalte.
+
+## So wird gerechnet
+
+\[ M = P \cdot \frac{r\,(1+r)^n}{(1+r)^n - 1} \]
+
+Dabei ist \(P\) der Betrag, den du dir leihst, \(r\) der Zins für einen Monat (0,065 ÷ 12) und \(n\) die Zahl der Monate.
+
+## Was ich tun würde
+
+1. **Nimm 4 Jahre**, wenn 430 € im Monat gut machbar sind.
+2. Frag, ob du mehr zurückzahlen darfst, ohne Gebühr.
+3. Vergleiche mindestens zwei Angebote:
+   - deine eigene Bank
+   - eine Direktbank
+   - das Autohaus
+
+## Bevor du unterschreibst
+
+- [x] Schufa-Auskunft ansehen
+- [ ] Beide Angebote schriftlich geben lassen
+- [ ] Fragen, was ist, wenn du das Auto früher verkaufst
+- [ ] Die Seite über verspätete Raten lesen
+
+Sag mir, wenn sich Preis oder Zins ändern, dann rechne ich es neu.</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="word">Word-Datei speichern</button><button class="btn line" type="button" data-do="copy">Für Word kopieren</button><button class="btn line" type="button" data-do="pdf">PDF</button></div>
+        <div class="mk-set" role="group" aria-label="Die Datei"><button type="button" data-set="letter" aria-pressed="false">Letter</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">Seitenzahlen</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="Die Seite, wie sie gespeichert wird" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true"># Wie lange zahlen wir das Auto ab?
+
+Du willst dir **18.000 €** leihen, zu **6,5 %** im Jahr. Ein längerer Kredit kostet dich jeden Monat weniger, am Ende aber mehr. So sieht es jeweils aus.
+
+| Laufzeit | Im Monat | Zinsen | Insgesamt |
+|---|---:|---:|---:|
+| 3 Jahre | 551,68 € | 1.860,48 € | 19.860,48 € |
+| 4 Jahre | 426,87 € | 2.489,76 € | 20.489,76 € |
+| 5 Jahre | 352,19 € | 3.131,40 € | 21.131,40 € |
+| 6 Jahre | 302,58 € | 3.785,76 € | 21.785,76 € |
+
+&gt; Die kleinste Rate ist nicht der billigste Kredit. Schau zuerst auf die letzte Spalte.
+
+## So wird gerechnet
+
+\[ M = P \cdot \frac{r\,(1+r)^n}{(1+r)^n - 1} \]
+
+Dabei ist \(P\) der Betrag, den du dir leihst, \(r\) der Zins für einen Monat (0,065 ÷ 12) und \(n\) die Zahl der Monate.
+
+## Was ich tun würde
+
+1. **Nimm 4 Jahre**, wenn 430 € im Monat gut machbar sind.
+2. Frag, ob du mehr zurückzahlen darfst, ohne Gebühr.
+3. Vergleiche mindestens zwei Angebote:
+   - deine eigene Bank
+   - eine Direktbank
+   - das Autohaus
+
+## Bevor du unterschreibst
+
+- [x] Schufa-Auskunft ansehen
+- [ ] Beide Angebote schriftlich geben lassen
+- [ ] Fragen, was ist, wenn du das Auto früher verkaufst
+- [ ] Die Seite über verspätete Raten lesen
+
+Sag mir, wenn sich Preis oder Zins ändern, dann rechne ich es neu.</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Seite davor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 von 1</span><button type="button" data-turn="1" aria-label="Nächste Seite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=what>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Keine Sterne, keine Rauten. <span class="shine">Ein echtes Dokument.</span></h2>
+    <p class="below">Der Kopierknopf gibt dir die Zeichen mit, mit denen eine KI schreibt. Word kann sie nicht lesen. Diese Seite schon.</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>## </b>Zwei Wochen im Mai
+
+Eine Stadt, <b>**</b>kein Auto<b>**</b>.</pre><div class="got"></div><h3>Überschriften</h3><p>Echte, damit Word daraus dein Inhaltsverzeichnis bauen kann.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Woche <b>|</b> Stunden <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Erste <b>|</b> 12 <b>|</b>
+<b>|</b> Zweite <b>|</b> 9,5 <b>|</b></pre><div class="got"></div><h3>Tabellen</h3><p>Echte Tabellen. Die oberste Zeile steht auf jeder neuen Seite wieder da.</p></div>
+      <div class="pin bit" data-bit><pre><b>\[</b> x = <b>\frac</b><b>{</b>-b <b>\pm</b> <b>\sqrt</b><b>{</b>b<b>^</b>2 - 4ac<b>}</b><b>}</b><b>{</b>2a<b>}</b> <b>\]</b></pre><div class="got"></div><h3>Formeln</h3><p>So, wie Word sie selbst macht. Klick oben auf der Seite eine an, und du kannst nur diese eine einfügen.</p></div>
+      <div class="pin bit" data-bit><pre><b>1. </b>Halle buchen
+<b>   - </b>nach Stühlen fragen
+<b>2. </b>Einladungen verschicken
+<b>
+- [x] </b>Anzahlung überweisen</pre><div class="got"></div><h3>Listen</h3><p>Sie zählen weiter, wenn du eine Zeile dazuschreibst, und die Kästchen lassen sich abhaken.</p></div>
+      <div class="pin bit" data-bit><pre><b>```python</b>
+for day in week:
+    plan(day)
+<b>```</b></pre><div class="got"></div><h3>Code</h3><p>Jede Zeile und jedes Leerzeichen bleibt, wo es war.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Dzień dobry<b>**</b>, Καλημέρα, Добрый день, Xin chào</pre><div class="got"></div><h3>Deine Sprache</h3><p>Auch Japanisch, Arabisch und Hindi. Was von rechts läuft, läuft weiter von rechts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=whole style="--sky:#1c1546">
+  <div class="edge" style="--cf:#1c1546;--cb:#503a6f;--cl:#605b7e" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Der ganze Chat? <span class="shine">Zwei Tasten.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Klick in den Chat</h3><p>Zwischen zwei Nachrichten, nicht in das Feld, in das du schreibst.</p></li>
+        <li><h3><kbd>Strg A</kbd> und <kbd>Strg C</kbd></h3><p>Am Mac ⌘ A und ⌘ C. Alles auf der Seite wird blau, und das ist richtig so.</p></li>
+        <li><h3>Füge ihn auf dieser Seite ein</h3><p>Sie weiß, wer was gesagt hat. Menüs, Knöpfe und deine anderen Chats bleiben draußen.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Welcher Weg <span class="shine">ist der beste?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Diese Seite</h3><p><b>Für eine Antwort, die du schon hast.</b></p><p>Sie nimmt die Antwort, wie sie ist, Wort für Wort. Ohne Anmeldung, und es kostet dich keine einzige Nachricht.</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>RAMen für Chrome</h3><p><b>Wenn du das jeden Tag machst.</b></p><p>Der Word-Knopf steht gleich unter jeder Antwort in ChatGPT, Claude und Gemini.</p></div>
+      <div class="way-r"><h3>Die KI um eine Datei bitten</h3><p><b>Für ein Dokument, das noch nicht angefangen ist.</b></p><p>Claude und Gemini können dir eine Word-Datei geben, und der Canvas von ChatGPT hat einen Knopf zum Herunterladen (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>, <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>, <a href="https://help.openai.com/en/articles/9930697" rel="noopener">ChatGPT</a>). Bei einer älteren Antwort schreiben sie den Text noch einmal, also lies ihn durch.</p></div>
+      <div class="way-r"><h3>Kopieren und einfügen</h3><p><b>Für eine kurze Antwort ohne Tabellen oder Formeln.</b></p><p>Markiere den Text mit der Maus. Der Kopierknopf würde Sterne und Rauten mitbringen.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/de/chatgpt-als-pdf-speichern/"><b>ChatGPT als PDF</b><span>Ein sauberes PDF mit echtem Text, Links und Seitenzahlen.</span></a>
+      <a href="/de/gemini-als-pdf-speichern/"><b>Gemini als PDF</b><span>Eine Antwort oder der ganze Chat, ohne die Menüs.</span></a>
+      <a href="/de/gemini-in-word/"><b>Gemini in Word</b><span>Echte Tabellen und keine [cite_start]-Zeichen.</span></a>
+      <a href="/de/claude-als-pdf-speichern/"><b>Claude als PDF</b><span>Eine Antwort oder der ganze Chat, mit allem Code.</span></a>
+      <a href="/de/claude-in-word/"><b>Claude in Word</b><span>Eine Word-Datei, in der du weiterschreiben kannst.</span></a>
+      <a href="/chatgpt-to-excel/" hreflang="en"><b>ChatGPT zu Excel</b><span>Jede Tabelle darin, mit Zahlen, die sich summieren.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT zu PowerPoint</b><span>Echte Folien in sechs Looks, mit Diagrammen und Notizen.</span></a>
+      <a href="/chatgpt-to-google-docs/" hreflang="en"><b>ChatGPT in Google Docs</b><span>Mit Aussehen kopiert, auf einmal eingefügt.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT in den Kalender</b><span>Eine Reise oder ein Plan, an den richtigen Tagen.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT zu Anki</b><span>Fragen und Antworten als Karteikarten.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Code von ChatGPT starten</b><span>Seiten und Spiele, die es geschrieben hat, laufen gleich hier.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPT-Text säubern</b><span>Keine Sterne, keine Rauten, nichts Verstecktes. Nur die Wörter.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPT-Export ansehen</b><span>Finde, lies und sichere jeden Chat, den du je hattest.</span></a>
+      <a href="/de/chatgpt-speicher-voll/"><b>Chat-Speicher voll?</b><span>Was die Meldung heißt und wie es weitergeht.</span></a>
+      <a href="/de/chatgpt-download-geht-nicht/"><b>Download geht nicht?</b><span>Hol die Wörter zurück und speichere sie selbst.</span></a>
+      <a href="/de/chatgpt-formeln-in-word/"><b>Formeln in Word</b><span>Klick eine Formel an, füge sie in Word ein.</span></a>
+      <a href="/chatgpt-chat-too-long/" hreflang="en"><b>Chat zu lang?</b><span>Eine Seite mit allem, was zählt, für einen neuen Chat.</span></a>
+      <a href="/de/claude-limit-erreicht/"><b>Claude-Limit erreicht?</b><span>Wann es wieder geht und wie du sofort weitermachst.</span></a>
+      <a href="/de/chatgpt-limit-erreicht/"><b>ChatGPT-Limit erreicht?</b><span>Nimm einen gesperrten Chat in einen neuen mit.</span></a>
+      <a href="/de/gemini-limit-erreicht/"><b>Gemini-Limit erreicht?</b><span>Was es aufbraucht und wie du jetzt weitermachst.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Nimm dein Gedächtnis mit</b><span>Was ChatGPT über dich weiß, für Claude oder Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>Word ist ein Knopf. <span class="shine">Auf dem Regal sind alle.</span></h2>
+      <p>RAMen Shelf findet alles, was deine KIs dir je gemacht haben, und gibt jedem Ding seinen eigenen Knopf: Tabellen werden Diagramme, Reisen kommen in den Kalender, E-Mails gehen in deinem Mailprogramm auf, Spiele laufen. Es ist kostenlos und braucht kein Konto.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Regal öffnen</a><a class="btn line" href="/features.html" hreflang="en">Alles, was RAMen kann</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Gute Fragen.</h2>
+    <div class="faq">
+      <details><summary>Ist das gratis?</summary><p>Ja. Ohne Anmeldung, ohne Limit und ohne Wasserzeichen.</p></details>
+      <details><summary>Verlässt mein Text meinen Computer?</summary><p>Nein. Die Seite, die du siehst, und die Datei, die du speicherst, entstehen in deinem Browser. Was du einfügst, geht weder an uns noch an sonst jemanden.</p></details>
+      <details><summary>Warum bekomme ich Sterne und Rauten, wenn ich in Word einfüge?</summary><p>Der Kopierknopf kopiert die Zeichen mit, mit denen die KI schreibt: zwei Sterne für fett, Rauten für eine Überschrift, einen Strich für den Rand einer Tabelle. Word zeigt sie, wie sie sind. Diese Seite liest sie und macht das Echte daraus.</p></details>
+      <details><summary>Funktionieren Formeln?</summary><p>Ja. Sie werden zu Formeln von Word, du kannst also eine anklicken und ändern. Brüche, Wurzeln, Summen, Matrizen und chemische Formeln gehen auch.</p></details>
+      <details><summary>Wie bekomme ich einen ganzen Chat in Word?</summary><p>Klick am Computer zwischen zwei Nachrichten, drück Strg A, dann Strg C (⌘ am Mac), und füge ihn hier ein. Deine Fragen stehen getrennt von den Antworten, und ein Klick lässt sie weg.</p></details>
+      <details><summary>Geht das auch mit Claude und Gemini?</summary><p>Ja, mit jeder KI, die in Worten antwortet. Diese beiden haben eine eigene Seite: <a href="/de/gemini-in-word/">Gemini in Word</a> und <a href="/de/claude-in-word/">Claude in Word</a>.</p></details>
+      <details><summary>Geht das am Handy?</summary><p>Ja. Kopiere die Antwort in der App, öffne diese Seite und tippe auf Einfügen. Die Datei landet in deinen Downloads.</p></details>
+      <details><summary>Kann ich die Datei auch ohne Word öffnen?</summary><p>Ja. Es ist eine normale .docx-Datei. Auch Pages, LibreOffice und Google Docs öffnen sie.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:7.79;--foot-word:4.31"><span>KI hat’s gemacht.</span><span>Jetzt nutz es.</span></p>
+    <div class="foot-cols">
+      <div><h2>Produkt</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Alles, was es kann</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen für Chrome</a><a href="/tools/" hreflang="en">Kostenlose Tools</a><a href="/best-ai-memory/" hreflang="en">KI-Gedächtnisse im Vergleich</a><a href="/teams/" hreflang="en">Für Teams</a><a href="/de/chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="/de/chatgpt-wrapped-prompt/">Wrapped-Prompts</a><a href="/normal/" hreflang="en">Bist du normal?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">Was die Leute eintippen</a><a href="/index.html#plans" hreflang="en">Preise</a></div><div><h2>Loslegen</h2><a href="/claude/" hreflang="en">In Claude</a><a href="/chatgpt/" hreflang="en">In ChatGPT</a><a href="/de/chatgpt-speicher-voll/">Chat-Speicher voll?</a><a href="/how-it-works.html" hreflang="en">So funktioniert es</a><a href="/developers.html" hreflang="en">Für Entwickler</a><a href="/support.html" hreflang="en">Hilfe</a></div><div><h2>Firma</h2><a href="/changelog.html" hreflang="en">Neuigkeiten</a><a href="/affiliates.html" hreflang="en">Partnerprogramm</a><a href="/status.html" hreflang="en">Status</a><a href="/security.html" hreflang="en">Sicherheit</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Rechtliches</h2><a href="/privacy.html" hreflang="en">Datenschutz</a><a href="/terms.html" hreflang="en">Nutzungsbedingungen</a><a href="/refunds.html" hreflang="en">Rückerstattung</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-word/" hreflang="en" lang="en">English</a><a href="/es/chatgpt-a-word/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-word/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-en-word/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-word/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-word/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-worda/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-word-dosyasi/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-word/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/chatgpt-to-word/" hreflang="ja" lang="ja">日本語</a><span>Der Rest der Website ist auf Englisch.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop baut auf <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> auf (MIT-Lizenz). ChatGPT, Claude und die anderen gezeigten Namen und Logos gehören ihren Inhabern; RAMen ist mit ihnen nicht verbunden und wird nicht von ihnen empfohlen.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

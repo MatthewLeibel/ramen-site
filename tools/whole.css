@@ -20,7 +20,7 @@
 .wc .go.me { background: #e0822a; }
 .wc .cap { bottom: 0; width: 11%; aspect-ratio: 1; border-radius: 10px; background: linear-gradient(180deg, #fff, #e6def2); box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); display: grid; place-items: center; color: #2c1b52; font: 820 clamp(15px, 1.7vw, 24px)/1 var(--font); }
 .wc .cap::before { content: "A"; } .wc .cap.c::before { content: "C"; } .wc .cap.a { left: 17%; } .wc .cap.c { left: 31%; }
-.wc .cap.t { left: 3%; width: 13%; aspect-ratio: auto; height: 16%; font-size: clamp(11px, 1.05vw, 15px); } .wc .cap.t::before { content: "Ctrl"; }
+.wc .cap.t { left: 3%; width: 13%; aspect-ratio: auto; height: 16%; font-size: clamp(11px, 1.05vw, 15px); } .wc .cap.t::before { content: "Ctrl"; } :lang(de) .wc .cap.t::before { content: "Strg"; }
 @keyframes wh-a { 0%, 9%, 17%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 11%, 15% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }
 @keyframes wh-c { 0%, 28%, 36%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 30%, 34% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }
 @keyframes wh-t { 0%, 8%, 18%, 27%, 37%, 100% { transform: none; box-shadow: 0 5px 0 #9c8cc0, 0 14px 22px -8px rgba(20, 6, 40, .6); } 10%, 16%, 29%, 35% { transform: translateY(5px); box-shadow: 0 0 0 #9c8cc0, 0 5px 10px -4px rgba(20, 6, 40, .6); } }

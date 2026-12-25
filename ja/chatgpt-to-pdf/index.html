@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>ChatGPTをPDFに出力：回答もチャット全体も無料で保存</title>
+<meta name="description" content="ChatGPT、Claude、Geminiの回答を貼り付けて、きれいなPDFに保存できます。本物の文字、表、数式、リンクもそのまま。無料、登録不要です。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="ChatGPTをPDFに">
+<meta property="og:description" content="ChatGPT、Claude、Geminiの回答を貼り付けて、きれいなPDFに保存できます。本物の文字、表、数式、リンクもそのまま。無料、登録不要です。">
+<meta property="og:url" content="https://getramenai.com/ja/chatgpt-to-pdf/">
+<meta property="og:image" content="https://getramenai.com/tools/og/chatgpt-to-pdf-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChatGPTの回答が、きれいなPDFのページに変わる">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="ChatGPTをPDFに">
+<meta name="twitter:description" content="ChatGPT、Claude、Geminiの回答を貼り付けて、きれいなPDFに保存できます。本物の文字、表、数式、リンクもそのまま。無料、登録不要です。">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/chatgpt-to-pdf-ja.jpg">
+<link rel="canonical" href="https://getramenai.com/ja/chatgpt-to-pdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"無料ツール","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"ChatGPTをPDFに","item":"https://getramenai.com/ja/chatgpt-to-pdf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ChatGPTをPDFに","url":"https://getramenai.com/ja/chatgpt-to-pdf/","description":"ChatGPT、Claude、Geminiの回答を貼り付けて、きれいなPDFに保存できます。本物の文字、表、数式、リンクもそのまま。無料、登録不要です。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。登録なし、回数制限なし、透かしなしです。"}},{"@type":"Question","name":"文章はパソコンの外に出ますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。"}},{"@type":"Question","name":"本物の文字ですか、それとも画像ですか？","acceptedAnswer":{"@type":"Answer","text":"本物の文字です。PDFの中を検索したり、文を選んでコピーしたりできます。リンクも使えます。"}},{"@type":"Question","name":"チャット全体を保存するには？","acceptedAnswer":{"@type":"Answer","text":"パソコンで、メッセージの間をクリックし、Ctrl A、次にCtrl C（Macでは⌘）を押して、ここに貼り付けます。最初の部分がないときは、チャットを上までスクロールしてから、もう一度コピーしてください。"}},{"@type":"Question","name":"レターですか、A4ですか？","acceptedAnswer":{"@type":"Answer","text":"どちらも選べます。お住まいの国で使う用紙サイズになっていて、ボタンの下で変えられます。"}},{"@type":"Question","name":"保存の前に直せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。入力欄で書き直すと、横のページも一緒に変わります。"}},{"@type":"Question","name":"ClaudeやGeminiでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい、言葉で答えるAIならどれでも使えます。この2つには専用のページがあります：GeminiをPDFへ、ClaudeをPDFへ。"}},{"@type":"Question","name":"スマホでもできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。アプリで回答をコピーし、このページを開いて「貼り付け」をタップします。ファイルはダウンロードに入ります。"}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v6/press.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v6/press-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<link rel="stylesheet" href="/tools/whole.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} / {1}","Clear":"クリア","Paste":"貼り付け","There were no words in it. Copy the answer again, then paste it here.":"文字が入っていませんでした。もう一度コピーして、ここに貼り付けてください。","Your clipboard is empty. Copy an answer first.":"クリップボードが空です。先に文章をコピーしてください。","Hold your finger on the box, then tap Paste.":"枠を長押しして、「ペースト」をタップしてください。","Press {0} to paste.":"{0}を押すと貼り付けられます。","That is not a text file. Paste the answer, or drop a .txt or .md file.":"テキストファイルではありません。文章を貼り付けるか、.txtか.mdのファイルを置いてください。","Answer":"回答","Keep it on your shelf, too":"棚にも置いておく","Open your shelf":"棚を開く","It is on your shelf, in this browser.":"このブラウザーの棚に入れました。","This browser did not let us keep it. A private window often does not.":"このブラウザーでは保存できませんでした。プライベートウィンドウではよくあることです。","Paste an answer first.":"先に何か貼り付けてください。","Saved {0}.":"{0}を保存しました。","That did not work. Please try once more, or write to support@getramenai.com.":"うまくいきませんでした。もう一度試すか、support@getramenai.com までご連絡ください。","Copied. Click into your Word document and press {0}.":"コピーしました。Wordの文書をクリックして{0}を押してください。","Your browser did not allow it. Use the Word file instead.":"ブラウザが許可しませんでした。代わりにWordファイルを使ってください。","Copied":"コピーしました","Copy this formula for Word":"この数式をWord用にコピー","Your questions":"あなたの質問","You said:":"あなたの発言:","{0} said:":"{0} の発言:","You":"あなた","A whole chat with {0}: {1} answers.":"{0} とのチャット全体：回答 {1} 件。","Page {0} of {1} of the file":"ファイルの{1}ページ中{0}ページ目","Choose “Save as PDF” in the window that opened.":"開いた画面で「PDFに保存」を選んでください。","Copied. Paste it into Google Docs, Word, an email or your notes.":"コピーしました。Googleドキュメント、Word、メール、メモに貼り付けてください。"}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/chatgpt-to-pdf/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/chatgpt-als-pdf-speichern/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/chatgpt-a-pdf/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/chatgpt-para-pdf/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/chatgpt-en-pdf/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/chatgpt-in-pdf/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/chatgpt-naar-pdf/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/chatgpt-do-pdf/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/chatgpt-pdf/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/chatgpt-ke-pdf/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/chatgpt-to-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/chatgpt-to-pdf/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">本文へ移動</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="メインメニュー">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">メモリ</a>
+      <a href="/features.html#endless" hreflang="en">長いチャット</a>
+      <a href="/bowl.html" hreflang="en">あなたの1週間</a>
+      <a href="/chrome.html" hreflang="en">Chrome 用</a>
+      <a href="/index.html#plans" hreflang="en">料金</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+      <button class="menu-b" type="button" aria-label="メニュー" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="メニュー">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="RAMen ホーム" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="すべてのページ"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">メモリ</a><a href="/features.html#endless" hreflang="en">長いチャット</a><a href="/bowl.html" hreflang="en">あなたの1週間</a><a href="/chrome.html" hreflang="en">Chrome 用</a><a href="/index.html#plans" hreflang="en">料金</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">できることの一覧</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/support.html" hreflang="en">サポート</a><a href="/changelog.html" hreflang="en">新着情報</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">無料で試す</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#4d1537;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v6/press" data-dive="0.26" data-eye=".8,.45" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v6/press-m.jpg"><img src="/assets/v6/press.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" style="--veil:66%">
+      <div class="mk-say">
+        <h1><span>ChatGPT</span><span class="shine">PDFへ</span></h1>
+        <p>回答を貼り付けて、きれいなPDFに保存できます。検索も、文字の選択も、リンクのクリックもできます。</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="これは見本です。回答か、チャット全体を貼り付けてください。" data-mine="あなたの答えです。まだ直せます。">これは見本です。回答か、チャット全体を貼り付けてください。</label><button class="mk-b" type="button" data-do="paste">貼り付け</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ChatGPTの回答か、チャット全体を貼り付け（Ctrl A、Ctrl C）"># 自由落下を1ページで
+
+落ちるものは、重さに関係なく**毎秒9.81 m/s**ずつ速くなります。空気の抵抗がないかぎり、そうなります。
+
+## 2つの式
+
+\[ s = \frac{1}{2}\, g\, t^2 \qquad v = g\, t \]
+
+\(s\) は落ちた距離、\(v\) は速さ、\(t\) は手を離してからの時間です。地球では \(g = 9.81\ \text{m/s}^2\) です。
+
+## 結果
+
+| 時間 | 距離 | 速さ |
+|---|---:|---:|
+| 1秒 | 4.9 m | 9.8 m/s |
+| 2秒 | 19.6 m | 19.6 m/s |
+| 3秒 | 44.1 m | 29.4 m/s |
+| 4秒 | 78.5 m | 39.2 m/s |
+
+&gt; 時間が2倍になると速さは2倍、距離は4倍になります。
+
+## 井戸の深さは？
+
+石を落とすと、2.5秒後に音が聞こえました。
+
+1. 時間を1つ目の式に入れる：\(s = \frac{1}{2} \cdot 9.81 \cdot 2.5^2\)
+2. 計算する：\(s \approx 30.7\ \text{m}\)
+3. 音が上まで届くのにも時間がかかるので、井戸はもう少し浅いはずです。
+
+## やってみよう
+
+- [ ] 鍵が1.5秒間落ちました。落ちた距離は？
+- [ ] 地面に着くときの速さは？
+- [ ] 月では \(g = 1.62\ \text{m/s}^2\)。月だと何秒かかる？
+
+もっと知る：[自由落下](https://ja.wikipedia.org/wiki/%E8%87%AA%E7%94%B1%E8%90%BD%E4%B8%8B)</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="pdf">PDFを保存</button><button class="btn line" type="button" data-do="word">Wordファイル</button><button class="btn line" type="button" data-do="copy">書式ごとコピー</button></div>
+        <div class="mk-set" role="group" aria-label="ファイル"><button type="button" data-set="letter" aria-pressed="false">レター</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">ページ番号</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="保存されるページの見本" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true"># 自由落下を1ページで
+
+落ちるものは、重さに関係なく**毎秒9.81 m/s**ずつ速くなります。空気の抵抗がないかぎり、そうなります。
+
+## 2つの式
+
+\[ s = \frac{1}{2}\, g\, t^2 \qquad v = g\, t \]
+
+\(s\) は落ちた距離、\(v\) は速さ、\(t\) は手を離してからの時間です。地球では \(g = 9.81\ \text{m/s}^2\) です。
+
+## 結果
+
+| 時間 | 距離 | 速さ |
+|---|---:|---:|
+| 1秒 | 4.9 m | 9.8 m/s |
+| 2秒 | 19.6 m | 19.6 m/s |
+| 3秒 | 44.1 m | 29.4 m/s |
+| 4秒 | 78.5 m | 39.2 m/s |
+
+&gt; 時間が2倍になると速さは2倍、距離は4倍になります。
+
+## 井戸の深さは？
+
+石を落とすと、2.5秒後に音が聞こえました。
+
+1. 時間を1つ目の式に入れる：\(s = \frac{1}{2} \cdot 9.81 \cdot 2.5^2\)
+2. 計算する：\(s \approx 30.7\ \text{m}\)
+3. 音が上まで届くのにも時間がかかるので、井戸はもう少し浅いはずです。
+
+## やってみよう
+
+- [ ] 鍵が1.5秒間落ちました。落ちた距離は？
+- [ ] 地面に着くときの速さは？
+- [ ] 月では \(g = 1.62\ \text{m/s}^2\)。月だと何秒かかる？
+
+もっと知る：[自由落下](https://ja.wikipedia.org/wiki/%E8%87%AA%E7%94%B1%E8%90%BD%E4%B8%8B)</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="前のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 / 1</span><button type="button" data-turn="1" aria-label="次のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=whole>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">チャット全体なら？<span class="shine">ショートカット2つ。</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>チャットの中をクリック</h3><p>入力欄ではなく、メッセージとメッセージの間です。</p></li>
+        <li><h3><kbd>Ctrl A</kbd>、次に<kbd>Ctrl C</kbd></h3><p>Macでは⌘ A、⌘ Cです。ページ全体が青くなりますが、それで大丈夫です。</p></li>
+        <li><h3>このページに貼り付け</h3><p>誰が何を言ったかを見分けます。メニュー、ボタン、ほかのチャットは入りません。</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=what style="--sky:#2b0d2a">
+  <div class="edge" style="--cf:#2b0d2a;--cb:#5a345c;--cl:#6b566a" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">スクショではありません。<span class="shine">本のような組み方です。</span></h2>
+    <p class="below">ページに載るのは回答だけ。メニューも、吹き出しも、灰色の枠もありません。</p>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre><b>\[</b> E = <b>\frac</b><b>{</b>1<b>}</b><b>{</b>2<b>}</b>\,m\,v<b>^</b>2 <b>\]</b></pre><div class="got"></div><h3>数式</h3><p>画像ではなく文字で描くので、どれだけ拡大してもくっきりしています。</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> 惑星 <b>|</b> 1日 <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> 火星 <b>|</b> 24.6時間 <b>|</b>
+<b>|</b> 木星 <b>|</b> 9.9時間 <b>|</b></pre><div class="got"></div><h3>表</h3><p>数字は縦にきれいにそろいます。新しいページでも1行目が付きます。</p></div>
+      <div class="pin bit" data-bit><pre>くわしくは[NASA](https://science.nasa.gov/solar-system/)へ。</pre><div class="got"></div><h3>リンク</h3><p>リンクのまま残ります。PDFの中でクリックすれば開きます。</p></div>
+      <div class="pin bit" data-bit><pre>&gt; 時間は2倍、距離は4倍。</pre><div class="got"></div><h3>引用</h3><p>本のように、ほかの文章と分けて置かれます。</p></div>
+      <div class="pin bit" data-bit><pre><b>- [x] </b>第3章を読む
+<b>- [ ] </b>問題を5つ解く
+<b>- [ ] </b>4番について質問する</pre><div class="got"></div><h3>チェックリスト</h3><p>ペンで印を付けられるチェック欄です。</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Bonjour<b>**</b>, Привет, Γειά σου, Cześć, Merhaba</pre><div class="got"></div><h3>あなたの言語</h3><p>日本語、中国語、アラビア語、ヒンディー語では、ブラウザのPDF保存画面が開きます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">いちばん<span class="shine">いい方法は？</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>このページ</h3><p><b>もう手元にある回答やチャットに。</b></p><p>回答1つでも、いくつか続けてでも、チャット全体でも。すべて1つのPDFになります。登録不要です。</p></div>
+      <div class="way-r" data-shelf-addon-live hidden><h3>Chrome 用 RAMen</h3><p><b>毎日使うなら。</b></p><p>ChatGPT、Claude、Geminiの回答のすぐ下に、PDFのボタンが付きます。</p></div>
+      <div class="way-r"><h3>ブラウザから印刷する</h3><p><b>チャットの見た目のまま残したいとき。</b></p><p>Ctrl と P（Macでは⌘P）を押し、「PDFに保存」を選びます。回答のまわりにあるものも、ページごとそのまま入ります。</p></div>
+      <div class="way-r"><h3>AIにファイルを頼む</h3><p><b>まだ書き始めていない文書に。</b></p><p>Claude、Gemini、ChatGPTのキャンバスはPDFを作れます（<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" rel="noopener">Claude</a>、<a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">Gemini</a>、<a href="https://help.openai.com/en/articles/9930697" rel="noopener">ChatGPT</a>）。前の回答だと文章を書き直すので、読み返してください。</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/ja/chatgpt-to-word/"><b>ChatGPTからWordへ</b><span>表も数式も入った本物のWordファイル。</span></a>
+      <a href="/ja/gemini-to-pdf/"><b>GeminiをPDFへ</b><span>回答1つでも、チャット全体でも。メニューは入りません。</span></a>
+      <a href="/ja/gemini-to-word/"><b>GeminiをWordへ</b><span>本物の表。[cite_start]の印は残りません。</span></a>
+      <a href="/ja/claude-to-pdf/"><b>ClaudeをPDFへ</b><span>回答1つでも、チャット全体でも。コードもそのまま。</span></a>
+      <a href="/ja/claude-to-word/"><b>ClaudeをWordへ</b><span>続きを書けるWordファイルになります。</span></a>
+      <a href="/chatgpt-to-excel/" hreflang="en"><b>ChatGPTからExcelへ</b><span>中の表をすべて、計算できる数字で。</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPTからPowerPointへ</b><span>6つのデザインの本物のスライド。グラフとノート付き。</span></a>
+      <a href="/chatgpt-to-google-docs/" hreflang="en"><b>ChatGPTをGoogle Docsへ</b><span>書式ごとコピーして、一度で貼り付け。</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPTをカレンダーへ</b><span>旅行も計画も、正しい日付に。</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPTからAnkiへ</b><span>質問と答えを暗記カードに。</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>ChatGPTのコードを実行</b><span>ChatGPTが書いたページやゲームが、ここですぐ動きます。</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>ChatGPTの文章を整える</b><span>星印も#も、隠れた文字もなし。言葉だけ。</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>ChatGPTエクスポートを見る</b><span>これまでのチャットを探して、読んで、保存。</span></a>
+      <a href="/ja/chatgpt-memory-full/"><b>チャットのメモリがいっぱい？</b><span>表示の意味と、続け方。</span></a>
+      <a href="/ja/chatgpt-download-not-working/"><b>ダウンロードできない？</b><span>文章を取り戻して、自分で保存。</span></a>
+      <a href="/ja/chatgpt-equations-to-word/"><b>数式をWordへ</b><span>数式をクリックして、Wordに貼り付け。</span></a>
+      <a href="/chatgpt-chat-too-long/" hreflang="en"><b>チャットが長すぎる？</b><span>大事なことを1ページに。新しいチャットへ。</span></a>
+      <a href="/ja/claude-limit-reached/"><b>Claudeの上限に達した？</b><span>いつ戻るか、今すぐ続ける方法。</span></a>
+      <a href="/ja/chatgpt-limit-reached/"><b>ChatGPTの上限に達した？</b><span>ロックされたチャットを新しいチャットへ。</span></a>
+      <a href="/ja/gemini-limit-reached/"><b>Geminiの上限に達した？</b><span>何が上限を使うのか、今すぐ続ける方法。</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>メモリを引っ越す</b><span>ChatGPTがあなたについて知っていることを、ClaudeやGeminiへ。</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>PDFはボタンの1つ。<span class="shine">棚なら全部。</span></h2>
+      <p>RAMen Shelfは、AIが今まで作ってくれたものを全部見つけて、それぞれにボタンを付けます。表はグラフに、旅行はカレンダーに、メールはメールソフトで開き、ゲームは動きます。無料で、アカウントもいりません。</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">棚を開く</a><a class="btn line" href="/features.html" hreflang="en">RAMenでできること</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">よくある質問</h2>
+    <div class="faq">
+      <details><summary>無料ですか？</summary><p>はい。登録なし、回数制限なし、透かしなしです。</p></details>
+      <details><summary>文章はパソコンの外に出ますか？</summary><p>いいえ。表示も保存もブラウザーの中で行います。貼り付けた内容は、私たちにもほかの誰にも送られません。</p></details>
+      <details><summary>本物の文字ですか、それとも画像ですか？</summary><p>本物の文字です。PDFの中を検索したり、文を選んでコピーしたりできます。リンクも使えます。</p></details>
+      <details><summary>チャット全体を保存するには？</summary><p>パソコンで、メッセージの間をクリックし、Ctrl A、次にCtrl C（Macでは⌘）を押して、ここに貼り付けます。最初の部分がないときは、チャットを上までスクロールしてから、もう一度コピーしてください。</p></details>
+      <details><summary>レターですか、A4ですか？</summary><p>どちらも選べます。お住まいの国で使う用紙サイズになっていて、ボタンの下で変えられます。</p></details>
+      <details><summary>保存の前に直せますか？</summary><p>はい。入力欄で書き直すと、横のページも一緒に変わります。</p></details>
+      <details><summary>ClaudeやGeminiでも使えますか？</summary><p>はい、言葉で答えるAIならどれでも使えます。この2つには専用のページがあります：<a href="/ja/gemini-to-pdf/">GeminiをPDFへ</a>、<a href="/ja/claude-to-pdf/">ClaudeをPDFへ</a>。</p></details>
+      <details><summary>スマホでもできますか？</summary><p>はい。アプリで回答をコピーし、このページを開いて「貼り付け」をタップします。ファイルはダウンロードに入ります。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:8.50;--foot-word:0.92"><span>AI が作りました。</span><span>次は使う番です。</span></p>
+    <div class="foot-cols">
+      <div><h2>製品</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">できることの一覧</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">Chrome 用 RAMen</a><a href="/tools/" hreflang="en">無料ツール</a><a href="/best-ai-memory/" hreflang="en">AI メモリの比較</a><a href="/teams/" hreflang="en">チーム向け</a><a href="/chatgpt-wrapped/" hreflang="en">ChatGPT Wrapped 2026</a><a href="/ja/chatgpt-wrapped-prompt/">Wrapped プロンプト</a><a href="/normal/" hreflang="en">あなたは普通？</a><a href="/what-people-type-into-chatgpt/" hreflang="en">みんなが入力する言葉</a><a href="/index.html#plans" hreflang="en">料金</a></div><div><h2>はじめる</h2><a href="/claude/" hreflang="en">Claude で使う</a><a href="/chatgpt/" hreflang="en">ChatGPT で使う</a><a href="/ja/chatgpt-memory-full/">チャットのメモリがいっぱい？</a><a href="/how-it-works.html" hreflang="en">仕組み</a><a href="/developers.html" hreflang="en">開発者向け</a><a href="/support.html" hreflang="en">サポート</a></div><div><h2>会社</h2><a href="/changelog.html" hreflang="en">新着情報</a><a href="/affiliates.html" hreflang="en">アフィリエイト</a><a href="/status.html" hreflang="en">稼働状況</a><a href="/security.html" hreflang="en">セキュリティ</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>法的情報</h2><a href="/privacy.html" hreflang="en">プライバシー</a><a href="/terms.html" hreflang="en">利用規約</a><a href="/refunds.html" hreflang="en">返金</a></div>
+    </div>
+    <p class="tongues"><a href="/chatgpt-to-pdf/" hreflang="en" lang="en">English</a><a href="/de/chatgpt-als-pdf-speichern/" hreflang="de" lang="de">Deutsch</a><a href="/es/chatgpt-a-pdf/" hreflang="es" lang="es">Español</a><a href="/pt/chatgpt-para-pdf/" hreflang="pt" lang="pt">Português</a><a href="/fr/chatgpt-en-pdf/" hreflang="fr" lang="fr">Français</a><a href="/it/chatgpt-in-pdf/" hreflang="it" lang="it">Italiano</a><a href="/nl/chatgpt-naar-pdf/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/chatgpt-do-pdf/" hreflang="pl" lang="pl">Polski</a><a href="/tr/chatgpt-pdf/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/chatgpt-ke-pdf/" hreflang="id" lang="id">Bahasa Indonesia</a><span>サイトのほかのページは英語です。</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop は <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>（MIT ライセンス）をもとに作られています。ChatGPT、Claude、その他の名称とロゴはそれぞれの所有者のものです。RAMen はこれらの会社と提携しておらず、承認も受けていません。</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

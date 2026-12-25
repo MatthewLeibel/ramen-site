@@ -67,7 +67,7 @@ export default ({ root, $, $$, inside, say, save, copy, nameOf, again, paste }) 
     },
     async piece(got, text) {
       const talk = talkOf(text), doc = talk ? docOfChat(talk, { you: T("You"), head: false }) : parse(text), F = await letters(needs(doc));
-      if (missing(doc, F) > 0 && setsMath()) { const { htmlOf } = await import("../shelf/rich.js"); got.innerHTML = `<div class="bit-set">${htmlOf(doc, { math: mathOf })}</div>`; return; }
+      if (missing(doc, F) > 0 && setsMath()) { const { htmlOf } = await import("../shelf/rich.js"); got.innerHTML = `<div class="bit-set${doc.blocks.every((b) => b.k === "math") ? "" : " bit-words"}">${htmlOf(doc, { math: mathOf })}</div>`; return; }
       const c = $("canvas", got) || got.appendChild(document.createElement("canvas")), wide = got.clientWidth - parseFloat(getComputedStyle(got).paddingLeft) * 2, k = Math.min(1.35, Math.max(1, wide / 250)), set = paper(doc, F, { size: [wide / k, 4000], numbers: false, margin: 1.5 }), high = set.end + 3;
       draw({ marks: set.pages[0].marks }, set.w, high, c, k * Math.min(3, Math.max(2, devicePixelRatio || 1))); c.style.height = `${high * k}px`;
     },

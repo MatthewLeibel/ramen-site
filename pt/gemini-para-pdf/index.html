@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className += ' js';</script>
+<title>Gemini para PDF: salvar uma resposta ou a conversa, grátis</title>
+<meta name="description" content="Cole uma resposta do Gemini ou a conversa inteira e salve em um PDF limpo, com texto de verdade, tabelas e equações. Grátis, sem cadastro e sem extensão.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Gemini para PDF">
+<meta property="og:description" content="Cole uma resposta do Gemini ou a conversa inteira e salve em um PDF limpo, com texto de verdade, tabelas e equações. Grátis, sem cadastro e sem extensão.">
+<meta property="og:url" content="https://getramenai.com/pt/gemini-para-pdf/">
+<meta property="og:image" content="https://getramenai.com/tools/og/gemini-to-pdf-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uma conversa com o Gemini vira uma página de PDF limpa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Gemini para PDF">
+<meta name="twitter:description" content="Cole uma resposta do Gemini ou a conversa inteira e salve em um PDF limpo, com texto de verdade, tabelas e equações. Grátis, sem cadastro e sem extensão.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/gemini-to-pdf-pt.jpg">
+<link rel="canonical" href="https://getramenai.com/pt/gemini-para-pdf/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Ferramentas grátis","item":"https://getramenai.com/tools/"},{"@type":"ListItem","position":3,"name":"Gemini para PDF","item":"https://getramenai.com/pt/gemini-para-pdf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gemini para PDF","url":"https://getramenai.com/pt/gemini-para-pdf/","description":"Cole uma resposta do Gemini ou a conversa inteira e salve em um PDF limpo, com texto de verdade, tabelas e equações. Grátis, sem cadastro e sem extensão.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"A current browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"É grátis?","acceptedAnswer":{"@type":"Answer","text":"Sim. Sem cadastro, sem limite e sem marca-d’água."}},{"@type":"Question","name":"O Gemini tem um botão de PDF?","acceptedAnswer":{"@type":"Answer","text":"Embaixo de uma resposta, não. Ali fica “Compartilhar e exportar”, que leva ao Documentos Google e ao Gmail. Você pode pedir ao Gemini um arquivo PDF, mas aí ele escreve o texto de novo."}},{"@type":"Question","name":"Como salvo uma conversa inteira com o Gemini?","acceptedAnswer":{"@type":"Answer","text":"No computador, clique entre duas mensagens, aperte Ctrl A, depois Ctrl C (⌘ no Mac), e cole aqui. Se faltar o começo, suba na conversa até ele aparecer e copie de novo."}},{"@type":"Question","name":"Posso mandar a conversa para alguém?","acceptedAnswer":{"@type":"Answer","text":"Pode. O Gemini cria um link público, e quem tem o link pode ler a conversa. Um PDF é um arquivo: você decide quem recebe."}},{"@type":"Question","name":"O que são [cite_start] e [cite: 1]?","acceptedAnswer":{"@type":"Answer","text":"Marcas com que o Gemini anota de onde vem uma frase. Às vezes elas ficam no texto, quase sempre depois que você envia um arquivo (outras pessoas também veem). Esta página tira todas."}},{"@type":"Question","name":"E um relatório do Deep Research?","acceptedAnswer":{"@type":"Answer","text":"Ele abre ao lado da conversa. Clique no relatório, selecione o texto, copie e cole aqui."}},{"@type":"Question","name":"Meu texto sai do meu computador?","acceptedAnswer":{"@type":"Answer","text":"Não. O que você vê e o que você salva é feito no seu navegador. O que você cola não é enviado nem para nós nem para ninguém."}},{"@type":"Question","name":"Dá para fazer no celular?","acceptedAnswer":{"@type":"Answer","text":"Uma resposta, sim. Copie no app, abra esta página e toque em Colar. Uma conversa inteira é mais fácil de copiar no computador."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/v4/relay.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="/assets/v4/relay-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/stage/frame.css">
+<link rel="stylesheet" href="/assets/stage/stage.css">
+<link rel="stylesheet" href="/tools/make.css">
+<link rel="stylesheet" href="/tools/whole.css">
+<script type="application/json" id="words">{"Ctrl+V":"Ctrl+V","{0} of {1}":"{0} de {1}","Clear":"Limpar","Paste":"Colar","There were no words in it. Copy the answer again, then paste it here.":"Não havia palavras. Copie o texto de novo e cole aqui.","Your clipboard is empty. Copy an answer first.":"Sua área de transferência está vazia. Copie o texto primeiro.","Hold your finger on the box, then tap Paste.":"Segure o dedo na caixa e toque em Colar.","Press {0} to paste.":"Aperte {0} para colar.","That is not a text file. Paste the answer, or drop a .txt or .md file.":"Isso não é um arquivo de texto. Cole o texto ou solte um arquivo .txt ou .md.","Answer":"Resposta","Keep it on your shelf, too":"Guardar também na sua estante","Open your shelf":"Abra a sua estante","It is on your shelf, in this browser.":"Está na sua estante, neste navegador.","This browser did not let us keep it. A private window often does not.":"Este navegador não nos deixou guardar. Em janelas anônimas isso é comum.","Paste an answer first.":"Cole alguma coisa primeiro.","Saved {0}.":"{0} salvo.","That did not work. Please try once more, or write to support@getramenai.com.":"Não deu certo. Tente mais uma vez ou escreva para support@getramenai.com.","Copied. Click into your Word document and press {0}.":"Copiado. Clique no seu documento do Word e aperte {0}.","Your browser did not allow it. Use the Word file instead.":"Seu navegador não permitiu. Use o arquivo do Word.","Copied":"Copiado","Copy this formula for Word":"Copiar esta fórmula para o Word","Your questions":"Suas perguntas","You said:":"Você disse:","{0} said:":"{0} disse:","You":"Você","A whole chat with {0}: {1} answers.":"Uma conversa inteira com o {0}: {1} respostas.","Page {0} of {1} of the file":"Página {0} de {1} do arquivo","Choose “Save as PDF” in the window that opened.":"Escolha “Salvar como PDF” na janela que abriu.","Copied. Paste it into Google Docs, Word, an email or your notes.":"Copiado. Cole no Google Docs, no Word, num e-mail ou nas suas notas."}</script>
+<link rel="alternate" hreflang="en" href="https://getramenai.com/gemini-to-pdf/">
+<link rel="alternate" hreflang="de" href="https://getramenai.com/de/gemini-als-pdf-speichern/">
+<link rel="alternate" hreflang="es" href="https://getramenai.com/es/gemini-a-pdf/">
+<link rel="alternate" hreflang="pt-BR" href="https://getramenai.com/pt/gemini-para-pdf/">
+<link rel="alternate" hreflang="fr" href="https://getramenai.com/fr/gemini-en-pdf/">
+<link rel="alternate" hreflang="it" href="https://getramenai.com/it/gemini-in-pdf/">
+<link rel="alternate" hreflang="nl" href="https://getramenai.com/nl/gemini-naar-pdf/">
+<link rel="alternate" hreflang="pl" href="https://getramenai.com/pl/gemini-do-pdf/">
+<link rel="alternate" hreflang="tr" href="https://getramenai.com/tr/gemini-pdf/">
+<link rel="alternate" hreflang="id" href="https://getramenai.com/id/gemini-ke-pdf/">
+<link rel="alternate" hreflang="ja" href="https://getramenai.com/ja/gemini-to-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://getramenai.com/gemini-to-pdf/">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/index.html" hreflang="en" aria-label="Página inicial do RAMen"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Menu principal">
+      <a href="/shelf/" hreflang="en">Shelf</a>
+      <a href="/features.html#memory" hreflang="en">Memória</a>
+      <a href="/features.html#endless" hreflang="en">Chats longos</a>
+      <a href="/bowl.html" hreflang="en">Sua semana</a>
+      <a href="/chrome.html" hreflang="en">Para Chrome</a>
+      <a href="/index.html#plans" hreflang="en">Planos</a>
+      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Testar grátis</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="/index.html" hreflang="en" aria-label="Página inicial do RAMen" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Todas as páginas"><a href="/shelf/" hreflang="en">Shelf</a><a href="/features.html#memory" hreflang="en">Memória</a><a href="/features.html#endless" hreflang="en">Chats longos</a><a href="/bowl.html" hreflang="en">Sua semana</a><a href="/chrome.html" hreflang="en">Para Chrome</a><a href="/index.html#plans" hreflang="en">Planos</a></nav>
+    <div class="m-small"><a href="/features.html" hreflang="en">Tudo o que ele faz</a><a href="/how-it-works.html" hreflang="en">Como funciona</a><a href="/support.html" hreflang="en">Ajuda</a><a href="/changelog.html" hreflang="en">Novidades</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Testar grátis</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="leg open tall tool" id="tool" style="--sky:#0f1235;--long:0">
+  <div class="hold">
+    <div class="view" data-scene="v4/relay" data-dive="0.2" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v4/relay-m.jpg"><img src="/assets/v4/relay.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
+    <div class="mk" data-make="paper" data-shelf="/shelf/" style="--veil:58%">
+      <div class="mk-say">
+        <h1><span>Gemini</span><span class="shine">para PDF</span></h1>
+        <p>Cole uma resposta ou a conversa inteira e salve em um PDF limpo. Sem menus, sem botões, só as palavras.</p>
+        <div class="mk-box"><div class="mk-top"><label for="answer" data-sample="Este é um exemplo. Cole uma resposta ou uma conversa inteira." data-mine="Sua resposta. Você ainda pode mudar.">Este é um exemplo. Cole uma resposta ou uma conversa inteira.</label><button class="mk-b" type="button" data-do="paste">Colar</button></div><textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Cole uma resposta do Gemini, ou a conversa inteira (Ctrl A, Ctrl C)">Você disse:
+Por que o céu brilha em verde lá no extremo norte? Quero explicar para a minha turma. Eles têm dez anos.
+
+Gemini disse:
+O Sol solta, dia e noite, uma corrente de partículas minúsculas: o **vento solar**. A Terra é um grande ímã e leva essas partículas para os polos. Lá no alto elas batem no ar, e o ar se acende.
+
+**Para a sua turma:** é como um letreiro de neon, só que do tamanho de um país.
+
+Você disse:
+Qual gás faz qual cor? Uma tabela pequena, por favor.
+
+Gemini disse:
+| Cor | Gás | A que altura |
+|---|---|---:|
+| Vermelho | Oxigênio | acima de 200 km |
+| Verde | Oxigênio | 100 a 200 km |
+| Azul | Nitrogênio | 100 a 200 km |
+| Borda rosa | Nitrogênio | abaixo de 100 km |
+
+O verde é o que mais se vê.
+
+Você disse:
+Tem algo que a gente possa testar?
+
+Gemini disse:
+Sim, dá para tornar visíveis as linhas de um ímã:
+
+1. Coloquem um **ímã em barra** embaixo de uma folha de papel branco.
+2. Espalhem **limalha de ferro** por cima.
+3. Batam de leve no papel e vejam as linhas aparecerem.
+
+Elas se encontram nas duas pontas do ímã. Na Terra, é ali que ficam as luzes.
+
+- [ ] Pedir um ímã no laboratório
+- [ ] Levar papel branco</textarea></div>
+        <div class="btns"><button class="btn primary" type="button" data-do="pdf">Salvar PDF</button><button class="btn line" type="button" data-do="word">Arquivo do Word</button><button class="btn line" type="button" data-do="copy">Copiar com a formatação</button></div>
+        <div class="mk-set" role="group" aria-label="O arquivo"><button type="button" data-set="letter" aria-pressed="false">Carta</button><button type="button" data-set="a4" aria-pressed="false">A4</button><button type="button" data-set="numbers" aria-pressed="false">Números de página</button></div>
+        <p class="mk-note" role="status"></p>
+      </div>
+      <div class="mk-page"><div class="sheet" data-pages="1"><div class="mk-in"><div class="mk-still"></div><canvas role="img" aria-label="A página como será salva" hidden></canvas><div class="mk-html" hidden></div><pre class="mk-raw" aria-hidden="true">Você disse:
+Por que o céu brilha em verde lá no extremo norte? Quero explicar para a minha turma. Eles têm dez anos.
+
+Gemini disse:
+O Sol solta, dia e noite, uma corrente de partículas minúsculas: o **vento solar**. A Terra é um grande ímã e leva essas partículas para os polos. Lá no alto elas batem no ar, e o ar se acende.
+
+**Para a sua turma:** é como um letreiro de neon, só que do tamanho de um país.
+
+Você disse:
+Qual gás faz qual cor? Uma tabela pequena, por favor.
+
+Gemini disse:
+| Cor | Gás | A que altura |
+|---|---|---:|
+| Vermelho | Oxigênio | acima de 200 km |
+| Verde | Oxigênio | 100 a 200 km |
+| Azul | Nitrogênio | 100 a 200 km |
+| Borda rosa | Nitrogênio | abaixo de 100 km |
+
+O verde é o que mais se vê.
+
+Você disse:
+Tem algo que a gente possa testar?
+
+Gemini disse:
+Sim, dá para tornar visíveis as linhas de um ímã:
+
+1. Coloquem um **ímã em barra** embaixo de uma folha de papel branco.
+2. Espalhem **limalha de ferro** por cima.
+3. Batam de leve no papel e vejam as linhas aparecerem.
+
+Elas se encontram nas duas pontas do ímã. Na Terra, é ali que ficam as luzes.
+
+- [ ] Pedir um ímã no laboratório
+- [ ] Levar papel branco</pre></div><i class="beam" hidden></i></div>
+        <div class="mk-pager" hidden><button type="button" data-turn="-1" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span data-at>1 de 1</span><button type="button" data-turn="1" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=whole>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">A conversa inteira? <span class="shine">Dois atalhos.</span></h2>
+    <div class="wh">
+      <ol>
+        <li><h3>Clique dentro da conversa</h3><p>Entre duas mensagens, não no campo em que você escreve.</p></li>
+        <li><h3><kbd>Ctrl A</kbd> e <kbd>Ctrl C</kbd></h3><p>No Mac, ⌘ A e ⌘ C. A página inteira fica azul, e é assim mesmo.</p></li>
+        <li><h3>Cole nesta página</h3><p>Ela sabe quem disse o quê. Os menus, os botões e suas outras conversas ficam de fora.</p></li>
+      </ol>
+      <div class="wc" aria-hidden="true"><span class="ap"><span class="side"><b style="left:14%;top:9.0%;width:70%;height:3%"></b><b style="left:14%;top:18.5%;width:54%;height:3%"></b><b style="left:14%;top:28.0%;width:62%;height:3%"></b><b style="left:14%;top:37.5%;width:44%;height:3%"></b><b style="left:14%;top:47.0%;width:58%;height:3%"></b></span><b class=bub style="left:56%;top:10%;width:38%;height:9%"></b><b style="left:33%;top:26%;width:52%;height:3%"></b><b style="left:33%;top:33%;width:57%;height:3%"></b><b style="left:33%;top:40%;width:34%;height:3%"></b><b class=bub style="left:64%;top:50%;width:30%;height:9%"></b><b style="left:33%;top:66%;width:56%;height:3%"></b><b style="left:33%;top:73%;width:42%;height:3%"></b><b class=box style="left:33%;top:86%;width:61%;height:8%"></b><span class="blue"></span></span><span class="pa"></span><i class="go me" style="--i:0;--x:35%;--y:17%;--w:20%;--a:66%;--b:9%;--c:14%"></i><i class="go" style="--i:1;--x:20%;--y:29%;--w:31%;--a:66%;--b:15%;--c:25%"></i><i class="go" style="--i:2;--x:20%;--y:34.6%;--w:34%;--a:66%;--b:19.5%;--c:27%"></i><i class="go" style="--i:3;--x:20%;--y:40%;--w:20%;--a:66%;--b:24%;--c:17%"></i><i class="go me" style="--i:4;--x:40%;--y:49%;--w:14%;--a:66%;--b:34%;--c:11%"></i><i class="go" style="--i:5;--x:20%;--y:61%;--w:33%;--a:66%;--b:40%;--c:26%"></i><i class="go" style="--i:6;--x:20%;--y:66.5%;--w:25%;--a:66%;--b:44.5%;--c:21%"></i><span class="cap t"></span><span class="cap a"></span><span class="cap c"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm " id=what style="--sky:#101a44">
+  <div class="edge" style="--cf:#101a44;--cb:#483d6e;--cl:#585f7c" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">O que fica. <span class="shine">O que sai.</span></h2>
+    <div class="pins bits">
+      <div class="pin bit" data-bit><pre>Você disse:
+A que distância fica a Lua?
+
+Gemini disse:
+<b>**</b>384.400 km<b>**</b>, em média.</pre><div class="got"></div><h3>Quem disse o quê</h3><p>Suas perguntas ficam separadas das respostas. Um clique as tira.</p></div>
+      <div class="pin bit" data-bit><pre>[cite<b>_</b>start]A Lua se afasta de nós 3,8 cm por ano. [cite: 2]</pre><div class="got"></div><h3>Marcas de fonte</h3><p>[cite_start] e [cite: 2] às vezes ficam no texto do Gemini. Aqui elas somem.</p></div>
+      <div class="pin bit" data-bit><pre><b>|</b> Planeta <b>|</b> Luas <b>|</b>
+<b>|---|---:|</b>
+<b>|</b> Marte <b>|</b> 2 <b>|</b>
+<b>|</b> Netuno <b>|</b> 16 <b>|</b></pre><div class="got"></div><h3>Tabelas</h3><p>Sem o botão do Planilhas embaixo delas. Na página nova, a primeira linha volta.</p></div>
+      <div class="pin bit" data-bit><pre><b>\[</b> F = G\,<b>\frac</b><b>{</b>m<b>_</b>1\,m<b>_</b>2<b>}</b><b>{</b>r<b>^</b>2<b>}</b> <b>\]</b></pre><div class="got"></div><h3>Equações</h3><p>Desenhadas com letras: ficam nítidas por mais que você amplie.</p></div>
+      <div class="pin bit" data-bit><pre>A NASA mantém uma [lista de todas as luas](https://science.nasa.gov/solar-system/moons/).</pre><div class="got"></div><h3>Links</h3><p>Clique em um no PDF, e ele abre.</p></div>
+      <div class="pin bit" data-bit><pre><b>**</b>Gute Nacht<b>**</b>, Buenas noches, Спокойной ночи</pre><div class="got"></div><h3>Seu idioma</h3><p>Para árabe, hindi, chinês e japonês, a página abre a janela de PDF do seu navegador.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=ways>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Qual é <span class="shine">o melhor jeito?</span></h2>
+    <div class="ways">
+      <div class="way-r us"><h3>Esta página</h3><p><b>Para uma resposta ou uma conversa que você já tem.</b></p><p>Ela pega as palavras como estão. Sem cadastro, sem extensão, e sem gastar seu limite do Gemini.</p></div>
+      <div class="way-r"><h3>Pedir um PDF ao Gemini</h3><p><b>Para um texto que ainda não começou.</b></p><p>O Gemini <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">faz arquivos PDF por conta própria</a>, para todo mundo. Se a resposta é antiga, ele escreve o texto de novo, então leia tudo.</p></div>
+      <div class="way-r"><h3>Exportar para o Docs</h3><p><b>Se você quer continuar escrevendo.</b></p><p>Embaixo de uma resposta, escolha “Compartilhar e exportar” e depois Documentos Google (<a href="https://support.google.com/gemini/answer/14184041" rel="noopener">veja como</a>). Lá, o menu Arquivo baixa o PDF. É uma resposta por vez.</p></div>
+      <div class="way-r"><h3>Imprimir pelo navegador</h3><p><b>Se é para ficar com a cara do chat.</b></p><p>Aperte Ctrl e P (⌘P no Mac) e escolha “Salvar como PDF”. Você recebe a página como está, com tudo o que fica em volta da resposta.</p></div>
+    </div>
+    <div class="sisters">
+      <a href="/pt/chatgpt-para-word/"><b>ChatGPT para Word</b><span>Um arquivo do Word de verdade, com tabelas e equações.</span></a>
+      <a href="/pt/chatgpt-para-pdf/"><b>ChatGPT para PDF</b><span>Um PDF limpo com texto de verdade, links e números de página.</span></a>
+      <a href="/pt/gemini-para-word/"><b>Gemini para Word</b><span>Tabelas de verdade e nenhuma marca [cite_start].</span></a>
+      <a href="/pt/claude-para-pdf/"><b>Claude para PDF</b><span>Uma resposta ou a conversa inteira, com código e tudo.</span></a>
+      <a href="/pt/claude-para-word/"><b>Claude para Word</b><span>Um arquivo do Word em que você pode continuar escrevendo.</span></a>
+      <a href="/chatgpt-to-excel/" hreflang="en"><b>ChatGPT para Excel</b><span>Cada tabela, com números que somam.</span></a>
+      <a href="/chatgpt-to-powerpoint/" hreflang="en"><b>ChatGPT para PowerPoint</b><span>Slides de verdade em seis estilos, com gráficos e notas.</span></a>
+      <a href="/chatgpt-to-google-docs/" hreflang="en"><b>ChatGPT para o Google Docs</b><span>Copiado com a formatação, colado de uma vez.</span></a>
+      <a href="/chatgpt-to-calendar/" hreflang="en"><b>ChatGPT para a agenda</b><span>Uma viagem ou um plano, nos dias certos.</span></a>
+      <a href="/chatgpt-to-anki/" hreflang="en"><b>ChatGPT para Anki</b><span>Perguntas e respostas em cartões.</span></a>
+      <a href="/chatgpt-html-preview/" hreflang="en"><b>Rodar o código do ChatGPT</b><span>Páginas e jogos que ele escreveu, rodando aqui mesmo.</span></a>
+      <a href="/chatgpt-text-cleaner/" hreflang="en"><b>Limpar texto do ChatGPT</b><span>Sem asteriscos, sem #, nada escondido. Só as palavras.</span></a>
+      <a href="/chatgpt-export-viewer/" hreflang="en"><b>Ver a exportação do ChatGPT</b><span>Ache, leia e salve cada conversa que você já teve.</span></a>
+      <a href="/pt/memoria-do-chatgpt-cheia/"><b>Memória da conversa cheia?</b><span>O que o aviso quer dizer e como continuar.</span></a>
+      <a href="/pt/nao-consigo-baixar-arquivo-chatgpt/"><b>O arquivo não baixa?</b><span>Recupere o texto e salve você mesmo.</span></a>
+      <a href="/pt/formulas-do-chatgpt-para-word/"><b>Equações para o Word</b><span>Clique em uma fórmula, cole no Word.</span></a>
+      <a href="/chatgpt-chat-too-long/" hreflang="en"><b>Conversa longa demais?</b><span>Uma página com tudo o que importa, para uma conversa nova.</span></a>
+      <a href="/pt/limite-do-claude-atingido/"><b>Limite do Claude atingido?</b><span>Quando volta e como continuar agora mesmo.</span></a>
+      <a href="/pt/limite-do-chatgpt-atingido/"><b>Limite do ChatGPT atingido?</b><span>Leve uma conversa bloqueada para uma nova.</span></a>
+      <a href="/pt/limite-do-gemini-atingido/"><b>Limite do Gemini atingido?</b><span>O que gasta o limite e como continuar agora.</span></a>
+      <a href="/transfer-chatgpt-memory/" hreflang="en"><b>Leve a sua memória</b><span>O que o ChatGPT sabe sobre você, para o Claude ou o Gemini.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="leg beside " id=shelf style="--sky:#111a39;--long:52">
+  <div class="edge" style="--cf:#111a39;--cb:#483d66;--cl:#585f74" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v3/thanks" data-dive="0.22" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="/assets/v3/thanks-m.jpg"><img src="/assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="words">
+      <h2>PDF é um botão. <span class="shine">A estante tem todos.</span></h2>
+      <p>O RAMen Shelf encontra tudo o que suas IAs já fizeram para você e dá a cada coisa seu próprio botão: tabelas viram gráficos, viagens vão para a sua agenda, e-mails abrem no seu e-mail, jogos funcionam. É grátis e você não precisa de conta.</p>
+      <div class="btns"><a class="btn primary" href="/shelf/" hreflang="en">Abrir a estante</a><a class="btn line" href="/features.html" hreflang="en">Tudo o que o RAMen faz</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Boas perguntas.</h2>
+    <div class="faq">
+      <details><summary>É grátis?</summary><p>Sim. Sem cadastro, sem limite e sem marca-d’água.</p></details>
+      <details><summary>O Gemini tem um botão de PDF?</summary><p>Embaixo de uma resposta, não. Ali fica “Compartilhar e exportar”, que leva ao Documentos Google e ao Gmail. Você pode pedir ao Gemini <a href="https://blog.google/innovation-and-ai/products/gemini-app/generate-files-in-gemini" rel="noopener">um arquivo PDF</a>, mas aí ele escreve o texto de novo.</p></details>
+      <details><summary>Como salvo uma conversa inteira com o Gemini?</summary><p>No computador, clique entre duas mensagens, aperte Ctrl A, depois Ctrl C (⌘ no Mac), e cole aqui. Se faltar o começo, suba na conversa até ele aparecer e copie de novo.</p></details>
+      <details><summary>Posso mandar a conversa para alguém?</summary><p>Pode. O Gemini cria um <a href="https://support.google.com/gemini/answer/13743730" rel="noopener">link público</a>, e quem tem o link pode ler a conversa. Um PDF é um arquivo: você decide quem recebe.</p></details>
+      <details><summary>O que são [cite_start] e [cite: 1]?</summary><p>Marcas com que o Gemini anota de onde vem uma frase. Às vezes elas ficam no texto, quase sempre depois que você envia um arquivo (<a href="https://support.google.com/gemini/thread/401810395" rel="noopener">outras pessoas também veem</a>). Esta página tira todas.</p></details>
+      <details><summary>E um relatório do Deep Research?</summary><p>Ele abre ao lado da conversa. Clique no relatório, selecione o texto, copie e cole aqui.</p></details>
+      <details><summary>Meu texto sai do meu computador?</summary><p>Não. O que você vê e o que você salva é feito no seu navegador. O que você cola não é enviado nem para nós nem para ninguém.</p></details>
+      <details><summary>Dá para fazer no celular?</summary><p>Uma resposta, sim. Copie no app, abra esta página e toque em Colar. Uma conversa inteira é mais fácil de copiar no computador.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h" style="--foot-line:5.41;--foot-word:2.76"><span>A sua IA fez.</span><span>Agora use.</span></p>
+    <div class="foot-cols">
+      <div><h2>Produto</h2><a href="/shelf/" hreflang="en">RAMen Shelf</a><a href="/features.html" hreflang="en">Tudo o que ele faz</a><a href="/bowl.html" hreflang="en">RAMen Bowl</a><a href="/chrome.html" hreflang="en">RAMen para Chrome</a><a href="/tools/" hreflang="en">Ferramentas grátis</a><a href="/best-ai-memory/" hreflang="en">Comparar memórias de IA</a><a href="/teams/" hreflang="en">Para equipes</a><a href="/pt/retrospectiva-chatgpt/">Retrospectiva do ChatGPT 2026</a><a href="/pt/prompt-retrospectiva-chatgpt/">Prompts da retrospectiva</a><a href="/normal/" hreflang="en">Você é normal?</a><a href="/what-people-type-into-chatgpt/" hreflang="en">O que as pessoas digitam</a><a href="/index.html#plans" hreflang="en">Planos</a></div><div><h2>Começar</h2><a href="/claude/" hreflang="en">No Claude</a><a href="/chatgpt/" hreflang="en">No ChatGPT</a><a href="/pt/memoria-do-chatgpt-cheia/">Memória da conversa cheia?</a><a href="/how-it-works.html" hreflang="en">Como funciona</a><a href="/developers.html" hreflang="en">Para desenvolvedores</a><a href="/support.html" hreflang="en">Ajuda</a></div><div><h2>Empresa</h2><a href="/changelog.html" hreflang="en">Novidades</a><a href="/affiliates.html" hreflang="en">Afiliados</a><a href="/status.html" hreflang="en">Status</a><a href="/security.html" hreflang="en">Segurança</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Jurídico</h2><a href="/privacy.html" hreflang="en">Privacidade</a><a href="/terms.html" hreflang="en">Termos</a><a href="/refunds.html" hreflang="en">Reembolsos</a></div>
+    </div>
+    <p class="tongues"><a href="/gemini-to-pdf/" hreflang="en" lang="en">English</a><a href="/de/gemini-als-pdf-speichern/" hreflang="de" lang="de">Deutsch</a><a href="/es/gemini-a-pdf/" hreflang="es" lang="es">Español</a><a href="/fr/gemini-en-pdf/" hreflang="fr" lang="fr">Français</a><a href="/it/gemini-in-pdf/" hreflang="it" lang="it">Italiano</a><a href="/nl/gemini-naar-pdf/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/gemini-do-pdf/" hreflang="pl" lang="pl">Polski</a><a href="/tr/gemini-pdf/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/gemini-ke-pdf/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/gemini-to-pdf/" hreflang="ja" lang="ja">日本語</a><span>O resto do site está em inglês.</span></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. O RAMen Desktop é feito sobre o <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (licença MIT). ChatGPT, Claude e os outros nomes e logotipos mostrados pertencem aos seus donos; o RAMen não é afiliado a eles nem endossado por eles.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script src="/assets/links.js"></script><script type="module" src="/tools/make.js"></script>
+
+<script type="module" src="/assets/stage/stage.js"></script>
+<script src="/assets/a11y.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
