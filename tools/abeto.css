@@ -13,3 +13,4 @@
   .staged [data-abeto] .mk-say h1 { font-size: min(10.4vw, 6.8svh, 60px); } .ab-not { order: 1; margin-inline: auto !important; }
   .cmp.ab-t { min-width: 0; } .cmp.ab-t :is(tbody th, thead td) { width: auto; } .cmp.ab-t tbody th { font-size: 20px; }
 }
+[data-abeto] .pk-want button:last-child:nth-child(odd) { grid-column: 1 / -1; }

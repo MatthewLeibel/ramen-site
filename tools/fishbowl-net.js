@@ -29,9 +29,11 @@ export async function unlock(key, p, x) {
 /** the word that shows the server who made the bowl, made from the key; what it keeps is only the print of this word */
 export const wordOf = async (key) => b64(await C.digest("SHA-256", text8(`ramen-fishbowl word ${key}`)));
 
-async function ask(path, body, again = 1) {
-  let r; try { r = await fetch(AT + path, body ? { method: "POST", body: JSON.stringify(body) } : {}); } catch (e) { if (again) { await new Promise((f) => setTimeout(f, 900)); return ask(path, body, again - 1); } throw Object.assign(new Error("away"), { why: "away" }); }
-  const x = await r.json().catch(() => ({ error: "away" })); if (x.now) shift = x.now - Date.now(); if (x.error) throw Object.assign(new Error(x.error), { why: x.error, bowl: x }); return x;
+async function ask(path, body, again = 1, patient = 4) {
+  let r; try { r = await fetch(AT + path, body ? { method: "POST", body: JSON.stringify(body) } : {}); } catch (e) { if (again) { await new Promise((f) => setTimeout(f, 900)); return ask(path, body, again - 1, patient); } throw Object.assign(new Error("away"), { why: "away" }); }
+  const x = await r.json().catch(() => ({ error: "away" })); if (x.now) shift = x.now - Date.now();
+  if (x.error === "busy" && patient) { await new Promise((f) => setTimeout(f, 1200 + Math.random() * 3000)); return ask(path, body, again, patient - 1); }      // a whole town can share one address on its phones: at midnight they all ask at once. Nothing has been kept yet, so asking again is safe
+  if (x.error) throw Object.assign(new Error(x.error), { why: x.error, bowl: x }); return x;
 }
 let shift = 0; export const now = () => Date.now() + shift;                                      // the server's clock counts: some phones are wrong by hours
 
