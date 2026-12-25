@@ -3,18 +3,20 @@
 //   pack({ o, to, from, text })  → "0k2ifxg4yik…"       unpack("#0k2ifxg4yik…") → { o, to, from, text } | { broken: true } | null (no note in it)
 // Only small letters and digits, so no messenger can break the link; two letters in it tell whether something is missing at the end.
 
+import { T } from "../assets/words.js";
+
 export const MOST = { to: 24, from: 24, text: 160 };
 export const yearOf = (d = new Date()) => d.getFullYear() + (d.getMonth() > 5 ? 1 : 0);          // the year people wish each other now
 export const inSeason = (d = new Date()) => (d.getMonth() === 11 && d.getDate() >= 10) || (d.getMonth() === 0 && d.getDate() <= 6);
 
-/** n is ", Anna" or "" */
+/** n is "Anna" or "" */
 export const OCCASIONS = [
-  { key: "year", name: "New Year", h: ["Send a New Year’s wish", "by goldfish."], text: (y) => `Happy New Year! May ${y} be a year to remember.`, cheer: (n) => `Happy New Year${n}!`, after: "Oh! Hello! What a nice note! Which year is it?", party: "fire" },
-  { key: "birthday", name: "Birthday", h: ["Send a birthday wish", "by goldfish."], text: () => "Happy birthday! Have a day to remember.", cheer: (n) => `Happy birthday${n}!`, after: "Oh! Hello! Is that cake? Is it my birthday?", party: "paper" },
-  { key: "thanks", name: "Thank you", h: ["Say thank you", "by goldfish."], text: () => "Thank you! I won’t forget that.", cheer: (n) => `Thank you${n}!`, after: "Oh! Hello! Thank you! For what?", party: "hearts" },
-  { key: "sorry", name: "Sorry", h: ["Say sorry", "by goldfish."], text: () => "Sorry, I forgot. I’m no better than a goldfish.", cheer: (n) => `Sorry${n}!`, after: "Oh! Hello! I’m so sorry! What did I do?", party: "drops" },
-  { key: "love", name: "Love", h: ["Send your love", "by goldfish."], text: () => "I love you. Every three seconds, all over again.", cheer: (n) => (n ? `Somebody loves you${n}!` : "Somebody loves you!"), after: "Oh! Hello! I love you too! Who are you?", party: "hearts" },
-  { key: "hello", name: "Hello", h: ["Say hello", "by goldfish."], text: () => "I was just thinking of you.", cheer: (n) => `Hello${n}!`, after: "Oh! Hello! Did I say that already?", party: "paper" },
+  { key: "year", name: T("New Year"), h: [T("Send a New Year’s wish"), T("by goldfish.")], text: (y) => T("Happy New Year! May {0} be a year to remember.", y), cheer: (n) => (n ? T("Happy New Year, {0}!", n) : T("Happy New Year!")), after: T("Oh! Hello! What a nice note! Which year is it?"), party: "fire" },
+  { key: "birthday", name: T("Birthday"), h: [T("Send a birthday wish"), T("by goldfish.")], text: () => T("Happy birthday! Have a day to remember."), cheer: (n) => (n ? T("Happy birthday, {0}!", n) : T("Happy birthday!")), after: T("Oh! Hello! Is that cake? Is it my birthday?"), party: "paper" },
+  { key: "thanks", name: T("Thank you"), h: [T("Say thank you"), T("by goldfish.")], text: () => T("Thank you! I won’t forget that."), cheer: (n) => (n ? T("Thank you, {0}!", n) : T("Thank you!")), after: T("Oh! Hello! Thank you! For what?"), party: "hearts" },
+  { key: "sorry", name: T("Sorry"), h: [T("Say sorry"), T("by goldfish.")], text: () => T("Sorry, I forgot. I’m no better than a goldfish."), cheer: (n) => (n ? T("Sorry, {0}!", n) : T("Sorry!")), after: T("Oh! Hello! I’m so sorry! What did I do?"), party: "drops" },
+  { key: "love", name: T("Love"), h: [T("Send your love"), T("by goldfish.")], text: () => T("I love you. Every three seconds, all over again."), cheer: (n) => (n ? T("Somebody loves you, {0}!", n) : T("Somebody loves you!")), after: T("Oh! Hello! I love you too! Who are you?"), party: "hearts" },
+  { key: "hello", name: T("Hello"), h: [T("Say hello"), T("by goldfish.")], text: () => T("I was just thinking of you."), cheer: (n) => (n ? T("Hello, {0}!", n) : T("Hello!")), after: T("Oh! Hello! Did I say that already?"), party: "paper" },
 ];
 
 const HIDDEN = /[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;          // signs nobody sees; some turn the writing round
@@ -54,8 +56,8 @@ export function unpack(hash) {
 
 /** For whom a wish is meant, and one that fits. Tapped, it goes on the bowl. */
 export const BORROW = (y = yearOf()) => [
-  ["Friends", ["Happy New Year! I forget a lot of things, but never you.", `Happy New Year! In ${y} we finally do what we wanted to do in ${y - 1}.`, "Happy New Year! May your battery always be full."]],
-  ["Family", ["Happy New Year! I don’t say it often enough: I’m glad we’re family.", "Happy New Year! Thank you for everything, all year long.", `Happy New Year! I miss you. See you soon in ${y}.`]],
-  ["Colleagues", [`Happy New Year! May ${y} have fewer meetings.`, "Happy New Year! It’s good to work with you.", "Happy New Year! I have already forgotten my password."]],
-  ["Customers", ["Happy New Year! Thank you for your trust. We’re glad you’re with us.", `Thank you for a good year together. We look forward to ${y}.`, "Happy New Year from all of us! It’s a pleasure to work for you."]],
+  [T("Friends"), [T("Happy New Year! I forget a lot of things, but never you."), T("Happy New Year! In {0} we finally do what we wanted to do in {1}.", y, y - 1), T("Happy New Year! May your battery always be full.")]],
+  [T("Family"), [T("Happy New Year! I don’t say it often enough: I’m glad we’re family."), T("Happy New Year! Thank you for everything, all year long."), T("Happy New Year! I miss you. See you soon in {0}.", y)]],
+  [T("Colleagues"), [T("Happy New Year! May {0} have fewer meetings.", y), T("Happy New Year! It’s good to work with you."), T("Happy New Year! I have already forgotten my password.")]],
+  [T("Customers"), [T("Happy New Year! Thank you for your trust. We’re glad you’re with us."), T("Thank you for a good year together. We look forward to {0}.", y), T("Happy New Year from all of us! It’s a pleasure to work for you.")]],
 ];
