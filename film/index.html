@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The New Year's fishbowl. The film</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=block">
+<link rel="stylesheet" href="kit.css">
+<style>
+  #room { background: #14164a; } #room img { position: absolute; left: -92px; top: -74px; width: 724px; height: 963px; }
+  #room::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgba(8, 9, 34, .55), rgba(8, 9, 34, .12) 32%, transparent 50%); }
+  #room::after { content: ""; position: absolute; z-index: 2; left: -10px; right: -10px; top: 712px; bottom: -10px; border: 5px solid var(--ink); background: linear-gradient(#d08a4c 0 34px, var(--ink) 34px 38px, #8d4d2b 38px); }
+  #year { position: absolute; inset: 0; width: 540px; height: 960px; } #tank { left: 70px; top: 262px; width: 400px; height: 470px; } #tank canvas { width: 100%; height: 100%; display: block; }
+  #dim { position: absolute; inset: 0; background: #070a17; opacity: 0; }
+  .you, .they { padding: 12px 24px 16px; border: 4px solid var(--ink); border-radius: 27px 27px 7px 27px; background: linear-gradient(#ffcb74, #ffb04f); color: #2b1406; font: 860 41px/1 var(--font); letter-spacing: -.05em; box-shadow: 0 6px 0 var(--ink); white-space: nowrap; transform-origin: 92% 100%; }
+  .you.link { padding: 11px 20px 14px; font-size: 26px; letter-spacing: -.04em; background: linear-gradient(#ffe0a6, #ffcb74); } .they { border-radius: 27px 27px 27px 7px; background: #fffaf1; transform-origin: 8% 100%; }
+  .wish { width: 416px; padding: 24px 24px 20px; border: 4px solid var(--ink); border-radius: 9px 9px 34px 9px; background: linear-gradient(172deg, #fffdf6, #ffeec9); color: #2b1406; font: 840 40px/1.06 var(--font); letter-spacing: -.045em; text-align: center; text-wrap: balance; box-shadow: 0 9px 0 var(--ink); }
+  .wish b { display: block; margin-top: 9px; font: 700 44px/.9 Caveat, "Bradley Hand", cursive; letter-spacing: 0; color: #b4520b; }
+  .card { width: 380px; min-height: 104px; display: grid; place-content: center; padding: 14px 22px 18px; border: 4px solid var(--ink); border-radius: 28px; background: #fffaf1; color: #2b1406; font: 860 52px/1.08 var(--font); letter-spacing: -.05em; text-align: center; box-shadow: 0 8px 0 var(--ink); transform-origin: 60% 130%; }
+  .card::after { content: ""; position: absolute; left: 226px; bottom: -25px; width: 40px; height: 28px; background: #fffaf1; border: solid var(--ink); border-width: 0 4px 4px 0; border-radius: 0 0 8px 0; transform: skewX(34deg) rotate(6deg); }
+  .flag { padding: 7px 13px 9px; border: 3.5px solid var(--ink); border-radius: 12px; background: linear-gradient(#ffe9a8, #ffcf5c); color: #3b2208; font: 860 25px/1 var(--font); letter-spacing: -.035em; white-space: nowrap; box-shadow: 0 4px 0 var(--ink); }
+  .clock { width: 452px; padding: 14px 0 20px; border: 4px solid var(--ink); border-radius: 28px; background: linear-gradient(#ffdf96, #e0a14a 55%, #c98433); color: #2b1406; font: 900 88px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -.055em; text-align: center; box-shadow: 0 8px 0 var(--ink); }
+  .lock { width: 104px; height: 122px; } .lock svg { width: 100%; height: 100%; overflow: visible; }
+  .addr { width: 540px; text-align: center; } .addr b { display: inline-block; padding: 15px 24px 19px; border: 4px solid var(--ink); border-radius: 23px; background: linear-gradient(180deg, #ffb04f, #f28d2c); color: #2b1406; font: 900 35px/1 var(--font); letter-spacing: -.05em; box-shadow: 0 7px 0 var(--ink); white-space: nowrap; }
+</style></head>
+<body>
+<div id="stage"><div id="room"><img src="/assets/v6/openair-m.jpg" alt=""></div><div><canvas id="year" width="1080" height="1920"></canvas></div><div><div id="tank" class="abs"><canvas id="bowl"></canvas></div></div><div id="dim"></div><div id="ui"></div><div id="words"></div></div>
+<canvas id="fx"></canvas><div id="dot"></div><div id="flash" class="abs" style="width:100%;height:100%"></div>
+<script type="module" src="film.js"></script>
+</body></html>
