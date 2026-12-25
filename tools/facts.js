@@ -25,15 +25,17 @@ const TODO = word([
   "(?:devo|dobbiamo) ancora|(?:mi |ci )?mancano? ancora|resta(?:no)? da",
   "(?:ik|we|wij) (?:moet|moeten) (?:\\p{L}+ ){0,3}?nog|(?:moet|moeten) (?:ik|we|wij) (?:\\p{L}+ ){0,3}?nog",
   "(?:muszę|musimy|trzeba) jeszcze|jeszcze (?:muszę|musimy|trzeba)",
-  "(?:hâlâ|hala|daha) (?:\\p{L}+ ){0,6}?(?:lazım|gerek|gerekiyor|var)",
+  "(?:hâlâ|hala|daha) (?:\\p{L}+ ){0,10}?(?:lazım|gerek|gerekiyor|var)",
   "masih (?:harus|perlu|belum)|belum (?:\\p{L}+ ?){1,3}",
 ].join("|")), TODO_JA = /(?:まだ.{0,24}(?:ない|ません|必要|残)|しなければ|しないと|残ってい)/;
 // "Die Floristin heißt Ana": somebody has a name
 const CALLED = /(?:^|[^\p{L}])(?:heißt|heißen|namens|se llaman?|me llamo|s['’]appelle(?:nt)?|m['’]appelle|si chiama(?:no)?|mi chiamo|se chamam?|me chamo|chama-se|heet|heten|nazywa się|na imię|bernama|(?:adı|ismi) \p{Lu})|という名前|の名前は|と申します/u;
 const SMALL = /^(?:ja|nein|ok(?:ay|e|é|ej)?|danke\p{L}*|vielen dank|super|toll|klasse|genau|weiter|mehr|bitte|sí|si|no|gracias|genial|perfecto|vale|sigue|continúa|más|sim|não|obrigad[oa]|ótimo|perfeito|continua|continue|mais|oui|non|merci(?: beaucoup)?|parfait|génial|encore|plus|sì|grazie(?: mille)?|perfetto|ottimo|avanti|ancora|bedankt|dank je(?: wel)?|top|prima|mooi|verder|meer|nog een|tak|nie|dzięki|dziękuję|świetnie|dalej|więcej|evet|hayır|teşekkürler|teşekkür ederim|sağ ol|harika|devam(?: et)?|daha fazla|ya|iya|tidak|terima kasih|makasih|bagus|lanjut(?:kan)?|lagi|はい|いいえ|ありがとう(?:ございます)?|続けて(?:ください)?|もっと|お願いします|いいね|[\s.,!?。！？、:)-])+$/iu;
 const SHORT = /(?:^|[^\p{L}\d])(?:\d{1,2}|\p{L}{1,2}|bzw|usw|etc|max|min|tel|nr|sra?|dra?|mme|mlle|sig|ecc|bijv|evt|incl|excl|tzn|np|ul|dll|dsb|yani|vb)$/iu;
+/* "36 000 zł. Moi rodzice": an amount ends there, it is no short form */
+const AMOUNT = /\d\s?(?:zł|TL|kr|km|m|cm|mm|kg|g|l|ml|h|min)$/iu;
 /** Sentences, but "12. Juni", "z. B." and "15.000" stay whole */
-export const sentences = (text) => String(text).split(/\n+/).flatMap((l) => l.replace(/^[\s>*•-]+/, "").replace(/([.!?…]["”»)]?|[。！？])(\s*)(?=["“«(¿¡]?[\p{Lu}\p{Lo}\p{N}])/gu, (m, a, gap, at, all) => ((/[。！？]/.test(a) || gap) && !(a === "." && SHORT.test(all.slice(Math.max(0, at - 7), at))) ? `${a}\u0001` : m)).split("\u0001")).map(one).filter(Boolean);
+export const sentences = (text) => String(text).split(/\n+/).flatMap((l) => l.replace(/^[\s>*•-]+/, "").replace(/([.!?…]["”»)]?|[。！？])(\s*)(?=["“«(¿¡]?[\p{Lu}\p{Lo}\p{N}])/gu, (m, a, gap, at, all) => ((/[。！？]/.test(a) || gap) && !(a === "." && SHORT.test(all.slice(Math.max(0, at - 7), at)) && !AMOUNT.test(all.slice(Math.max(0, at - 7), at))) ? `${a}\u0001` : m)).split("\u0001")).map(one).filter(Boolean);
 const GERMAN = /(?:^|\s)(?:der|die|das|und|ist|ich|wir|nicht|mit|für|ein|eine)(?=\s)/giu;
 /** texts: the person's messages without what they pasted → { items: ["…"], open: ["…"], rest: ["…"] } */
 export function factsOf(texts) {
