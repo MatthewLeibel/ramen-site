@@ -8,7 +8,7 @@
   function tell(x) { x.p = page; try { n.sendBeacon(at, JSON.stringify(x)); } catch (e) { /* then this one is not counted */ } }
   function open() {
     try { from = document.referrer ? new URL(document.referrer).hostname : ""; mark = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) { /* unknown is "direct" */ }
-    tell({ f: from, u: mark, w: window.innerWidth < 760 ? 1 : 0 });
+    tell({ f: from, u: mark, w: window.innerWidth < 760 ? 1 : 0, m: page === location.pathname ? undefined : location.pathname });          // m: the address that does not exist, so we can repair the link
   }
   if (document.prerendering) document.addEventListener("prerenderingchange", open, { once: true }); else open();
   function real(e) { if (!did && e.isTrusted) { did = true; tell({ r: 1, f: from, u: mark }); } }
