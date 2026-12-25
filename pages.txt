@@ -1,4 +1,6 @@
 /shelf/
-/
-/chatgpt-wrapped/
-/chatgpt-to-pdf/
+/shelf/
+/shelf/
+/shelf/
+/shelf/
+/shelf/
