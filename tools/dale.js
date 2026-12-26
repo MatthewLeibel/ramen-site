@@ -1,16 +1,15 @@
-// The page about the piñata Dale Dale Dale (research/stage/pages_dale.py): the hour it breaks, on the clock of whoever reads. The cards are export.js.
+// The page about the piñata Dale Dale Dale (research/stage/pages_dale.py): 8 pm on 31 December, on the clock of the place where it was made. The cards are export.js.
 import { LANG, T } from "../assets/words.js";
 
-const AT = Date.UTC(2027, 0, 1, 2), $ = (s) => document.querySelector(s);           // 31 December, 8 pm in Mexico City
+const AT = new Date(2026, 11, 31, 20).getTime(), $ = (s) => document.querySelector(s);           // 8 pm where the reader is: that is right for a piñata made there
 const where = (() => { try { return navigator.language.startsWith(LANG) ? new Intl.DateTimeFormat(navigator.language).resolvedOptions().locale : LANG; } catch { return LANG; } })();
-const say = (o) => new Intl.DateTimeFormat(where, o).format(AT), many = (n, unit) => new Intl.NumberFormat(where, { style: "unit", unit, unitDisplay: "long" }).format(n);
+const many = (n, unit) => new Intl.NumberFormat(where, { style: "unit", unit, unitDisplay: "long" }).format(n);
 
 function tell() {
   const left = AT - Date.now(), m = Math.ceil(left / 6e4), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
-  $("[data-da-when]").textContent = T("On {0} at {1}.", say({ day: "numeric", month: "long" }), say({ hour: "numeric", minute: "2-digit" })).replace(/\.\.$/, ".");             // "9:00 p.m." brings its own dot
-  $("[data-da-left]").textContent = left <= 0 ? T("You can break it now.") : T("That’s on your clock. Still {0} to go.", d ? T("{0} and {1}", many(d, "day"), many(h, "hour")) : h ? T("{0} and {1}", many(h, "hour"), many(m % 60, "minute")) : many(m, "minute"));
+  $("[data-da-left]").textContent = left <= 0 ? T("You can break it now.") : T("Made in your country? Then it’s {0} from now.", d ? T("{0} and {1}", many(d, "day"), many(h, "hour")) : h ? T("{0} and {1}", many(h, "hour"), many(m % 60, "minute")) : many(m, "minute"));
 }
-try { tell(); setInterval(tell, 2e4); } catch { /* an old browser: the hour of Mexico City stays */ }
+try { tell(); setInterval(tell, 2e4); } catch { /* an old browser: the words without the countdown stay */ }
 
 // the appointment: a file on an iPhone or a Mac, Google's calendar elsewhere; inside Instagram and TikTok neither opens
 const me = navigator.userAgent, inside = /Instagram|FBA[NV]|FB_IAB|musical_ly|Bytedance|TikTok|Snapchat|\bLine\//i.test(me), button = $("[data-da-cal]"), z = (t) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, "");
