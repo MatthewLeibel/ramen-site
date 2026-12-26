@@ -57,7 +57,17 @@ function light() {
 // ------------------------------------------------------------ what comes in
 /** Marked text wins over the clipboard's HTML; without marks the HTML is read and becomes marked text */
 async function clip(text, html) { const e = await import("../shelf/doc.js"), plain = e.better(text, html) === "text", doc = plain ? e.parse(text) : e.fromHtml(html); return doc.blocks.length ? { text: plain ? text.trim() : e.toMd(doc).trim(), doc } : null; }
-function own(on) { mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? T("Clear") : T("Paste"); b.dataset.now = on ? "clear" : "paste"; }
+function own(on) { if (root.classList.contains("came")) guest(""); mine = on; root.classList.toggle("mine", on); label.textContent = label.dataset[on ? "mine" : "sample"]; const b = $("[data-do=paste]"); b.textContent = on ? T("Clear") : T("Paste"); b.dataset.now = on ? "clear" : "paste"; }
+/** Something that came in a link (plan.js): its words stay folded away, under their name, until somebody wants to change them */
+function guest(name) {
+  root.classList.toggle("came", !!name); if (part && part.came) part.came(!!name); if (!name) { if (location.hash.startsWith("#p=")) history.replaceState(null, "", location.pathname + location.search); return; }
+  label.textContent = name; const b = $("[data-do=paste]"); b.textContent = "Change it"; b.dataset.now = "open";
+}
+/** true: the link held something, and it stands in the box now */
+async function arrive() {
+  const t = await tool(), text = t.open ? await t.open(location.hash) : ""; if (!text) { own(false); say("This link is not complete. Open the whole of it, or ask for it once more."); return false; }
+  box.value = text; next = null; own(true); await make(false); if (held.none) return true; guest(held.title === "My plan" ? "Your plan" : held.title); return true;
+}
 /** was: the chat that is in the box; one more piece of it finds its place there (pieces.js) */
 async function take(text, html, was) {
   const t = await tool(), got = (t.chat && (await t.chat(text, html, was))) || (await (t.clip || clip)(text, html)); if (!got) return say(T("There were no words in it. Copy the answer again, then paste it here."));
@@ -99,9 +109,9 @@ function tell(what) {
   if (!intro) return; if (!told) { if (!what) return; told = document.createElement("p"); told.className = "mk-told"; told.setAttribute("role", "status"); intro.after(told); }
   told.replaceChildren(...(what ? [what[0], " ", what[1]] : [])); told.hidden = !what; intro.hidden = !!what;
 }
-function save(name, data, type) { done = true; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }
+function save(name, data, type) { done = true; const a = document.createElement("a"), cal = type === "text/calendar" && /iP(hone|ad|od)/.test(navigator.userAgent); a.href = cal ? `data:text/calendar;charset=utf-8,${encodeURIComponent(data)}` : URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); if (!cal) setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }          // an iPhone opens its calendar for such an address
 /** Safari lets a page fill the clipboard only in the very moment of the click. So the place is taken then, and the words may follow. */
-const COPIES = { copy: /^(?:run|carry)$/.test(root.dataset.make) ? "text" : "html", sheets: "html", quizlet: "text", list: "text", ask: "text", claude: "text", gemini: "text", chatgpt: "text" }; let place = null;
+const COPIES = { copy: /^(?:run|carry)$/.test(root.dataset.make) ? "text" : "html", sheets: "html", quizlet: "text", list: "text", ask: "text", claude: "text", gemini: "text", chatgpt: "text", send: "text" }; let place = null;
 function reserve(kind) {
   leave(); if (!kind || typeof ClipboardItem === "undefined" || !navigator.clipboard || !navigator.clipboard.write) return;
   let give, drop; const words = new Promise((yes, no) => { give = yes; drop = no; }), as = (type, i) => { const p = words.then((w) => new Blob([w[i]], { type })); p.catch(() => {}); return p; };
@@ -134,7 +144,7 @@ async function keep() {
     catch (x) { console.warn(x); say(T("This browser did not let us keep it. A private window often does not.")); }
 }
 /** The first time a button did its work on somebody's own words: what RAMen does about it next time (next.js) */
-function offer() { if (offered) return; offered = true; setTimeout(() => import("./next.js").then((n) => n.default(root.dataset.make, calm)).catch(() => {}), 1300); }
+function offer() { if (offered || root.dataset.quiet) return; offered = true; setTimeout(() => import("./next.js").then((n) => n.default(root.dataset.make, calm)).catch(() => {}), 1300); }
 let offered = false;
 const FREE = ["ask"];                                                 // these buttons need nothing in the box
 async function go(b, kind) {
@@ -146,8 +156,8 @@ async function go(b, kind) {
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do], [data-turn], [data-set]"); if (!b) return;
   if (b.dataset.turn) return turn(+b.dataset.turn);
-  if (b.dataset.do === "paste") { if (b.dataset.now !== "clear") return fromClipboard(); box.value = ""; own(true); box.focus(); say(""); b.textContent = T("Paste"); b.dataset.now = "paste"; return make(false); }
-  if (box.value.trim() || FREE.includes(b.dataset.do)) reserve((b.dataset.do === "copy" && root.dataset.copy) || COPIES[b.dataset.do]);
+  if (b.dataset.do === "paste") { if (b.dataset.now === "open") { own(true); return box.focus(); } if (b.dataset.now !== "clear") return fromClipboard(); box.value = ""; own(true); box.focus(); say(""); b.textContent = T("Paste"); b.dataset.now = "paste"; return make(false); }
+  if ((box.value.trim() || FREE.includes(b.dataset.do)) && !(b.dataset.do === "send" && touch && navigator.share)) reserve((b.dataset.do === "copy" && root.dataset.copy) || COPIES[b.dataset.do]);
   const t = await tool(); if ("set" in b.dataset) return t.press(b); if (t.DO[b.dataset.do]) go(b, b.dataset.do);
 });
 
@@ -160,8 +170,10 @@ if (bits.length) { const io = new IntersectionObserver((es) => { for (const x of
 { let brought = ""; try { brought = sessionStorage.getItem("ramen-answer") || ""; sessionStorage.removeItem("ramen-answer"); } catch { /* no storage, no answer */ } if (brought && root.dataset.make !== "all") { box.value = brought; own(true); } else own(false); }
 {
   let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(async () => { if (held) (await tool()).draw(held, at); }, 180); });
-  const begin = () => make(!calm && !mine && scrollY < innerHeight).catch(console.warn);
-  if (calm) raw.hidden = true; else show(box.value);
+  const linked = () => root.dataset.make === "plan" && "came" in root.dataset && /^#p=/.test(location.hash), first = linked();
+  const begin = async () => { try { if (first && (await arrive())) return; await make(!calm && !mine && scrollY < innerHeight); } catch (e) { console.warn(e); } };
+  if (calm || first) raw.hidden = true; else show(box.value);
+  addEventListener("hashchange", () => { if (linked()) arrive().catch(console.warn); });
   if (document.readyState === "complete") begin(); else addEventListener("load", () => setTimeout(begin, 250));
 }
 window.ramenMake = { make, take, get held() { return held; }, get at() { return at; } };                                                                   // for the tests

@@ -456,9 +456,9 @@ export function sayOf({ rep, from }) {
 const roundOf = (days) => (!days.length || days.some((d) => d.rep || d.fix || d.month || d.in || d.week > 1 || realDate(d.name)) ? "" : days.length === 1 && !days[0].name ? "day" : days.every((d) => onlyWeekdays(d.name)) && new Set(days.map((d) => d.own || d.name)).size === days.length ? "week" : "");
 const AGAINS = { week: [["", "Once"], ["0", "Every week"], ["4", "For 4 weeks"], ["8", "For 8 weeks"], ["12", "For 12 weeks"]], day: [["", "Once"], ["d", "Every day"], ["5", "Monday to Friday"], ["w", "Every week"]] };
 
-export default ({ $, inside, calm, save, copy, say, nameOf, turn }) => {
+export default ({ root, $, inside, calm, touch, save, copy, say, nameOf, turn }) => {
   const again = $("[data-again]"), often = $("[data-again] select"); let kind = "", turns = "", chosen = false;
-  const el = $(".pl"), input = $("[data-start]"), day = (o) => new Date(2027, 1, o + firstOfWeek).toLocaleDateString(undefined, { weekday: "short" }); let start = null, moved = false, picked = 0, last = null, shown = null;
+  const el = $(".pl"), input = $("[data-start]"), day = (o) => new Date(2027, 1, o + firstOfWeek).toLocaleDateString(undefined, { weekday: "short" }); let start = null, moved = false, picked = 0, last = null, shown = null, sent = null;          // sent: what came in a link
   input.addEventListener("change", () => { const [y, m, d] = input.value.split("-").map(Number); if (!y) return; start = new Date(y, m - 1, d); moved = true; if (last) { set(last); shown(last, 0); } });
   if (often) often.addEventListener("change", () => { turns = often.value; chosen = true; if (last) { set(last); shown(last, 0); } });
   const lastOf = (h, more) => new Date(Math.max(...h.when.map((w) => +(w.rep ? w.until || addDays(w.from, more) : addDays(w.from, w.days - 1))))), grid = (m) => addDays(m, -((m.getDay() - firstOfWeek + 7) % 7)), months = (h) => { const a = h.base, b = lastOf(h, 62); return Math.max(1, Math.min(24, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1)); };          // what has no end shows about three months
@@ -484,10 +484,21 @@ export default ({ $, inside, calm, save, copy, say, nameOf, turn }) => {
     picked = i; for (const c of el.querySelectorAll(".d[data-i]")) c.classList.toggle("sel", c.dataset.i.split(" ").includes(String(i)));
     const list = $(".pl-day", el), one = $(`[data-d="${i}"]`, el); if (one) list.scrollTo({ top: i ? one.offsetTop - list.offsetTop : 0, behavior: now || calm ? "auto" : "smooth" });
   }
+  /** Does the first day make a difference, or do all the dates stand in the plan? */
+  const floats = (days) => { const a = whenOf(days, start), b = whenOf(days, addDays(start, 7)); return a.some((w, i) => +w.from !== +b[i].from); };
+  const words = $(".mk-say h1"), line = $(".mk-say > p:not(.mk-note)"), were = words && [words.innerHTML, line.textContent];
   const tool = {
+    /** A plan that came in a link (planlink.js): its words, or nothing */
+    async open(hash) { const { fromLink } = await import("./planlink.js"), x = await fromLink(hash); if (!x) return ""; sent = x; return x.text; },
+    /** Then this page is for the one who got it: its headline, and the calendar button first */
+    came(on) {
+      const row = $(".btns"), send = $("[data-do=send]"), ics = $("[data-do=ics]"), [a, b, c] = root.dataset.came.split("|"); words.replaceChildren(); if (!on) [words.innerHTML, line.textContent] = were;
+      else { for (const [i, w] of [a, b].entries()) { const s = document.createElement("span"); s.textContent = w; if (i) s.className = "shine"; words.append(s); } line.textContent = c; }
+      ics.className = on ? "btn primary" : "btn line"; send.className = on ? "btn line" : "btn primary"; row.prepend(on ? ics : send); if (on) { const x = document.createElement("button"); x.hidden = true; x.type = "button"; x.dataset.do = "plancame"; root.append(x); x.click(); x.remove(); }          // for our own count: one more, nothing else
+    },
     async read(text, next, held) {
-      const p = planIn(text); if (!held || held.text !== text) moved = moved && !!held && held.src.length === p.days.length && !p.days.some((d) => d.fix || realDate(d.name)); if (!moved || !start) start = firstDay(p.days); input.value = iso(start);
-      if (often) { const k = roundOf(p.days); if (k !== kind) { chosen = false; kind = k; often.innerHTML = (AGAINS[k] || []).map(([v, w]) => `<option value="${v}">${w}</option>`).join(""); } if (!chosen) turns = !k || !p.again ? "" : k === "week" ? "0" : "d"; if (k) often.value = turns; again.hidden = !k; }
+      const p = planIn(text); if (!held || held.text !== text) moved = moved && !!held && held.src.length === p.days.length && !p.days.some((d) => d.fix || realDate(d.name)); if (sent) { moved = !!sent.start && sent.start >= new Date(new Date().setHours(0, 0, 0, 0)); if (moved) start = sent.start; } if (!moved || !start) start = firstDay(p.days); input.value = iso(start);
+      if (often) { const k = roundOf(p.days); if (k !== kind) { chosen = false; kind = k; often.innerHTML = (AGAINS[k] || []).map(([v, w]) => `<option value="${v}">${w}</option>`).join(""); } if (!chosen) turns = !k || !p.again ? "" : k === "week" ? "0" : "d"; if (k && sent && sent.round) { const r = sent.round === "n" ? "" : sent.round; if (AGAINS[k].some(([v]) => v === r)) { turns = r; chosen = true; } } if (k) often.value = turns; again.hidden = !k; } sent = null;
       const h = { ...p, none: p.days.length ? "" : "I found no days in it. It can read “Day 1”, “Monday”, “January 5”, “Every Friday” or lines like “9:00 Dentist”." }; set(h); last = h; return h;
     },
     async draw(h, at) {
@@ -512,7 +523,18 @@ export default ({ $, inside, calm, save, copy, say, nameOf, turn }) => {
     press() {},
     thing: (h) => ({ kind: "plan", title: h.title, days: h.days.map((d, i) => ({ name: [h.when[i].rep ? sayOf(h.when[i]) : d.name, d.title].filter(Boolean).join(": "), lines: d.lines.map(({ time, text, head }) => ({ time: time || "", text, ...(head ? { head } : {}) })) })) }),
     DO: {
-      ics(h) { return save(nameOf(h.title, "ics"), icsFile(h.title, h.events), "text/calendar"); },
+      ics(h) {
+        const me = navigator.userAgent, name = save(nameOf(h.title, "ics"), icsFile(h.title, h.events), "text/calendar"), next = /Instagram|FBA[NV]|FB_IAB|Snapchat|musical_ly|Bytedance|TikTok|\bLine\//i.test(me) ? "Nothing happened? This app’s own browser can’t save files. Open the page in Safari or Chrome, or take “Google, one entry”."
+          : /iP(hone|ad|od)/.test(me) ? "Your iPhone asks if it should add the days. If it only saves a file, open this page in Safari." : /Android/.test(me) ? "Saved. Open the file and your calendar asks if it should add the days. If yours can’t, take “Google, one entry”."
+            : root.dataset.came ? `Saved ${name}. Open it and your calendar asks if it should add the days. In Google Calendar: Settings, then Import.` : ""; if (!next) return name; say(next); return null;
+      },
+      /** The plan as a link: on a phone to somebody at once, on a computer into the clipboard */
+      async send(h) {
+        const { packed, linkTo, fits, LONG } = await import("./planlink.js"), url = fits(h.text) ? linkTo(await packed(h.text), { start: moved ? start : null, round: chosen ? turns || "n" : null }) : ""; if (!url || url.length > LONG) { say("That is too much for one link. Save the file and send that."); return null; }
+        const day = !floats(h.src) ? "Whoever opens it can put it in their own calendar." : moved ? `It starts on ${start.toLocaleDateString(undefined, { day: "numeric", month: "long" })} for everybody who opens it.` : "Whoever opens it picks their own first day.", look = document.createElement("a"); look.href = url; look.target = "_blank"; look.textContent = "See it the way they do"; 
+        if (touch && navigator.share) { try { await navigator.share({ title: h.title, text: h.title, url }); say(day, look); return null; } catch (e) { if (e && e.name === "AbortError") return null; } }
+        say(...((await copy(url)) ? [`Link copied. ${day}`, look] : ["Your browser did not allow it. This is the link:", look])); return null;
+      },
       google(h) {
         const a = h.when[0].from, z = lastOf(h, 0), e = h.events, whole = e.length !== 1 || !e[0].at, one_ = e.length === 1 && e[0].rep, ymd = (d) => iso(d).replace(/-/g, ""), t = ([H, M]) => `T${p2(H)}${p2(M)}00`, f = e[0], to = f && f.at && (f.to || [Math.min(23, f.at[0] + 1), f.at[1]]);
         const about = h.days.map((d, i) => `${h.when[i].rep ? `${sayOf(h.when[i])} (${spanOf(h.when[i])})` : h.when[i].from.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}${d.title ? `: ${d.title}` : ""}\n${d.lines.map((l) => (l.head ? l.text : `- ${l.time ? `${l.time} ` : ""}${l.text}`)).join("\n")}`).join("\n\n").slice(0, 1500);
