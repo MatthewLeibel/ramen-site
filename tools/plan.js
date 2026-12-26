@@ -94,17 +94,19 @@ function falls(rep, d, from) {
   if (months % rep.n) return false; if (!rep.nth) return rep.date === -1 ? addDays(d, 1).getDate() === 1 : d.getDate() === (rep.date || from.getDate());
   return d.getDay() === rep.on[0] && (rep.nth > 0 ? Math.ceil(d.getDate() / 7) === rep.nth : addDays(d, 7).getMonth() !== d.getMonth());
 }
-/** Every entry on its own day. own: the name its date is counted with; span: how many days it lasts */
+/** Every entry on its own day. own: the name its date is counted with; span: how many days it lasts; starts: the weekday the plan's weeks begin on, where it says "Day 1 (Saturday)" */
+const BOTHDAY = new RegExp(`^${DAYN.replace("\\d{1,2}", "(\\d{1,2})")}\\s*\\(((?:${WEEKDAY})(?:-feira)?)\\)$`, "iu");
 function inWeeks(out) {
-  const kid = (d, from = 0, to = 0) => { if (!d || realDate(d.name)) return null; const m = LISTED.exec(d.name), w = m && m[1] ? much(m[2]) : 0; return m && m[0] === d.name && (!w || (w >= from && w <= to)) ? daysIn(m[3]).map((x) => ({ ...x, w })) : null; }, nth = (d) => +(/\d+/.exec(d.day) || [0])[0], all = [], first = [];
+  const kid = (d, from = 0, to = 0) => { if (!d || realDate(d.name)) return null; const b = from ? BOTHDAY.exec(d.name) : null; if (b) return [{ day: b[2], say: d.name, span: 0, w: 0, no: +b[1], zero: (weekdayOf(b[2]) - (b[1] - 1) % 7 + 7) % 7 }]; const m = LISTED.exec(d.name), w = m && m[1] ? much(m[2]) : 0; return m && m[0] === d.name && (!w || (w >= from && w <= to)) ? daysIn(m[3]).map((x) => ({ ...x, w })) : null; }, nth = (d) => +(/\d+/.exec(d.day) || [0])[0], all = [], first = [];
   let weeks = false, split = false, last = 0;
   const five = (d, days) => (d.lines.length && d.lines.every((l) => l.from || l.head) && d.lines.some((l) => l.from && !l.head) ? days.flatMap((x) => (x.span > 1 ? Array.from({ length: x.span }, (_, k) => ({ ...x, day: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][(weekdayOf(x.day) + k) % 7], span: 0 })) : [x])) : days);
-  const put = (d, week, days, label) => { for (const x of five(d, days)) { all.push({ ...d, lines: d.lines.slice(), name: label ? `${label}, ${x.say || x.day}` : x.say || x.day, own: week ? `Week ${week}, ${x.day}` : x.day, span: x.span, week }); first.push(x.day); } };
+  const put = (d, week, days, label) => { for (const x of five(d, days)) { all.push({ ...d, lines: d.lines.slice(), name: label ? `${label}, ${x.say || x.day}` : x.say || x.day, own: week ? `Week ${week}, ${x.day}` : x.day, span: x.span, week, ...(x.zero >= 0 ? { starts: x.zero } : {}) }); first.push(x.day); } };
   for (let i = 0; i < out.length; i++) {
     const d = out[i], h = WEEKHEAD.exec((PART.exec(d.name) || [0, d.name])[1].trim()), one = LISTED.exec(d.name), both = BOTH.exec(d.name);
     if (one && one[0] === d.name && one[1]) { weeks = true; put(d, much(one[2]), daysIn(one[3]), one[1]); continue; }          // "Week 1, Monday"
     if (both && both[0] === d.name) { all.push({ ...d, own: both[2] }); first.push(both[2]); continue; }
     const from = h ? much(h[1]) : 0, to = h && h[2] ? much(h[2]) : from, kids = []; if (h) for (let j = i + 1; inside(out[j], d) && kid(out[j], from, to); j++) kids.push([out[j], kid(out[j], from, to)]);
+    if (to > from && kids.some(([, k]) => k[0].no > 7)) { const at = kids.map(([, k]) => Math.ceil(k[0].no / 7)); if (at.every((w) => w >= from && w <= to)) kids.forEach(([, k], x) => { k[0].w = at[x]; }); }          // "Weeks 1-2": Day 1 (Monday) to Day 14 (Sunday)
     const dated = h && realDate(h[3] || ""), n = kids.length && nth(kids[0][1][0]);          // days that go on counting (Week 2: Day 8) keep their numbers
     if (kids.length && to - from < 13 && to >= from && !(n > 7 || (n && from > 1 && n === last + 1))) {
       weeks = true; const intro = [...(d.title ? [{ text: d.title }] : []), ...d.lines.filter((l) => !l.from)].map((l) => ({ ...l, head: true }));
@@ -115,7 +117,7 @@ function inWeeks(out) {
     const own = kid(d); if (own) { last = nth(own[own.length - 1]); if (own.length > 1 || own[0].span) split = true; put(d, 0, own); } else { all.push(d); first.push(""); }
   }
   if (!weeks && split && all.every((d) => d.own) && !first.some((x) => /\d/.test(x)) && new Set(first.map(weekdayOf)).size === first.length) for (const d of all) { d.own = `Week 1, ${d.own}`; d.week = 1; }          // one week: "Mon/Wed/Fri: strength", "Tue/Thu: cardio"
-  const zero = weekdayOf(first[0]) === 0 ? 0 : 1, place = (d) => (d.week ? d.week * 7 + (/\d/.test(d.own.replace(/^Week \d+, /, "")) ? nth({ day: d.own.replace(/^Week \d+, /, "") }) - 1 : (weekdayOf(d.own.replace(/^Week \d+, /, "")) - zero + 7) % 7) : -1);
+  const zero = all.length && all[0].starts >= 0 ? all[0].starts : weekdayOf(first[0]) === 0 ? 0 : 1, place = (d) => (d.week ? d.week * 7 + (/\d/.test(d.own.replace(/^Week \d+, /, "")) ? nth({ day: d.own.replace(/^Week \d+, /, "") }) - 1 : (weekdayOf(d.own.replace(/^Week \d+, /, "")) - zero + 7) % 7) : -1);
   return all.every((d) => d.week) ? all.map((d, i) => [d, i]).sort((a, b) => place(a[0]) - place(b[0]) || a[1] - b[1]).map(([d]) => d) : all;
 }
 const onMonday = (d) => addDays(d, (8 - d.getDay()) % 7), addMonths = (d, n) => { const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return new Date(last.getFullYear(), last.getMonth(), Math.min(d.getDate(), last.getDate())); }, apart = (a, b) => (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(), daysFrom = (a, b) => Math.round((b - a) / 864e5);
@@ -443,7 +445,7 @@ export function firstDay(days, now = new Date()) {
   const begin = (days.find((d) => d.begin) || {}).begin; if (goalsOnly(days)) return begin || addDays(today, 1);
   if (!name) { if (begin && days.every((d) => d.rep)) return begin; const own = top.lines ? [] : days.map((d) => d.fix || (d.over || {}).fix).filter(Boolean).map((f) => +f.from); return own.length ? new Date(Math.min(...own)) : addDays(today, 1); }
   const by = (top.month || top.in || {}).from; if (by) return by; if (top.month) return today.getDate() === 1 ? today : new Date(today.getFullYear(), today.getMonth() + 1, 1);
-  if (/^week 1, (?:sun|dom|son|dim)/i.test(name)) return addDays(today, 7 - today.getDay()); if (/^(?:week|semana|woche|semaine|settimana)s?\b/i.test(name)) return addDays(today, (8 - today.getDay()) % 7 || 7); if (/^\p{L}+\s*(?:\d|one)/iu.test(name)) return addDays(today, (6 - today.getDay() + 7) % 7 || 7);
+  if (top.starts >= 0) return addDays(today, (top.starts - today.getDay() + 7) % 7 || 7); if (/^week 1, (?:sun|dom|son|dim)/i.test(name)) return addDays(today, 7 - today.getDay()); if (/^(?:week|semana|woche|semaine|settimana)s?\b/i.test(name)) return addDays(today, (8 - today.getDay()) % 7 || 7); if (/^\p{L}+\s*(?:\d|one)/iu.test(name)) return addDays(today, (6 - today.getDay() + 7) % 7 || 7);
   for (let i = 1; i < 8; i++) if (datesOf([{ name }], addDays(today, i))[0].from.getTime() === addDays(today, i).getTime()) return addDays(today, i); return addDays(today, 1);
 }
 /** "Saturday morning" -> "Morning"; a day whose title is only that, too */
