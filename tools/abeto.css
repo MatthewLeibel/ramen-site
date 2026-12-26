@@ -11,9 +11,14 @@
 #new-year .hero-cta { margin-top: clamp(28px, 3.4vw, 46px); }
 @media (max-width: 900px) {
   .staged [data-abeto] .mk-say h1 { font-size: min(10.4vw, 6.8svh, 60px); } .ab-not { order: 1; margin-inline: auto !important; }
+  .staged .xp a.ab-fb { grid-template-columns: 122px minmax(0, 1fr); } .ab-fb img { width: 122px; min-height: 122px; } .ab-fb > span { padding: 13px 14px 15px 14px; font-size: 15.5px; } .ab-fb b { font-size: 18px; }
   .cmp.ab-t { min-width: 0; } .cmp.ab-t :is(tbody th, thead td) { width: auto; } .cmp.ab-t tbody th { font-size: 20px; }
 }
 [data-abeto] .pk-want button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* the way to the fishbowl under every card but the last: one tap anywhere on it */
+.staged .xp a.ab-fb { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; border-top: 3px solid var(--ink); background: #1c1a4e; color: #ffe9cf; font-weight: 500; text-decoration: none; } .ab-fb img { display: block; width: 148px; height: 100%; min-height: 148px; object-fit: cover; }
+.ab-fb > span { display: block; padding: 14px 20px 16px 18px; font-size: 16px; line-height: 1.36; letter-spacing: -.01em; } .ab-fb b { display: block; margin-bottom: 3px; color: #fff; font: 840 19px/1.2 var(--font); letter-spacing: -.03em; }
+.ab-fb i { display: table; margin-top: 11px; padding: 9px 17px 10px; border-radius: 12px; background: #ffa94f; color: #2b1406; font: 780 16px/1.1 var(--font); letter-spacing: -.025em; } .ab-fb:hover i { background: #ffc07a; } .staged .ab-fb:focus-visible { outline: 3px solid #ffb055; outline-offset: -6px; }
 /* the piñata's page (pages_dale.py): the hours by country, one line for each hour (the site's own dl is a grid of cards) */
 .staged .xp dl.da-h { display: block; margin: 0; padding: 0; border: 0; } .staged .xp .da-h > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: baseline; gap: 10px; margin: 0; padding: 7px 0; border: 0; } .staged .xp .da-h > div:first-child { padding-top: 0; } .staged .xp .da-h > div + div { border-top: 1.5px solid rgba(43, 20, 6, .13); }
 .staged .xp .da-h dt { margin: 0; font-weight: 830; font-size: 18px; line-height: 1.25; color: #b4520b; letter-spacing: -.02em; white-space: nowrap; } .staged .xp .da-h dd { margin: 0; font-weight: 400; font-size: 16px; line-height: 1.34; color: #43301f; }
