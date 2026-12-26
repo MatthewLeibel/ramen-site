@@ -115,16 +115,20 @@ const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => `${d.getFullYear()}${
 export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const MON = ["jan january januar janv janvier enero ene janeiro gennaio gen januari stycznia styczeń ocak", "feb february februar févr fév février febrero fevereiro fev febbraio februari lutego luty şubat", "mar march märz mrz mars marzo março maart mrt marca marzec mart maret", "apr april avr avril abril abr aprile kwietnia kwiecień nisan", "may mai mayo maio maggio mag mei maja maj mayıs", "jun june juni juin junio junho giugno giu czerwca czerwiec haziran", "jul july juli juil juillet julio julho luglio lug lipca lipiec temmuz", "aug august août agosto ago augustus sierpnia sierpień ağustos agustus", "sep sept september septembre septiembre setembro settembre sett września wrzesień eylül", "oct october oktober okt octobre octubre outubro ottobre ott października październik ekim", "nov november novembre noviembre novembro listopada listopad kasım", "dec december dezember dez déc décembre dic diciembre dezembro dicembre grudnia grudzień aralık desember"].map((l) => l.split(" "));
 const M_ = `(${MON.flat().sort((a, b) => b.length - a.length).join("|")})`, NTH = "(\\d{1,2})(?:st|nd|rd|th|er|º|\\.)?", TILL = "(?:\\s*(?:-|–|—|to)\\s*(\\d{1,2})(?:st|nd|rd|th)?(?![\\d:]|\\s*(?:am|pm)))?", YEAR = "(?:,?\\s+(?:de\\s+)?(20\\d\\d))?(?![\\p{L}\\d])";
-const FRONT = "^[^\\p{L}\\d]*(?:(?:day|week|tag|woche|día|dia|semana|jour|semaine|giorno|settimana)\\s*\\d+\\s*[:–—,(-]?\\s*)?(?:(?:sun|mon|tue|wed|thu|fri|sat|dom|lun|mar|mié|jue|vie|sáb|son|die|mit|don|fre|sam|mer|jeu|ven|dim|maa|din|woe|vri|zat|zon|pon|wto|śro|czw|pią|sob|nie|paz|sal|çar|per|cum|sen|sel|rab|kam|jum|sab|min)\\p{L}*\\.?\\s*[,(]?\\s*)?(?:the\\s+|den\\s+|le\\s+|el\\s+)?";
+const FRONT = "^[^\\p{L}\\d]*(?:(?:day|week|tag|woche|día|dia|semana|jour|semaine|giorno|settimana)\\s*\\d+\\s*[:–—,(-]?\\s*(?:(?:starting|beginning|commencing|from|ab|vom|desde|du|dal)\\s+)?)?(?:(?:sun|mon|tue|wed|thu|fri|sat|dom|lun|mar|mié|jue|vie|sáb|son|die|mit|don|fre|sam|mer|jeu|ven|dim|maa|din|woe|vri|zat|zon|pon|wto|śro|czw|pią|sob|nie|paz|sal|çar|per|cum|sen|sel|rab|kam|jum|sab|min)\\p{L}*\\.?\\s*[,(]?\\s*)?(?:the\\s+|den\\s+|le\\s+|el\\s+)?";
 const REAL = [[`(20\\d\\d)-(\\d\\d)-(\\d\\d)`, (m) => [+m[1], m[2] - 1, +m[3]]], [`${M_}\\.?\\s+${NTH}${TILL}${YEAR}(?!\\s*(?:km|kg|%|am\\b|pm\\b|x\\b|miles?\\b))`, (m) => [+m[4] || 0, m[1], +m[2], +m[3]]], [`${NTH}${TILL}\\s+(?:de\\s+|of\\s+)?${M_}\\b\\.?${YEAR}`, (m) => [+m[4] || 0, m[3], +m[1], +m[2]]], ["(\\d{1,2})\\.(\\d{1,2})\\.(20\\d\\d|\\d\\d)?(?!\\d)", (m) => [m[3] ? +m[3] % 100 + 2000 : 0, m[2] - 1, +m[1]]], ["(\\d{1,2})-(\\d{1,2})-(20\\d\\d)(?!\\d)", (m, us) => [+m[3], (us || +m[2] > 12) && +m[1] <= 12 ? m[1] - 1 : m[2] - 1, (us || +m[2] > 12) && +m[1] <= 12 ? +m[2] : +m[1]]], ["(?:(20\\d\\d)\\s*年\\s*)?(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*日", (m) => [+m[1] || 0, m[2] - 1, +m[3]]], ["(\\d{1,2})/(\\d{1,2})(?:/(20\\d\\d|\\d\\d))?(?![\\d/])", (m, us) => [m[3] ? +m[3] % 100 + 2000 : 0, (us || +m[2] > 12) && +m[1] <= 12 ? m[1] - 1 : m[2] - 1, (us || +m[2] > 12) && +m[1] <= 12 ? +m[2] : +m[1]]]].map(([re, f]) => [new RegExp(FRONT + re, "iu"), f]);
-/** The date a day's name begins with: "Monday, January 5", "Day 2 (3 May)", "2027-01-12", "Jan 5-9". Without a year the one that is
- * next, seen from near. -> { from: Date, days, end } (end: where the date ends in the name) or null */
+// "Dec 28 – Jan 3" and "from December 21, 2026 until January 1, 2027"; "Week 1 (January 4)" is the week that begins that day
+const ONTO = /^\s*(?:(?:-|–|—)\s*|(?:to|until|till|through|thru|bis(?:\s+zum)?|al?|hasta(?:\s+el)?|até|au)\s+)(?=[\p{L}\d])/iu, SEVEN = new RegExp(`^[^\\p{L}\\d]*(?:week|woche|semana|semaine|settimana)\\s*\\d+[^\\p{L}\\d]*(?:(?:starting|beginning|commencing|from|ab|vom|desde|du|dal)\\s+)?(?:(?:the|den|le|el)\\s+)?(?:${M_}(?!\\p{L})|\\d)`, "iu");
+/** The date a day's name begins with: "Monday, January 5", "Day 2 (3 May)", "2027-01-12", "Jan 5-9", "Dec 28 – Jan 3". Without a year the one
+ * that is next, seen from near. -> { from: Date, days, end } (end: where the date ends in the name; far: it ends in another date) or null */
 export function realDate(name, near = new Date()) {
   const t = String(name || "").replace(/\s+/g, " "); let us = true; try { us = /-US$|^en$/i.test(navigator.language || "en-US"); } catch { /* no browser */ }
-  for (const [re, f] of REAL) {
+  for (const [k, [re, f]] of REAL.entries()) {
     const m = re.exec(t); if (!m) continue; let [y, mo, d, to] = f(m, us); if (typeof mo === "string") mo = MON.findIndex((l) => l.includes(mo.toLowerCase())); if (mo < 0 || mo > 11 || d < 1 || d > 31) continue;
     if (!y) { y = near.getFullYear(); const gap = (new Date(y, mo, d) - near) / 864e5; if (gap < -90) y++; else if (gap > 275) y--; }
-    const from = new Date(y, mo, d); if (from.getMonth() !== mo) continue; return { from, days: to > d && to <= 31 ? to - d + 1 : 1, end: m[0].length };
+    const from = new Date(y, mo, d); if (from.getMonth() !== mo) continue; const end = m[0].length, same = to > d && to <= 31, on = !same && ONTO.exec(t.slice(end)), last = on && realDate(t.slice(end + on[0].length), from), gap = last && last.days === 1 && !last.week && (last.by === k || (last.by + k === 3)) ? Math.round((last.from - from) / 864e5) : 0;
+    if (gap > 0 && gap < 300) return { from, days: gap + 1, end: end + on[0].length + last.end, far: true, by: k };
+    const week = !same && SEVEN.test(t); return { from, days: same ? to - d + 1 : week ? 7 : 1, end, by: k, ...(week ? { week } : {}) };
   }
   return null;
 }
@@ -163,12 +167,16 @@ export function hoursOf(time) {
 }
 const fold = (l) => { const out = []; let s = l; while (new TextEncoder().encode(s).length > 73) { let n = Math.min(s.length, 73); while (new TextEncoder().encode(s.slice(0, n)).length > 73) n--; if (/[\ud800-\udbff]/.test(s[n - 1])) n--; out.push(s.slice(0, n)); s = ` ${s.slice(n)}`; } out.push(s); return out.join("\r\n"); };
 const ics = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-/** A calendar file: [{ from: Date, days }] for whole days, [{ from: Date, at: [h, m], to: [h, m] }] for hours, each with name and about */
+const TWO = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+/** "Every Friday" as calendars write it. rep: { f: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY", n: every n-th, on: weekdays, nth: the first (1) to the last (-1)
+ * of them in a month, date: a day of the month }; until: the last day */
+export const ruleOf = ({ rep, until, at }) => `RRULE:FREQ=${rep.f}${rep.n > 1 ? `;INTERVAL=${rep.n}` : ""}${rep.nth ? `;BYDAY=${rep.nth}${TWO[rep.on[0]]}` : rep.on ? `;BYDAY=${rep.on.map((k) => TWO[k]).join(",")}` : ""}${rep.date ? `;BYMONTHDAY=${rep.date}` : ""}${until ? `;UNTIL=${ymd(until)}${at ? "T235959" : ""}` : ""}`;
+/** A calendar file: [{ from: Date, days }] for whole days, [{ from: Date, at: [h, m], to: [h, m] }] for hours, each with name and about, and rep if it comes again */
 export function icsFile(title, events, stamp = new Date()) {
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RAMen//Shelf//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${ics(title)}`], z = `${stamp.toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, own = Math.abs([...title].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)), first = events.length ? ymd(events[0].from) : "";
   events.forEach((e, n) => {
     const day = ymd(e.from), end = e.at && (e.to || [e.at[0] + 1, e.at[1]]), over = end && (end[0] > 23 || end[0] * 60 + end[1] <= e.at[0] * 60 + e.at[1]);
-    L.push("BEGIN:VEVENT", `UID:${first}-${n}-${own}@getramenai.com`, `DTSTAMP:${z}`, ...(e.at ? [`DTSTART:${day}T${p2(e.at[0])}${p2(e.at[1])}00`, `DTEND:${over ? ymd(addDays(e.from, 1)) : day}T${p2(end[0] % 24)}${p2(end[1])}00`] : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${ymd(addDays(e.from, e.days || 1))}`]), `SUMMARY:${ics(e.name)}`, ...(e.about ? [`DESCRIPTION:${ics(e.about)}`] : []), ...(e.at ? [] : ["TRANSP:TRANSPARENT"]), "END:VEVENT");
+    L.push("BEGIN:VEVENT", `UID:${first}-${n}-${own}@getramenai.com`, `DTSTAMP:${z}`, ...(e.at ? [`DTSTART:${day}T${p2(e.at[0])}${p2(e.at[1])}00`, `DTEND:${over ? ymd(addDays(e.from, 1)) : day}T${p2(end[0] % 24)}${p2(end[1])}00`] : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${ymd(addDays(e.from, e.days || 1))}`]), ...(e.rep ? [ruleOf(e)] : []), `SUMMARY:${ics(e.name)}`, ...(e.about ? [`DESCRIPTION:${ics(e.about)}`] : []), ...(e.at ? [] : ["TRANSP:TRANSPARENT"]), "END:VEVENT");
   });
   return `${[...L, "END:VCALENDAR"].map(fold).join("\r\n")}\r\n`;
 }

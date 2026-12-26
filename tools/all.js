@@ -18,7 +18,7 @@ export function fits(text) {
   // two columns of words are something to learn, columns of numbers something to add up; a list with a word in bold before each line is only a list
   const words = tables.length === 1 && tables[0].head.length === 2 && !tables[0].rows.some((r) => valueOf(r[1]) != null), hours = days.reduce((n, d) => n + d.lines.filter((l) => l.from).length, 0);
   if (talk > 1) found.slides = T("{0} slides", talk);
-  const best = talk > 1 ? "slides" : days.length > 1 || hours > 1 ? "calendar" : found.anki && (words || (!tables.length && cards.sure)) ? "anki" : tables.length ? "excel" : "word";
+  const best = talk > 1 ? "slides" : days.length > 1 || hours > 1 || (hours && days[0].rep) ? "calendar" : found.anki && (words || (!tables.length && cards.sure)) ? "anki" : tables.length ? "excel" : "word";
   return { found, best };
 }
 
