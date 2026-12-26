@@ -74,6 +74,10 @@ function fish(c, f, t, line) {
     c.restore(); c.beginPath(); c.ellipse(ex, ey, rx, r, 0, 0, TAU); stroke(1); c.restore();
     c.beginPath(); const by = ey - r * 1.32 - f.lift * .1, tl = (w > 0 ? 1 : -1) * sad * .1; c.moveTo(ex - rx * .55, by + tl + .015); c.quadraticCurveTo(ex, by - .07 + Math.abs(sad) * .04, ex + rx * .55, by - tl + .015); if (see > .6) stroke(1.15);
   }
+  if (f.hat) {                                                          // a paper hat, for birthdays
+    c.save(); c.translate(X(.3, .05), -.7); c.rotate(.1 * k + .05 * Math.sin(ph * .5)); const cone = () => { c.beginPath(); c.moveTo(-.33, .02); c.quadraticCurveTo(0, .17, .33, .02); c.lineTo(.02, -.8); c.closePath(); }; cone(); c.fillStyle = "#ff8fb0"; c.fill(); c.save(); c.clip(); c.fillStyle = "#fff3e2"; for (const y of [-.02, -.32, -.6]) { c.beginPath(); c.moveTo(-.5, y - .1); c.lineTo(.5, y + .1); c.lineTo(.5, y + .22); c.lineTo(-.5, y + .02); c.fill(); } c.restore(); cone(); stroke(1.05);
+    c.beginPath(); c.arc(.02, -.83, .1, 0, TAU); c.fillStyle = "#ffd95c"; c.fill(); stroke(1); c.restore();
+  }
   const mx = X(.93) + (k > .8 ? .01 : 0), my = .27, o = f.open; c.save(); c.translate(mx, my);
   if (o > .04) { c.beginPath(); c.ellipse(0, .02, .085 + .035 * o, .03 + .13 * o, 0, 0, TAU); c.fillStyle = "#6d1626"; c.fill(); stroke(1.05); c.save(); c.clip(); c.fillStyle = "#ff7d8a"; c.beginPath(); c.ellipse(0, .03 + .13 * o, .08, .06, 0, 0, TAU); c.fill(); c.restore(); }
   else if (f.smile >= 0) { c.beginPath(); const w = .13 + f.smile * .05; c.moveTo(-w * lerp(1, .8, k), -.02); c.quadraticCurveTo(0, .05 + .1 * f.smile, w * lerp(1, .3, k), -.02); stroke(1.15); }
@@ -92,9 +96,9 @@ const PLACES = (() => {
   return out.map((p) => ({ x: p[0], y: p[1], back: face(p) }));
 })();
 
-export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", "HERE"], fold = null, small = 1 } = {}) {
+export function bowl(canvas, { calm = false, still = false, sign = ["YOU LIVE", "HERE"], fold = null, small = 1, hat = false } = {}) {
   const c = canvas.getContext("2d"); let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, on = true, raf = 0, last = 0, T = 0;
-  const f = { x: 0, y: 0, yaw: 1.12, tilt: 0, size: 1, beat: 3.2, blink: 0, open: 0, lx: .3, ly: 0, drift: 0, ...MOODS.happy }, want = { ...MOODS.happy, drift: 0, lx: .3, ly: 0 };
+  const f = { x: 0, y: 0, yaw: 1.12, tilt: 0, size: 1, beat: 3.2, blink: 0, open: 0, lx: .3, ly: 0, drift: 0, hat, ...MOODS.happy }, want = { ...MOODS.happy, drift: 0, lx: .3, ly: 0 };
   let talk = false, trip = null, next = 2.4, hop = 0, eat = 0, shown = "happy";
   const bubbles = [], flakes = [], hearts = []; let sheets = [], held = null, ring = null;
   const stones = Array.from({ length: 74 }, () => { const y = rnd(); return { x: (rnd() * 2 - 1), y, r: .042 + rnd() * .034, c: ["#ffd9a0", "#ff9fbd", "#f29a43", "#fff3e2", "#a9e6d8", "#c98bdc", "#8f6bd1"][Math.floor(rnd() * 7)], a: rnd() }; }).sort((a, b) => a.y - b.y);

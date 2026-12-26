@@ -210,7 +210,7 @@ function start() {
   if (w && !w.broken) { document.title = tell(w.to).replace(/[.。]$/, ""); trying = false; return void deliver(w); }
   if (location.hash === "#count") return void countdown();
   let sent = null; try { sent = JSON.parse(localStorage.getItem("ramen-wish-for")); localStorage.removeItem("ramen-wish-for"); } catch { /* nobody sent them here */ }          // from the fishbowl: whom to thank
-  write(sent && Date.now() - sent.t < 36e5 ? { o: sent.o === 2 ? 2 : 0, to: tidy(sent.to || "", MOST.to), from: tidy(sent.from || "", MOST.from) } : { o: inSeason() ? 0 : 5 }); if (w) oops(T("This link is not complete, a piece at the end is missing. Please ask for it once more."));
+  write(sent && Date.now() - sent.t < 36e5 ? { o: [0, 1, 2].includes(sent.o) ? sent.o : 0, to: tidy(sent.to || "", MOST.to), from: tidy(sent.from || "", MOST.from) } : { o: inSeason() ? 0 : 5 }); if (w) oops(T("This link is not complete, a piece at the end is missing. Please ask for it once more."));
 }
 addEventListener("hashchange", () => { if (/^#(?:\d|count)/.test(location.hash)) { start(); up(); } });
 root.classList.add("ready-to-go"); start();

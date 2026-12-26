@@ -63,3 +63,6 @@ export const BORROW = (y = yearOf()) => [
   [T("Customers"), [T("Happy New Year! Thank you for your trust. We’re glad you’re with us."), T("Thank you for a good year together. We look forward to {0}.", y), T("Happy New Year from all of us! It’s a pleasure to work for you."), T("Happy New Year! We wish you good health, good ideas and good luck in {0}.", y)]],
   [T("Short"), [T("Happy New Year! Stay just the way you are."), T("All the best for {0}!", y), T("Happy New Year! I’m glad you exist."), T("To {0}, and to us!", y)]],
 ];
+
+/** the same for a birthday; they go into a birthday fishbowl */
+export const CAKE = [T("Happy birthday! I forgot how old you are. That’s my present."), T("Happy birthday! I’m glad you were born."), T("Happy birthday! May your cake be big and your to-do list short."), T("Happy birthday! I forget a lot of things, but never you."), T("Happy birthday! You’re not getting older, only better at forgetting."), T("Happy birthday! Let’s see each other more this year, and our phones less."), T("Happy birthday! Save me a piece of cake."), T("Happy birthday! Stay just the way you are.")];
