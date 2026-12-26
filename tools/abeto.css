@@ -1,6 +1,6 @@
 /* The page about Abeto (research/stage/pages_abeto.py). Frame, buttons and table: pick.css, export.css. */
 .staged [data-abeto] .mk-say h1 { font-size: min(4.3vw, 9.8svh, 64px); }
-.ab-not { margin-top: 20px !important; max-width: 520px; font-size: 15.5px !important; line-height: 1.45 !important; } .staged .ab-not a { color: #ffc163; font-weight: 700; }
+.ab-not { box-sizing: border-box; width: max-content; max-width: min(520px, 100%); margin-top: 20px !important; padding: 10px 16px 12px; border-radius: 16px; background: rgba(16, 7, 24, .7); text-shadow: none; font-size: 15.5px !important; line-height: 1.45 !important; } .staged .ab-not a { color: #ffc163; font-weight: 700; }
 .ab-copy { display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; margin-top: 8px; padding: 5px 5px 5px 15px; box-sizing: border-box; border: 2.5px solid var(--ink); border-radius: 13px; background: #fff; }
 .xp .ab-copy code { padding: 0; background: none; font-size: 16.5px; } .ab-copy button { min-height: 40px; min-width: 92px; padding: 0 16px; border: 0; border-radius: 9px; background: #2b1406; color: #fff6e6; font: 740 15.5px/1 var(--font); letter-spacing: -.02em; cursor: pointer; }
 .ab-copy button:hover { background: #4a2611; } .ab-copy button:focus-visible { outline: 3px solid #ffb055; outline-offset: 2px; }
@@ -10,7 +10,7 @@
 .cmp.ab-t { min-width: 820px; } .cmp.ab-t :is(tbody th, thead td) { width: 172px; } .cmp.ab-t td { font-size: 16px; }
 #new-year .hero-cta { margin-top: clamp(28px, 3.4vw, 46px); }
 @media (max-width: 900px) {
-  .staged [data-abeto] .mk-say h1 { font-size: min(10.4vw, 6.8svh, 60px); } .ab-not { order: 1; margin-inline: auto !important; padding: 10px 16px 12px; border-radius: 16px; background: rgba(16, 7, 24, .7); text-shadow: none; }
+  .staged [data-abeto] .mk-say h1 { font-size: min(10.4vw, 6.8svh, 60px); } .ab-not { order: 1; box-sizing: content-box; width: auto; max-width: 520px; margin-inline: auto !important; }
   .staged .xp a.ab-fb { grid-template-columns: 122px minmax(0, 1fr); } .ab-fb img { width: 122px; min-height: 122px; } .ab-fb > span { padding: 13px 14px 15px 14px; font-size: 15.5px; } .ab-fb b { font-size: 18px; }
   .cmp.ab-t { min-width: 0; } .cmp.ab-t :is(tbody th, thead td) { width: auto; } .cmp.ab-t tbody th { font-size: 20px; }
 }
