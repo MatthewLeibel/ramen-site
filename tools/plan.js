@@ -76,6 +76,7 @@ function everyOf(t, { head = false, sure = false, any = false } = {}) {
   const got = (m, rep, free) => { const cut = t.slice(m[0].length), b = bounds(cut), rest = b ? b.rest : cut; return b || (any || free ? /^(?![\p{L}\d])/u : AFTER).test(cut) ? { ...(b && b.since ? { since: b.since } : {}), ...(b && b.until ? { until: b.until } : {}), cut: rest, say: one(m[0].replace(/[\s:：,(–—-]+$/, "")), rest: one(rest.replace(/^\s*(?:[:：|,;]|[–—-](?=\s))?\s*/, "")).replace(/^\(([^()]+)\)\s*[:：–—-]?\s*(\S.*)$/, "$2 ($1)"), rep: { n: 1, ...rep } } : null; };
   let m = NTHDAY.exec(t); if (m) return got(m, { f: "MONTHLY", nth: nthOf(m[1]), on: [weekdayOf(m[2])] }, true);
   m = MONTHDAY[0].exec(t) || MONTHDAY[1].exec(t); if (m && +m[1] < 32) return got(m, { f: "MONTHLY", date: +m[1] }, true);
+  m = /^(?:on\s+)?(?:the\s+|every\s+|each\s+)?last\s+day\s+of\s+(?:the|each|every)\s+month(?!\p{L})/iu.exec(t); if (m) return got(m, { f: "MONTHLY", date: -1 }, true);
   m = WEEKLYON.exec(t); if (m) return got(m, { f: "WEEKLY", on: wdays(m[1]) }, true);
   const by = (s) => (!s ? 1 : much(s) || 2); m = EACHDAY.exec(t); if (m) return got(m, { f: "WEEKLY", n: by(m[1]), on: wdays(m[2]) }, sure || head);
   m = PLURAL.exec(t); if (m) return got(m, { f: "WEEKLY", on: wdays(m[1]) }, head); m = PARTS_OF.exec(t); if (m && (m[2] || (!withEnds && /s$/i.test(m[1])))) return got(m, { f: "WEEKLY", on: /^weekday/i.test(m[1]) ? ALLWEEK : /^week/i.test(m[1]) ? [6, 0] : [weekdayOf(m[1])] }, head);
@@ -445,6 +446,8 @@ const say12 = (() => { try { return /[ap]/i.test(new Date(2027, 0, 1, 15).toLoca
 const firstOfWeek = (() => { try { const l = new Intl.Locale(navigator.language), i = l.getWeekInfo ? l.getWeekInfo() : l.weekInfo; return i.firstDay % 7; } catch { return /-(?:US|CA|MX|BR|JP|IN|AU)$/i.test((typeof navigator === "undefined" ? "" : navigator.language) || "") ? 0 : 1; } })();
 
 const NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], nthSay = (n) => `${n}${n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th"}`;
+/** Do real dates stand in the plan? Then it opens on them, for everybody */
+export const onDates = (days) => days.some((d) => d.since || (!d.rep && !!(d.fix || (d.in || {}).from || (d.month || {}).from || realDate(d.own || d.name, NEAR))));
 /** What comes again, in words: "Every Friday", "Monday to Friday", "First Sunday of the month" */
 export function sayOf({ rep, from }) {
   const n = rep.n, each = (one) => (n === 2 ? `Every other ${one}` : n > 2 ? `Every ${nthSay(n)} ${one}` : `Every ${one}`), on = [...(rep.on || [from.getDay()])].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
@@ -484,8 +487,6 @@ export default ({ root, $, inside, calm, touch, save, copy, say, nameOf, turn })
     picked = i; for (const c of el.querySelectorAll(".d[data-i]")) c.classList.toggle("sel", c.dataset.i.split(" ").includes(String(i)));
     const list = $(".pl-day", el), one = $(`[data-d="${i}"]`, el); if (one) list.scrollTo({ top: i ? one.offsetTop - list.offsetTop : 0, behavior: now || calm ? "auto" : "smooth" });
   }
-  /** Does the first day make a difference, or do all the dates stand in the plan? */
-  const floats = (days) => { const a = whenOf(days, start), b = whenOf(days, addDays(start, 7)); return a.some((w, i) => +w.from !== +b[i].from); };
   const words = $(".mk-say h1"), line = $(".mk-say > p:not(.mk-note)"), were = words && [words.innerHTML, line.textContent];
   const tool = {
     /** A plan that came in a link (planlink.js): its words, or nothing */
@@ -531,7 +532,7 @@ export default ({ root, $, inside, calm, touch, save, copy, say, nameOf, turn })
       /** The plan as a link: on a phone to somebody at once, on a computer into the clipboard */
       async send(h) {
         const { packed, linkTo, fits, LONG } = await import("./planlink.js"), url = fits(h.text) ? linkTo(await packed(h.text), { start: moved ? start : null, round: chosen ? turns || "n" : null }) : ""; if (!url || url.length > LONG) { say("That is too much for one link. Save the file and send that."); return null; }
-        const day = !floats(h.src) ? "Whoever opens it can put it in their own calendar." : moved ? `It starts on ${start.toLocaleDateString(undefined, { day: "numeric", month: "long" })} for everybody who opens it.` : "Whoever opens it picks their own first day.", look = document.createElement("a"); look.href = url; look.target = "_blank"; look.textContent = "See it the way they do"; 
+        const day = !moved && onDates(h.src) ? "Whoever opens it can put it in their own calendar." : moved ? `It starts on ${start.toLocaleDateString(undefined, { day: "numeric", month: "long" })} for everybody who opens it.` : "Whoever opens it picks their own first day.", look = document.createElement("a"); look.href = url; look.target = "_blank"; look.textContent = "See it the way they do"; 
         if (touch && navigator.share) { try { await navigator.share({ title: h.title, text: h.title, url }); say(day, look); return null; } catch (e) { if (e && e.name === "AbortError") return null; } }
         say(...((await copy(url)) ? [`Link copied. ${day}`, look] : ["Your browser did not allow it. This is the link:", look])); return null;
       },
