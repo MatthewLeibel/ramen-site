@@ -1,0 +1,11 @@
+/* "How to see your ChatGPT Wrapped" (research/stage/pages_see.py). Frame, buttons and table: pick.css, export.css, abeto.css. */
+.staged [data-abeto] .mk-say h1 { font-size: min(3.6vw, 9.2svh, 52px); }
+.se-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; margin-top: 10px; padding: 11px 11px 11px 15px; box-sizing: border-box; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; }
+.se-copy q { font-size: 16px; line-height: 1.42; color: #2b1406; quotes: none; } .se-copy button { min-height: 42px; min-width: 92px; padding: 0 16px; border: 0; border-radius: 10px; background: #2b1406; color: #fff6e6; font: 740 15.5px/1 var(--font); letter-spacing: -.02em; cursor: pointer; }
+.se-copy button:hover { background: #4a2611; } .se-copy button:focus-visible { outline: 3px solid #ffb055; outline-offset: 2px; }
+.staged .xp a.se-pic { display: block; } .se-pic img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 16px; box-sizing: border-box; } .xp-in > .se-pic + p { margin-top: 15px; }
+.xp-in > .se-go { margin-top: 17px; } .staged .xp .se-go a { display: inline-block; padding: 13px 26px 14px; border: 3px solid var(--ink); border-radius: 99px; background: #ffa94f; box-shadow: 0 4px 0 var(--ink); color: #2b1406; font: 800 18px/1.1 var(--font); letter-spacing: -.025em; text-decoration: none; } .staged .xp .se-go a:hover { background: #ffc07a; }
+#last.xp-a ul li, #others.xp-a ul li { font-size: 16.5px; color: #43301f; } #last.xp-a ul li + li, #others.xp-a ul li + li { margin-top: 11px; }
+.staged .xp a.se-fb { background: #3b1140; } .cmp.se-t { min-width: 940px; } #ways .hero-cta { margin-top: clamp(28px, 3.4vw, 46px); }
+@media (max-width: 900px) { .staged [data-abeto] .mk-say h1 { font-size: min(9.6vw, 6.4svh, 56px); } .cmp.se-t { min-width: 0; } }
+@media (max-width: 480px) { .se-copy { grid-template-columns: minmax(0, 1fr); } .se-copy button { width: 100%; } }
