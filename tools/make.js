@@ -9,7 +9,7 @@ const root = document.querySelector("[data-make]"), $ = (s, el = root) => el.que
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), touch = matchMedia("(hover: none)").matches;
 const box = $("textarea"), label = $(".mk-top label"), sheet = $(".sheet"), inside = $(".mk-in"), raw = $(".mk-raw"), beam = $(".beam"), still = $(".mk-still"), note = $(".mk-note"), pager = $(".mk-pager");
 const example = box.value, code = root.dataset.make === "run", once = (f) => { let p; return () => (p ||= f()); };
-let mine = false, held = null, next = null, at = 0, run = 0, part = null;                  // held: what was read from the box; next: what was pasted, already read; at: the page, card or month in view
+let mine = false, held = null, next = null, at = 0, run = 0, part = null, done = false;                  // held: what was read from the box; next: what was pasted, already read; at: the page, card or month in view
 /** The tool's own part: read(text, next, held) -> { title, pages, none }, draw(held, at), DO: what its buttons do, piece(el, text), press(button) */
 const tool = once(async () => (part = (await import(`./${root.dataset.make}.js`)).default({ root, $, $$, inside, calm, touch, say, save, copy, nameOf, again: () => make(false), turn, keep, take, put, add: () => fromClipboard(box.value), paste: mac ? "⌘V" : T("Ctrl+V"), mine: () => mine, text: () => box.value })));
 
@@ -99,7 +99,7 @@ function tell(what) {
   if (!intro) return; if (!told) { if (!what) return; told = document.createElement("p"); told.className = "mk-told"; told.setAttribute("role", "status"); intro.after(told); }
   told.replaceChildren(...(what ? [what[0], " ", what[1]] : [])); told.hidden = !what; intro.hidden = !!what;
 }
-function save(name, data, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }
+function save(name, data, type) { done = true; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); return name; }
 /** Safari lets a page fill the clipboard only in the very moment of the click. So the place is taken then, and the words may follow. */
 const COPIES = { copy: /^(?:run|carry)$/.test(root.dataset.make) ? "text" : "html", sheets: "html", quizlet: "text", list: "text", ask: "text", claude: "text", gemini: "text", chatgpt: "text" }; let place = null;
 function reserve(kind) {
@@ -109,7 +109,8 @@ function reserve(kind) {
 }
 function leave() { if (place) { place.drop(new Error("nothing to copy")); place = null; } }
 /** Text, and the same with its looks, to the clipboard. false: the browser did not allow it */
-async function copy(text, html) {
+async function copy(text, html) { const ok = await toClip(text, html); if (ok) done = true; return ok; }
+async function toClip(text, html) {
   if (place) { const p = place; place = null; p.give([text, html]); if (await p.done) return true; }
   try { if (html) await navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([text], { type: "text/plain" }), "text/html": new Blob([html], { type: "text/html" }) })]); else await navigator.clipboard.writeText(text); return true; }
   catch {
@@ -132,11 +133,14 @@ async function keep() {
       const things = found.length ? found : [{ app: "Pasted", chat: "", t: now, ask: "", id: `Pasted|${now}-${Math.random().toString(36).slice(2, 7)}|0`, title: (held && held.title) || "Pasted", ...((t.thing && t.thing(held)) || { kind: "essay", text: box.value.trim() }) }]; await store.put(things); const a = document.createElement("a"); a.href = root.dataset.shelf; a.textContent = T("Open your shelf"); say(T("It is on your shelf, in this browser."), a); }
     catch (x) { console.warn(x); say(T("This browser did not let us keep it. A private window often does not.")); }
 }
+/** The first time a button did its work on somebody's own words: what RAMen does about it next time (next.js) */
+function offer() { if (offered) return; offered = true; setTimeout(() => import("./next.js").then((n) => n.default(root.dataset.make, calm)).catch(() => {}), 1300); }
+let offered = false;
 const FREE = ["ask"];                                                 // these buttons need nothing in the box
 async function go(b, kind) {
   const free = FREE.includes(kind); if (b.classList.contains("busy")) return; if (!free && !box.value.trim()) { box.focus(); return say(T("Paste an answer first.")); }
-  b.classList.add("busy");
-  try { clearTimeout(wait); const t = await tool(), h = free || (held && held.text === box.value) ? held : await make(false); if (!free && h.none) return say(h.none); const name = await t.DO[kind](h, at); if (name) { off(); say(T("Saved {0}.", name), mine ? shelf() : null); } }
+  b.classList.add("busy"); done = false;
+  try { clearTimeout(wait); const t = await tool(), h = free || (held && held.text === box.value) ? held : await make(false); if (!free && h.none) return say(h.none); const name = await t.DO[kind](h, at); if (name) { off(); say(T("Saved {0}.", name), mine ? shelf() : null); } if (done && mine && !free) offer(); }
   catch (x) { console.error(x); say(T("That did not work. Please try once more, or write to support@getramenai.com.")); } finally { b.classList.remove("busy"); leave(); }
 }
 document.addEventListener("click", async (e) => {
