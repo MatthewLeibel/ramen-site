@@ -9,8 +9,32 @@ const OCLOCK = behind(String.raw`(?<![:\d])(\d{1,2})\s*(?:uhr|h)\b`, "gi"), TILL
 
 const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(MARKS, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/^<br\s*\/?>|<br\s*\/?>$/gi, ""));
 const WEEKDAY = "(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?s?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|segunda|terça|quarta|quinta|sexta|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica";
-const DAY = new RegExp(`^(?:(?:days?|weeks?|week-?ends?|días?|dias?|semanas?|tage?|wochen?|jours?|semaines?|giorn[oi]|settiman[ae])\\s*(?:\\d+|one|two|three|four|five|six|seven)(?:\\s*(?:-|–|to|&|and)\\s*\\d+)?|(?:${WEEKDAY})(?![\\p{L}]))`, "iu");
-const isDay = (t) => DAY.test(t) || !!realDate(t);
+const DAY = new RegExp(`^(?:(?:days?|weeks?|week-?ends?|months?|días?|dias?|semanas?|mes(?:es)?|mês|tage?|wochen?|monate?|jours?|semaines?|mois|giorn[oi]|settiman[ae]|mes[ei])\\s*(?:\\d+|one|two|three|four|five|six|seven)(?:\\s*(?:-|–|to|&|and)\\s*\\d+)?|(?:${WEEKDAY})(?![\\p{L}]))`, "iu");
+// a stretch of months, by number or by name: "Month 2", "Months 1-3 (January to March)", "January", "March 2027", "April–June"
+const COUNT = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], much = (s) => COUNT.indexOf(s.toLowerCase()) + 1 || +s, TO = "\\s*(?:-|–|—|/|to|&|and|bis|und|à|et|y|e|a)\\s*";
+const NTHMONTH = new RegExp(`^(?:months?|mes(?:es)?|mês|monate?|mois|mes[ei])\\s*(\\d{1,2}|${COUNT.join("|")})(?:${TO}(\\d{1,2}))?(?![\\p{L}\\d])`, "iu"), MNAME = "(\\p{L}{3,10})\\.?(?:\\s+(?:de\\s+)?(20\\d\\d))?", STOP = "(?=\\s*(?:$|[:：(]|\\s[–—-]\\s))", TWOMONTHS = new RegExp(`^${MNAME}${TO}${MNAME}${STOP}`, "iu"), ONEMONTH = new RegExp(`^${MNAME}${STOP}`, "iu");
+const PART = /^(?:phase|stage|part|block|quarter|q|fase|etapa|bloque|bloco|teil|quartal|étape|trimestre)\s*\d{1,2}\s*\(([^()]{3,40})\)(?=\s*(?:$|[:：]|\s[–—-]\s))/iu;          // "Phase 1 (Weeks 1-4): Foundations", "Q1 (January–March)"
+let byName = false;          // names of months count where a text has two of them: a lone "November: the first round" is a headline
+/** -> { no, from, len }: which month of the plan it is or its first day in the calendar, and how many months; null for anything else */
+function monthOf(t, near = new Date(), sure = byName) {
+  const part = PART.exec(t); if (part) return monthOf(part[1].trim(), near, true);
+  let m = NTHMONTH.exec(t); if (m) { const no = much(m[1]), by = /\(([^()]+)\)/.exec(t), named = by && monthOf(by[1].trim(), near, true); return { no, from: named && !named.no ? named.from : null, len: named && !named.no ? named.len : m[2] ? Math.max(1, m[2] - no + 1) : 1 }; }
+  if (!sure) return null; const first = (name, year, from) => realDate(`1 ${name}${year ? ` ${year}` : ""}`, from); m = TWOMONTHS.exec(t);
+  if (m) { const a = first(m[1], m[2] || m[4], near), b = a && first(m[3], m[4], a.from); if (b) return { no: 0, from: a.from, len: m[4] ? Math.max(1, apart(a.from, b.from) + 1) : (b.from.getMonth() - a.from.getMonth() + 12) % 12 + 1 }; }
+  m = ONEMONTH.exec(t); const a = m && first(m[1], m[2], near); return a ? { no: 0, from: a.from, len: 1 } : null;
+}
+const addMonths = (d, n) => { const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return new Date(last.getFullYear(), last.getMonth(), Math.min(d.getDate(), last.getDate())); }, apart = (a, b) => (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(), daysFrom = (a, b) => Math.round((b - a) / 864e5);
+const isDay = (t) => DAY.test(t) || !!realDate(t) || !!monthOf(t) || !!(PART.exec(t) && DAY.test(PART.exec(t)[1].trim()));
+/** When each day of the plan falls: what datesOf says, and months as real months of the calendar */
+function whenOf(days, start) {
+  if (!days.some((d) => d.month || d.in)) return datesOf(days, start); const zero = days.map((d) => d.month || d.in).find((m) => m && m.from), first = days.find((d) => d.month || d.in), base = (m) => addMonths(start, m.from && zero ? apart((first.month || first.in).from || zero.from, m.from) : m.no - ((first.month || first.in).no || 1)), out = [];
+  for (let i = 0; i < days.length;) {
+    const d = days[i]; if (d.month) { const from = base(d.month); out.push({ from, days: daysFrom(from, addMonths(from, d.month.len)) }); i++; continue; }
+    let j = i; while (j < days.length && !days[j].month && days[j].in === d.in) j++; const group = days.slice(i, j).map((x) => ({ name: x.own || x.name }));
+    out.push(...datesOf(group, d.in ? (d.in.from ? base(d.in) : addDays(start, d.in.week * 7)) : start)); i = j;
+  }
+  return out;
+}
 /** "Day 2 (Jan 6): Belém" -> ["Day 2 (Jan 6)", "Belém"] */
 function halves(t) {
   const m = /^(.{2,46}?)(?:\s*[:：]\s+|\s+[–—-]\s+|\s*\|\s*)(\S.*)$/.exec(t); if (m && isDay(m[1]) && !/\d$/.test(m[1] + m[2][0]) ) return [m[1], m[2]];
@@ -26,21 +50,25 @@ export function lineOf(t) {
   return { text: t };
 }
 const cells = (l) => l.trim().replace(/^\||\|$/g, "").replace(/\\\|/g, "\\\u0001").split("|").map((c) => bare(c.replace(/\u0001/g, "|"))), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
+const MEAL = /^(?:breakfast|brunch|lunch|dinner|supper|snacks?|desayuno|almuerzo|comida|cena|merienda|fr[üu]hstück|mittag|abend|petit|déjeuner|dîner|café|almoço|jantar|colazione|pranzo|morning|midday|noon|afternoon|evening|night|mañana|tarde|noche|vormittag|nachmittag|matin|après|soir|manhã|noite|mattina|pomeriggio|sera)/i;
 /** A table: a column with the days, or a timetable with a column for each day */
 function fromTable(head, rows) {
   const named = head.map((h, k) => k && (isDay(h) || false)), days = [];
   if (named.filter(Boolean).length >= 2) { head.forEach((h, k) => { if (!named[k]) return; const lines = rows.filter((r) => r[k] && !/^[-–—]$/.test(r[k])).map((r) => { const at = clock(r[0]); return at ? { ...at, time: r[0], text: r[k] } : lineOf(`${r[0] ? `${r[0]}: ` : ""}${r[k]}`); }); days.push({ name: h, title: "", lines }); }); return days; }
-  let col = head.findIndex((h) => /^(?:day|date|when|week(?:day)?|tag|datum|wann|woche|día|fecha|cuándo|semana|jour|date|semaine|giorno|data|dia)\b/i.test(h)); if (col < 0 || rows.filter((r) => isDay(r[col])).length < rows.length * .5) col = head.findIndex((_, k) => rows.length && rows.filter((r) => isDay(r[k] || "") || /^\d{1,2}$/.test(r[k] || "") && /^(?:day|week)/i.test(head[k])).length >= rows.length * .6); if (col < 0) return [];
+  let col = head.findIndex((h) => /^(?:day|date|when|week(?:day)?|month|tag|datum|wann|woche|monat|día|fecha|cuándo|semana|mes|jour|date|semaine|mois|giorno|data|mese|dia|mês)(?![\p{L}])/iu.test(h)); if (col < 0 || rows.filter((r) => isDay(r[col])).length < rows.length * .5) col = head.findIndex((_, k) => rows.length && rows.filter((r) => isDay(r[k] || "") || /^\d{1,2}$/.test(r[k] || "") && /^(?:day|week|month|tag|woche|monat|día|dia|semana|mes|mês|jour|semaine|mois|giorno|settimana)/i.test(head[k])).length >= rows.length * .6); if (col < 0) return [];
   const hour = head.findIndex((h, k) => k !== col && (/^(?:time|hours?|start|uhrzeit|zeit|hora|heure|orario|ora)\b/i.test(h) || rows.filter((r) => clock(r[k] || "")).length >= rows.length * .6)), rest = head.map((_, k) => k).filter((k) => k !== col && k !== hour);
+  const full = (r) => rest.filter((k) => r[k] && !/^[-–—]$/.test(r[k]));
+  const named2 = rest.length > 3 || rest.filter((k) => MEAL.test(head[k])).length > 1 || rows.some((r) => { const w = full(r).map((k) => r[k].toLowerCase()); return new Set(w).size < w.length; });          // "Works | Works": without the names of the columns nobody knows who; then in every row
   for (const r of rows) {
-    const name = /^\d{1,2}$/.test(r[col]) ? `${/^week/i.test(head[col]) ? "Week" : "Day"} ${r[col]}` : r[col], words = rest.map((k) => r[k]).filter((c) => c && !/^[-–—]$/.test(c)); if (name && (!days.length || days[days.length - 1].name !== name)) days.push({ name, title: "", lines: [] });
-    if (!days.length || !words.length) continue; const at = hour >= 0 && clock(r[hour] || ""), text = words[0] + (words.length > 1 ? ` (${words.slice(1).join(", ")})` : ""); days[days.length - 1].lines.push(at ? { ...at, time: r[hour], text } : { ...lineOf(text) });
+    const name = /^\d{1,2}$/.test(r[col]) ? `${/^(?:week|woche|sem|settimana)/i.test(head[col]) ? "Week" : /^(?:mo|mes|mês)/i.test(head[col]) ? "Month" : "Day"} ${r[col]}` : r[col], words = full(r).map((k) => r[k]); if (name && (!days.length || days[days.length - 1].name !== name)) days.push({ name, title: "", lines: [] });
+    if (!days.length || !words.length) continue; const at = hour >= 0 && clock(r[hour] || ""), text = named2 ? full(r).map((k) => (head[k] ? `${head[k].replace(/[\s?:]+$/, "")}: ${r[k]}` : r[k])).join(", ") : words[0] + (words.length > 1 ? ` (${words.slice(1).join(", ")})` : ""); days[days.length - 1].lines.push(at ? { ...at, time: r[hour], text } : { ...lineOf(text) });
   }
   return days;
 }
 /** The plan in it: { title, days: [{ name, title, lines: [{ from, to, time, text, head }] }] } */
 export function planIn(text) {
   const L = text.replace(/\r/g, "").split("\n"), out = []; let title = "", cur = null, level = 0, fence = false; const loose = [];
+  byName = L.flatMap((l) => (/\|/.test(l) ? cells(l) : [bare(l.replace(/^\s*(?:#{1,6}|[-*+•]|\d{1,3}[.)])\s+/, ""))])).filter((c) => c && c.length < 160 && monthOf(c, new Date(), true)).length > 1;
   for (let i = 0; i < L.length; i++) {
     const l = L[i]; if (/^\s*```/.test(l)) { fence = !fence; continue; } if (!l.trim() || fence || /^\s*(?:---+|\*\*\*+)\s*$/.test(l)) continue;
     if (/\|/.test(l) && L[i + 1] && rule(L[i + 1])) { const rows = []; let j = i + 2; while (j < L.length && /\|/.test(L[j]) && L[j].trim()) rows.push(cells(L[j++])); const got = fromTable(cells(l), rows); if (got.length) { out.push(...got); cur = null; } else if (cur) rows.forEach((r) => cur.lines.push(lineOf(r.filter(Boolean).join(", ")))); i = j - 1; continue; }
@@ -53,6 +81,16 @@ export function planIn(text) {
   }
   // a name with words after it and nothing under it: the words are what happens that day
   for (const d of out) if (d.title && !d.lines.length) { d.lines.push(lineOf(d.title)); d.title = ""; } else if (!d.title && /^\(.+\)$/.test(d.name)) d.name = d.name.slice(1, -1);
+  if (out.some((d) => monthOf(d.name)) && (out.filter((d) => monthOf(d.name)).length > 1 || NTHMONTH.test(out[0].name))) {
+    let over = null, week = 0; const has = (d) => d && !monthOf(d.name), nth = (d) => +(/\d+/.exec(d.name) || [0])[0], again = out.filter((d, i) => i && monthOf(out[i - 1].name) && has(d)).filter((d) => /^\p{L}+\s*1\b/u.test(d.name) || !nth(d)).length > 1;
+    for (let i = 0; i < out.length; i++) {
+      const d = out[i], m = monthOf(d.name); if (!m) { if (over && again) { d.in = over.at; d.own = d.name; d.name = `${over.name}, ${d.name}`; } continue; }
+      if (!has(out[i + 1])) { d.month = m; over = null; continue; } let n = 0; for (let j = i + 1; has(out[j]); j++) n = Math.max(n, /^(?:week|semana|woche|semaine|settimana)/i.test(out[j].name) ? nth(out[j]) : 0);
+      over = { name: d.name.replace(/\s*\(.*$/, ""), at: { ...m, week } }; week += Math.max(4, n); d.gone = true; if (d.lines.length) out[i + 1].lines.unshift(...d.lines.filter((l) => !l.from).map((l) => ({ ...l, head: true })));
+    }
+    for (let i = out.length; i--;) if (out[i].gone) out.splice(i, 1);
+    let was = null; for (const m of new Set(out.map((d) => d.month || d.in))) if (m && m.from) { while (was && m.from < was) m.from = addMonths(m.from, 12); was = m.from; }          // October after September is the one that comes next
+  }
   let days = out.filter((d) => d.lines.length || d.title || out.length > 1);
   if (!days.length) {          //  the day stands after the words: "Dentist on January 5 at 3 pm", "Team call: Monday, 10:00"
     const found = [];
@@ -66,7 +104,7 @@ export function planIn(text) {
     if (found.length > 1 || (found.length && loose.filter((x) => x.from).length < 2)) days = found;
     if (days.length === 1 && title && days[0].lines[0].text.startsWith(title)) title = "";
   }
-  if (!days.length && loose.filter((x) => x.from).length > 1) days = [{ name: "", title: "", lines: loose.filter((x) => x.head || x.from || !/[.!]$/.test(x.text)) }];          // one day with its hours
+  if (!days.length && loose.filter((x) => x.from).length > 1) days = [{ name: "", title: "", lines: loose.filter((x) => x.head || x.from || !/[.!:]$/.test(x.text)) }];          // one day with its hours
   if (!days.length) { const x = fromPaste(text, "").find((x) => x.days); if (x) { days = x.days.map((d) => ({ name: d.name || "", title: "", lines: d.lines.map((l) => (l.head ? l : { ...(hoursOf(l.time) || {}), time: l.time, text: l.text + (l.sets ? `, ${l.sets} x ${l.reps || ""}` : "") })) })); title = title || x.title; } }
   if (days.length > 1 && days.every((d) => realDate(d.name))) days.sort((a, b) => realDate(a.name).from - realDate(b.name).from);
   if (days.length === 1 && !days[0].lines.length) days = [];
@@ -74,16 +112,17 @@ export function planIn(text) {
 }
 /** The first day when the plan does not name one: the next Monday for weeks, that weekday, else the next Saturday */
 export function firstDay(days, now = new Date()) {
-  const name = (days[0] || {}).name || "", real = realDate(name, now); if (real) return real.from; const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); if (!name) return addDays(today, 1);
+  const top = days[0] || {}, whole = top.own || top.name || "", name = (PART.exec(whole) || [0, whole])[1].trim(), real = realDate(name, now); if (real) return real.from; const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); if (!name) return addDays(today, 1);
+  const by = (top.month || top.in || {}).from; if (by) return by; if (top.month) return today.getDate() === 1 ? today : new Date(today.getFullYear(), today.getMonth() + 1, 1);
   if (/^(?:week|semana|woche|semaine|settimana)s?\b/i.test(name)) return addDays(today, (8 - today.getDay()) % 7 || 7); if (/^\p{L}+\s*(?:\d|one)/iu.test(name)) return addDays(today, (6 - today.getDay() + 7) % 7 || 7);
   for (let i = 1; i < 8; i++) if (datesOf([{ name }], addDays(today, i))[0].from.getTime() === addDays(today, i).getTime()) return addDays(today, i); return addDays(today, 1);
 }
 /** What goes into the calendar: a line for each day that has something without an hour, and one for each hour */
 export function eventsOf({ title, days }, start) {
-  const when = datesOf(days, start);
+  const when = whenOf(days, start);
   return days.flatMap((d, i) => {
     const w = when[i], free = d.lines.filter((l) => !l.head && (!l.from || w.days > 1)), hours = w.days > 1 ? [] : d.lines.filter((l) => l.from), about = d.lines.map((l) => (l.head ? l.text : `- ${l.time ? `${l.time} ` : ""}${l.text}`)).join("\n");
-    const whole = d.title ? { ...w, name: d.title, about } : free.length === 1 ? { ...w, name: free[0].text } : free.length || !d.lines.length ? { ...w, name: days.length > 1 && d.name && !realDate(d.name) ? `${title}: ${d.name}` : title, about } : null;
+    const whole = d.title ? { ...w, name: d.title, about } : free.length === 1 ? { ...w, name: free[0].time ? `${free[0].text}, ${free[0].time}` : free[0].text } : free.length || !d.lines.length ? { ...w, name: days.length > 1 && d.name && !realDate(d.name) ? `${title}: ${d.name}` : title, about } : null;
     return [...(whole ? [whole] : []), ...hours.map((l) => ({ from: w.from, at: l.from, to: l.to, name: l.text }))];
   });
 }
@@ -96,7 +135,7 @@ export default ({ $, inside, calm, save, copy, say, nameOf, turn }) => {
   const el = $(".pl"), input = $("[data-start]"), day = (o) => new Date(2027, 1, o + firstOfWeek).toLocaleDateString(undefined, { weekday: "short" }); let start = null, moved = false, picked = 0, last = null, shown = null;
   input.addEventListener("change", () => { const [y, m, d] = input.value.split("-").map(Number); if (!y) return; start = new Date(y, m - 1, d); moved = true; if (last) { set(last); shown(last, 0); } });
   const months = (h) => { const a = h.when[0].from, z = h.when[h.when.length - 1], b = addDays(z.from, z.days - 1); return Math.min(24, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1); };
-  function set(h) { h.when = h.days.length ? datesOf(h.days, start) : [{ from: start, days: 1 }]; h.events = h.days.length ? eventsOf(h, start) : []; h.pages = months(h); picked = 0; }
+  function set(h) { h.when = h.days.length ? whenOf(h.days, start) : [{ from: start, days: 1 }]; h.events = h.days.length ? eventsOf(h, start) : []; h.pages = months(h); picked = 0; }
   /** One day: marked in the month, and on top of the list below it */
   function pick(i, now) {
     picked = i; for (const c of el.querySelectorAll(".d[data-i]")) c.classList.toggle("sel", c.dataset.i.split(" ").includes(String(i)));
@@ -135,7 +174,7 @@ export default ({ $, inside, calm, save, copy, say, nameOf, turn }) => {
       async list(h) { const t = h.days.map((d, i) => `${h.when[i].from.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}${h.when[i].days > 1 ? ` – ${addDays(h.when[i].from, h.when[i].days - 1).toLocaleDateString(undefined, { day: "numeric", month: "long" })}` : ""}${d.title ? `: ${d.title}` : ""}\n${d.lines.map((l) => (l.head ? l.text : `- ${l.time ? `${l.time} ` : ""}${l.text}`)).join("\n")}`).join("\n\n"); say((await copy(`${h.title}\n\n${t}`)) ? "Copied, with the real dates in it." : "Your browser did not allow it."); return null; },
     },
     async piece(got, text) {
-      const p = planIn(text), start = firstDay(p.days, new Date(2027, 0, 1)), when = datesOf(p.days, start), e = eventsOf(p, start).slice(0, 3), clock = ([h, m]) => new Date(2027, 0, 1, h, m).toLocaleTimeString(undefined, m ? { hour: "numeric", minute: "2-digit" } : { hour: "numeric" }); got.classList.add("leaves"); if (!when.length) return;
+      const p = planIn(text), start = firstDay(p.days, new Date(2027, 0, 1)), when = whenOf(p.days, start), e = eventsOf(p, start).slice(0, 3), clock = ([h, m]) => new Date(2027, 0, 1, h, m).toLocaleTimeString(undefined, m ? { hour: "numeric", minute: "2-digit" } : { hour: "numeric" }); got.classList.add("leaves"); if (!when.length) return;
       got.innerHTML = e.map((x) => `<div><time><i>${esc(x.from.toLocaleDateString(undefined, { month: "short" }))}</i><b>${x.from.getDate()}</b></time><p dir="auto">${esc(x.name)}<small>${x.at ? esc(`${clock(x.at)}${x.to ? ` – ${clock(x.to)}` : ""}`) : x.days > 1 ? `${x.days} days` : esc(x.from.toLocaleDateString(undefined, { weekday: "long" }))}</small></p></div>`).join("");
     },
   };

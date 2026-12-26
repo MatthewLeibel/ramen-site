@@ -132,7 +132,7 @@ export function datesOf(days, start) {
   return days.map((d, i) => {
     const real = realDate(d.name, start); if (real && first) { const off = Math.round((real.from - first.from) / 864e5) + first.off; next = off + real.days; return { from: addDays(start, off), days: real.days }; }
     const t = String(d.name || "").toLowerCase(), num = (s) => WORDS[s] || Number(s);
-    const w = /\b(?:week|weeks|semana|woche|semaine|tydzień|неделя)\s*(\d+|one|two|three)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t), day = !w && /\b(?:days?|día|tag|jour|dzień|день|giorno|dia)\s*(\d+|one|two|three|four|five|six|seven)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t);
+    const w = /\b(?:week|weeks|semanas?|wochen?|semaines?|settiman[ae]|tydzień|неделя)\s*(\d+|one|two|three)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t), day = !w && /\b(?:days?|día|tag|jour|dzień|день|giorno|dia)\s*(\d+|one|two|three|four|five|six|seven)(?:\s*(?:-|–|to|&|and)\s*(\d+))?/.exec(t);
     const e = /\bweek-?ends?\s*(\d+|one|two|three)/.exec(t);
     let off, len = 1;
     if (e) { off = ((6 - start.getDay() + 7) % 7) + (num(e[1]) - 1) * 7; len = 2; }          // its Saturday and Sunday
