@@ -127,6 +127,7 @@ body:has(#poster[open]) main > section :is(.shine, b, span, i) { animation-play-
   .menu { gap: 14px; margin-top: 32px; } .menu img { border-width: 3px; border-radius: 12px; } .menu figcaption { font-size: 15px; margin-top: 14px; }
   .slip, .bringing { padding: 18px; }
   .whose { display: flex; margin-top: 18px; } .whose button { flex: 1 0 auto; padding: 0 9px; font-size: 14.5px; }
+  #after .btn.line { height: auto; min-height: 54px; max-width: 100%; padding: 10px 22px; white-space: normal; line-height: 1.2; text-align: center; text-wrap: balance; }
   .when { margin-top: 0; } .when button { flex-direction: column; justify-content: center; gap: 5px; height: 58px; padding: 0 11px; font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) { #name b, #name span, #dishes.look { animation: none !important; } }
