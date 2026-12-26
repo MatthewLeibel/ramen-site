@@ -14,6 +14,8 @@ const LOCKS = [
   ["money", /\b(?:salary|earns?|income|debts?|mortgage|sav(?:es?|ing) (?:up )?[$€£¥]?\s?\d[\d,.]*|savings|net worth|loans?|owes?|bankrupt\w*)\b/i],
   ["child", /\b(?:sons?|daughters?|child(?:ren)?|kids?|toddler|baby|stepson|stepdaughter)\b/i],
   ["personal", /\b(?:born (?:on|in)|birthday|date of birth|religio\w*|christian|catholic|muslim|jewish|hindu|buddhist|atheist|votes?|politic\w*|republican|democrat|gay|lesbian|bisexual|trans(?:gender)?|queer|divorc\w*|affair|arrest\w*|lawsuit|visa status|immigration)\b/i],
+  // what somebody told a therapist, a teacher or a freelancer: about one client, patient or student, or a list of them
+  ["someone else", /\bpatients\b|\b(?:[Mm]y|[Oo]ur|[Oo]ne|[Aa]nother) (?:client|patient|student|pupil|customer)\b(?!\s+(?:loans?|visa|id|card|discount|days|years|life|work|emails?|service|support|base)\b)|\b[Cc]lients? (?:include|includes|such as)\b|\b(?:[Cc]lient|[Pp]atient|[Ss]tudent|[Pp]upil|[Cc]ustomer)(?:'s|’s)? (?:named|called|who|whose|of mine|is|was|has|had)\b|\b(?:[Cc]lient|[Pp]atient|[Pp]upil) \p{Lu}[\p{L}.]|\b(?:[Cc]lient|[Pp]atient|[Ss]tudent)s?['’]? (?:names?|lists?|files?|notes?|records?|cases?)\b/u],
 ];
 export const lockOf = (t) => (LOCKS.find(([, r]) => r.test(t)) || [""])[0];
 // ------------------------------------------------ where a fact belongs when the AI gave no headings
