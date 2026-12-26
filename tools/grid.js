@@ -53,7 +53,6 @@ export default ({ $, $$, inside, save, copy, say, nameOf, turn }) => {
   const el = $(".gr"), bar = $(".gr-bar"), view = $(".gr-view"), tabs = $(".gr-tabs"); let at = 0;
   const pick = (td) => { $$(".on", view).forEach((x) => x.classList.remove("on")); if (!td) { bar.innerHTML = "<b></b><span></span>"; return; } td.classList.add("on"); bar.firstChild.textContent = td.dataset.c; bar.lastChild.textContent = td.dataset.v; };
   view.addEventListener("click", (e) => { const td = e.target.closest("td[data-c]"); if (td) pick(td); });
-  const MD = /[*_`]{1,3}/g;
   return {
     async read(text, next) { const tables = tablesIn(text, next ? next.doc : undefined); return { tables, title: (tables[0] || {}).title, pages: tables.length || 1, none: tables.length ? "" : T("I found no table in it. Paste an answer that has one, or a list like “Rent: $1,850”.") }; },
     async draw({ tables }, i) {
@@ -67,7 +66,7 @@ export default ({ $, $$, inside, save, copy, say, nameOf, turn }) => {
       excel(h) { const [t, ...more] = h.tables; return save(nameOf(h.title === T("Table") ? "" : h.title, "xlsx"), xlsxOf(t.title, t.head, t.rows, more), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"); },
       csv(h, i) { const t = h.tables[i]; return save(nameOf(t.title === T("Table") ? "" : t.title, "csv"), `\ufeff${csvOf(t.head, t.rows)}`, "text/csv"); },
       async sheets(h, i) {
-        const t = h.tables[i], g = [t.head, ...t.rows], plain = (c) => String(c ?? "").replace(/[\t\n]+/g, " ").replace(MD, "");
+        const t = h.tables[i], g = [t.head, ...t.rows], plain = (c) => String(c ?? "").replace(/[\t\n]+/g, " ");
         say((await copy(g.map((r) => r.map(plain).join("\t")).join("\n"), `<table>${g.map((r, k) => `<tr>${r.map((c) => (k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("")}</table>`)) ? (h.tables.length > 1 ? T("Copied “{0}”. Click a cell in Google Sheets and paste.", t.title) : T("Copied. Click a cell in Google Sheets and paste.")) : T("Your browser did not allow it. Use the Excel file instead.")); return null;
       },
     },

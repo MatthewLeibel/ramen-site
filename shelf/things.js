@@ -15,7 +15,7 @@
 const one = (s) => String(s || "").replace(/\s+/g, " ").trim();
 const bare = (s) => one(String(s || "").replace(/[*_`#>]+/g, "").replace(/^\s*(?:[-•·]|\d+[.)])\s+/, "").replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "")).replace(/[:：]\s*$/, "");
 /** a line without its marks (bold, code, links, pictures), its own words untouched */
-export const flat = (s) => one(String(s || "").replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]+)\]\((?:https?:|mailto:|\/)[^)]*\)/g, "$1").replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=$|[\s).,;:!?])/g, "$1$2").replace(/`([^`]+)`/g, "$1").replace(/\*\*/g, ""));
+export const flat = (s) => one(String(s || "").replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]+)\]\((?:https?:|mailto:|\/)[^)]*\)/g, "$1").replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|[^\w\\])__(?=[^\s_])(.*?[^\s_])__(?!\w)/g, "$1$2").replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=$|[\s).,;:!?])/g, "$1$2").replace(/`([^`]+)`/g, "$1").replace(/\*\*/g, ""));
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const cut = (s, n = 80) => { s = one(s); if (s.length <= n) return s; const c = s.slice(0, n - 1), k = c.lastIndexOf(" "); return `${(k > n * 0.5 ? c.slice(0, k) : c).replace(/[\s,;:.\-–]+$/, "")}…`; };
 

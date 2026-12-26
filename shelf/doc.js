@@ -39,21 +39,22 @@ function hold(text, kept) {
 const URL_ = /https?:\/\/[^\s<>"'`\u0001\u0002]+/, TAG = /<(\/?)(br|b|strong|i|em|u|ins|s|del|strike|sub|sup|mark|kbd|code|span|small|font|center|a|p|div)\b([^>]*)>/i;
 const INLINE = new RegExp([
   /\\([\\`*_{}[\]()#+\-.!|~>$<&"'])/, /\u0001(\d+)\u0002/, /(`+)([\s\S]*?[^`])\3(?!`)|(``)/, /(!?)\[((?:[^[\]\\]|\\.|\[[^[\]]*\])*)\]\((<[^>\n]*>|(?:[^\s()<>]|\([^\s()]*\))*)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/,
-  /\[((?:[^[\]\\]|\\.)+)\]\[([^\]\n]*)\]/, /<(https?:[^>\s]+|(?:mailto:)?[\w.+-]+@[\w-]+\.[\w.]+)>/, new RegExp(`(${URL_.source})`), new RegExp(`(${TAG.source})`, "i"), /(\*{1,3}|_{1,3}|~~)/,
+  /\[((?:[^[\]\\]|\\.)+)\]\[([^\]\n]*)\]/, /<(https?:[^>\s]+|(?:mailto:)?[\w.+-]+@[\w-]+\.[\w.]+)>/, new RegExp(`(${URL_.source})`), new RegExp(`(${TAG.source})`, "i"), /_{4,}|\*{4,}(?![^\s.,;:!?)\]|*])/, /(\*{1,3}|_{1,3}|~~)/,
 ].map((r) => r.source).join("|"), "gi");
 const word = (c) => !!c && /[\p{L}\p{N}]/u.test(c), blank = (c) => !c || /\s/.test(c);
 /** Where the emphasis that opens at `at` ends; -1 when it is no emphasis (5 * 3, snake_case) */
 function closing(s, at, mark) {
   const c = mark[0], n = mark.length;
   if (blank(s[at + n]) || (c === "_" && word(s[at - 1]))) return -1;
+  if (c === "_" && /^[)\]}\/.,;:!?%|–-]+(?:[_\s]|$)/.test(s.slice(at + n, at + n + 4))) return -1;             // "Date: ___/___/____", "Phone: (___) ___-____": blanks to fill in, but _.json_ is slanted
   // 4*247 + 2*1078 and 2**3 are sums, not italics; **H**yper**T**ext is meant
   const times = c === "*" && /[A-Za-z0-9)\]]/.test(s[at - 1] || "") && /[A-Za-z0-9(]/.test(s[at + n]);
   for (let j = at + n + 1; j <= s.length - n; j++) {
     if (s[j] === "\\") { j++; continue; }
     if (s[j] === "`") { const e = s.indexOf("`", j + 1); if (e > 0) j = e; continue; }
-    if (s[j] !== c || blank(s[j - 1])) continue;
+    if (s[j] !== c || blank(s[j - 1])) { if (c === "_" && s[j] === c) while (s[j + 1] === c) j++; continue; }
     let e = j; while (s[e] === c) e++;
-    const run = e - j;
+    const run = e - j; if (c === "_" && run > 3) { j = e - 1; continue; }
     // "**bold *and italic***": the outer pair takes the last ones; a shorter run inside belongs to something else
     if (run >= n && (c !== "_" || !word(s[e])) && !(n === 1 && run === 2)) return times && !(/^[A-Za-z]+$/.test(s.slice(at + n, e - n)) && (n > 1 || e - at > 4) && !/\d/.test(s[at - 1])) ? -1 : e - n;
     j = e - 1;
@@ -95,7 +96,7 @@ function line(s, kept, refs, on = {}) {
         out.push(...inner(s.slice(m.index + mark.length, n), kept, refs, { ...style, ...add }));
         end = n + mark.length;
       }
-    }
+    } else go(m[0]);                                                      // a line to write on, a hidden password
     at = end; INLINE.lastIndex = end;
   }
   push(plain(s.slice(at)), style === on ? null : style);

@@ -6,16 +6,64 @@ import { ankiOf, csvOf, realDate } from "../shelf/tools.js";
 import { quizOf } from "../shelf/things.js";
 const MARKS = behind(String.raw`\*\*|__|(?<![\p{L}\d\\])[*_](?=\S)|(?<=\S)[*_](?![\p{L}\d])`, "gu", (m, b, a) => m[0].length > 1 || (/^\S/.test(a) && !/[\p{L}\d\\]$/u.test(b)) || (/\S$/.test(b) && !/^[\p{L}\d]/u.test(a)));
 
-const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), bare = (s) => one(s.replace(MARKS, "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/<br\s*\/?>/gi, " "));
+const one = (s) => String(s ?? "").replace(/\s+/g, " ").trim(), GAP = /(?:\\?_){3,}/g, TWO = /(^|[\s([{“"'])(?:\\?_){2}(?=$|[\s)\]}.,;:!?”"'])/g, bare = (s) => one(s.replace(/___(?=\S)([^_\n]+)___/g, "$1").replace(GAP, "\u0002").replace(TWO, "$1\u0002").replace(MARKS, "").replace(/\u0002/g, "___").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/<br\s*\/?>/gi, " "));
 const Q = /^(?:(?:flash\s*)?card\s*\d+\s*[:.)–-]*\s*)?(?:q(?:uestion)?|front|p(?:regunta)?|f(?:rage)?|d(?:omanda)?|question|term|prompt|вопрос|frente|vorderseite|recto)\s*\d*\s*[:：.)]\s*(.+)$/i, A = /^(?:a(?:nswer|ntwort)?|back|r(?:espuesta|éponse|isposta|esposta)?|definition|meaning|ответ|reverso|rückseite|verso)\s*\d*\s*[:：.)]\s*(.*)$/i, WHY = /^(?:why|explanation|because|note|hint|tip|example|extra)\s*[:：]\s*(.+)$/i;
 const cells = (l) => l.trim().replace(/^\||\|$/g, "").replace(/\\\|/g, "\\\u0001").split("|").map((c) => bare(c.replace(/\u0001/g, "|")).replace(/\\\|/g, "|")), rule = (l) => /^[\s|:-]*-{2,}[\s|:-]*$/.test(l) && /\|/.test(l);
 const NAME = /^(?:q(?:uestion)?s?|a(?:nswer)?s?|term|definition|word|meaning|front|back|translation|answer|english|spanish|french|german|italian|japanese|concept|explanation|#|no\.?|\d+)$/i;
+
+const SEPS = { tab: "\t", semicolon: ";", comma: ",", pipe: "|", colon: ":", space: " " };
+/** Rows of a text with one separator; a field in quotes may hold the separator, a line break and "" for a quote */
+function rowsOf(text, sep) {
+  const rows = [[""]]; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], r = rows[rows.length - 1], k = r.length - 1;
+    if (q) { if (c !== '"') r[k] += c; else if (text[i + 1] === '"') { r[k] += '"'; i++; } else q = false; }
+    else if (c === '"' && !r[k].trim()) { r[k] = ""; q = true; }
+    else if (c === sep) r.push("");
+    else if (c === "\n") rows.push([""]);
+    else r[k] += c;
+  }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+/** What an AI writes for "make me an Anki file": Anki's own first lines (#separator:Pipe ...), or lines that all hold the same
+ * separator, or sentences with {{c1::gaps}}. Tags are left out; what stands after a <br> on the back goes under the answer. */
+function ankiFile(text) {
+  const all = [...text.matchAll(/^[ \t]*(`{3,}|~{3,})[ \t]*([\w+#.-]*)[^\n]*\n([\s\S]*?)\n[ \t]*\1/gm)], blocks = all.filter((m) => !m[2] || /^(?:te?xt|text|plain(?:text)?|csv|tsv|anki|markdown|md)$/i.test(m[2])).map((m) => [m[3], true, /^(?:csv|tsv|anki)$/i.test(m[2])]), out = []; if (all.length && !blocks.length) return { cards: [], title: "" }; let title = "";
+  for (const [t, fenced, csv] of blocks.length ? blocks : [[text, false, false]]) {
+    const head = {}, body = t.split("\n").filter((l) => { const m = /^#\s*(separator|html|deck|columns|tags column|deck column|notetype column|guid column|notetype|tags)\s*:\s*(.*)$/i.exec(l.trim()); if (m) head[m[1].toLowerCase()] = m[2].trim(); return !m; }).join("\n").trim();
+    if (!body) continue; if (head.deck) title = title || head.deck.split("::").pop();
+    const lines = body.split("\n").filter((l) => l.trim()), cloze = lines.filter((l) => /\{\{c\d+::/.test(l)).length;
+    let sep = head.separator ? SEPS[head.separator.toLowerCase()] || head.separator[0] : "";
+    if (!sep && !cloze && lines.length > 1) for (const [c, sure] of [["\t", true], [";", fenced], ["|", fenced], [",", fenced]]) {
+      const n = rowsOf(body, c).map((r) => r.length), most = n[0];
+      if (!sure || most < 2 || most > 6 || n.some((x) => x !== most) || (/^\s*\|/.test(lines[0]) && c === "|") || rowsOf(body, c).some((r) => r.some((x) => (x.match(/[([{]/g) || []).length !== (x.match(/[)\]}]/g) || []).length))) continue;
+      if (c === "," && !csv && !/"\s*,\s*"/.test(body) && !rowsOf(lines[0], c)[0].every((x) => NAME.test(x.trim()))) { if (most > 2 || lines.some((l) => /[.!?]\s*$/.test(l))) continue; }
+      sep = c; break;
+    }
+    if (cloze && cloze >= lines.length / 2) {
+      for (const r of sep ? rowsOf(body, sep) : lines.map((l) => [l.replace(/^\s*(?:[-*+•]|\d{1,3}[.)])\s+/, "")])) {
+        const said = []; const q = bare(r[0].replace(/\{\{c\d+::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g, (m, w, hint) => { said.push(w); return hint ? `___ (${hint})` : "___"; })); if (said.length) out.push({ q, a: bare(said.join(", ")), why: "", options: [] });
+      }
+      continue;
+    }
+    if (!sep) continue;
+    const drop = ["tags column", "deck column", "notetype column", "guid column"].map((k) => +head[k] - 1).filter((k) => k >= 0); let rows = rowsOf(body, sep), cols = head.columns ? rowsOf(head.columns, sep)[0] : null;
+    if (!cols && rows.length > 1 && rows[0].length > 1 && rows[0].every((c) => NAME.test(c.trim()) || /^(?:tags?|example|notes?|hint|extra|pronunciation)$/i.test(c.trim()))) { cols = rows[0]; rows = rows.slice(1); }
+    if (cols) cols.forEach((c, k) => { if (/^(?:tags?|deck|guid)$/i.test(c.trim())) drop.push(k); });
+    for (const r of rows) {
+      const f = r.filter((_, k) => !drop.includes(k)), [a, ...more] = String(f[1] ?? "").split(/(?:<br\s*\/?>\s*)+|\n+/i).map((c) => bare(c.replace(/<\/?(?:b|i|u|em|strong|div|span|p)\b[^>]*>/gi, ""))).filter(Boolean), rest = f.slice(2).map(bare).filter(Boolean);
+      const q = bare(String(f[0] ?? "").replace(/<\/?(?:b|i|u|em|strong|div|span|p)\b[^>]*>/gi, "")); if (q && a) out.push({ q, a, why: [...more, ...rest].join(" · "), options: [] });
+    }
+  }
+  return { cards: out.length > 1 || /^[ \t]*#separator:/im.test(text) ? out : [], title: bare(title) };
+}
 
 /** Every way a list of cards is written, tried in this order; the one that finds the most cards wins (an earlier one when equal) */
 export function cardsIn(text) {
   const L = text.replace(/\r/g, "").split("\n"), sets = []; let title = "";
   for (const l of L) { const h = /^\s{0,3}#{1,3}\s+(.+?)\s*#*$/.exec(l) || /^\s*\*\*([^*]{4,60})\*\*\s*$/.exec(l); if (h) { const t = bare(h[1]).replace(/[:：]$/, ""); if (!Q.test(t) && !/^(?:flash\s*)?cards?\s*\d*$/i.test(t) && !/\?$/.test(t)) { title = t; break; } if (/^\s{0,3}#/.test(l) === false) break; } }
   title = title.replace(/\s*[:–—-]\s*(?:\d+\s+)?(?:flash\s*cards?|quiz|cards)\s*$/i, "").replace(/^(?:\d+\s+)?flash\s*cards?\s*(?:[:–—-]|on|about|for)\s*/i, "") || title;
+  { const f = ankiFile(text.replace(/\r/g, "")); if (f.cards.length) return { title: (f.title || (/^#\s*\w+(?: column)?:/i.test(title) ? "" : title)).slice(0, 80) || "Flash cards", sure: true, questions: f.cards }; }
   // Q: and A:
   { const c = []; let cur = null, side = ""; for (const l of L) { const t = bare(l.replace(/^\s*(?:[-*+•>]|\d{1,3}[.)])\s+/, "").replace(/^\s*#+\s+/, "").replace(/^\s*(?:\d{1,3}[.)])\s+/, "")); if (!t) continue; const q = Q.exec(t), a = !q && A.exec(t), w = !q && !a && cur && cur.a && WHY.exec(t); if (q) { const two = /^(.+?)\s+(?:A|Answer|Back)\s*[:：]\s*(.+)$/.exec(q[1]); cur = { q: two ? two[1] : q[1], a: two ? two[2] : "", options: [] }; c.push(cur); side = two ? "a" : "q"; } else if (a && cur && !cur.a) { cur.a = a[1]; side = "a"; } else if (w) cur.why = w[1]; else if (cur && /^(?:---+|\*\*\*+|(?:flash\s*)?card\s*\d+.*)$/i.test(t)) side = ""; else if (cur && side && !/^#+/.test(l.trim())) cur[side] = one(`${cur[side]} ${t}`); else side = ""; } sets.push(c.filter((x) => x.q && x.a)); }
   // a quiz with its choices, also when the key stands in one line below
