@@ -106,7 +106,10 @@ export function shopping(recipes) {
 }
 
 // ------------------------------------------------------------ a plan on the calendar
-const WD = [["sun", "dom", "son", "dim"], ["mon", "lun", "mon"], ["tue", "mar", "die"], ["wed", "mié", "mit", "mer"], ["thu", "jue", "don", "jeu"], ["fri", "vie", "fre", "ven"], ["sat", "sáb", "sam"]];
+const WD = [["sun", "dom", "son", "dim"], ["mon", "lun", "mon", "segunda"], ["tue", "mar", "die", "terça"], ["wed", "mié", "mit", "mer", "quarta"], ["thu", "jue", "don", "jeu", "giov", "quinta"], ["fri", "vie", "fre", "ven", "sexta"], ["sat", "sáb", "sam", "sabat"]];
+/** 0 for Sunday to 6 for Saturday, or -1: the weekday a name starts with */
+export const weekdayOf = (s) => { const t = String(s || "").toLowerCase().slice(0, 14); return WD.findIndex((names) => names.some((n) => new RegExp(`(?:^|[^\\p{L}])${n}\\p{L}*`, "u").test(t))); };
+const INWEEK = /^\s*,\s*(?:(?:days?|días?|dias?|tage?|jours?|giorn[oi])\s*(\d)(?!\d)|((?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?s?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|segunda|terça|quarta|quinta|sexta|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)(?!\p{L}))/iu;          // after "Week 2": ", Monday" or ", Day 3"
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
 const p2 = (n) => String(n).padStart(2, "0"), ymd = (d) => `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`;
 export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -136,10 +139,13 @@ export function datesOf(days, start) {
     const e = /\bweek-?ends?\s*(\d+|one|two|three)/.exec(t);
     let off, len = 1;
     if (e) { off = ((6 - start.getDay() + 7) % 7) + (num(e[1]) - 1) * 7; len = 2; }          // its Saturday and Sunday
-    else if (w) { off = (num(w[1]) - 1) * 7; len = w[2] ? (num(w[2]) - num(w[1]) + 1) * 7 : 7; }
+    else if (w) {
+      off = (num(w[1]) - 1) * 7; len = w[2] ? (num(w[2]) - num(w[1]) + 1) * 7 : 7; const one = !w[2] && INWEEK.exec(t.slice(w.index + w[0].length));
+      if (one) { off += one[1] ? num(one[1]) - 1 : (weekdayOf(one[2]) - addDays(start, off).getDay() + 7) % 7; len = 1; }          // that day of that week
+    }
     else if (day) { off = num(day[1]) - 1; if (day[2]) len = Math.max(1, num(day[2]) - num(day[1]) + 1); }
     else {
-      const k = WD.findIndex((names) => names.some((n) => new RegExp(`(?:^|[^\\p{L}])${n}\\p{L}*`, "u").test(t.slice(0, 14))));
+      const k = weekdayOf(t);
       off = k >= 0 ? next + ((k - addDays(start, next).getDay() + 7) % 7) : next;
     }
     if (real && !first) { off = i ? Math.max(next, Math.round((real.from - start) / 864e5)) : 0; len = real.days; first = { from: real.from, off }; }
