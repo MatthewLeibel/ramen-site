@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/stage/stage.css">
 <link rel="stylesheet" href="assets/stage/text.css">
 <style>
-.noon .pins { align-items: start; } .leg.brief + .calm { padding-top: 44px; } .calm > .wrap > .sr-only + .pins { margin-top: 0; }
+.noon .pins { align-items: stretch; } .leg.brief + .calm { padding-top: 44px; } .calm > .wrap > .sr-only + .pins { margin-top: 0; } .noon .pin { display: flex; flex-direction: column; } .noon .pin .btn { align-self: flex-start; margin-top: auto; } .noon .pin h3 { margin-bottom: 12px; } .noon .pin p { margin-bottom: 18px; } .noon .pin .cmdl { margin-top: auto; } .noon .pin #key-box { margin-top: 0; } .noon .pin .cmdl + .alt { margin: 14px 0 0; } .faq .cmdl { margin: 10px 0 16px; } .faq .cmdl code { white-space: normal; }
 </style>
 </head>
 <body class="staged">
@@ -44,7 +44,7 @@
       <a href="bowl.html">Your week</a>
       <a href="chrome.html">For Chrome</a>
       <a href="index.html#plans">Plans</a>
-      <a class="btn sm primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+      <a class="btn sm primary" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen</a>
       <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
@@ -54,7 +54,7 @@
     <div class="m-top"><a class="brand" href="index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <nav aria-label="All pages"><a href="shelf/">Shelf</a><a href="features.html#memory">Memory</a><a href="features.html#endless">Long chats</a><a href="bowl.html">Your week</a><a href="chrome.html">For Chrome</a><a href="index.html#plans">Plans</a></nav>
     <div class="m-small"><a href="features.html">Everything it does</a><a href="how-it-works.html">How it works</a><a href="support.html">Support</a><a href="changelog.html">What's new</a></div>
-    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+    <a class="btn primary" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen</a>
   </div>
 </dialog>
 <main id="main">
@@ -63,8 +63,8 @@
     <div class="view" data-scene="v3/thanks" data-dive="0.24" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="assets/v3/thanks-m.jpg"><img src="assets/v3/thanks.jpg" alt="" width="2400" height="1350" decoding="async" fetchpriority=high></picture></div>
     <div class="words">
       <h1><span>Thank <em class="shine">you!</em></span></h1>
-      <p>Your order went through. Here is how to switch on RAMen where you use AI; each step takes a minute.</p>
-      <div class="btns"><span id="open-ramen" hidden><a class="btn primary" id="open-ramen-link" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen, signed in</a></span></div>
+      <p>Open RAMen first. It takes you through the setup, one AI at a time.</p>
+      <div class="btns"><a class="btn primary" id="open-ramen-link" href="https://ramen-online.matthewsleibel.workers.dev/app">Open RAMen</a></div>
     </div>
     
   </div>
@@ -73,14 +73,18 @@
 <section class="calm noon ">
   <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
   <div class="wrap">
-    <h2 class="sr-only">Get started in four steps</h2>
-    <div class="pins duo">
-      <div class="pin"><small>First</small><h3 id="key-title">Find your license key</h3><p id="key-where">It is in the email from Polar (our store) and in your <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. It starts with <code>RAMEN-</code>.</p><div class="cmdl" id="key-box" hidden><code id="ramen-key"></code></div><p class="alt" id="key-note" hidden>We emailed it to you too. Keep it private: it opens your memory.</p></div>
-      <div class="pin"><small>Then</small><h3>Add RAMen to Claude or ChatGPT</h3><p>In Claude: Settings &rsaquo; Customize &rsaquo; Connectors &rsaquo; Add custom connector. Name it RAMen, paste this address and sign in with your key:</p><div class="cmdl"><code id="ramen-mcp-url">https://ramen-online.matthewsleibel.workers.dev/mcp</code></div><p class="alt">In ChatGPT: Plugins &rsaquo; Add custom MCP server, with the same address. Then add the one line from <a href="index.html#online-setup">the setup</a> to your instructions. Not every ChatGPT plan has that menu. If yours doesn’t, the add-on for Chrome, next, brings RAMen to ChatGPT.</p></div>
-      <div class="pin"><small>In Chrome</small><h3>The RAMen add-on for Chrome</h3><p>For Detail Lock, and RAMen on ChatGPT, Gemini and the other AI websites it works on. <a href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a></p></div>
-      <div class="pin"><small>On your computer</small><h3>RAMen Desktop, if you use AI on your computer</h3><p>Install it (Mac and Linux, in Terminal):</p><div class="cmdl"><code>curl -fsSL https://getramenai.com/install.sh | bash</code></div><p class="alt">Windows, in PowerShell:</p><div class="cmdl"><code>irm https://getramenai.com/install.ps1 | iex</code></div><p class="alt">Then switch on your plan and start:</p><div class="cmdl"><code id="activate-line">ramen activate YOUR-KEY</code></div> <div class="cmdl"><code>ramen start</code></div><p class="alt">A key works on up to 3 computers. To move it: <code>ramen deactivate</code>.</p></div>
+    <h2 class="sr-only">Set up RAMen</h2>
+    <div class="pins">
+      <div class="pin"><small>Keep this</small><h3 id="key-title">Your license key</h3><p id="key-where">It is in the email from Polar, our store, and in your <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. It starts with <code>RAMEN-</code>.</p><div class="cmdl" id="key-box" hidden><code id="ramen-key"></code></div><p class="alt" id="key-note" hidden>We emailed it to you, too. Keep it private: it opens your memory.</p></div>
+      <div class="pin"><small>In Chrome, on a computer</small><h3>ChatGPT and Gemini</h3><p>Our add-on brings RAMen to them, with free accounts, too. Also to Copilot, Grok, Perplexity and more.</p><a class="btn primary" href="https://chromewebstore.google.com/detail/ramen/lckfcnjgdfgkodanlilfgjkgelffgcii" rel="noopener" data-add-to-chrome data-live-text="Add to Chrome">Add to Chrome</a></div>
+      <div class="pin"><small>On every device</small><h3>Claude</h3><p>Add this address as a custom connector and sign in. <a href="claude/">Step by step</a></p><div class="cmdl"><code id="ramen-mcp-url"><span class="nb">https://</span><wbr><span class="nb">ramen-online.</span><wbr><span class="nb">matthewsleibel.</span><wbr><span class="nb">workers.</span><wbr><span class="nb">dev/</span><wbr><span class="nb">mcp</span></code></div></div>
     </div>
-    <p class="endline">Manage or cancel your plan any time in the <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>. Questions? Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>; a real person answers.</p>
+    <div class="faq">
+      <details><summary>ChatGPT without the add-on</summary><p>If your plan lets you add a custom MCP server, use the same address as for Claude. <a href="chatgpt/">Step by step</a></p></details>
+      <details><summary>AI on your own computer</summary><p>Install RAMen Desktop. Mac and Linux, in Terminal:</p><div class="cmdl"><code><span class="nb">curl</span> <span class="nb">-fsSL</span> <span class="nb">https://</span><wbr><span class="nb">getramenai.</span><wbr><span class="nb">com/</span><wbr><span class="nb">install.</span><wbr><span class="nb">sh</span> <span class="nb">|</span> <span class="nb">bash</span></code></div><p>Windows, in PowerShell:</p><div class="cmdl"><code><span class="nb">irm</span> <span class="nb">https://</span><wbr><span class="nb">getramenai.</span><wbr><span class="nb">com/</span><wbr><span class="nb">install.</span><wbr><span class="nb">ps1</span> <span class="nb">|</span> <span class="nb">iex</span></code></div><p>Then switch on your plan and start:</p><div class="cmdl"><code id="activate-line">ramen activate YOUR-KEY</code></div><div class="cmdl"><code>ramen start</code></div><p>A key works on up to 3 computers. To move it: <code>ramen deactivate</code>.</p></details>
+      <details><summary>Change or cancel your plan</summary><p>Any time, in your <a href="https://polar.sh/ramen/portal" data-portal>customer portal</a>.</p></details>
+    </div>
+    <p class="endline">Questions? Write to <a href="mailto:support@getramenai.com">support@getramenai.com</a>; a real person answers.</p>
   </div>
 </section>
 </main>
@@ -113,7 +117,7 @@
     // the RAMen page signs a new customer in with the same token, no key and no code (docs/SIGNIN.md); after the #, so
     // it never reaches a server's log, and the RAMen page takes it out of its address at once
     document.getElementById('open-ramen-link').href = 'https://ramen-online.matthewsleibel.workers.dev/app/welcome#customer_session_token=' + encodeURIComponent(token);
-    document.getElementById('open-ramen').hidden = false;
+    document.getElementById('open-ramen-link').textContent = 'Open RAMen, signed in';
     params.delete('customer_session_token');
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
     var tries = 0;
