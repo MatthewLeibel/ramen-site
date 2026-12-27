@@ -29,6 +29,9 @@
 .wi-end { margin-top: 32px; animation: gd-rise .5s cubic-bezier(.3, 1.3, .5, 1) backwards; } .wi-end p { margin: 17px 2px 0; color: #ffe0b0; font: 700 17.5px/1.35 var(--font); letter-spacing: -.02em; text-shadow: 0 1.5px 0 var(--ink), 0 0 10px var(--ink); } .wi-end p a { color: #ffc98e; text-underline-offset: 4px; }
 .wi-shout { margin-top: 40px; animation: gd-rise .4s cubic-bezier(.3, 1.3, .5, 1) backwards; } .wi-shout .btn { min-height: 76px; padding: 0 38px; font-size: 29px; }
 
+/* opened: the greeting itself stands on top. With a long name it takes two lines */
+@media (min-width: 761px) and (min-aspect-ratio: 1001/1000) { .wi.read h1 .shine { white-space: normal; } }
+
 /* wishes to borrow */
 .wi-tabs { display: none; } .wi-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 30px; margin-top: 44px; text-align: left; } .wi-notes h3 { margin: 0 0 16px; color: #3a1c08; font: 860 23px/1.1 var(--font); letter-spacing: -.04em; }
 .wi-notes button { display: block; width: 100%; margin: 0 0 16px; padding: 16px 17px 18px; border: 2.5px solid var(--ink, #170d15); border-radius: 3px 3px 18px 3px; background: linear-gradient(172deg, #fff0a3, #ffdf6b); color: #3b2208; font: 700 18.5px/1.28 var(--font); font-weight: 640; letter-spacing: -.022em; text-align: left; text-wrap: pretty; box-shadow: 0 9px 16px -9px rgba(60, 30, 10, .7); cursor: pointer; transform: rotate(var(--t, 0deg)); transition: transform .16s, background .16s; -webkit-tap-highlight-color: transparent; } .wi-notes button:nth-child(3n + 2) { --t: -.9deg; } .wi-notes button:nth-child(3n + 1) { --t: .8deg; } @media (hover: hover) { .wi-notes button:hover { transform: rotate(0) translateY(-4px); background: linear-gradient(172deg, #fff7c9, #ffe588); } } .wi-notes button:focus-visible { outline: 4px solid #d9771f; outline-offset: 3px; }
@@ -46,6 +49,7 @@
   .wi-letter { bottom: 116px; min-width: 0; max-width: none; padding: 19px 21px 15px; font-size: clamp(21px, 6.3vw, 36px); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .8), 0 5px 0 rgba(23, 13, 21, .9); } .wi-letter.long { font-size: clamp(17px, 5vw, 29px); }
   .wi-end > div { flex-wrap: nowrap; gap: 9px; } .wi-end .btn { flex: 1 1 auto; min-width: 0; min-height: 49px; padding: 0 11px; font-size: 15.5px; line-height: 1.08; white-space: normal; text-align: center; text-wrap: balance; } .wi-end p { margin-top: 10px; font-size: 14.5px; line-height: 1.25; text-align: center; text-wrap: balance; }
   .wi-ready { padding: 14px 15px 13px; border-radius: 18px; box-shadow: 0 5px 0 var(--ink); } .wi-ready p { margin-bottom: 10px; font-size: 18px; } .wi-ready input { height: 42px; margin-bottom: 10px; font-size: 16px; } .wi-ready div { flex-wrap: nowrap; gap: 7px; } .wi-ready .btn { flex: 1 1 auto; min-height: 44px; padding: 0 9px; font-size: 15px; white-space: nowrap; } .wi-more { margin-top: 9px; font-size: 15.5px; }
+  .wi.read h1 { font-size: min(8.6vw, 44px, calc((100vw - 28px) / (var(--len, 24) * .56))); line-height: 1.12; white-space: nowrap; }          /* the greeting, in one line */
   .wi-shout { flex-wrap: nowrap; bottom: 40px; } .wi-shout .btn { flex: 1; min-height: 66px; padding: 0 10px; font-size: 23px; }
 }
 @media (max-width: 760px) and (max-height: 610px) { .wi.write .wi-note { right: -35%; top: 18%; } }

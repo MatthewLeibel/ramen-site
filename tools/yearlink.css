@@ -1,0 +1,11 @@
+/* A New Year link with a name (research/stage/pages_yearlink.py). The room, the form and the notes are wish.css and goldie.css; here: three steps beside a phone that shows what opens. */
+.yl-how { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(30px, 6vw, 96px); align-items: center; max-width: 1040px; margin: clamp(30px, 4vw, 56px) auto 0; }
+.yl-how ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(26px, 3vw, 44px); counter-reset: yl; text-align: left; }
+.yl-how li { counter-increment: yl; position: relative; margin: 0; padding: 0 0 0 82px; min-height: 58px; }
+.yl-how li::before { content: counter(yl); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid #170d15; border-radius: 50%; background: linear-gradient(#ffb46a, #f0862a); color: #2a1002; font: 860 25px/1 var(--font); box-shadow: 0 5px 0 #170d15; }
+.yl-how h3 { margin: 0; color: #2b1a10; font: 860 clamp(25px, 2.3vw, 33px)/1.12 var(--font); letter-spacing: -.045em; text-shadow: none; }
+.yl-how li p { margin: 8px 0 0; color: #4a3020; font: 560 clamp(17.5px, 1.35vw, 20px)/1.42 var(--font); letter-spacing: -.02em; text-shadow: none; text-wrap: pretty; }
+.yl-how figure { margin: 0; text-align: center; }
+.yl-how img { display: block; width: min(100%, 330px); height: auto; margin: 0 auto; border: 11px solid #170d15; border-radius: 46px; box-shadow: 0 34px 60px -26px rgba(60, 24, 6, .75), 0 6px 0 rgba(23, 13, 21, .3); transform: rotate(1.6deg); }
+.yl-how figcaption { margin-top: 24px; color: #4a3020; font: 740 18px/1.2 var(--font); letter-spacing: -.02em; }
+@media (max-width: 860px) { .yl-how { grid-template-columns: minmax(0, 1fr); gap: 40px; } .yl-how li { padding-left: 72px; } .yl-how li::before { width: 50px; height: 50px; font-size: 22px; } .yl-how img { width: min(78%, 300px); } }

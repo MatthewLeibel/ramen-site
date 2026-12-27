@@ -7,7 +7,9 @@ import { LINK, MOST, OCCASIONS, inSeason, pack, tidy, unpack, yearOf } from "./w
 
 const root = document.querySelector("[data-wish]"), $ = (q) => root.querySelector(q), $$ = (q) => [...root.querySelectorAll(q)], HERE = location.href.split(/[?#]/)[0], Y = yearOf();
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, touch = matchMedia("(hover: none)").matches, b = bowl($("[data-tank]"), { calm, sign: [T("YOU LIVE"), T("HERE")] });
-let turn = 0, sound = false, ctx = null, o = inSeason() ? 0 : 5, got = null, trying = false, open = false;
+// the same tool on a page of its own (happy-new-year-link): its own headline, what it starts with, where its links lead, and what the button says
+const OWN = root.dataset.head?.split("|"), FIRST = +(root.dataset.kindFirst ?? (inSeason() ? 0 : 5)), TO = root.dataset.leads ? new URL(root.dataset.leads, HERE).href : HERE;
+let turn = 0, sound = false, ctx = null, o = FIRST, got = null, trying = false, open = false;
 const wait = (ms, me) => new Promise((r) => setTimeout(() => r(me === turn), ms));
 const mark = (name) => { const x = document.createElement("button"); x.hidden = true; x.type = "button"; x.dataset.do = name; root.append(x); x.click(); x.remove(); };          // for our own count: one more, nothing else
 
@@ -22,7 +24,7 @@ const sky = $("[data-sky]"), c = sky.getContext("2d"), INK = "#170d15", GAY = ["
 let bits = [], raf = 0, last = 0, W = 0, H = 0, plan = null;
 const any = (list) => list[Math.floor(Math.random() * list.length)], rnd = (x, y) => x + Math.random() * (y - x);
 function size() { const r = sky.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; sky.width = Math.round(W * d); sky.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); }
-function burst(x, y, k = 1) { const col = any(GAY), two = any(GAY), n = 16, far = Math.min(W, H) * rnd(.15, .23) * k; for (let i = 0; i < n; i++) bits.push({ ray: 1, x, y, a: (i + (i % 2) * .5) / n * Math.PI * 2, far: far * (i % 2 ? .62 : 1), c: i % 2 ? two : col, age: 0, life: rnd(1, 1.3) }); SOUND.bang(); }
+function burst(x, y, k = 1) { const col = any(GAY), two = any(GAY), n = 18, far = Math.max(96, Math.min(W, H) * .15) * rnd(1, 1.5) * k; for (let i = 0; i < n; i++) bits.push({ ray: 1, x, y, a: (i + (i % 2) * .5) / n * Math.PI * 2, far: far * (i % 2 ? .62 : 1), c: i % 2 ? two : col, age: 0, life: rnd(1.3, 1.7) }); SOUND.bang(); }
 function paper(n) { for (let i = 0; i < n; i++) bits.push({ x: rnd(0, W), y: rnd(-H * .5, -10), vx: rnd(-26, 26), vy: rnd(90, 190), a: rnd(0, 6), va: rnd(-5, 5), r: rnd(6, 11), c: any(GAY), age: 0, life: 9, bit: 1 }); }
 function float(kind, n) { for (let i = 0; i < n; i++) bits.push({ x: rnd(W * .04, W * .96), y: H + rnd(10, H * .5), vx: 0, vy: -rnd(70, 150), p: rnd(0, 6), r: kind === "hearts" ? rnd(11, 24) : rnd(7, 18), c: any(["#ff6f91", "#ff9fbd", "#ffb46a"]), age: 0, life: 9, [kind]: 1 }); }
 function paint(dt) {
@@ -77,7 +79,7 @@ function fill(box, w) { box.querySelector("[data-n-to]").textContent = w.to ? T(
 function stage(name) {          // write | ready | got | count
   root.classList.remove("write", "ready", "got", "count", "read", "over"); root.classList.add(name); open = false; letter.hidden = true; $("[data-form]").hidden = name !== "write"; $("[data-ready]").hidden = name !== "ready"; $("[data-end]").hidden = true; $("[data-shout]").hidden = true;
 }
-const head = (a, z) => { const h = $("h1"); h.textContent = LANG === "ja" ? a : `${a} `; const s = document.createElement("span"); s.className = "shine"; s.textContent = z; h.append(s); h.classList.toggle("much", wide(a + z) > 46); };
+const head = (a, z) => { const h = $("h1"); h.textContent = LANG === "ja" ? a : `${a} `; const s = document.createElement("span"); s.className = "shine"; s.textContent = z; h.append(s); h.classList.toggle("much", wide(a + z) > 46); h.style.setProperty("--len", wide(a + z)); };
 
 // ------------------------------------------------------------------ somebody got a note
 const short = (name) => wide(name) <= 14, tell = (to) => (to ? T("{0}, a goldfish has a message for you.", to) : T("A goldfish has a message for you."));
@@ -93,14 +95,14 @@ async function deliver(w) {
 }
 async function unfold() {
   if (open || !got) return; open = true; const me = ++turn, w = got, x = OCCASIONS[w.o]; b.talk(false); note.disabled = true; root.classList.add("read"); letter.hidden = false; light(3); SOUND.note(); if (!trying) mark("wishopen");
-  party(x.party); SOUND.joy(); b.hearts(7); b.look(.3, 0);
-  const said = talk(`${w.to ? T("It’s for {0}! That’s you!", w.to) : T("It’s for you!")} ${x.cheer(w.to && short(w.to) ? w.to : "")}`, "love", me); fit(w); if (!(await said)) return;
+  head("", x.cheer(w.to)); party(x.party); SOUND.joy(); b.hearts(7); b.look(.3, 0);          // now the greeting itself stands on top, with the name
+  const heardIt = talk(w.to ? T("It’s for {0}! That’s you!", w.to) : T("It’s for you!"), "love", me); fit(w); if (!(await heardIt)) return;
   if (!(await wait(calm ? 400 : 1900, me))) return; finish(w);
   if (!(await fade(me)) || !(await gone(me))) return;
   await talk(x.after, "happy", me);
 }
 function finish(w) { buttons(w); root.classList.add("over"); $("[data-end]").hidden = false; }
-function buttons(w) { $("[data-end-t]").hidden = trying; $("[data-back]").textContent = trying ? T("Send Goldie") : w.from && short(w.from) ? T("Send one back to {0}", w.from) : T("Send one back"); $("[data-next]").textContent = trying ? T("Change it") : T("Send one to a friend"); }
+function buttons(w) { $("[data-end-t]").hidden = trying; $("[data-back]").textContent = trying ? root.dataset.go || T("Send Goldie") : w.from && short(w.from) ? T("Send one back to {0}", w.from) : T("Send one back"); $("[data-next]").textContent = trying ? T("Change it") : T("Send one to a friend"); }
 /** a long letter gets smaller letters, until it and the buttons under it have room on the screen */
 function fit(w) {
   const end = $("[data-end]"), at = (q) => { let y = 0; for (let e = q; e && e !== root; e = e.offsetParent) y += e.offsetTop; return y; };          // where things lie, whatever is still flying in
@@ -127,7 +129,7 @@ const written = () => ({ o, to: tidy(F.to.value, MOST.to), from: tidy(F.from.val
 function pin() { fill(note, written()); no.hidden = true; }
 function pick(i, keep) {
   if (!keep && (!F.text.value.trim() || usual().includes(F.text.value.trim()))) F.text.value = OCCASIONS[i].text(Y);
-  o = i; $$("[data-kind]").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); head(...OCCASIONS[i].h); pin();
+  o = i; $$("[data-kind]").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); head(...(OWN && !i ? OWN : OCCASIONS[i].h)); pin();
 }
 function write(w) {
   const me = ++turn; trying = false; got = null; if (location.hash) history.replaceState(null, "", HERE); stage("write"); still(); note.classList.remove("shut"); note.disabled = true; document.title = title;
@@ -153,11 +155,12 @@ const oops = (t, field) => { no.textContent = t; no.hidden = false; field?.focus
 async function send(w) {
   if (LINK.test(`${w.to} ${w.from} ${w.text}`)) { if (trying) write(w); return refuse(); }
   if (!w.from && !asked && !trying) { asked = true; return oops(T("Who is it from? Goldie will have forgotten when they ask."), F.from); }
-  const url = `${HERE}#${pack(w)}`, line = tell(w.to); mark("wishsend");
-  if (touch && navigator.share) { try { await navigator.share({ text: line, url }); return ready(w, url, line, "gone"); } catch (e) { if (e?.name === "AbortError") return; } }
+  const url = `${TO}#${pack(w)}`, line = said(w); mark("wishsend");
+  if (touch && navigator.share && !OWN) { try { await navigator.share({ text: line, url }); return ready(w, url, line, "gone"); } catch (e) { if (e?.name === "AbortError") return; } }
   let copied = ""; try { await navigator.clipboard.writeText(`${line} ${url}`); copied = "copied"; } catch { /* then they copy it by hand */ }
   ready(w, url, line, copied);
 }
+const said = (w) => (OWN ? `${OCCASIONS[w.o].cheer(w.to)} ${T("A goldfish has a message for you.")}` : tell(w.to));          // what stands before the link in the chat
 async function ready(w, url, line, how) {
   const me = ++turn, to = w.to; got = w; trying = false; stage("ready"); still(); fill(note, w); note.classList.remove("shut"); note.disabled = true; light(3);
   $("[data-r-h]").textContent = how === "gone" ? (to ? T("Goldie is on her way to {0}.", to) : T("Goldie is on her way.")) : how ? (to ? T("Copied. Now paste it into a message to {0}.", to) : T("Copied. Now paste it into a message.")) : to ? T("This link takes Goldie to {0}.", to) : T("This link takes Goldie to your friend.");
@@ -166,7 +169,7 @@ async function ready(w, url, line, how) {
 }
 $("[data-form]").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(later); send(written()); });
 $("[data-try]").onclick = () => { const w = written(); if (LINK.test(`${w.to} ${w.from} ${w.text}`)) return refuse(); clearTimeout(later); trying = true; deliver(w); up(); };
-$("[data-copy]").onclick = async (e) => { const x = e.currentTarget, l = $("[data-link]"), w = got; try { await navigator.clipboard.writeText(`${tell(w.to)} ${l.value}`); x.textContent = T("Copied"); } catch { l.focus(); l.select(); x.textContent = T("Press copy"); } setTimeout(() => { x.textContent = T("Copy the link"); }, 2200); };
+$("[data-copy]").onclick = async (e) => { const x = e.currentTarget, l = $("[data-link]"), w = got; try { await navigator.clipboard.writeText(`${said(w)} ${l.value}`); x.textContent = T("Copied"); } catch { l.focus(); l.select(); x.textContent = T("Press copy"); } setTimeout(() => { x.textContent = T("Copy the link"); }, 2200); };
 if (LANG === "ja") { $("[data-wa]").textContent = "LINE"; $("[data-wa]").dataset.do = "line"; }          // in Japan people write to each other with LINE
 $("[data-link]").onfocus = (e) => e.currentTarget.select(); $("[data-more]").onclick = () => write({ o: got.o, to: "", from: got.from, text: got.text });
 
@@ -201,7 +204,9 @@ $("[data-sound]").onclick = (e) => { sound = !sound; e.currentTarget.setAttribut
 $("[data-tank]").addEventListener("click", () => { b.blub(6); SOUND.blub(); b.nod(); });
 if (!touch) root.addEventListener("pointermove", (e) => { if (root.classList.contains("write") && document.activeElement?.closest?.("[data-form]")) return; const r = $("[data-tank]").getBoundingClientRect(); b.look((e.clientX - r.left - r.width * .55) / (r.width * .7), (e.clientY - r.top - r.height * .5) / (r.height * .7)); }, { passive: true });
 const tabs = [...document.querySelectorAll("[data-tab]")], groups = [...document.querySelectorAll(".wi-notes > div")]; tabs.forEach((x, i) => { x.onclick = () => { tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i))); groups.forEach((g, k) => g.classList.toggle("on", k === i)); }; });
-for (const x of document.querySelectorAll("[data-borrow]")) x.onclick = () => { const back = { to: F.to.value, from: F.from.value }; counted(); if (!root.classList.contains("write")) write({ o: 0, ...back }); F.text.value = x.textContent.trim(); pick(0, true); up(); b.nod(); setTimeout(() => (F.to.value ? F.from : F.to).focus({ preventScroll: true }), calm ? 0 : 600); };
+for (const x of document.querySelectorAll("[data-borrow]")) x.onclick = () => { const back = { to: F.to.value, from: F.from.value }; counted(); if (!root.classList.contains("write")) write({ o: 0, ...back }); F.text.value = x.textContent.trim(); pick(0, true); $$("[data-ready-made]").forEach((y) => y.setAttribute("aria-pressed", "false")); up(); b.nod(); setTimeout(() => (F.to.value ? F.from : F.to).focus({ preventScroll: true }), calm ? 0 : 600); };
+// chips with wishes behind them: one tap puts one on the note, the next tap the one after it
+const chips = $$("[data-ready-made]"); for (const x of chips) { const all = JSON.parse(x.dataset.readyMade); let n = 0; x.onclick = () => { F.text.value = all[n++ % all.length]; pin(); b.nod(); SOUND.blub(); mark("borrow"); chips.forEach((y) => y.setAttribute("aria-pressed", String(y === x))); }; }
 for (const x of document.querySelectorAll("[data-count]")) x.onclick = () => { counted(); countdown(); up(); };
 
 const title = document.title;
@@ -210,7 +215,7 @@ function start() {
   if (w && !w.broken) { document.title = tell(w.to).replace(/[.。]$/, ""); trying = false; return void deliver(w); }
   if (location.hash === "#count") return void countdown();
   let sent = null; try { sent = JSON.parse(localStorage.getItem("ramen-wish-for")); localStorage.removeItem("ramen-wish-for"); } catch { /* nobody sent them here */ }          // from the fishbowl: whom to thank
-  write(sent && Date.now() - sent.t < 36e5 ? { o: [0, 1, 2].includes(sent.o) ? sent.o : 0, to: tidy(sent.to || "", MOST.to), from: tidy(sent.from || "", MOST.from) } : { o: inSeason() ? 0 : 5 }); if (w) oops(T("This link is not complete, a piece at the end is missing. Please ask for it once more."));
+  write(sent && Date.now() - sent.t < 36e5 ? { o: [0, 1, 2].includes(sent.o) ? sent.o : 0, to: tidy(sent.to || "", MOST.to), from: tidy(sent.from || "", MOST.from) } : { o: FIRST }); if (w) oops(T("This link is not complete, a piece at the end is missing. Please ask for it once more."));
 }
 addEventListener("hashchange", () => { if (/^#(?:\d|count)/.test(location.hash)) { start(); up(); } });
 root.classList.add("ready-to-go"); start();
