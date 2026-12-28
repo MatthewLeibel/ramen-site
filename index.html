@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.className = 'js'; addEventListener('load', function () { setTimeout(function () { if (!window.ramenHome) document.documentElement.classList.add('no-flight'); }, 4000); });</script>
-<title>RAMen: save and use what ChatGPT, Claude and Gemini make you, with one memory for all your AIs</title>
-<meta name="description" content="Paste any answer from ChatGPT, Claude or Gemini and use it: tables become charts, trips go in your calendar, emails get sent, quizzes and games run. RAMen keeps it all on one shelf and gives every AI you use the same memory. Free to start, $1.99 a month.">
+<title>RAMen: one memory for all your AIs, faster long chats, fewer tokens</title>
+<meta name="description" content="Tell one AI, and ChatGPT, Claude and Gemini all know it. Long chats get fast again on up to 83% fewer tokens. With AI on your own computer, massive chats reopen in seconds. Free to start, $1.99 a month.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RAMen">
-<meta property="og:title" content="Your AI made it. Now use it.">
-<meta property="og:description" content="RAMen saves what ChatGPT, Claude and Gemini make you, makes it work, and gives all your AIs one memory of you.">
+<meta property="og:title" content="One memory for all your AIs. Faster long chats. Fewer tokens.">
+<meta property="og:description" content="Tell one AI, and the others know it. Long chats get fast again, and everything your AI made stays on one shelf.">
 <meta property="og:url" content="https://getramenai.com/">
 <meta property="og:image" content="https://getramenai.com/assets/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="A ramen shop on a hill at night, with charts, trips, emails and games flying out of the steam">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@getramenai">
-<meta name="twitter:title" content="Your AI made it. Now use it.">
-<meta name="twitter:description" content="RAMen saves what ChatGPT, Claude and Gemini make you, makes it work, and gives all your AIs one memory of you.">
+<meta name="twitter:title" content="One memory for all your AIs. Faster long chats. Fewer tokens.">
+<meta name="twitter:description" content="Tell one AI, and the others know it. Long chats get fast again, and everything your AI made stays on one shelf.">
 <meta name="twitter:image" content="https://getramenai.com/assets/og-home.jpg">
 <link rel="canonical" href="https://getramenai.com/"><meta name="robots" content="max-image-preview:large"><link rel="alternate" type="application/rss+xml" title="RAMen: what is new" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RAMen","url":"https://getramenai.com/","description":"RAMen saves and organizes what ChatGPT, Claude and Gemini make for you and makes each thing work: tables become charts and Excel files, trips go into your calendar, emails open in your own mail, quizzes, games and pages run. It also gives all your AIs one shared memory with receipts, continues long chats on far fewer tokens, and lays out your plans on one board.","applicationCategory":"ProductivityApplication","operatingSystem":"Web, Chrome, macOS, Windows, Linux","image":"https://getramenai.com/assets/og-home.jpg","publisher":{"@type":"Organization","name":"NEOTECH Inc.","url":"https://getramenai.com/"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"1.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, yearly","price":"19","priceCurrency":"USD"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RAMen","url":"https://getramenai.com/","description":"RAMen gives all your AIs one shared memory with receipts: tell one, and ChatGPT, Claude, Gemini and the others know it. Long chats go on in a fresh one on up to 83% fewer tokens, and chats with AI on your own computer reopen in seconds. It also keeps what your AIs make for you and makes each thing work: tables become charts and Excel files, trips go into your calendar, emails open in your own mail, quizzes, games and pages run.","applicationCategory":"ProductivityApplication","operatingSystem":"Web, Chrome, macOS, Windows, Linux","image":"https://getramenai.com/assets/og-home.jpg","publisher":{"@type":"Organization","name":"NEOTECH Inc.","url":"https://getramenai.com/"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, monthly","price":"1.99","priceCurrency":"USD"},{"@type":"Offer","name":"Pro, yearly","price":"19","priceCurrency":"USD"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -64,7 +64,7 @@
   <div class="stage">
     <div class="open-h first" data-show="-2,-1,.05,.3" data-go="through"><h1><span>Your AI made it.</span> <span class="shine">Now use it.</span></h1></div>
     <div class="open-foot first" data-show="-2,-1,.04,.17">
-      <p>Keep what ChatGPT, Claude and Gemini make you. Use it. Give them all one memory.</p>
+      <p>One memory for all your AIs. <br class="slim">Faster long chats. Fewer tokens.</p>
       <form class="use" id="use"><textarea rows="1" aria-label="An answer from your AI" placeholder="Paste any answer from your AI" spellcheck="false"></textarea><button class="btn primary" type="submit">Use it</button></form>
       <p class="try"><span class="wide">Nothing to paste? Try</span><span class="slim">Or try</span> <button type="button" data-try="December budget">a budget</button>, <button type="button" data-try="4 Days in Lisbon with a 6-Year-Old">a trip</button>, <span class="wide"><button type="button" data-try="Your wedding on September 12">an email</button>, </span><button type="button" data-try="Portuguese quiz">a quiz</button> or <button type="button" data-try="Ella's Memory Game">a game</button>.</p>
     </div>
@@ -100,8 +100,8 @@
 <section class="leg at-train" data-t="4.95,5.7" style="--long:130">
   <span class="jump" id="endless" style="--at:12%"></span>
   <div class="stage">
-    <div class="left-h" data-show="4.9,5.02,5.68,5.8"><h2>Long chats <span class="shine">keep going.</span></h2><p>Full or slow? Save it, open a fresh one, and go on right where you were. <a class="more" href="features.html#endless">How chats keep going</a></p>
-      <ul class="facts"><li><b>83%</b> fewer tokens to go on, so your limits last longer</li><li><b>4.7&times;</b> fewer dropped details with Detail Lock on</li></ul></div>
+    <div class="left-h" data-show="4.9,5.02,5.68,5.8"><h2>Long chats, <span class="shine">fast again.</span></h2><p>Full or slow? Save it, open a fresh one, and go on right where you were. <a class="more" href="features.html#endless">How chats keep going</a></p>
+      <ul class="facts"><li><b>3.7&nbsp;s</b> to reopen a massive chat with RAMen Desktop, not 12.7 minutes</li><li><b>83%</b> fewer tokens to go on, so your limits last longer</li></ul></div>
   </div>
 </section>
 
@@ -248,7 +248,7 @@
   <div class="wrap">
     <h2>Good questions.</h2>
     <div class="faq">
-      <details><summary>What is RAMen?</summary><p>RAMen saves what ChatGPT, Claude and Gemini make you and turns it into things you can use: a chart, a calendar, an email ready to send, a quiz, a game that runs. It also gives all your AIs one memory of you, keeps long chats going and lays out your week.</p></details>
+      <details><summary>What is RAMen?</summary><p>RAMen gives all your AIs one memory of you: tell one, and the others know it. It makes long chats fast again and saves tokens while you go on. It also keeps what ChatGPT, Claude and Gemini make you and turns it into things you can use: a chart, a calendar, an email ready to send, a quiz, a game that runs.</p></details>
       <details><summary>Do I need to be good with computers?</summary><p>No. Copy an answer, paste it in the box at the top of this page and press Use it. No sign-up.</p></details>
       <details><summary>Is it an AI?</summary><p>No, and there is no extra AI bill. RAMen is plain code that works with the AI you already use, on the plan you already have. Two extras, only if you choose them: a cloud model you pick in RAMen Desktop bills your own key, and RAMen Cloud AI for Bowl is its own plan (from $9.99 a month, or credits from $2).</p></details>
       <details><summary>Is RAMen useful if I only use one AI?</summary><p>Yes. With one AI, RAMen remembers you in every fresh chat, keeps long chats going on far fewer tokens, and Detail Lock keeps the details you set. RAMen Bowl and RAMenScope turn what you said into one board and a look at the weeks ahead. Use more than one AI, and they all share the same memory.</p></details>
