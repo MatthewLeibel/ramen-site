@@ -20,6 +20,6 @@
     else if (to.indexOf("https://chromewebstore.google.com/") === 0) act = "chrome";
     else if (b.dataset.do) act = b.dataset.do;                                             // the buttons of the tools: copy, word, pdf …
     else if ("cal" in b.dataset) act = "calendar"; else if ("share" in b.dataset || b.id === "share") act = "share"; else if ("save" in b.dataset || b.id === "save") act = "save";
-    if (/^[a-z]{2,12}$/.test(act)) tell({ a: act });
+    if (/^[a-z]{2,12}$/.test(act)) tell({ a: act, u: mark || undefined });                                        // u: which of our own ads or links brought this visit, if any
   }, true);
 })();
