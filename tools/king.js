@@ -4,15 +4,19 @@
 //   on one screen       in a classroom or a video call: nothing is sent anywhere, the draw is made here
 // One page for each kind: /king-cake/ (New Orleans), /es/rosca/ (Mexico, and with a tap or from a Spanish clock the roscón of Spain), /fr/galette/.
 // Texts in T() are the king cake's; the Spanish and French words of a page turn them into the rosca and the galette; S() has Spain's own.
-import { LANG, T } from "../assets/words.js";
+import { LANG, T as said } from "../assets/words.js";
 import { FIND, KNIFE, cake, piece } from "./king-art.js";
 import * as net from "./king-net.js";
 
-const root = document.querySelector("[data-cake]"), $ = (q) => root.querySelector(q), HERE = location.href.split(/[?#]/)[0], svg = $("[data-bread]"), big = $("[data-big]");
+const root = document.querySelector("[data-cake]"), KIND = root.dataset.cake, ENGLISH = LANG === "en" && KIND === "rosca";
+/** the rosca in English (/virtual-rosca-de-reyes/) has the king cake's sentences with its own words */
+const mexican = (t) => ({ "King cake: {0} brings it": "Tamales: {0} brings them", "The next king cake": "Tamales for Candelaria" })[t] || t.replace(/brings the next (?:one|cake)/g, "brings the tamales").replace("bring the next cake", "bring the tamales").replace("The next cake is on you", "The tamales are on you").replace(/\b([Jj])ust cake/g, "$1ust bread").replace(/babies/g, "muñecos").replace(/baby/g, "muñeco").replace("King cake", "Rosca").replace(/(?:king )?cake/g, "rosca");
+const T = (text, ...v) => said(ENGLISH ? mexican(text) : text, ...v);
+const $ = (q) => root.querySelector(q), HERE = location.href.split(/[?#]/)[0], svg = $("[data-bread]"), big = $("[data-big]");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, touch = matchMedia("(hover: none)").matches, INK = "#170d15";
-const PAGE = { king: "/king-cake/", rosca: "/es/rosca/", roscon: "/es/rosca/", galette: "/fr/galette/" }, ICON = { king: ["", "baby"], rosca: ["", "doll"], roscon: ["", "bean", "king"], galette: ["", "feve"] };
+const PAGE = (x) => (x.k === "rosca" && x.l === "en" ? "/virtual-rosca-de-reyes/" : { king: "/king-cake/", rosca: "/es/rosca/", roscon: "/es/rosca/", galette: "/fr/galette/" }[x.k]), ICON = { king: ["", "baby"], rosca: ["", "doll"], roscon: ["", "bean", "king"], galette: ["", "feve"] };
 const SPAIN = (() => { try { return /^(Europe|Africa\/Ceuta|Atlantic\/Canary)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return false; } })();
-let bread = LANG === "fr" ? "galette" : LANG === "es" ? (/roscon/.test(location.search + location.hash) || (SPAIN && !/rosca/.test(location.search)) ? "roscon" : "rosca") : "king";
+let bread = KIND || (LANG === "fr" ? "galette" : LANG === "es" ? (/roscon/.test(location.search + location.hash) || (SPAIN && !/rosca/.test(location.search)) ? "roscon" : "rosca") : "king");
 let size = 12, hid = 2, at = null, turn = 0, pick = -1, mineCut = null, busy = false, timer = 0;          // at: the bread in front of us { id, n, k, s, h, c, here }
 const S = (text, spain) => (bread === "roscon" ? spain : text), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const mark = (name) => { const x = document.createElement("button"); x.hidden = true; x.type = "button"; x.dataset.do = name; root.append(x); x.click(); x.remove(); };          // for our own count: one more, nothing else
@@ -193,7 +197,7 @@ $("[data-story]").onclick = async (e) => {
 async function start() {
   const id = /^#([a-hjkmnp-z2-9]{8})$/.exec(location.hash)?.[1]; if (!id) return make(); if (at?.id === id) return;
   try {
-    const x = await net.look(id); if (PAGE[x.k] && !new RegExp(`${PAGE[x.k]}(index\\.html)?$`).test(location.pathname) && /getramenai\.com$/.test(location.hostname)) return void location.replace(`${PAGE[x.k]}#${id}`); at = { ...x, id }; bread = x.k; bake(bread, x.s); mark("kingvisit"); const had = CUT.all()[id]; mineCut = had?.at(-1) || null;
+    const x = await net.look(id); if (PAGE(x) && !new RegExp(`${PAGE(x)}(index\\.html)?$`).test(location.pathname) && /getramenai\.com$/.test(location.hostname)) return void location.replace(`${PAGE(x)}#${id}`); at = { ...x, id }; bread = x.k; bake(bread, x.s); mark("kingvisit"); const had = CUT.all()[id]; mineCut = had?.at(-1) || null;
     if (had && !all()) return got(); if (all()) return over(); if (MADE.all()[id]) return mine(); cutting();
   } catch (err) { root.classList.remove("busy"); if (err.why === "none") return make(T("This cake isn’t there any more. Would you like to make a new one?")); make(); away(); }
 }

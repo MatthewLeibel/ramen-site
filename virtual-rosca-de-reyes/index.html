@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function (d, c) { d.className += ' js'; try { c = navigator.connection; if (matchMedia('(prefers-reduced-motion: reduce)').matches || c && c.saveData || !window.WebGL2RenderingContext) d.className += ' no-stage'; } catch (e) {} })(document.documentElement);</script>
+<title>Virtual Rosca de Reyes: Cut It in Class, Find the Muñeco</title>
+<meta name="description" content="A free rosca de Reyes game for Spanish class, the office or the family. Everybody cuts a slice, on one screen or by link, and somebody gets the muñeco.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAMen">
+<meta property="og:title" content="Take your slice of the rosca de Reyes">
+<meta property="og:description" content="Whoever gets the muñeco brings the tamales. Nobody can hide it.">
+<meta property="og:url" content="https://getramenai.com/virtual-rosca-de-reyes/">
+<meta property="og:image" content="https://getramenai.com/tools/og/virtual-rosca-de-reyes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rosca de Reyes on a table at a night market. One slice is cut out, and the muñeco looks out of it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@getramenai">
+<meta name="twitter:title" content="Take your slice of the rosca de Reyes">
+<meta name="twitter:description" content="Whoever gets the muñeco brings the tamales. Nobody can hide it.">
+<meta name="twitter:image" content="https://getramenai.com/tools/og/virtual-rosca-de-reyes.jpg">
+<link rel="canonical" href="https://getramenai.com/virtual-rosca-de-reyes/"><meta name="robots" content="max-image-preview:large"><link rel="alternate" type="application/rss+xml" title="RAMen: what is new" href="/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RAMen","item":"https://getramenai.com/"},{"@type":"ListItem","position":2,"name":"Virtual Rosca de Reyes","item":"https://getramenai.com/virtual-rosca-de-reyes/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Virtual Rosca de Reyes","url":"https://getramenai.com/virtual-rosca-de-reyes/","description":"A free rosca de Reyes game for Spanish class, the office or the family. Everybody cuts a slice, on one screen or by link, and somebody gets the muñeco.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},"creator":{"@type":"Organization","name":"RAMen","url":"https://getramenai.com/"},"datePublished":"2026-12-28"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does every student need a device?","acceptedAnswer":{"@type":"Answer","text":"No. One screen is enough. Tap “Cut it on this screen”, and one after the other cuts a slice."}},{"@type":"Question","name":"When do people cut the rosca?","acceptedAnswer":{"@type":"Answer","text":"On January 6, Día de Reyes, with the family, at school or at work. In Mexico, many children find their presents that morning."}},{"@type":"Question","name":"Why is there a figure in the bread?","acceptedAnswer":{"@type":"Answer","text":"The muñeco stands for the baby Jesus, hidden from King Herod. Whoever finds it looks after him until February 2, Día de la Candelaria, and brings the tamales."}},{"@type":"Question","name":"How many muñecos are in it?","acceptedAnswer":{"@type":"Answer","text":"About one for every six slices. You can change that before you start, from one to six."}},{"@type":"Question","name":"Is it the same in Spain?","acceptedAnswer":{"@type":"Answer","text":"Almost. There it’s called roscón, and there are two surprises: a dry bean, the haba, and a small king. Whoever gets the bean pays for the roscón, and whoever gets the king wears the crown."}},{"@type":"Question","name":"Can anybody see where the muñeco is?","acceptedAnswer":{"@type":"Answer","text":"No. It’s hidden at random when you make the rosca, and it shows only when that slice is cut."}},{"@type":"Question","name":"What do you keep?","acceptedAnswer":{"@type":"Answer","text":"On one screen, nothing: the slices and the names stay in your browser. With a link, our server keeps the name on the rosca and who took which slice. After 60 days we delete it, and whoever made it can throw it away at any time."}},{"@type":"Question","name":"Is there a version in Spanish?","acceptedAnswer":{"@type":"Answer","text":"Yes: the rosca de Reyes in Spanish. And for Mardi Gras there’s a king cake."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, for everybody. We make RAMen, one memory for ChatGPT, Claude and Gemini, and we hope you’ll look at it, too."}}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/v2/market.jpg" media="(min-width: 561px)">
+<link rel="preload" as="image" href="../assets/v2/market-m.jpg" media="(max-width: 560px)">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/stage/frame.css">
+<link rel="stylesheet" href="../assets/stage/stage.css">
+<link rel="stylesheet" href="../assets/stage/demos.css">
+<link rel="stylesheet" href="../tools/make.css">
+<link rel="stylesheet" href="../tools/king.css">
+</head>
+<body class="staged">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="RAMen home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a>
+    <nav aria-label="Main">
+      <a href="../shelf/">Shelf</a>
+      <a href="../features.html#memory">Memory</a>
+      <a href="../features.html#endless">Long chats</a>
+      <a href="../bowl.html">Your week</a>
+      <a href="../chrome.html">For Chrome</a>
+      <a href="../index.html#plans">Plans</a>
+      <a class="btn sm primary" href="../index.html" data-do="whatis">What’s RAMen?</a>
+      <button class="menu-b" type="button" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="m-in">
+    <div class="m-top"><a class="brand" href="../index.html" aria-label="RAMen home" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 4 3 6 0 10M32 4c-3 4 3 6 0 10M42 6c-3 4 3 6 0 10" fill="none" stroke="#f29a43" stroke-width="3" stroke-linecap="round"/><path d="M6 28h52c0 15-11.6 26-26 26S6 43 6 28z" fill="#f29a43" stroke="#070a17" stroke-width="2"/><path d="M14 34c6 3 12-3 18 0s12 3 18 0" fill="none" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><path d="M46 6 26 30M54 9 32 31" stroke="#d9709f" stroke-width="3.5" stroke-linecap="round"/></svg><span>RAM<b>en</b></span></a><button class="m-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="All pages"><a href="../shelf/">Shelf</a><a href="../features.html#memory">Memory</a><a href="../features.html#endless">Long chats</a><a href="../bowl.html">Your week</a><a href="../chrome.html">For Chrome</a><a href="../index.html#plans">Plans</a></nav>
+    <div class="m-small"><a href="../features.html">Everything it does</a><a href="../how-it-works.html">How it works</a><a href="../support.html">Support</a><a href="../changelog.html">What's new</a></div>
+    <a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a>
+  </div>
+</dialog>
+<main id="main">
+<section class="kc make" data-cake="rosca" data-night="../assets/v2/market-m.jpg" id="cake">
+  <script>if (location.hash.length > 8) document.currentScript.parentNode.classList.add("busy");</script>
+  <picture class="kc-night"><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="../assets/v2/market-m.jpg"><img src="../assets/v2/market.jpg" alt="" width="2400" height="1350" fetchpriority="high"></picture>
+  <div class="kc-table" aria-hidden="true"></div>
+  <div class="kc-talk">
+    <h1>Virtual rosca de Reyes. <span class="shine">Nobody can hide the muñeco.</span></h1>
+    <p class="kc-lead" data-lead>For Spanish class, the office or the family: everybody cuts a slice, and whoever gets the muñeco brings the tamales.</p>
+    <div class="kc-low">
+      <p class="kc-state" data-state hidden></p>
+      <p class="kc-no" data-no role="alert" hidden></p>
+      <form data-make autocomplete="off">
+        <div class="kc-row"><label class="kc-f"><span>For</span><input type="text" data-name maxlength="28" placeholder="Spanish 2" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></label></div>
+        <div class="kc-row"><span class="kc-n"><span data-nl>Slices</span><button type="button" data-less aria-label="Fewer slices">−</button><b data-n>12</b><button type="button" data-more aria-label="More slices">+</button></span><span class="kc-n" data-hs hidden><span>Muñecos</span><button type="button" data-hless aria-label="Fewer muñecos">−</button><b data-h>2</b><button type="button" data-hmore aria-label="More muñecos">+</button></span></div>
+        <div class="kc-go"><button class="btn primary" type="button" data-here>Cut it on this screen</button><button class="btn line" type="submit">Get a link</button></div>
+        <p class="kc-fine">Free, with no app and no account. Names are optional on one screen.</p>
+      </form>
+      <div data-mine hidden>
+        <div class="kc-go"><a class="btn primary" data-wa href="https://wa.me/" target="_blank" rel="noopener">Send it to the group</a><button class="btn line" type="button" data-copy>Copy the link</button></div>
+        <div class="kc-go"><button class="btn line" type="button" data-mycut>Cut my slice</button><button class="btn line" type="button" data-new>Make another rosca</button></div>
+        <input class="kc-link" type="text" data-link readonly aria-label="The link to the rosca" hidden>
+      </div>
+      <form data-cut hidden autocomplete="off">
+        <div class="kc-row"><label class="kc-f"><input type="text" data-w maxlength="20" placeholder="Your name" aria-label="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><button class="btn primary" type="submit" data-cut-go disabled>Cut it</button></div>
+      </form>
+      <div data-got hidden>
+        <div class="kc-go"><a class="btn primary" data-wa href="https://wa.me/" target="_blank" rel="noopener">Tell the group</a><button class="btn line" type="button" data-story>Picture for my story</button></div>
+        <div class="kc-go"><button class="btn line" type="button" data-other>Somebody else on this phone</button><button class="btn line" type="button" data-new>Make my own rosca</button></div>
+      </div>
+      <div data-over hidden>
+        <div class="kc-go"><a class="btn primary" data-wa href="https://wa.me/" target="_blank" rel="noopener">Tell the group</a></div>
+        <div class="kc-go"><button class="btn line" type="button" data-cal>Put it in the calendar</button><button class="btn line" type="button" data-new>Make another rosca</button></div>
+        <p class="kc-fine">Your AI forgets, too. <a href="../index.html" data-do="ramen">RAMen remembers for ChatGPT, Claude and Gemini.</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="kc-cake"><svg data-bread xmlns="http://www.w3.org/2000/svg" viewBox="-339 -215 678 474" role="group" aria-label="The rosca, cut in slices"></svg><div class="kc-big" data-big hidden></div></div>
+  <canvas class="kc-sky" data-sky aria-hidden="true"></canvas>
+  <p class="kc-sr" data-live aria-live="assertive"></p>
+</section>
+
+<section data-list hidden class="calm noon kc-list">
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Who got <span class="shine">what.</span></h2>
+    <ul class="kc-who" data-who></ul>
+    <p class="kc-end"><button class="btn line" type="button" data-gone hidden>Throw this rosca away</button></p>
+  </div>
+</section>
+
+<section class="calm noon " id=how>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">One rosca. <span class="shine">The whole class.</span></h2>
+    <div class="pins ">
+      <div class="pin"><h3>Put it on the big screen</h3><p>One slice for each student, up to 40. Nobody needs a phone, an account or a name.</p></div>
+      <div class="pin"><h3>Everybody cuts a slice</h3><p>They come up, tap a slice, and the whole room sees what’s inside. In a video call, share your screen or send the link.</p></div>
+      <div class="pin"><h3>Somebody gets the muñeco</h3><p>On February 2, Día de la Candelaria, that person brings the tamales. That’s the rule in Mexico.</p></div>
+    </div>
+    <div class="hero-cta kc-up"><button class="btn primary" type="button" data-up=here>Cut it on this screen</button></div>
+  </div>
+</section>
+
+<section class="calm noon " id=phrases>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Say it <span class="shine">in Spanish.</span></h2>
+    <dl class="kc-say"><div><dt lang="es">¿Quién quiere partir la rosca?</dt><dd>Who wants to cut the rosca?</dd></div><div><dt lang="es">Me toca a mí.</dt><dd>It’s my turn.</dd></div><div><dt lang="es">¿Qué hay adentro?</dt><dd>What’s inside?</dd></div><div><dt lang="es">Puro pan. ¡Me salvé!</dt><dd>Just bread. I’m safe!</dd></div><div><dt lang="es">¡Me tocó el muñeco!</dt><dd>I got the muñeco!</dd></div><div><dt lang="es">Te tocan los tamales.</dt><dd>The tamales are on you.</dd></div></dl>
+  </div>
+</section>
+
+<section class="leg has-try " id=memory style="--sky:#4e327f;--long:86">
+  <div class="edge" style="--cf:#4e327f;--cb:#734e97;--cl:#8370a5" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="hold">
+    <div class="view" data-scene="v2/rooftops" data-dive="0.16" data-eye=".5,.62" style="--pos:50% 100%" aria-hidden="true"><picture><source media="(max-width: 560px)" srcset="../assets/v2/rooftops-m.jpg"><img src="../assets/v2/rooftops.jpg" alt="" width="2400" height="1350" decoding="async" loading=lazy></picture></div>
+    <div class="dim"></div>
+    <div class="words">
+      <h2>The class forgets who got the muñeco. <span class="shine">Your AI forgets, too.</span></h2>
+      <p>What you told ChatGPT this morning, Claude has never heard. RAMen writes it down once, and all your AIs can read it.</p>
+      <div class="btns"><a class="btn primary" href="https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG">Start free trial</a><a class="btn line" href="../index.html">What RAMen does</a></div>
+    </div>
+    <div class="try" style=--wide:1080px><div class="paper" data-demo="memory"></div></div>
+  </div>
+</section>
+
+<section class="calm noon " id=questions>
+  <div class="edge" style="--cf:#fff6e6;--cb:#f7b98f;--cl:#e59a63" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <h2 class="big-h">Good questions.</h2>
+    <div class="faq">
+      <details><summary>Does every student need a device?</summary><p>No. One screen is enough. Tap “Cut it on this screen”, and one after the other cuts a slice.</p></details>
+      <details><summary>When do people cut the rosca?</summary><p>On January 6, Día de Reyes, with the family, at school or at work. In Mexico, many children find their presents that morning.</p></details>
+      <details><summary>Why is there a figure in the bread?</summary><p>The muñeco stands for the baby Jesus, hidden from King Herod. Whoever finds it looks after him until February 2, Día de la Candelaria, and brings the tamales.</p></details>
+      <details><summary>How many muñecos are in it?</summary><p>About one for every six slices. You can change that before you start, from one to six.</p></details>
+      <details><summary>Is it the same in Spain?</summary><p>Almost. There it’s called roscón, and there are two surprises: a dry bean, the haba, and a small king. Whoever gets the bean pays for the roscón, and whoever gets the king wears the crown.</p></details>
+      <details><summary>Can anybody see where the muñeco is?</summary><p>No. It’s hidden at random when you make the rosca, and it shows only when that slice is cut.</p></details>
+      <details><summary>What do you keep?</summary><p>On one screen, nothing: the slices and the names stay in your browser. With a link, our server keeps the name on the rosca and who took which slice. After 60 days we delete it, and whoever made it can throw it away at any time.</p></details>
+      <details><summary>Is there a version in Spanish?</summary><p>Yes: <a href="../es/rosca/" rel="noopener">the rosca de Reyes in Spanish</a>. And for Mardi Gras there’s <a href="../king-cake/" rel="noopener">a king cake</a>.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, for everybody. We make RAMen, <a href="../index.html" rel="noopener">one memory for ChatGPT, Claude and Gemini</a>, and we hope you’ll look at it, too.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="edge" style="--cf:#f29a43;--cb:#ffc27d;--cl:#f6b87b" aria-hidden="true"><svg viewBox="0 0 2880 150"><use href="#shore-b" x="0"/><use href="#shore-b" x="720"/><use href="#shore-b" x="1440"/><use href="#shore-b" x="2160"/><use href="#shore-f" x="0"/><use href="#shore-f" x="720"/><use href="#shore-f" x="1440"/><use href="#shore-f" x="2160"/></svg></div>
+  <div class="wrap">
+    <p class="foot-h"><span>Your AI made it.</span><span>Now use it.</span></p>
+    <div class="foot-cols">
+      <div><h2>Product</h2><a href="../shelf/">RAMen Shelf</a><a href="../features.html">Everything it does</a><a href="../bowl.html">RAMen Bowl</a><a href="../chrome.html">RAMen for Chrome</a><a href="../tools/">Free tools</a><a href="../best-ai-memory/">Compare AI memories</a><a href="../teams/">For teams</a><a href="../index.html#plans">Plans</a></div><div><h2>Just for fun</h2><a href="../fishbowl/">New Year Fishbowl</a><a href="../king-cake/">Virtual King Cake</a><a href="../happy-new-year-link/">New Year link</a><a href="../birthday/">Birthday Fishbowl</a><a href="../wish/">A wish by goldfish</a><a href="../goldie/">Goldie</a><a href="../chatgpt-wrapped/">ChatGPT Wrapped 2026</a><a href="../chatgpt-wrapped-prompt/">Wrapped prompts</a><a href="../normal/">Are you normal?</a><a href="../what-people-type-into-chatgpt/">What people type</a></div><div><h2>Get started</h2><a href="../claude/">In Claude</a><a href="../chatgpt/">In ChatGPT</a><a href="../chatgpt-memory-full/">Chat memory full?</a><a href="../how-it-works.html">How it works</a><a href="../developers.html">Developers</a><a href="../support.html">Support</a></div><div><h2>Company</h2><a href="../changelog.html">What's new</a><a href="../affiliates.html">Affiliates</a><a href="../status.html">Status</a><a href="../security.html">Security</a><a href="https://discord.gg/UZbzwWvxcv" rel="noopener">Discord</a></div><div><h2>Legal</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></div>
+    </div>
+    <p class="tongues"><span>Free tools in</span><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt" lang="pt">Português</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl">Polski</a><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></p>
+    <div class="foot-fine"><span>&copy; 2026 NEOTECH Inc. RAMen Desktop is built on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT license). ChatGPT, Claude and the other names and logos shown belong to their owners; RAMen is not affiliated with or endorsed by them.</span><a href="mailto:support@getramenai.com">support@getramenai.com</a></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="shore-b"><path d="M-1 154V70h1a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34h1v84z" fill="var(--cb)"/><path d="M0 70a44 44 0 0 1 62-30 52 52 0 0 1 92-14 48 48 0 0 1 84 22 40 40 0 0 1 66-10 56 56 0 0 1 100-10 46 46 0 0 1 84 14 42 42 0 0 1 72-6 54 54 0 0 1 98 0 40 40 0 0 1 62 34" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="shore-f"><path d="M-1 154V96h1a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20h1v58z" fill="var(--cf)"/><path d="M0 96a38 38 0 0 1 58-18 46 46 0 0 1 86-10 36 36 0 0 1 62 4 50 50 0 0 1 94-8 40 40 0 0 1 70 10 44 44 0 0 1 84-8 38 38 0 0 1 66 4 48 48 0 0 1 90-6 40 40 0 0 1 60 12 34 34 0 0 1 50 20" fill="none" stroke="#0b0714" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 100a24 24 0 1 1 30 22 15 15 0 0 1-10-26 9 9 0 0 1 13 8M226 98a26 26 0 1 1 34 24 16 16 0 0 1-11-28 10 10 0 0 1 14 8M386 100a23 23 0 1 1 30 20 14 14 0 0 1-10-24 9 9 0 0 1 12 7M540 98a25 25 0 1 1 33 23 15 15 0 0 1-11-27 9 9 0 0 1 14 8" fill="none" stroke="var(--cl)" stroke-width="3.5" stroke-linecap="round"/></g>
+</defs></svg>
+<script type="module" src="../tools/king.js"></script>
+
+<script type="module" src="../assets/stage/stage.js"></script>
+<script src="../assets/a11y.js" defer></script>
+<script src="/assets/visits.js" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79e6b51fc873478fa51bf2dbf22e1b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
