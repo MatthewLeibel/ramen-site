@@ -161,7 +161,7 @@ export function world(L) {
   row("rails", X0, TRAIN.y - 1.62, TRAIN.z - .1, 2.9, 4.7, 2, { show: D, fog: 0 });
   for (const [z, y, h, x] of [[-10, -10.4, 6.4, -5], [-8, -6.2, 6, 3], [1.5, -4.9, 3.6, -4]]) row("band", X0 + x, TRAIN.y + y, TRAIN.z + z, h, 2.83, 3, { show: D, fog: 0, drift: [.4, .06, .15], phase: z });
   const tx = (t) => X0 + lerp(-15, 34, clamp((t - 4.86) / 1.2));
-  p.push({ tex: "noodle", at: (t) => [tx(t) - TW * .36 - 30, TRAIN.y + .62, TRAIN.z - .02], h: 1.75, w: 60, rep: [9, 1], show: D, fog: 0 });
+  p.push({ tex: "noodle", mate: "train", at: (t) => [tx(t) - TW * .36 - 30, TRAIN.y + .62, TRAIN.z - .02], h: 1.75, w: 60, rep: [9, 1], show: D, fog: 0 });
   p.push({ tex: "train", at: (t) => [tx(t), TRAIN.y + 1.45, TRAIN.z], w: TW, show: D, fog: 0, warp: [.006, .55, 1, 0] });
   // ---------------------------------------------- 6: the bowl
   const E = [6.045, 7.2];

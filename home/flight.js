@@ -200,9 +200,9 @@ const dotted = (pr, n, seed) => { const va = gl.createVertexArray(); gl.bindVert
     let n = 0; const door = L.sky.door;
     for (const s of pieces) {
       if (s.show && (t < s.show[0] || t > s.show[1])) continue;
-      const tx = textures[s.tex]; if (!tx || (api.skip && api.skip(s))) continue;
+      const tx = textures[s.tex], mate = s.mate ? textures[s.mate] : tx; if (!tx || !mate || (api.skip && api.skip(s))) continue;   // mate: a drawing it never shows without
       const a = val(s.at, time), d = z - a[2]; if (!s.flat && d < .06) continue;
-      let al = val(s.alpha, time) ?? 1; if (s.near) al *= smooth(s.near[0], s.near[1], d); al *= clamp((now - tx.at) / 350);
+      let al = val(s.alpha, time) ?? 1; if (s.near) al *= smooth(s.near[0], s.near[1], d); al *= clamp((now - Math.max(tx.at, mate.at)) / 350);
       const ph = s.phase || 0; if (s.glow) al *= .86 + .14 * Math.sin(time * 5 + ph * 9) * Math.sin(time * 3.1 + ph);
       if (al < (s.glow ? .04 : .004)) continue;
       const part = s.part || WHOLE, ratio = (tx.w * part[2]) / (tx.h * part[3]); let h = val(s.h, time), w = val(s.w, time); if (h == null) h = w / ratio; if (w == null) w = h * ratio; if (s.glow) { w *= .74; h *= .74; }

@@ -12,7 +12,7 @@
       '.today a:focus-visible,.today button:focus-visible{outline:3px solid #ffb055;outline-offset:2px}@media (max-width:760px){.today{display:block;padding:11px 52px calc(11px + env(safe-area-inset-bottom,0px)) 16px;font-size:15px}.today a{margin-left:7px;white-space:nowrap}.today i{display:none}}' +
       '.today i{font-style:normal}@media print{.today{display:none}}';
     d.className = 'today'; d.setAttribute('aria-label', 'Today');
-    d.innerHTML = '<span>RAMen is live on Product Hunt today<i>: one memory for ChatGPT, Claude and Gemini</i>.</span>' +
+    d.innerHTML = '<span>RAMen is live on Product Hunt today<i>: one memory for all your AIs, faster long chats</i>.</span>' +
       '<a href="https://www.producthunt.com/posts/ramen-4" data-do="hunt">See the launch</a><button type="button" aria-label="Close">×</button>';
     d.querySelector('button').addEventListener('click', function () { d.remove(); });
     document.head.appendChild(s); document.body.appendChild(d);
