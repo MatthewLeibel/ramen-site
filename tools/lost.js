@@ -1,6 +1,6 @@
 // Somebody asked for an address we don't have. If it is only a letter or two away from one of our pages ("/fishbow", "/Goldie", "/fish-bowl"),
 // they typed it by hand: take them there. Anything else stays on this page.
-const SAID = { fish: "fishbowl/", goldfish: "goldie/", "new-year": "fishbowl/", newyear: "fishbowl/", wrapped: "chatgpt-wrapped/", recap: "chatgpt-wrapped/", quiz: "normal/", pinata: "dale-dale-dale-pinata/", abeto: "abeto-app-new-year/", pricing: "#plans", prices: "#plans", plans: "#plans" };
+const SAID = { fish: "fishbowl/", goldfish: "goldie/", "new-year": "fishbowl/", newyear: "fishbowl/", wrapped: "chatgpt-wrapped/", recap: "chatgpt-wrapped/", quiz: "normal/", pinata: "dale-dale-dale-pinata/", rosca: "es/rosca/", roscon: "es/rosca/", galette: "fr/galette/", kingcake: "king-cake/", abeto: "abeto-app-new-year/", pricing: "#plans", prices: "#plans", plans: "#plans" };
 export const tidy = (path) => path.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\/index\.html$|\.html?$/, "").replace(/^\/+|[/.,;:!?)\]'"”’»]+$/g, "").replace(/[\s_]+/g, "-");
 export function far(a, b, most) {                      // how many letters have to change
   if (Math.abs(a.length - b.length) > most) return most + 1;

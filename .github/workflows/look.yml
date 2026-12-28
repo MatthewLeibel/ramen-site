@@ -1,0 +1,20 @@
+name: look
+on: { push: { branches: [look] } }
+permissions: { contents: read }
+concurrency: { group: look, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container: mcr.microsoft.com/playwright/python:v1.56.0-noble
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install --quiet --break-system-packages playwright==1.56.0 pillow && python3 look/run.py
+        env: { HOME: /root }
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: look, path: look/out, retention-days: 3 }
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: sheets, path: "look/out/log.txt
+look/out/sheet_*.jpg", retention-days: 3 }
