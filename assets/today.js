@@ -3,6 +3,7 @@
 (function () {
   if (!/^en/i.test(document.documentElement.lang || 'en') || /producthunt/i.test(document.referrer + location.search)) return;   // who comes from there knows
   function put() {
+    if (document.querySelector('[data-cake]')) return;          // the king cake has its buttons there
     var s = document.createElement('style'), d = document.createElement('aside');
     s.textContent = '.today{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 16px;' +
       'padding:12px 56px calc(12px + env(safe-area-inset-bottom,0px)) 20px;background:#1d1322;color:#fff6e6;border-top:2.5px solid #f0912f;font:600 16px/1.4 Inter,system-ui,sans-serif;text-align:left}' +
