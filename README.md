@@ -59,6 +59,16 @@ The same guide as a list: [awesome-ai-chat-export](https://github.com/MatthewLei
 
 The prompts are also in [chatgpt-wrapped-prompts](https://github.com/MatthewLeibel/chatgpt-wrapped-prompts). The quiz counts [3.2 million public chats](https://getramenai.com/what-people-type-into-chatgpt/); the counting code is in [how-people-talk-to-chatgpt](https://github.com/MatthewLeibel/how-people-talk-to-chatgpt).
 
+## For a whole group
+
+| Page | What it does |
+|---|---|
+| [New Year fishbowl](https://getramenai.com/fishbowl/) | Friends leave wishes that nobody can read before midnight |
+| [Rosca de Reyes virtual](https://getramenai.com/es/rosca/) | One link for the WhatsApp group: everybody cuts a slice, and somebody gets the muñeco |
+| [Virtual rosca de Reyes](https://getramenai.com/virtual-rosca-de-reyes/) | The same in English, for Spanish class: one screen is enough |
+| [Galette des rois en ligne](https://getramenai.com/fr/galette/) | The French one. Nobody can hide the fève |
+| [Virtual king cake](https://getramenai.com/king-cake/) | The one from New Orleans, until Mardi Gras |
+
 ## The product behind it
 
 - [RAMen Shelf](https://getramenai.com/shelf/) keeps everything your AIs made for you, sorted by itself.
