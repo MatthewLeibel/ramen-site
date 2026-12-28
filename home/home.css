@@ -104,7 +104,7 @@ body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 @media (max-width: 860px) {
   .home header .wrap { width: calc(100% - 28px); height: 62px; } .home header .btn.sm { height: 40px; padding: 0 15px; font-size: 14.5px; }
   .wide { display: none; } .slim { display: inline; }
-  .home h1 { font-size: min(17.4vw, 10.4svh, 96px); line-height: .88; } .open-h { top: calc(clamp(68px, 9.4svh, 96px) + var(--line, 0px)); padding: 0 12px; }
+  .home h1 { font-size: min(14.2vw, 10.4svh, 96px); line-height: .88; } .open-h { top: calc(clamp(68px, 9.4svh, 96px) + var(--line, 0px)); padding: 0 12px; }
   .open-foot { padding: 70px 14px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(7, 8, 26, .72) 34%, rgba(7, 8, 26, .9)); }
   .home .leg .open-foot p { font-size: 15.5px; line-height: 1.36; } .use { gap: 6px; margin: 11px auto 10px; padding: 6px 7px 6px 19px; } .use textarea { font-size: 17px; } .use .btn { height: 48px; padding: 0 21px; font-size: 17px; }
   .home .leg h2 { font-size: min(15.6vw, 10svh, 92px); }
