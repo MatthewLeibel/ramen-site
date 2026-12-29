@@ -13,6 +13,7 @@
 .st-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; margin-top: -14px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
 .st-slide::-moz-range-thumb { width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
 .st-cost { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; } .st-cost b { font: 890 clamp(44px, 4.3vw, 62px)/1 var(--font); letter-spacing: -.065em; font-variant-numeric: tabular-nums; } .st-cost span { color: #7a4a22; font-weight: 720; font-size: 18px; letter-spacing: -.02em; }
+[data-make=seats] .btn.line { background: rgba(24, 12, 48, .62); }
 .st-box p { margin: 7px 0 0; min-height: 1.35em; color: #6b4a33; font-weight: 620; font-size: 16.5px; line-height: 1.35; letter-spacing: -.015em; }
 [data-make=seats] .mk-note { opacity: 1; text-wrap: balance; } #steps .below { margin-top: clamp(30px, 3.4vw, 52px); }
 @media (max-width: 900px) {

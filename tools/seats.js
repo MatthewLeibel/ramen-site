@@ -66,7 +66,7 @@ box.addEventListener("input", () => { const n = parseInt(box.value.replace(/\D/g
 box.addEventListener("focus", () => box.select());
 box.addEventListener("blur", () => { box.value = many(want); });
 box.addEventListener("keydown", (e) => { const by = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (by) { e.preventDefault(); set(want + by); } else if (e.key === "Enter") box.blur(); });
-if (checkout) { note.textContent = "You choose the number once more at the checkout, and pay by card."; document.querySelectorAll("[data-team-live]").forEach((x) => { x.hidden = false; }); document.querySelectorAll("[data-team-soon]").forEach((x) => { x.hidden = true; }); }
+if (checkout) { note.textContent = "Pay by card. Cancel the trial before it ends and it costs nothing."; document.querySelectorAll("[data-team-live]").forEach((x) => { x.hidden = false; }); document.querySelectorAll("[data-team-soon]").forEach((x) => { x.hidden = true; }); }
 
 // ------------------------------------------------------------------ the start: the lights come on, one after the other
 const asked = parseInt(new URLSearchParams(location.search).get("seats") || "", 10);
