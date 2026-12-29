@@ -17,10 +17,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reach); else reach();
   window.addEventListener('load', reach);          // web fonts can change a box's width
 })();
-
-// 28 December 2026, 12:01 AM to midnight Pacific: RAMen is on Product Hunt, one line at the foot of the page (today.js). Take this out afterwards.
-(function () {
-  var t = Date.now();
-  if (!(t >= 1798444860000 && t < 1798531200000) && !/[?&]today\b/.test(location.search)) return;
-  var s = document.createElement('script'); s.src = '/assets/today.js'; document.head.appendChild(s);
-})();
