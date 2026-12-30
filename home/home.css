@@ -227,3 +227,4 @@ body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 }
 @media (max-width: 380px) { .turn .s-foot .b { gap: 6px; padding: 0 10px; font-size: 14.5px; } }
 @media (max-width: 340px) { .turn .s-foot .b svg { display: none; } }
+@media (max-width: 345px) { .home header nav { gap: 4px; } .home header .brand { gap: 5px; } }          /* the menu's button stays on the screen */

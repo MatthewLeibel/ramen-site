@@ -118,6 +118,8 @@
   .leg.beside .words::before { inset: -130px 0 -70px; background: linear-gradient(color-mix(in srgb, var(--sky, #13204a) 86%, transparent) 72%, transparent); }
   .leg.beside .try { left: 50%; right: auto; top: auto; bottom: 16px; width: calc(100% - 28px); translate: -50% 0; }
 }
+/* the smallest phones: the menu's button stays on the screen, in every language */
+@media (max-width: 345px) { .staged > header nav { gap: 2px; } .staged > header .btn.sm { padding: 0 8px; font-size: 13.4px; } .staged > header .brand { gap: 4px; } }
 @media (max-width: 700px) {
   .staged h1 { font-size: min(15vw, 9.6svh, 92px); line-height: .9; } .staged h1.long { font-size: min(12vw, 8svh, 74px); } .leg h2, .leg.beside h2, .big-h { font-size: min(13vw, 8svh, 80px); } .leg.has-try:not(.beside) h2, .leg.has-try.beside h2 { font-size: min(11.6vw, 7.6svh, 76px); }
   .words { top: clamp(68px, 9.4svh, 96px); padding: 0 14px; } .leg .words p { font-size: 16px; line-height: 1.36; } .leg .words h1 + p, .leg .words h2 + p { margin-top: 11px; } .words .btns { gap: 10px; } .words .btn { height: 50px; padding: 0 21px; font-size: 16px; }
