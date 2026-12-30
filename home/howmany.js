@@ -19,7 +19,10 @@ function card() {
     <p class="hm-cost"><b></b> <span>a month</span></p><p class="hm-how"></p>
     <a class="btn primary"></a><p class="hm-fine" aria-live="polite"></p><a class="hm-more">What a team gets</a></div>`;
   document.body.append(d); const box = $("#hm-n"), slide = $(".hm-slide");
-  slide.addEventListener("input", () => set(STOPS[+slide.value], slide)); box.addEventListener("focus", () => box.select());
+  slide.addEventListener("input", () => set(STOPS[+slide.value], slide)); 
+  // a press on the box picks the whole number, so 40 typed is 40 and not 401. A mouse would drop the selection again when it is let go: that press is ours
+  let mouse = false; box.addEventListener("pointerdown", (e) => { mouse = e.pointerType === "mouse"; }); box.addEventListener("mousedown", (e) => { if (mouse) { e.preventDefault(); box.focus(); box.select(); } });
+  for (const k of ["focus", "click"]) box.addEventListener(k, () => { box.select(); setTimeout(() => { if (document.activeElement === box && box.selectionStart === box.selectionEnd) box.select(); }); });
   box.addEventListener("input", () => { const x = parseInt(box.value.replace(/\D/g, ""), 10); if (x) set(x, box); }); box.addEventListener("blur", () => { box.value = many(n); });
   box.addEventListener("keydown", (e) => { const by = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (by) { e.preventDefault(); set(n + by); } else if (e.key === "Enter") { e.preventDefault(); $(".btn").click(); } });
   $(".hm-x").addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); });          // a click beside the card
