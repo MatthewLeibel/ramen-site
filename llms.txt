@@ -19,7 +19,7 @@ People use it in four ways: a Chrome add-on for eleven AI websites, a connector 
 - Free: $0. 50 notes, 3 facts every AI always gets, 2 connected apps, 3 saved chats a month
 - Pro: $1.99 a month or $19 a year, with a free trial of 14 days
 - Lifetime: $79 once
-- Teams: $1.99 a month for each of the first 100 people, $1.00 a month for each person above that ([RAMen for teams](https://getramenai.com/teams/))
+- Teams: $1.99 a month for each of the first 100 people, $1.00 a month for each person above that, free for 14 days ([RAMen for teams](https://getramenai.com/teams/), [for the IT team: what it keeps, who can read it, how to switch it on for everyone](https://getramenai.com/teams/for-it/))
 - [All plans](https://getramenai.com/#plans)
 
 ## Free tools, no account needed
