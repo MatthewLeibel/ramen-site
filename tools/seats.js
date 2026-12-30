@@ -12,6 +12,8 @@ export const how = (n) => (n <= 100 ? `${many(n)} ${n === 1 ? "person" : "people
 
 const root = document.querySelector("[data-make=seats]"), $ = (s) => root.querySelector(s), slide = $("[data-slide]"), box = $("[data-n]"), cost = $("[data-cost]"), sum = $("[data-how]"), go = $("[data-go]"), note = $("[data-note]");
 const canvas = document.querySelector(".city"), c = canvas.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)"), checkout = typeof TEAM_CHECKOUT === "string" ? TEAM_CHECKOUT : "";
+// where the payment page opens with the number of seats already in it (site/worker/seats.js), and how many Polar takes in one order
+const filled = typeof TEAM_SEATS === "string" ? TEAM_SEATS : "", MOST = 10000;
 const layer = () => { const x = document.createElement("canvas"); return { el: x, c: x.getContext("2d") }; }, base = layer(), lights = layer(), front = layer();
 let P, dpr = 1, lit = 0, shown = 0, want = 100, raf = 0, last = 0, seen = true, fresh = [], font = "Inter, sans-serif", wide = 0;
 
@@ -55,8 +57,9 @@ function write(n) {
 function set(n, from) {
   want = Math.max(1, Math.min(MAX, Math.round(n) || 1)); if (from !== box) box.value = many(want); if (from !== slide) slide.value = String(Math.round(place(want)));
   slide.setAttribute("aria-valuetext", `${many(want)} people, ${dollars(price(want))} a month`); sum.textContent = how(want);
-  const seats = `${many(want)} ${want === 1 ? "seat" : "seats"}`; go.textContent = checkout ? `Get ${seats}` : `Ask for ${seats}`;
-  if (checkout) go.href = checkout;
+  const seats = `${many(want)} ${want === 1 ? "seat" : "seats"}`, card = checkout && want <= MOST; go.textContent = card ? `Get ${seats}` : `Ask for ${seats}`;
+  note.textContent = card ? "Pay by card. Your team’s plan starts right away. The free trial is for one person." : "This opens an email. You get one link to pay by card.";
+  if (card) go.href = filled ? filled + want : checkout;
   else go.href = `mailto:support@getramenai.com?subject=${encodeURIComponent(`RAMen for ${many(want)} people`)}&body=${encodeURIComponent(`Hi RAMen,\n\nwe would like ${seats} (${dollars(price(want))} a month).\n\nOur company: \nMy name: \n`)}`;
   next();
 }
@@ -66,7 +69,7 @@ box.addEventListener("input", () => { const n = parseInt(box.value.replace(/\D/g
 box.addEventListener("focus", () => box.select());
 box.addEventListener("blur", () => { box.value = many(want); });
 box.addEventListener("keydown", (e) => { const by = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (by) { e.preventDefault(); set(want + by); } else if (e.key === "Enter") box.blur(); });
-if (checkout) { note.textContent = "Pay by card. Cancel the trial before it ends and it costs nothing."; document.querySelectorAll("[data-team-live]").forEach((x) => { x.hidden = false; }); document.querySelectorAll("[data-team-soon]").forEach((x) => { x.hidden = true; }); }
+if (checkout) { document.querySelectorAll("[data-team-live]").forEach((x) => { x.hidden = false; }); document.querySelectorAll("[data-team-soon]").forEach((x) => { x.hidden = true; }); }
 
 // ------------------------------------------------------------------ the start: the lights come on, one after the other
 const asked = parseInt(new URLSearchParams(location.search).get("seats") || "", 10);
