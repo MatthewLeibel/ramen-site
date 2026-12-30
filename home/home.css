@@ -186,6 +186,29 @@ body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 }
 @media (max-width: 374px) { .sd-cols span { font-size: 10px; padding: 9px 5px; } .sd-card { left: calc(var(--c, 0) * 33.333% + 3px); width: calc(33.333% - 6px); padding: 5px; gap: 1px; } .sd-card b { font-size: 10.5px; line-height: 1.14; letter-spacing: -.03em; } .sd-card span { font-size: 9.5px; letter-spacing: -.02em; } }
 
+/* ------------------------------------------------ "Start free trial" asks how many people (howmany.js): the card of the teams page, in a window */
+.hm { width: min(440px, 100vw - 32px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; overflow: visible; background: none; color: #2b1a10; } .hm:focus { outline: 0; }
+.hm::backdrop { background: rgba(18, 6, 20, .68); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.hm[open] { animation: hm-in .24s cubic-bezier(.2, 1.25, .4, 1); } @keyframes hm-in { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.hm-in { position: relative; padding: 20px 22px 17px; border: 3px solid var(--ink); border-radius: 24px; background: #fffaf1; box-shadow: 0 8px 0 var(--ink), 0 50px 90px -20px rgba(0, 0, 0, .8); text-align: left; }
+.hm-x { position: absolute; top: -23px; right: -15px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: #fff; color: #2b1406; box-shadow: 0 4px 0 var(--ink); cursor: pointer; } .hm-x svg { width: 17px; height: 17px; } .hm-x:hover { background: #ffe3c2; } .hm-x::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.hm-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; } .hm-top label { font: 820 21px/1.15 var(--font); letter-spacing: -.035em; }
+.hm-top input { width: 6.2ch; height: 52px; padding: 0 10px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: #2b1406; font: 850 26px/1 var(--font); letter-spacing: -.045em; text-align: center; font-variant-numeric: tabular-nums; }
+.hm-top input:focus-visible, .hm-slide:focus-visible, .hm-x:focus-visible, .hm .btn:focus-visible, .hm-more:focus-visible { outline: 3px solid #ff8a2b; outline-offset: 3px; }
+.hm-slide { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; margin: 10px 0 4px; background: none; cursor: grab; border-radius: 20px; touch-action: none; } .hm-slide:active { cursor: grabbing; }
+.hm-slide::-webkit-slider-runnable-track { height: 16px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(90deg, #ff9d45, #ffc163) 0 0 / calc(19px + (100% - 38px) * var(--k, 0)) 100% no-repeat, #efdcc0; }
+.hm-slide::-moz-range-track { height: 10px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(90deg, #ff9d45, #ffc163) 0 0 / calc(19px + (100% - 38px) * var(--k, 0)) 100% no-repeat, #efdcc0; }
+.hm-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; margin-top: -14px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
+.hm-slide::-moz-range-thumb { width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
+.hm p { margin: 0; } .hm-cost { display: flex; align-items: baseline; gap: 10px; } .hm-cost b { font: 890 52px/1 var(--font); letter-spacing: -.065em; font-variant-numeric: tabular-nums; } .hm-cost span { color: #7a4a22; font-weight: 720; font-size: 18px; letter-spacing: -.02em; }
+.hm p.hm-how { margin: 6px 0 15px; color: #6b4a33; font-weight: 620; font-size: 16.5px; line-height: 1.35; letter-spacing: -.015em; } .hm .btn { width: 100%; color: #1d0c02; } .hm p.hm-fine { margin: 17px 0 0; color: #6b4a33; font-weight: 600; font-size: 14.5px; line-height: 1.42; letter-spacing: -.01em; text-align: center; text-wrap: balance; }
+.hm-more { display: block; width: fit-content; margin: 9px auto 0; padding: 4px 6px; color: #a8480a; font-weight: 720; font-size: 15px; letter-spacing: -.015em; text-underline-offset: 3px; border-radius: 6px; }
+@media (max-width: 560px) { .hm { margin: max(76px, 10.5svh) auto auto; } .hm-in { padding: 20px 18px 15px; } .hm-x { top: -24px; right: -10px; } .hm-cost b { font-size: 48px; } }          /* high up, so that a phone's keyboard doesn't cover the button */
+@media (max-width: 374px) { .hm-top label { font-size: 18.5px; } .hm p.hm-how { font-size: 15px; } }
+@media (max-width: 340px) { .hm-top label { font-size: 16.5px; } .hm-cost b { font-size: 42px; } .hm p.hm-how { font-size: 14px; } }
+@media (max-height: 440px) { .hm { max-height: calc(100dvh - 20px); margin: 10px auto; overflow: auto; } .hm-x { top: 8px; right: 8px; width: 40px; height: 40px; box-shadow: none; } .hm-top { padding-right: 48px; } .hm-in { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .hm[open] { animation: none; } }
+
 /* ------------------------------------------------ the still page: every leg is a normal section on a picture of its place */
 .no-flight #world { display: none; }
 .no-flight .leg { height: auto; } .no-flight .jump { scroll-margin-top: 0; top: 0; }
