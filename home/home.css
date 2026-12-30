@@ -102,7 +102,7 @@ body.home { background: transparent; overflow-x: hidden; overflow-x: clip; }
 .home .leg .price-h h2 { font-size: min(5.4vw, 8.6svh, 72px); line-height: 1; } .price-h .giant { display: block; margin-top: 10px; font: 900 min(23vw, 33svh, 330px)/.82 var(--font); letter-spacing: -.075em; color: #fff; text-shadow: .014em 0 0 var(--ink), -.014em 0 0 var(--ink), 0 .014em 0 var(--ink), 0 -.014em 0 var(--ink), 0 .035em 0 var(--ink); } .price-h .giant small { margin-left: .18em; font-size: .2em; letter-spacing: -.04em; white-space: nowrap; }
 
 @media (max-width: 860px) {
-  .home header .wrap { width: calc(100% - 28px); height: 62px; } .home header .btn.sm { height: 40px; padding: 0 15px; font-size: 14.5px; }
+  .home header .wrap { width: calc(100% - 28px); height: 62px; } .home header .btn.sm { height: 40px; padding: 0 min(15px, 3.4vw); font-size: min(14.5px, 4.2vw); }
   .wide { display: none; } .slim { display: inline; }
   .home h1 { font-size: min(14.2vw, 10.4svh, 96px); line-height: .88; } .open-h { top: calc(clamp(68px, 9.4svh, 96px) + var(--line, 0px)); padding: 0 12px; }
   .open-foot { padding: 70px 14px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(7, 8, 26, .72) 34%, rgba(7, 8, 26, .9)); }
