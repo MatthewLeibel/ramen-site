@@ -25,7 +25,7 @@ var LIFETIME_CHECKOUT = "https://buy.polar.sh/polar_cl_Tr6ojzoANKCKNl3t1Z7qBbv7w
 })();
 
 // TEAM_CHECKOUT: Polar's checkout link of RAMen for teams (seats: $1.99 a month each for the first 100, $1.00 for each above), live since
-// 29 December 2026. When it is empty, the button on /teams/ writes an email to support@getramenai.com instead (site/tools/seats.js).
+// 29 December 2026. When it is empty, the button on /teams/ writes an email to getramenai@gmail.com instead (site/tools/seats.js).
 var TEAM_CHECKOUT = "https://buy.polar.sh/polar_cl_2msqPpSvMq9X1E03KrvD8RQxf5QK8oDnKj6Xu1NxZJa";
 // TEAM_SEATS: the same payment page with the number of seats already in it: this address and the number (site/worker/seats.js). When it is
 // empty, the button opens TEAM_CHECKOUT, where every buyer starts at one seat.

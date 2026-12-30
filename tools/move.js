@@ -3,7 +3,15 @@
 import { behind } from "../shelf/older.js";
 const SENTENCES = behind(String.raw`(?<=[.!?])\s+(?=[\p{Lu}"“])`, "u");
 
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), one = (s) => String(s || "").replace(/\s+/g, " ").trim(), bare = (s) => one(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), one = (s) => String(s || "").replace(/\s+/g, " ").trim(), bare = (s) => one(s).normalize("NFC").replace(/’/g, "'").toLowerCase();
+
+// Signs, currency, punctuation, dates and headings can all change a fact.
+// Only fold a description into its expansion when it adds a simple "with ..."
+// qualifier. A suffix like "next week" or ".50" must get a separate line.
+function expands(short, long) {
+  return short.length > 11 && long.startsWith(short + " with ") &&
+    !/[\d$£€¥%]|\b(?:not|no|instead|except|until|unless|only|never)\b/u.test(long);
+}
 /** What to ask the AI you come from */
 export const ASK = "I want to take what you know about me to another AI. List everything you have stored in your memory about me, and everything you have learned about me in our chats. Write one fact on each line, starting with a dash, and put them under these headings: How I like my answers, About me, Work, People, Projects and plans, Interests. Keep my own words where you can. If you know when you saved something, put the date in brackets at the end. Leave nothing out, and do not add anything that is not there. Put all of it in one code block.";
 // ------------------------------------------------ what looks private, and why
@@ -36,7 +44,8 @@ export function factsIn(text) {
   const add = (t, date) => {
     t = one(t.replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|\s)[*_](\S[^*_]*\S)[*_](?=\s|[.,;:]|$)/g, "$1$2").replace(/`([^`]+)`/g, "$1").replace(/^"(.+)"$/, "$1")); const tail = TAIL.exec(t); if (tail) { t = t.slice(0, tail.index); date ||= tail[1]; } if (/unknown|no date|n\/a/i.test(date || "")) date = "";
     if (t.length < 3 || !/\p{L}{2}/u.test(t) || /^(?:none|nothing(?: stored| saved)?|n\/a|no (?:information|data|entries)\b.*)\.?$/i.test(t)) return; t = t[0].toUpperCase() + t.slice(1).replace(/\.$/, "");
-    const b = bare(t), twin = out.find((x) => x.b === b || (b.length > 11 && x.b.startsWith(`${b} `)) || (x.b.length > 11 && b.startsWith(`${x.b} `)));
+    const b = bare(t), twin = out.find(x => x.date === (date || "") && x.group === group &&
+      (x.b === b || expands(b, x.b) || expands(x.b, b)));
     if (twin) { if (b.length > twin.b.length) Object.assign(twin, { text: t, b, lock: lockOf(t) }); return; }
     out.push({ text: t, b, date: date || "", group, lock: lockOf(t) });
   };

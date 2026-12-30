@@ -12,19 +12,23 @@
 .st-slide::-moz-range-track { height: 10px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(90deg, #ff9d45, #ffc163) 0 0 / calc(19px + (100% - 38px) * var(--k, .5)) 100% no-repeat, #efdcc0; }
 .st-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 38px; margin-top: -14px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
 .st-slide::-moz-range-thumb { width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff4d6 0 22%, #ffc163 58%, #ff9a3d); box-shadow: 0 4px 0 var(--ink), 0 0 20px rgba(255, 170, 80, .85); }
-.st-cost { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; } .st-cost b { font: 890 clamp(44px, 4.3vw, 62px)/1 var(--font); letter-spacing: -.065em; font-variant-numeric: tabular-nums; } .st-cost span { color: #7a4a22; font-weight: 720; font-size: 18px; letter-spacing: -.02em; }
+.st-cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 4px; } .st-cost b { font: 890 clamp(44px, 4.3vw, 62px)/1 var(--font); letter-spacing: -.065em; font-variant-numeric: tabular-nums; } .st-cost span { color: #7a4a22; font-weight: 720; font-size: 18px; letter-spacing: -.02em; }
 [data-make=seats] .btn.line { background: rgba(24, 12, 48, .62); }
 .st-top input::placeholder { color: #a8876c; opacity: 1; font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
 [data-make=seats].ask .st-top input { border-color: #d9480f; box-shadow: 0 0 0 5px rgba(255, 138, 61, .45); }
 .st-box p { margin: 7px 0 0; min-height: 1.35em; color: #6b4a33; font-weight: 620; font-size: 16.5px; line-height: 1.35; letter-spacing: -.015em; }
-[data-make=seats] .mk-note { opacity: 1; text-wrap: balance; } #steps .below { margin-top: clamp(30px, 3.4vw, 52px); }
+[data-make=seats] .mk-note { opacity: 1; text-wrap: balance; width: fit-content; max-width: 520px; padding: 8px 14px 9px; border-radius: 14px; background: rgba(24, 12, 48, .84); } #steps .below { margin-top: clamp(30px, 3.4vw, 52px); }
 @media (max-width: 900px) {
   .leg.seats > .hold { padding-bottom: clamp(450px, 121vw, 660px); } .city { height: clamp(430px, 116vw, 640px); }
   .mk[data-make=seats] { display: block; width: auto; margin: 0; padding: clamp(82px, 11svh, 104px) 18px 0; } .staged [data-make=seats] .mk-say h1 { font-size: min(11.4vw, 8.6svh, 84px); } [data-make=seats] .mk-say { text-align: center; } [data-make=seats] .mk-say h1 > span, [data-make=seats] .mk-say > p { margin-left: auto; margin-right: auto; }
   [data-make=seats].mk::before { inset: 0 -20px -60px; background: linear-gradient(color-mix(in srgb, var(--sky) 60%, transparent) 70%, transparent); }
-  [data-make=seats] .mk-note { width: fit-content; max-width: 520px; margin: 13px auto 0; padding: 8px 14px 9px; border-radius: 14px; background: rgba(24, 12, 48, .74); }
+  [data-make=seats] .mk-note { margin: 13px auto 0; }
   .st-box { max-width: 520px; margin-left: auto; margin-right: auto; padding: 14px 16px 16px; text-align: left; } [data-make=seats] .btns { justify-content: center; } .st-cost b { font-size: 46px; }
 }
 @media (max-width: 360px) { .st-cost { gap: 7px; } .st-cost b { font-size: 42px; } .st-cost span { font-size: 14px; white-space: nowrap; } }
-@media (min-width: 901px) and (max-height: 700px) { .st-box { padding: 11px 18px 13px; } .st-slide { margin: 4px 0 0; } .st-cost b { font-size: 42px; } [data-make=seats] .mk-note { display: none; } }
+@media (min-width: 901px) and (max-height: 700px) { .st-box { padding: 11px 18px 13px; } .st-slide { margin: 4px 0 0; } .st-cost b { font-size: 42px; } [data-make=seats] .mk-note { font-size: 14px; line-height: 1.35; } }
 @supports not (color: color-mix(in srgb, red, blue)) { [data-make=seats].mk::before { background: none; } }
+
+[data-make=seats] .st-it { display: inline-block; padding: 8px 14px; margin-top: 6px; color: #fff4d9; background: rgba(24,12,48,.84); border-radius: 18px; font: 690 15px/1.4 var(--font); text-underline-offset: 3px; }
+[data-make=seats] .mk-note a { color: inherit; text-decoration: underline; }
+[data-make=seats] [aria-disabled=true] { cursor: default; }

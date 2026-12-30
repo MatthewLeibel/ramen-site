@@ -151,7 +151,7 @@ async function go(b, kind) {
   const free = FREE.includes(kind); if (b.classList.contains("busy")) return; if (!free && !box.value.trim()) { box.focus(); return say(T("Paste an answer first.")); }
   b.classList.add("busy"); done = false;
   try { clearTimeout(wait); const t = await tool(), h = free || (held && held.text === box.value) ? held : await make(false); if (!free && h.none) return say(h.none); const name = await t.DO[kind](h, at); if (name) { off(); say(T("Saved {0}.", name), mine ? shelf() : null); } if (done && mine && !free) offer(); }
-  catch (x) { console.error(x); say(T("That did not work. Please try once more, or write to support@getramenai.com.")); } finally { b.classList.remove("busy"); leave(); }
+  catch (x) { console.error(x); say(T("That did not work. Please try once more, or write to getramenai@gmail.com.")); } finally { b.classList.remove("busy"); leave(); }
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do], [data-turn], [data-set]"); if (!b) return;
