@@ -71,6 +71,8 @@ slide.addEventListener("input", () => set(STOPS[+slide.value], slide));
 box.addEventListener("input", () => { const n = parseInt(box.value.replace(/\D/g, ""), 10); if (n) set(n, box); });
 // the button before a number is there: it asks for one
 go.addEventListener("click", (e) => { if (want || !checkout) return; e.preventDefault(); note.textContent = "How many people? Type a number, or move the slider."; root.classList.add("ask"); box.focus(); });
+// the orange button in the bar and in the menu means this trial here, not the one for a single person
+if (checkout) for (const b of document.querySelectorAll("header .btn.primary, #menu .btn.primary")) { b.href = "#seats"; b.addEventListener("click", (e) => { e.preventDefault(); const m = document.getElementById("menu"); if (m && m.open) m.close(); if (!want) scrollTo({ top: 0, behavior: "auto" }); go.click(); }); }
 box.addEventListener("focus", () => box.select());
 box.addEventListener("blur", () => { box.value = want ? many(want) : ""; });
 box.addEventListener("keydown", (e) => { const by = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0; if (by) { e.preventDefault(); set(want + by); } else if (e.key === "Enter") box.blur(); });
