@@ -1,6 +1,7 @@
 // Campaign labels for the homepage and team checkout. No storage or visitor identifier.
 // Only forward the marketing labels we use. Never forward the original query string.
-const SOURCE = /^(?:mail-[a-z]{2,12}(?:-name)?|googleads-[a-z0-9-]{1,24}|google|bing|linkedin|reddit|youtube|email|newsletter|producthunt|partner|meta|facebook|instagram|x|ramen)$/;
+// linkedin-story and linkedin-platform (31 Dec 2026): two films, one test, so each says which one it was.
+const SOURCE = /^(?:mail-[a-z]{2,12}(?:-name)?|googleads-[a-z0-9-]{1,24}|google|bing|(?:linkedin|meta)(?:-[a-z]{2,12})?|reddit|youtube|email|newsletter|producthunt|partner|facebook|instagram|x|ramen)$/;
 const LABEL = /^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/;
 
 export function campaignLink(search, privacy = {}) {
