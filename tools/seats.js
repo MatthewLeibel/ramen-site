@@ -3,6 +3,7 @@
 import { HOUSE, board, dark, light, off, plan, trees } from "./city.js";
 
 import { MAX, MOST, STOPS, many, dollars, price, place, seatCount, clearOrder, entryHint, trialTerms } from "./seat-count.js";
+import { orderLink } from "./campaign.js";
 export { price, MAX };
 /** The sum in words: which seats cost what. */
 export const how = (n) => (n <= 100 ? `${many(n)} ${n === 1 ? "person" : "people"} at $1.99${n === 1 ? "" : " each"}` : `100 people at $1.99, ${many(n - 100)} at $1.00. That is ${dollars(Math.round(price(n) / n * 100) / 100)} a person.`);
@@ -83,7 +84,7 @@ function set(n, from) {
     note.append(help, ".");
   }
   if (card) go.dataset.do = "team"; else delete go.dataset.do;          // our count of presses (assets/visits.js)
-  if (card) go.href = filled + want;
+  if (card) go.href = orderLink(filled + want);
   else go.href = `mailto:getramenai@gmail.com?subject=${encodeURIComponent(`RAMen for ${many(want)} people`)}&body=${encodeURIComponent(`Hi RAMen,\n\nwe would like ${seats} (${dollars(price(want))} a month).\n\nOur company: \nMy name: \n`)}`;
   next();
 }

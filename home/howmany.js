@@ -5,7 +5,11 @@
 
 const TRIAL = "https://buy.polar.sh/polar_cl_4XjWpI4B9lwVYviQ8ZYekEpPg0b4Ri4q6ptbb24iJTG", SEATS = typeof TEAM_SEATS === "string" ? TEAM_SEATS : "", TEAMS = new URL("teams/", document.baseURI).href;
 import { MAX, MOST, STOPS, many, dollars, price, place, seatCount, clearOrder, entryHint, trialTerms } from "../tools/seat-count.js";
+import { orderLink } from "../tools/campaign.js";
 export { price };
+for (const a of document.querySelectorAll('a[href^="https://buy.polar.sh/"]')) {
+  if (a.href === TRIAL) a.href = orderLink(TRIAL);
+}
 let d = null, n = 1, $ = null;
 
 function card() {
@@ -29,7 +33,7 @@ function card() {
     $(".hm-cost span").hidden = true;
     $(".hm-how").textContent = entryHint;
     $(".hm-fine").textContent = "";
-    $(".hm-more").href = TEAMS;
+    $(".hm-more").href = orderLink(TEAMS);
   });
   box.addEventListener("blur", () => { if (n) box.value = many(n); });
   $(".btn").addEventListener("click", e => { if (!n) { e.preventDefault(); box.focus(); } });
@@ -43,8 +47,8 @@ function set(x, from) {
   box.removeAttribute("aria-invalid"); go.removeAttribute("aria-disabled"); $(".hm-cost span").hidden = false;
   if (from !== box) box.value = many(n); if (from !== slide) slide.value = String(Math.round(place(n))); slide.style.setProperty("--k", (place(n) / (STOPS.length - 1)).toFixed(4)); slide.setAttribute("aria-valuetext", `${many(n)} ${n === 1 ? "person" : "people"}, ${cost} a month`);
   $(".hm-cost b").textContent = cost; $(".hm-how").textContent = n === 1 ? "Just you" : n <= 100 ? `${n} people at $1.99 each` : `100 people at $1.99, ${many(n - 100)} at $1.00`;
-  const pay = n === 1 || (SEATS && n <= MOST); go.textContent = n === 1 ? "Start free trial" : pay ? `Try ${seats} free` : `Ask for ${seats}`; go.href = n === 1 ? TRIAL : pay ? SEATS + n : `${TEAMS}?seats=${n}`; if (n > 1 && pay) go.dataset.do = "team"; else delete go.dataset.do;          // our count of presses (assets/visits.js)
-  $(".hm-fine").textContent = pay ? trialTerms(n) : n > MOST ? "For more than 10,000 seats, request a quote by email." : "Continue to the team page to confirm your order."; $(".hm-more").href = n > 1 ? `${TEAMS}?seats=${n}` : TEAMS;
+  const pay = n === 1 || (SEATS && n <= MOST); go.textContent = n === 1 ? "Start free trial" : pay ? `Try ${seats} free` : `Ask for ${seats}`; go.href = orderLink(n === 1 ? TRIAL : pay ? SEATS + n : `${TEAMS}?seats=${n}`); if (n > 1 && pay) go.dataset.do = "team"; else delete go.dataset.do;          // our count of presses (assets/visits.js)
+  $(".hm-fine").textContent = pay ? trialTerms(n) : n > MOST ? "For more than 10,000 seats, request a quote by email." : "Continue to the team page to confirm your order."; $(".hm-more").href = orderLink(n > 1 ? `${TEAMS}?seats=${n}` : TEAMS);
 }
 function open(e) {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const menu = document.getElementById("menu"); if (menu && menu.open) menu.close(); if (!d) card(); set(n || 1); d.showModal();
