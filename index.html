@@ -227,10 +227,12 @@
   <div class="wrap">
     <h2>One minute <span class="shine">of RAMen.</span></h2>
     <div class="media">
-      <video controls playsinline preload="metadata" poster="assets/v5/ramen-demo.jpg" width="1920" height="1080" aria-label="RAMen in 60 seconds: one memory across Claude and ChatGPT, selective memory, Detail Lock in Chrome, Claude Code and your own computer">
-        <source src="assets/v5/ramen-demo.mp4" type="video/mp4">
-        <track kind="captions" src="assets/v5/ramen-demo.vtt" srclang="en" label="English">
+      <video id="film" controls playsinline preload="none" poster="assets/film/ramen-wide.jpg" width="1920" height="1080" aria-label="RAMen in 48 seconds: say something once and every AI knows it, go on with a long chat in any AI, cook a recipe, get a table in Excel, a trip in your calendar, everything on one shelf, and your week planned">
+        <source media="(max-width: 700px)" src="assets/film/ramen-phone.mp4" type="video/mp4">
+        <source src="assets/film/ramen-wide.mp4" type="video/mp4">
+        <track kind="captions" src="assets/film/ramen.vtt" srclang="en" label="English">
       </video>
+      <script>{ const v = document.getElementById("film"); if (matchMedia("(max-width: 700px)").matches) { v.poster = v.poster.replace("wide", "phone"); v.width = 1080; v.height = 1350; v.style.setProperty("--ratio", "4 / 5"); } }</script>
     </div>
   </div>
 </section>
