@@ -73,7 +73,7 @@ Everything happens in the browser; nothing that is pasted leaves the computer.
 ## For developers
 
 - [Developer page](https://getramenai.com/developers.html)
-- Connector (MCP server): https://ramen-online.matthewsleibel.workers.dev/mcp
+- Connector (MCP server): https://app.getramenai.com/mcp
 - Open source connector (MIT): https://github.com/MatthewLeibel/ramen-mcp
 - [Set it up in Claude](https://getramenai.com/claude/) and [in ChatGPT](https://getramenai.com/chatgpt/)
 

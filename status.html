@@ -119,7 +119,7 @@
     }
     var t0 = performance.now();
     var health = row('Memory engine (saves, finds, saved chats)', null);
-    fetch('https://ramen-online.matthewsleibel.workers.dev/health', { cache: 'no-store' })
+    fetch('https://app.getramenai.com/health', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         list.removeChild(health);

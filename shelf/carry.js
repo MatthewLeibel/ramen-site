@@ -2,7 +2,8 @@
 // brings in their chats twice. The website opens the RAMen page, that one says it is there, and the rows go from window
 // to window inside this browser: nothing passes through a server, and each side only listens to the other's address.
 
-export const SITE = "https://getramenai.com", APP = "https://ramen-online.matthewsleibel.workers.dev";
+export const SITE = "https://getramenai.com", APP = "https://app.getramenai.com";
+export const OLD = "https://ramen-online.matthewsleibel.workers.dev";          // where RAMen was until 1 January 2027 (the app's moved.js); it still answers there
 const HASH = "#from-getramenai";
 
 /** On the website: open the person's RAMen with this shelf. read() -> { rows: store.rows(), chats, raw (the year's numbers) };

@@ -29,7 +29,7 @@ var LIFETIME_CHECKOUT = "https://buy.polar.sh/polar_cl_Tr6ojzoANKCKNl3t1Z7qBbv7w
 var TEAM_CHECKOUT = "https://buy.polar.sh/polar_cl_2msqPpSvMq9X1E03KrvD8RQxf5QK8oDnKj6Xu1NxZJa";
 // TEAM_SEATS: the same payment page with the number of seats already in it: this address and the number (site/worker/seats.js). When it is
 // empty, the button opens TEAM_CHECKOUT, where every buyer starts at one seat.
-var TEAM_SEATS = "https://ramen-seats.matthewsleibel.workers.dev/";
+var TEAM_SEATS = "https://seats.getramenai.com/";
 
 // SHELF_ADDON: the add-on in the Chrome Web Store has RAMen Shelf in it (version 1.6.0 or newer). Until then what needs
 // it stays hidden ([data-shelf-addon-live]) and its stand-in shows ([data-shelf-addon-soon]).
